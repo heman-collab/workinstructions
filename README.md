@@ -149,4 +149,4 @@ Repository: [heman-collab/workinstructions](https://github.com/heman-collab/work
 
     **Acceptance:** No manual backend patching or separate draft fallback is needed. Every required stage has execution or valid-reuse evidence; inapplicable branches have justified reasons. Generated review documents retain unresolved facts, and production validation remains properly gated.
 
-**Performance requirement:**  Require at least **95% of the CAD to instruction to finish within 3 minute **, measured from available CAD input to generated document, excluding time waiting for user answers. “Any CAD whatsoever” is not a realistic guarantee.
+**Performance requirement:**  Require at least **95% of the CAD to instruction to finish within 3 minute **, We will measure from available 100 part CAD input to generated document, excluding time waiting for user answers. 
