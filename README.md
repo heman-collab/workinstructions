@@ -65,6 +65,9 @@ SCope:
 
 Repository: [heman-collab/workinstructions](https://github.com/heman-collab/workinstructions)
 
+Complete guide and dictionary of program definition is a pdf file name: Dictionary Work_Instruction_Mindmap_Bubble_and_Connection_Guide. Use this when you need a definition of program and it's connection in simple words. Do not use this at first.
+I would suggest to run a standalone app with an example. Name of step CAD file: assyconveyora_asm.stp and BOM: Conveyor_A_Mechanical_BOM. Upload CAD then it will ask you to upload BOM. Now check how system is working. Some weird popus starts because the complete integration is still pending. So you would have to integrate the system first. Check for missing connections, integrate them then rerun the system. Below are some tasks related to this issue.  
+
 **Objective:** Complete the existing native backend pipeline from CAD input to readable, illustrated work instructions. Preserve the existing standalone UI and its API compatibility. Do not build another application or another separate draft generator.
 
 1. **Audit and reproduce the unfinished backend pipeline**
