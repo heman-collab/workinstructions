@@ -1,0 +1,378 @@
+{
+  "$defs": {
+    "ConsumerRequirements": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "enum": [
+            "wi_plan",
+            "wi_cad_entry",
+            "wi_start",
+            "wi_search_bridge",
+            "wi_interfaces",
+            "wi_base",
+            "wi_motion",
+            "wi_state_motion",
+            "wi_state_support",
+            "wi_execution",
+            "wi_sequence",
+            "wi_joint_rules",
+            "joining_calculations",
+            "wi_auto",
+            "wi_run_records"
+          ],
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "required_settings": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Required Settings",
+          "type": "array"
+        },
+        "engineering_requirements": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EngineeringRequirement"
+          },
+          "title": "Engineering Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "consumer_id"
+      ],
+      "title": "ConsumerRequirements",
+      "type": "object"
+    },
+    "Disabled": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "disabled",
+          "default": "disabled",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "title": "Disabled",
+      "type": "object"
+    },
+    "EngineeringInput": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "enum": [
+            "wi_plan",
+            "wi_cad_entry",
+            "wi_start",
+            "wi_search_bridge",
+            "wi_interfaces",
+            "wi_base",
+            "wi_motion",
+            "wi_state_motion",
+            "wi_state_support",
+            "wi_execution",
+            "wi_sequence",
+            "wi_joint_rules",
+            "joining_calculations",
+            "wi_auto",
+            "wi_run_records"
+          ],
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "requirement_id": {
+          "minLength": 1,
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "supplied",
+            "unresolved",
+            "invalid"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "references": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "requirement_id",
+        "status"
+      ],
+      "title": "EngineeringInput",
+      "type": "object"
+    },
+    "EngineeringRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "minLength": 1,
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "description"
+      ],
+      "title": "EngineeringRequirement",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "quantity_kind": {
+          "enum": [
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "force",
+            "pressure",
+            "torque",
+            "energy",
+            "duration",
+            "temperature",
+            "temperature_difference",
+            "friction",
+            "ratio",
+            "count",
+            "angle",
+            "density",
+            "speed",
+            "acceleration"
+          ],
+          "title": "Quantity Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "quantity_kind"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "SetValue": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "set",
+          "default": "set",
+          "title": "State",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "$ref": "#/$defs/RecordReference"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "SetValue",
+      "type": "object"
+    },
+    "SettingOverride": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "selection": {
+          "discriminator": {
+            "mapping": {
+              "disabled": "#/$defs/Disabled",
+              "set": "#/$defs/SetValue",
+              "unset": "#/$defs/Unset"
+            },
+            "propertyName": "state"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SetValue"
+            },
+            {
+              "$ref": "#/$defs/Unset"
+            },
+            {
+              "$ref": "#/$defs/Disabled"
+            }
+          ],
+          "title": "Selection"
+        }
+      },
+      "required": [
+        "key",
+        "selection"
+      ],
+      "title": "SettingOverride",
+      "type": "object"
+    },
+    "Unset": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "unset",
+          "default": "unset",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "title": "Unset",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-settings/1",
+      "default": "work-instruction-settings/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "catalog_version": {
+      "const": "work-instruction-settings-catalog/1",
+      "default": "work-instruction-settings-catalog/1",
+      "title": "Catalog Version",
+      "type": "string"
+    },
+    "project_source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "overrides": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SettingOverride"
+      },
+      "title": "Overrides",
+      "type": "array"
+    },
+    "consumers": {
+      "items": {
+        "$ref": "#/$defs/ConsumerRequirements"
+      },
+      "minItems": 1,
+      "title": "Consumers",
+      "type": "array"
+    },
+    "engineering_inputs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EngineeringInput"
+      },
+      "title": "Engineering Inputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "consumers"
+  ],
+  "title": "SettingsRequest",
+  "type": "object"
+}

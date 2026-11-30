@@ -1,0 +1,219 @@
+{
+  "schema_version": "cad-proposal-command/1",
+  "record_id": "example-command",
+  "revision": "1",
+  "instruction": {
+    "schema_version": "work-instruction-contracts/1",
+    "request_id": "example-diagnostic-command",
+    "revision": "1",
+    "run_id": "example-diagnostic-run",
+    "attempt": 0,
+    "assembly_id": "example",
+    "assembly_revision": "1",
+    "build_quantity": 1,
+    "scope": "Synthetic schema example only; replace source paths, hashes and owner runtime declarations",
+    "inputs": {
+      "schema_version": "work-instruction-contracts/1",
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "kind": "bom",
+          "declared_format": "csv",
+          "location": "C:/CADProposalExample/bom.source",
+          "availability": "available",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "issue": null,
+          "dependency_source_ids": [],
+          "declared_unit": null
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "kind": "cad",
+          "declared_format": "step",
+          "location": "C:/CADProposalExample/cad.source",
+          "availability": "available",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "issue": null,
+          "dependency_source_ids": [],
+          "declared_unit": null
+        }
+      ],
+      "bom_rows": [],
+      "occurrences": [
+        {
+          "occurrence_id": "base",
+          "definition_id": "base",
+          "source_id": "cad",
+          "parent_occurrence_id": null,
+          "geometry_reference": "solid:base",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "base",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "issues": []
+        },
+        {
+          "occurrence_id": "motor",
+          "definition_id": "motor",
+          "source_id": "cad",
+          "parent_occurrence_id": null,
+          "geometry_reference": "solid:motor",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "motor",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "issues": []
+        }
+      ],
+      "mappings": []
+    },
+    "mode_inputs": {
+      "mode": "cad_bom",
+      "bom_source_id": "bom",
+      "cad_source_ids": [
+        "cad"
+      ]
+    },
+    "output": {
+      "profile": "diagnostic",
+      "destination": "C:/CADProposalExampleOutput",
+      "collision_policy": "new_run_directory"
+    },
+    "limits": {
+      "elapsed_seconds": null,
+      "search_attempts": null
+    },
+    "settings_input": null,
+    "parent_request": null
+  },
+  "settings": {
+    "schema_version": "work-instruction-settings/1",
+    "catalog_version": "work-instruction-settings-catalog/1",
+    "project_source": {
+      "record_id": "proposal-policy",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "overrides": [
+      {
+        "key": "search.max_candidates",
+        "selection": {
+          "state": "set",
+          "value": 1
+        }
+      },
+      {
+        "key": "search.time_budget",
+        "selection": {
+          "state": "disabled"
+        }
+      },
+      {
+        "key": "search.travel_bound",
+        "selection": {
+          "state": "set",
+          "value": {
+            "value": 25.0,
+            "unit": "mm",
+            "quantity_kind": "length"
+          }
+        }
+      }
+    ],
+    "consumers": [
+      {
+        "consumer_id": "wi_auto",
+        "required_settings": [],
+        "engineering_requirements": []
+      },
+      {
+        "consumer_id": "wi_interfaces",
+        "required_settings": [],
+        "engineering_requirements": []
+      },
+      {
+        "consumer_id": "wi_cad_entry",
+        "required_settings": [],
+        "engineering_requirements": []
+      },
+      {
+        "consumer_id": "wi_run_records",
+        "required_settings": [],
+        "engineering_requirements": []
+      }
+    ],
+    "engineering_inputs": []
+  },
+  "cad": {
+    "schema_version": "assembly-planning-coordinator/1",
+    "record_id": "example-cad-config",
+    "revision": "1",
+    "stages": [
+      "interpretation",
+      "scene",
+      "reconciliation",
+      "connections",
+      "diagnostic_proposal"
+    ],
+    "policy_references": [],
+    "runtime_versions": [
+      {
+        "component": "interpreter",
+        "version": "EXAMPLE_NOT_REAL"
+      },
+      {
+        "component": "kernel",
+        "version": "EXAMPLE_NOT_REAL"
+      }
+    ],
+    "interpretation_schema": "example-cad-observations/1",
+    "cache_policy": "disabled",
+    "max_owner_calls": 64
+  },
+  "quantity_bases": [],
+  "evidence": [],
+  "requirements": []
+}

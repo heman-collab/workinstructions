@@ -1,0 +1,180 @@
+Safety applicability and controls
+Mindmap bubble: cad_osha | Category: Operations and workplace
+Implementation: osha_safety_bridge.py | Revision: wi-safety-applicability-2
+Schema: safety-applicability/1
+
+Responsibility
+Evaluate explicitly reviewed source-rule predicates against current typed facts,
+preserve supplied hazard-assessment coverage, and derive task-linked controls and
+evidence obligations. Preserve original facts, rules, citations, source revisions,
+providers, assessment scope, control states and unresolved findings.
+
+This program has no built-in regulations, legal thresholds, risk scores or hazard
+models. It does not infer processes from CAD contact, authenticate supplied
+providers, perform specialist physical checks, certify compliance, schedule a
+factory or authorize live execution. A finite registry and no matching rules do
+not establish exhaustive hazard coverage or safety.
+
+Inputs and explicit projections
+SafetyRequest consumes actual OperationContextResult, WorkplaceContextResult and
+RegistrySnapshot objects, with an exact selected OperationDeclaration, optional
+HandlingContextResult, canonical ActionCatalogue and AssemblyState. All contexts,
+source revisions/hashes, as-of times and task/station links must agree. Supplied
+handling binds the exact operation, workplace, state and catalogue. Missing
+handling stays unresolved unless a sourced not-applicable declaration is supplied.
+
+SafetyInput is an explicit captured-artifact/source/identity inventory. Source
+owners project native CAD, workplace, operation and specialist formats; this
+program does not guess property names or reinterpret a CAD feature as a hazard.
+SafetyFact binds an exact reviewed rule/fact definition, typed subject, scalar or
+shared Quantity value, planned/declared/observed basis, provider role, original
+evidence, validity and SafetyScope. Its value is a source-owner declaration; its
+semantic extraction and authenticity remain the source owner's responsibility.
+
+SafetyScope binds the full operation, workplace, handling and registry snapshots,
+selected operation and exact state. These references include equipment, source,
+environment, station and settings dependencies through the original snapshots.
+Facts and receipts with mismatched scopes remain in history and are unusable.
+Current evidence references must resolve exactly; unknown/stale artifacts are
+rejected at the request boundary. Historical receipts can be captured as supplied
+inputs, but a mismatched receipt scope cannot verify a current control.
+
+Canonical tasks retain canonical action identities and physical targets. Authored
+manual tasks retain their operation declaration and presentation-step identities;
+the program never turns an authored step into a physical action. A reviewed
+non-state requirement can explicitly declare state_required=false; requirements
+which need a state cannot verify without the exact current state.
+The existing operation owner's missing-action finding remains a readiness
+blocker. Authored-step controls can still be retained in that incomplete draft;
+this consumer does not override the operation owner's readiness decision.
+
+Applicability
+Every registry rule retains availability, applicability, trigger references,
+missing facts, reasons and original section/page citations. Unreviewed, conflicted
+or otherwise unavailable rules cannot establish current controls. Retired rule
+history remains visible without creating new current obligations.
+
+Source and rule site restrictions are each checked against the actual task site
+from the current workplace snapshot. A registry may cover several sites; overlap
+with that collection cannot make another site's rule applicable to this task.
+A missing actual site remains unresolved for site-restricted sources/rules; it
+is never inferred from the registry's site list. Original scope records remain
+unchanged. Industry and jurisdiction declarations use the registry's declared
+workplace scope. Explicit disjoint declarations can establish
+not_applicable. Ambiguous authority, federal/state-plan or nested jurisdiction
+relationships remain insufficient_information; no legal hierarchy is guessed.
+
+Reviewed predicates support exists, equals/not_equals, numeric/quantity comparisons,
+all/any/not with three-valued evaluation. Missing is unknown, including for exists.
+Explicit false is different from absent data. Conflicting supplied claims are not
+ranked or averaged. A decisive false AND branch or true OR branch can determine
+the predicate while remaining missing facts stay visible in the finding.
+Typed numbers, booleans, strings and quantity meanings cannot be interchanged.
+Quantity comparisons reuse Measurements and unit conversion. Same-unit values
+remain exact; cross-unit equality permits at most eight floating-point spacings
+for conversion noise, without engineering tolerance or changed original values.
+
+Assessment coverage and assessment controls
+HazardCoverage preserves the requested topics, assessed/unassessed/unsupported
+topics and original assessment records. Current applicable reviewed hazard
+assessments supply coverage; exposure records alone do not prove a hazard
+assessment. Missing reviews, stale dates or gaps cannot become assessed evidence.
+Known gaps remain visible even outside the caller's requested topic list.
+The result always records exhaustive=not_established.
+
+AssessedControl records explicit controls supplied by a reviewed hazard assessment,
+with its exact assessment/review reference, covered topic, citations and evidence
+definitions. Unreviewed or out-of-scope assessment controls remain unresolved.
+The registry's applicable ControlDefinitions generate requirements automatically;
+callers cannot omit an applicable rule control by omitting a submission.
+
+Control obligations and phases
+ControlTiming binds each control to its responsible specialist/site owner,
+required_for planning/execution/both/unresolved, due stage/action, acceptance basis,
+classification evidence, review, temporal validity and state requirement. The
+acceptance basis and responsible phase interpretation come from supplied reviewed
+records. Missing or stale classification stays unresolved rather than defaulting.
+Explicit phases on reviewed controls and prior requirements cannot be weakened.
+Both retains both planning and execution obligations.
+
+ControlSubmission preserves required/proposed/supplied/verified/failed/unresolved
+and the supplied solution. A warning, proposed solution, device or submission
+cannot satisfy verification. Verified requires all declared evidence definitions,
+matching current ControlEvidence receipts, provider roles, acceptance basis,
+validity conditions, state and explicit assessed phases. Conflicting or failed
+receipts prevent promotion.
+Each receipt preserves its original evidence and limitations; recorded verification
+does not claim autonomous shop-floor verification.
+
+ControlEvidence.assessed_phases contains planning, execution or both entries,
+as declared by the original evidence owner. These are the phases actually checked,
+not phases inferred from the current ControlTiming. Each required evidence
+definition must cover every required phase. Separate current planning/execution
+receipts may jointly cover both; evidence for different definitions cannot be
+pooled to hide an uncovered phase. EvidenceOutcome retains each receipt's original
+assessed phases, even when the overall obligation remains unresolved.
+
+Changing a planning obligation to both does not extend its old receipt. The new
+execution condition stays open until matching current execution evidence exists.
+Receipts without assessed_phases remain accepted as historical input but cannot
+verify an obligation. No automatic migration guesses their phase. Implementation
+revision 2 changes result/workflow identity; revision-1 snapshots require
+recomputation before current use, while stored historical artifacts are preserved.
+
+Planning/both obligations with missing, stale, failed or unresolved evidence block
+validated planning. Execution-only conditions can stay open when other scoped
+planning checks pass; their original control/evidence states remain unchanged.
+Unknown phases and applicability remain planning blockers. Prior obligations
+cannot disappear or move into execution to bypass a planning gate. The workflow
+binding requires the exact prior requirements from the current StageCall.
+Responsible owners must issue explicit revisions through the existing workflow.
+
+Outputs and connections
+evaluate_safety returns an immutable SafetyResult with applicability findings,
+HazardCoverage, ControlOutcome records, existing shared RequirementRecords,
+CheckRequests, scoped issues/review owners and open execution requirement IDs.
+Blocking issues also produce exact-scope ReviewTasks, routed through Review
+decisions and revisions to the responsible context/evidence owner. Open
+execution-only obligations retain their check requests without becoming a
+generic review waiver.
+evaluated means these supplied records passed this component's checks. Fixed
+fields retain compliance=not_assessed, physical_verification=not_performed and
+live_execution_authorization=not_granted.
+
+RequirementRecord affected identities retain part/occurrence/joint/action/step
+links for Prerequisite constraints, Whole-plan coverage validation, CAD instruction
+content and evidence and Manual worksheet to recipe. ControlOutcome retains the
+responsible specialist owner, classification evidence, exact citations and evidence
+statuses. CheckRequests route through Action validation coordinator to the named
+owner with required evidence definitions, scope and acceptance basis. Original
+receipts remain available to Validation evidence verification. Generic review
+does not waive requirements. Assembly state and transitions keeps acceptance.
+
+bind_safety_applicability(project, projection_revision=...) provides the existing
+WI OwnerBinding for cad_osha early_context/state_context. It validates actual
+current owner payloads, invocation, source/settings context, catalogue, candidate
+state, output profile and prior requirements. It returns the lossless safety
+payload, shared requirements and requirement assessments. Stops before evaluation
+avoid work; cancellation/budget stops after evaluation retain results without
+context readiness. The caller explicitly registers this binding.
+
+safety_diagnostics and safety_event use Run records and diagnostic reporting.
+safety_invalidation invalidates registered controls, evidence, review, instruction,
+coverage and prerequisite dependents when the full safety snapshot changes.
+Old evidence and decisions remain historical. assert_current and snapshot reload
+reject stale or tampered outputs. The existing run store owns durable persistence.
+
+Acceptance and remaining integration
+tests/test_wi_safety_applicability.py exercises the actual context/registry/shared
+contracts with entirely synthetic evidence, including scoped applicability,
+predicates/units, assessment coverage, control states, phase gates, authored steps,
+immutable results, invalidation, reporting and current workflow handoffs.
+tests/test_wi_safety_applicability_regressions.py adds focused evidence-phase and
+actual-site cases, including phase expansion, split evidence, unclassified/stale
+receipts, multi-site registries, missing site identity and actual owner handoffs.
+
+Production owners still supply authentic source records, semantic fact projections,
+reviewed assessments/phase declarations and original specialist evidence. Physical
+checks and prerequisite/coverage/content/review consumer algorithms remain with
+their own mindmap bubbles. This task adds no live site connection, native CAD
+kernel integration, new planner, upstream modification or main run_workflow call.

@@ -1,0 +1,95 @@
+Joining engineering calculations
+Frozen mindmap bubble: joining_calculations
+Implementation: joining_engineering_calculations.py
+Category: Joining engineering
+
+Architecture source
+workinstruction.md names docs/Full_Process_Mindmap.html, which is absent from this
+rebuild directory. A root-level Full_Process_Mindmap.html is now supplied and
+matches the previously agreed frozen original byte for byte. That local root
+copy is the read-only architecture reference; it has not been moved or modified.
+BUILD_STATUS.md is the current progress tracker. This document describes the
+intended initial implementation; acceptance is recorded separately in that tracker.
+
+Scope
+Consume current connection evidence, explicit selected joining method, physical
+occurrence identities and source-bound engineering inputs. Produce candidate values
+and applicability findings for Joining tooling requirements and Joining specification
+validator. A calculated value is not a validated specification, qualified procedure,
+production setting, or engineering approval. No CAD recognition belongs here.
+
+Initial method families
+1. Nominal nut-factor torque/preload: effective torque T = K F d and its inverse.
+   K needs supplied applicable evidence; preload needs an explicit engineering
+   basis. Diameter alone cannot establish either. Effective tightening torque and
+   total applied torque including running torque are different quantities.
+2. Axial bolt loading in a closed, linear elastic joint: supplied effective load
+   fraction C gives bolt increment C P and clamp-force reduction (1-C) P.
+   C includes the applicable loading-plane effect; it is never a guessed default.
+   Separation ends the applicability of this initial closed-joint method.
+   The separation boundary uses exact rational arithmetic on the normalized
+   scalar decimal representations; floating cancellation cannot create evidence
+   of positive clamp force at nominal separation. This is not an engineering
+   tolerance or an assessment of uncertainty in the supplied inputs.
+   If floating unit conversion makes the axial boundary indistinguishable, the
+   calculation remains unresolved instead of claiming either joint state.
+3. Average bearing pressure from the applicable supplied load and bearing area.
+   Side bearing uses projected diameter times loaded-member thickness. Head/nut
+   bearing uses the applicable annular contact area. Average pressure does not
+   establish local stress, material strength, edge-tearout resistance or suitability.
+4. Usable full-thread engagement compared with a supplied applicable requirement.
+   This is a geometric requirement check, not a universal thread-stripping model.
+   No automatic 1D/1.5D/2D rule, thread compatibility or strength is inferred.
+   Engagement and annular-area boundaries that are indistinguishable within
+   floating unit-conversion resolution remain unresolved. They cannot establish
+   a real shortfall, satisfied requirement or positive contact area. Exact equal
+   inputs in the same unit preserve equality; no engineering tolerance is added.
+
+Source equations and applicability
+NASA-STD-5020B, revalidated 2026-01-05, Appendix A.2 Eq. 24 and surrounding
+effective/running-torque discussion; sections 4.7.2-4.7.5 distinguish compatibility,
+full engagement, runout and bottoming. These references explain the method, not
+automatic applicability of NASA requirements to the user's product.
+https://standards.nasa.gov/system/files/tmp/NASA-STD-5020B%20Revalidated%201-5-2026.pdf
+
+NASA-TM-106943 (1995), Preloaded Joint Analysis Methodology for Space Flight Systems,
+Eqs. 29-30 describe the stiffness/load factor with the separate loading-plane
+factor; Eqs. 72-75 describe side and under-head bearing areas and loads.
+https://ntrs.nasa.gov/api/citations/19960012183/downloads/19960012183.pdf
+
+Evidence and acceptance limits
+Preserve original quantities, source revisions, method version, assumptions and
+normalization evidence. Numerical roundoff is not an engineering tolerance.
+Missing or contradictory inputs block only affected calculations. Supplied values
+must remain visible when they disagree with calculated candidates. Unsupported
+ranges must remain unresolved rather than silently replacing them with midpoints.
+Weld, adhesive and interference-fit methods require separately qualified support;
+no welding current, voltage, travel speed or procedure approval comes from geometry.
+Reference fixtures and unit tests verify the implemented mathematics and contracts;
+they do not establish production applicability, source authenticity or physical
+acceptance of a real joint.
+
+Public boundary
+CalculationRequest binds current ConnectionResult, optional JoiningResult, full
+resolved SettingsSnapshot, ContractContext and CalculationEngine fingerprints.
+Each CalculationJob retains a source-bound selected method, query scope, physical
+hardware/member identities, CalculationCase observations/applicability and supplied
+specifications. Existing joining_calculations settings supply the explicit job
+evaluation limit and numerical roundoff diagnostic policy.
+
+calculate_joining returns CalculationResult with every job retained, including
+unresolved, unsupported, outside-applicability and not-evaluated work. Budget
+termination never implies complete joint validation. SpecificationComparison keeps
+both supplied and calculated values; even differences within numerical roundoff
+remain different values, not engineering acceptance.
+
+reload_calculations verifies the current request and deterministic result before
+reuse. calculation_handoff and reload_handoff provide exact, consumer-bound
+CalculationHandoff records for Joining specification validator or Joining tooling
+requirements. The handoff retains the full result/request and all original source
+evidence. There is no new coordinator stage; later joining owners orchestrate these
+calculations through the existing architecture. main run_workflow.py is unchanged.
+
+Artifact index: docs/JOINING_ENGINEERING_CALCULATIONS_INDEX.json
+The example uses explicit synthetic engineering declarations and retained source
+geometry evidence. It can be evaluated offline; it is not a production joint.

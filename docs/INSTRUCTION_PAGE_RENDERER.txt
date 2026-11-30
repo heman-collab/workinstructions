@@ -1,0 +1,39 @@
+Program 29 - Instruction page renderer (wi_generate)
+
+Owner: work_instruction/generate.py; frozen node wi_generate. Output is a shared
+canonical recipe rendered to self-contained UTF-8 HTML and companion JSON.
+Printable HTML is supported; PDF export is not an implemented product capability.
+
+Automatic input requires the exact verified recipe and illustration results.
+Manual canonical recipes use the same renderer while retaining authored/unassessed
+status. Both paths require explicit required/optional asset declarations for every
+step. Missing required content/assets produces a diagnostic preview, not a ready
+validated instruction. Optional omissions appear visibly with their reason.
+
+Canonical engineering fields, original BOM units/basis, action-to-step mappings,
+tool selections/devices, source evidence, planning-condition receipts, timing,
+milestones and future acceptance/readiness conditions remain in HTML and JSON.
+Split steps explicitly reuse physical occurrences. Text is escaped; CAD SVGs are
+embedded by exact bytes. CSP limits active content and external resource loading.
+No renderer calculation, sequencing, coverage or physical validation is performed.
+
+Identity/content/asset checks are structural. Actual screen, print and callout
+inspection is separately recorded through VisualInspection, bound to exact page
+record, HTML hash and illustration manifest. inspect_render does not infer visual
+success from rendering. Missing/failed inspections do not produce delivery-ready
+document integrity. Not-applicable callouts cannot exempt existing CAD images.
+
+RenderRequest can retain current inspection records and exact ReviewSnapshot/
+ReviewLog. Review and inspection metadata live in companion JSON so adding them
+does not change reviewed HTML bytes. The render-basis hash excludes only these
+records, while full result/request identities still retain them. Review snapshots
+must match current recipe/content/coverage/geometry/assets/pages/inspected integrity.
+Accepted/rejected/pending/stale scopes are preserved; review is not authenticated
+release. Delivery-ready draft means document integrity, not production authority.
+
+Actual preview verification and bounded limitations are recorded in the checkpoint
+closure. Focused tests include manual omission bypass and inspected-review reuse.
+
+Independent review update - Programs 31-34
+Manual worksheet pages require an exact native manual-adapter handoff and its original declarations. Changed/omitted actions or content must re-enter the graph/converter owners. Generic standalone manual_recipe inputs retain their separate authored-input path.
+See docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_31_34.txt.

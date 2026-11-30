@@ -1,0 +1,25 @@
+Program 22: State-specific support checks
+
+Frozen owner wi_state_support; work_instruction/state_support_bridge.py.
+SupportRequest binds a canonical proposal/check, complete independent-group
+membership, exact endpoint poses or explicit segment poses, support phases,
+contact geometry, loads, mass/COM/gravity/load-transfer evidence, assumptions,
+uncertainty, policy and evaluation budget. Source records remain unchanged.
+When motion is supplied, its segments, moving inventory and proposed targets must
+match the original exact-proposal path alternatives. A stationary replacement
+cannot establish support for a translating proposal.
+
+check_support calls base_support_planner.evaluate_static as the sole statics
+kernel. Original per-phase calculations and limits accompany the receipt. Full
+coverage requires every requested group/phase and every continuous path segment;
+an endpoint pass can only satisfy an explicitly endpoint-scoped check.
+
+Qualified rigid static planar/circular contact uses the existing engine. Dynamic
+transfer, held/clamped/loosely joined/released load paths, fixture reactions and
+moving continuous support remain unresolved in this adapter. A motionless
+translation segment can reuse static conditions; endpoint samples cannot certify
+movement. Missing geometry, mass/COM, gravity, transfer or uncertainty evidence
+limits the result. No mass extraction, base selection, second support solver or
+accepted-state mutation occurs. Force units are N, lengths mm, moments N*mm.
+Missing applicability also keeps a failing numeric calculation from becoming a
+qualified state failure; the original calculation remains available as diagnostic.

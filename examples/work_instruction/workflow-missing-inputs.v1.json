@@ -1,0 +1,94 @@
+{
+  "schema_version": "work-instruction-workflow/1",
+  "record_id": "workflow-example",
+  "revision": "1",
+  "instruction": {
+    "schema_version": "work-instruction-contracts/1",
+    "request_id": "example-request",
+    "revision": "1",
+    "run_id": "example-run",
+    "attempt": 0,
+    "assembly_id": "example-assembly",
+    "assembly_revision": "A",
+    "build_quantity": 1,
+    "scope": "Demonstrate explicit missing-input diagnostics",
+    "inputs": {
+      "schema_version": "work-instruction-contracts/1",
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "kind": "bom",
+          "declared_format": "csv",
+          "location": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\examples\\work_instruction\\not-supplied.bom",
+          "availability": "unavailable",
+          "content_sha256": null,
+          "issue": "Example deliberately supplies no source file",
+          "dependency_source_ids": [],
+          "declared_unit": null
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "kind": "cad",
+          "declared_format": "step",
+          "location": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\examples\\work_instruction\\not-supplied.cad",
+          "availability": "unavailable",
+          "content_sha256": null,
+          "issue": "Example deliberately supplies no source file",
+          "dependency_source_ids": [],
+          "declared_unit": null
+        }
+      ],
+      "bom_rows": [],
+      "occurrences": [],
+      "mappings": []
+    },
+    "mode_inputs": {
+      "mode": "cad_bom",
+      "bom_source_id": "bom",
+      "cad_source_ids": [
+        "cad"
+      ]
+    },
+    "output": {
+      "profile": "diagnostic",
+      "destination": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\outputs\\workflow-example",
+      "collision_policy": "new_run_directory"
+    },
+    "limits": {
+      "elapsed_seconds": null,
+      "search_attempts": null
+    },
+    "settings_input": null,
+    "parent_request": null
+  },
+  "settings": {
+    "schema_version": "work-instruction-settings/1",
+    "catalog_version": "work-instruction-settings-catalog/1",
+    "project_source": null,
+    "overrides": [],
+    "consumers": [
+      {
+        "consumer_id": "wi_plan",
+        "required_settings": [],
+        "engineering_requirements": []
+      },
+      {
+        "consumer_id": "wi_run_records",
+        "required_settings": [],
+        "engineering_requirements": []
+      }
+    ],
+    "engineering_inputs": []
+  },
+  "evidence": [],
+  "requirements": [],
+  "declarations": [],
+  "quantity_bases": [],
+  "required_reviews": [],
+  "max_dispatches": 64,
+  "max_context_rounds": 4,
+  "max_revisions": 4,
+  "publish": true
+}

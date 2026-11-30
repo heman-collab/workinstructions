@@ -1,0 +1,861 @@
+{
+  "schema_version": "diagnostic-cad-proposals/1",
+  "record_id": "proposal:diagnostic-request",
+  "revision": "1",
+  "request": {
+    "schema_version": "diagnostic-cad-proposals/1",
+    "record_id": "diagnostic-request",
+    "revision": "1",
+    "context": {
+      "assembly_id": "motor-module",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "instruction-request",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "settings": [
+        {
+          "consumer_id": "wi_auto",
+          "snapshot_sha256": "846ba934f44b13663f55bf958ecac88b0170942dca0d61010adb756a5c55a8e3",
+          "relevant_settings_sha256": "8088cd1b81a21e392f1e0e63b585adfd5287b44050b8d44b3c73e6dd38da9838",
+          "schema_version": "work-instruction-settings/1",
+          "subset_encoding": "wi-settings-subset/1"
+        }
+      ],
+      "dependencies": [
+        {
+          "record_id": "engineering-specifications",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "model": {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "assembly-model",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_auto",
+            "snapshot_sha256": "846ba934f44b13663f55bf958ecac88b0170942dca0d61010adb756a5c55a8e3",
+            "relevant_settings_sha256": "8088cd1b81a21e392f1e0e63b585adfd5287b44050b8d44b3c73e6dd38da9838",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "inputs": {
+        "schema_version": "work-instruction-contracts/1",
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "kind": "bom",
+            "declared_format": "csv",
+            "location": "example.bom",
+            "availability": "available",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issue": null,
+            "dependency_source_ids": [],
+            "declared_unit": null
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "kind": "cad",
+            "declared_format": "step",
+            "location": "example.cad",
+            "availability": "available",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issue": null,
+            "dependency_source_ids": [],
+            "declared_unit": null
+          }
+        ],
+        "bom_rows": [],
+        "occurrences": [
+          {
+            "occurrence_id": "base",
+            "definition_id": "base",
+            "source_id": "cad",
+            "parent_occurrence_id": null,
+            "geometry_reference": "solid:base",
+            "placement": {
+              "parent_frame_id": "world",
+              "child_frame_id": "base",
+              "translation_unit": "mm",
+              "convention": "right_handed_column_vectors",
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "issues": []
+          },
+          {
+            "occurrence_id": "motor",
+            "definition_id": "motor",
+            "source_id": "cad",
+            "parent_occurrence_id": null,
+            "geometry_reference": "solid:motor",
+            "placement": {
+              "parent_frame_id": "world",
+              "child_frame_id": "motor",
+              "translation_unit": "mm",
+              "convention": "right_handed_column_vectors",
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "issues": []
+          }
+        ],
+        "mappings": []
+      },
+      "frames": [
+        {
+          "frame_id": "world",
+          "parent_frame_id": null,
+          "placement": null
+        },
+        {
+          "frame_id": "base",
+          "parent_frame_id": "world",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "base",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "frame_id": "motor",
+          "parent_frame_id": "world",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "motor",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "authored_occurrences": [],
+      "groups": [
+        {
+          "group_id": "unit",
+          "occurrence_ids": [
+            "base",
+            "motor"
+          ],
+          "rigidity": "declared_rigid",
+          "evidence": []
+        }
+      ],
+      "joints": [
+        {
+          "joint_id": "J1",
+          "occurrence_ids": [
+            "base",
+            "motor"
+          ],
+          "connection_evidence": [
+            {
+              "record_id": "connection",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "specification": {
+            "record_id": "joint-spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "unresolved_reason": null
+        }
+      ]
+    },
+    "frame_id": "world",
+    "envelopes": [
+      {
+        "occurrence_id": "base",
+        "bounds": {
+          "minimum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            10.0,
+            10.0,
+            10.0
+          ],
+          "unit": "mm"
+        },
+        "evidence": {
+          "record_id": "bounds-base",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "unresolved_reason": null
+      },
+      {
+        "occurrence_id": "motor",
+        "bounds": {
+          "minimum": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "maximum": [
+            10.0,
+            10.0,
+            20.0
+          ],
+          "unit": "mm"
+        },
+        "evidence": {
+          "record_id": "bounds-motor",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "unresolved_reason": null
+      }
+    ],
+    "units": [
+      {
+        "unit_id": "base",
+        "occurrence_ids": [
+          "base"
+        ],
+        "evidence": [
+          {
+            "record_id": "assembly-model",
+            "revision": "1",
+            "record_sha256": "aef2806394af8f82c3672275de2cb3d031e1263af4ca433d8da273cf0e361c0c",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "assumption": "Treat this occurrence as one removable unit",
+        "status": "hypothesis"
+      },
+      {
+        "unit_id": "motor",
+        "occurrence_ids": [
+          "motor"
+        ],
+        "evidence": [
+          {
+            "record_id": "assembly-model",
+            "revision": "1",
+            "record_sha256": "aef2806394af8f82c3672275de2cb3d031e1263af4ca433d8da273cf0e361c0c",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "assumption": "Treat this occurrence as one removable unit",
+        "status": "hypothesis"
+      }
+    ],
+    "interfaces": [
+      {
+        "record_id": "interfaces",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ],
+    "fixed_base_units": [
+      "base"
+    ],
+    "base_evidence": [
+      {
+        "record_id": "base-hypothesis",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ],
+    "settings": {
+      "schema_version": "work-instruction-settings/1",
+      "request": {
+        "schema_version": "work-instruction-settings/1",
+        "catalog_version": "work-instruction-settings-catalog/1",
+        "project_source": {
+          "record_id": "proposal-policy",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "overrides": [
+          {
+            "key": "search.max_candidates",
+            "selection": {
+              "state": "set",
+              "value": 1
+            }
+          },
+          {
+            "key": "search.time_budget",
+            "selection": {
+              "state": "disabled"
+            }
+          },
+          {
+            "key": "search.travel_bound",
+            "selection": {
+              "state": "set",
+              "value": {
+                "value": 25.0,
+                "unit": "mm",
+                "quantity_kind": "length"
+              }
+            }
+          }
+        ],
+        "consumers": [
+          {
+            "consumer_id": "wi_auto",
+            "required_settings": [],
+            "engineering_requirements": []
+          }
+        ],
+        "engineering_inputs": []
+      },
+      "settings": [
+        {
+          "key": "display.length_unit",
+          "selection": {
+            "state": "unset"
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "unset"
+              }
+            }
+          ],
+          "conversion_schema": null
+        },
+        {
+          "key": "numerical.angular_roundoff",
+          "selection": {
+            "state": "set",
+            "value": {
+              "value": 1e-09,
+              "unit": "radian",
+              "quantity_kind": "angle"
+            }
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": {
+                  "value": 1e-09,
+                  "unit": "radian",
+                  "quantity_kind": "angle"
+                }
+              }
+            }
+          ],
+          "conversion_schema": "stonair-measurements-2"
+        },
+        {
+          "key": "numerical.length_roundoff",
+          "selection": {
+            "state": "set",
+            "value": {
+              "value": 1e-09,
+              "unit": "meter",
+              "quantity_kind": "length"
+            }
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": {
+                  "value": 1e-09,
+                  "unit": "m",
+                  "quantity_kind": "length"
+                }
+              }
+            }
+          ],
+          "conversion_schema": "stonair-measurements-2"
+        },
+        {
+          "key": "numerical.relative_roundoff",
+          "selection": {
+            "state": "set",
+            "value": {
+              "value": 1e-09,
+              "unit": "dimensionless",
+              "quantity_kind": "ratio"
+            }
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": {
+                  "value": 1e-09,
+                  "unit": "dimensionless",
+                  "quantity_kind": "ratio"
+                }
+              }
+            }
+          ],
+          "conversion_schema": "stonair-measurements-2"
+        },
+        {
+          "key": "query.max_evaluations",
+          "selection": {
+            "state": "set",
+            "value": 1000
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": 1000
+              }
+            }
+          ],
+          "conversion_schema": null
+        },
+        {
+          "key": "search.max_candidates",
+          "selection": {
+            "state": "set",
+            "value": 1
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": 1000
+              }
+            },
+            {
+              "layer": "project_override",
+              "source": {
+                "record_id": "proposal-policy",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": 1
+              }
+            }
+          ],
+          "conversion_schema": null
+        },
+        {
+          "key": "search.max_expansions",
+          "selection": {
+            "state": "set",
+            "value": 10000
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": 10000
+              }
+            }
+          ],
+          "conversion_schema": null
+        },
+        {
+          "key": "search.max_refinements",
+          "selection": {
+            "state": "set",
+            "value": 10
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": 10
+              }
+            }
+          ],
+          "conversion_schema": null
+        },
+        {
+          "key": "search.objective_policy",
+          "selection": {
+            "state": "unset"
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "unset"
+              }
+            }
+          ],
+          "conversion_schema": null
+        },
+        {
+          "key": "search.time_budget",
+          "selection": {
+            "state": "disabled"
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "unset"
+              }
+            },
+            {
+              "layer": "project_override",
+              "source": {
+                "record_id": "proposal-policy",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "disabled"
+              }
+            }
+          ],
+          "conversion_schema": null
+        },
+        {
+          "key": "search.travel_bound",
+          "selection": {
+            "state": "set",
+            "value": {
+              "value": 0.025,
+              "unit": "meter",
+              "quantity_kind": "length"
+            }
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "unset"
+              }
+            },
+            {
+              "layer": "project_override",
+              "source": {
+                "record_id": "proposal-policy",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": {
+                  "value": 25.0,
+                  "unit": "mm",
+                  "quantity_kind": "length"
+                }
+              }
+            }
+          ],
+          "conversion_schema": "stonair-measurements-2"
+        },
+        {
+          "key": "solver.max_evaluations",
+          "selection": {
+            "state": "set",
+            "value": 10000
+          },
+          "provenance": [
+            {
+              "layer": "defaults",
+              "source": {
+                "record_id": "planning-settings-catalog",
+                "revision": "work-instruction-settings-catalog/1",
+                "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              "selection": {
+                "state": "set",
+                "value": 10000
+              }
+            }
+          ],
+          "conversion_schema": null
+        }
+      ],
+      "issues": []
+    },
+    "directions": [
+      "+z"
+    ],
+    "motion_policy": "envelopes_only",
+    "motion_implementation": null,
+    "geometry": [],
+    "occurrence_solids": []
+  },
+  "settings_binding": {
+    "schema_version": "work-instruction-settings/1",
+    "consumer_id": "wi_auto",
+    "producing_snapshot_sha256": "846ba934f44b13663f55bf958ecac88b0170942dca0d61010adb756a5c55a8e3",
+    "relevant_settings_sha256": "8088cd1b81a21e392f1e0e63b585adfd5287b44050b8d44b3c73e6dd38da9838",
+    "implementation_revision": "wi-auto-2",
+    "dependencies": [
+      {
+        "record_id": "diagnostic-request",
+        "revision": "1",
+        "record_sha256": "80ef4be1579d6af0c409e03bef3e4e2954d84f72137d4828e9a60259ad089117",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "trials": [
+    {
+      "schema_version": "diagnostic-cad-proposals/1",
+      "record_id": "diagnostic-request:trial:0",
+      "revision": "1",
+      "state": {
+        "schema_version": "diagnostic-cad-proposals/1",
+        "record_id": "diagnostic-request:state:0",
+        "revision": "1",
+        "proposal_request": {
+          "record_id": "diagnostic-request",
+          "revision": "1",
+          "record_sha256": "80ef4be1579d6af0c409e03bef3e4e2954d84f72137d4828e9a60259ad089117",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "remaining_units": [
+          "base",
+          "motor"
+        ],
+        "scope": "hypothetical_removal"
+      },
+      "unit_id": "motor",
+      "direction": "+z",
+      "checked_obstacles": [
+        "base"
+      ],
+      "blocked_envelopes": [],
+      "envelope_outcome": "clear",
+      "motion_query": null,
+      "motion_receipt": null
+    }
+  ],
+  "removal_order": [
+    "motor"
+  ],
+  "proposed_order": [
+    "motor"
+  ],
+  "unresolved_core": [],
+  "independent_build_hypotheses": [],
+  "termination": "completed",
+  "termination_reason": "Every movable unit has a diagnostic removal hypothesis",
+  "usage": {
+    "trials": 1,
+    "envelope_pairs": 1,
+    "motion_calls": 0,
+    "solid_evaluations_reported": 0
+  },
+  "elapsed_seconds": 0.0,
+  "limitations": [
+    "Envelope clearance is not support, stability, tooling, joining or manufacturing validation.",
+    "Envelope blockage or exhausted budgets do not prove physical infeasibility.",
+    "Units and fixed bases are supplied hypotheses; hierarchy alone does not establish independent builds.",
+    "Removed units are hypothesized to leave the scene; handling and the external workplace are unassessed.",
+    "Motion evidence concerns this hypothetical parts-only translation, never another state or an authoritative planning receipt."
+  ],
+  "classification": "diagnostic_proposal",
+  "physical_validation": "not_assessed",
+  "release_authorized": false
+}

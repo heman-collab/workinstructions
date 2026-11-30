@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A supplied owner's explicit selection; never an automatic source winner.",
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-requirements/1",
+      "default": "work-instruction-requirements/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "owner_id": {
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "property": {
+      "minLength": 1,
+      "title": "Property",
+      "type": "string"
+    },
+    "considered_observations": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "minItems": 1,
+      "title": "Considered Observations",
+      "type": "array"
+    },
+    "selected_observation": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "source_bindings": {
+      "items": {
+        "$ref": "#/$defs/SourceBinding"
+      },
+      "minItems": 1,
+      "title": "Source Bindings",
+      "type": "array"
+    },
+    "evidence_references": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "minItems": 1,
+      "title": "Evidence References",
+      "type": "array"
+    },
+    "provider_id": {
+      "minLength": 1,
+      "title": "Provider Id",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "owner_id",
+    "property",
+    "considered_observations",
+    "selected_observation",
+    "source_bindings",
+    "evidence_references",
+    "provider_id",
+    "rationale"
+  ],
+  "title": "ResolutionDeclaration",
+  "type": "object"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Base support and stability",
+  "mindmap_bubble": "wi_base",
+  "implementation": "work_instruction/base_support_planner.py",
+  "implementation_sha256": "360307bd10ac2c1361e5c45f9c7a39df2d94f4c91c861f29af3d1f89e1ee303c",
+  "documentation": "docs/BASE_SUPPORT_AND_STABILITY.txt",
+  "schemas": [
+    {
+      "class_name": "SupportRequest",
+      "path": "schemas/work_instruction/base-support-request.v1.schema.json"
+    },
+    {
+      "class_name": "SupportResult",
+      "path": "schemas/work_instruction/base-support-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "SupportRequest",
+      "path": "examples/work_instruction/base-support-request.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    },
+    {
+      "class_name": "SupportResult",
+      "path": "examples/work_instruction/base-support-result.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    }
+  ],
+  "saved_result_lifecycle": "Cold joining validator artifacts require explicit owner reload once; downstream consumers never derive joining semantics."
+}

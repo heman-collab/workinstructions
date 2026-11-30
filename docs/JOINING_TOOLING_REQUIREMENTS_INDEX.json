@@ -1,0 +1,35 @@
+{
+  "name": "Joining tooling requirements",
+  "mindmap_bubble": "joining_tooling",
+  "implementation": "joining_tooling_requirements.py",
+  "documentation": "docs/JOINING_TOOLING_REQUIREMENTS.txt",
+  "schemas": [
+    {
+      "class_name": "ToolingRequest",
+      "path": "schemas/work_instruction/joining-tooling-request.v1.schema.json"
+    },
+    {
+      "class_name": "ToolingResult",
+      "path": "schemas/work_instruction/joining-tooling-result.v1.schema.json"
+    },
+    {
+      "class_name": "ToolingHandoff",
+      "path": "schemas/work_instruction/joining-tooling-handoff.v1.schema.json"
+    },
+    {
+      "class_name": "AccessRequest",
+      "path": "schemas/work_instruction/joining-tooling-access-request.v1.schema.json"
+    },
+    {
+      "class_name": "AccessFeedback",
+      "path": "schemas/work_instruction/joining-tooling-access-feedback.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "ToolingRequest",
+      "path": "examples/work_instruction/joining-tooling-request.v1.json",
+      "purpose": "Synthetic documented combinations and engineering inputs over stored CAD evidence; no physical suitability or production approval."
+    }
+  ]
+}

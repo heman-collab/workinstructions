@@ -1,0 +1,105 @@
+5. Fastener locations and associations
+Frozen mindmap owner: cad_task_fastener_locations
+Program: cad_fastener_locations.py
+
+Purpose
+Locate each identified hardware occurrence and retain evidence-backed candidate
+associations to holes, native constraints and nearby/contacting parts. Preserve
+competing associations without choosing installed engagement or joint ownership.
+
+Inputs and current handoff
+LocationRequest binds the exact current FastenerResult and MatingResult, owner_stamp(),
+LocationSettings and optional occurrence_ids. Both parents must contain the same
+FeatureResult (including catalogue, assembly structure, source identities and
+explicit frame mappings) and MetadataResult. Overlapping parent source/evidence
+contexts must agree. None selects the entire identification inventory; () is empty.
+locate_fasteners(request, identification_package, mating_package) checks current
+owner code and replays the parents' actual byte/kernel validation before association.
+It adds no geometric mate-discovery pass. A saved JSON result alone is not a current
+runtime capability; reload_fastener_locations requires the live parent packages.
+
+Placement and axes
+Keep source-local occurrence pose, world occurrence pose, occurrence-from-geometry
+mapping/evidence and the composed world geometry pose as separate fields. Geometry
+placement is composed once through the existing structure owner. These matrix
+translations are frame origins, not inferred hardware centres or insertion points.
+Missing world pose or explicit geometry mapping leaves world geometry unknown.
+
+Axes are alternatives from recognized hole and complete external-cylinder feature
+records, with exact feature/face/frame IDs and mm coordinates. Geometry-local axes
+are transformed into occurrence/world coordinates only when the corresponding
+mapping exists. A hex-head direction without an origin is not invented as an axis;
+the supported shank feature provides its own axis. Multiple features/axes remain
+separate, including coincident ring bore/exterior axes. Axis signs are geometric
+coordinates and do not prescribe insertion or assembly direction.
+
+Identity and scope
+Each selected identification occurrence gets a record, including unclassified,
+ambiguous, suppressed, configuration-unresolved and budget-unassessed outcomes.
+Original identification candidates, confidence, geometry alternatives, specifications
+and issues are retained. Unassessed rows or ambiguous rows without candidates do
+not become recognized hardware because they happen to carry shared geometry.
+An occurrence can have a known pose while its axis or associations remain unknown.
+
+Geometric associations
+Group current mating observations by the exact hardware occurrence and counterpart.
+Face ownership is resolved through each endpoint's occurrence and definition;
+shared definition feature IDs never merge physical occurrences. Candidate holes
+reference recognized counterpart hole features and exact supporting mating records:
+- opposed_coaxial_candidate: parent opposed-cylinder clearance/overlap evidence;
+- coaxial_alignment_only: supporting axes align, without qualified engagement;
+- nearby_hole_boundary_only: nearby recognized hole boundaries without alignment.
+All are candidate evidence, never installed engagement. Other nearby observations
+remain weaker observed-boundary associations; absence of a hole does not fabricate one.
+
+Contact stack
+ContactStack is a candidate membership graph. Members are the hardware and its
+candidate counterpart occurrences. Edges reference existing mating observations
+whose measured trimmed-boundary distance is within the parent's explicit contact
+tolerance. Mere axis alignment, parallel planes or positive gaps beyond that
+tolerance never create contact edges. Edges between candidate counterpart parts
+are retained when observed by the same current mating pass. Multiple face records
+between a pair are grouped without losing their evidence references.
+No transitive contact relation, ordered stack, clamped set, retained part or exclusive
+hardware allocation is claimed. ordered_member_ids and retained_part_ids stay null.
+Boundary proximity does not establish contact area, preload or physical load transfer.
+
+Native declarations
+Preserve the original native multi-part constraint through its exact DeclaredConnection
+reference. Counterpart rows index participant membership; they do not replace a
+multi-part declaration with invented pair constraints. Suppression, broken/unknown
+health, unresolved participants and evidence remain accessible in the retained parent.
+Native evidence is processed independently of geometric occurrence scope, including
+when the mating geometric scope is empty. Unassigned declarations stay in coverage.
+Native constraint presence does not prove hardware purpose or physical fastening.
+
+Coverage and limits
+Per-occurrence coverage retains geometric inclusion, counterparts outside scope,
+visited/unvisited pairs, pair status counts, actual checked/unchecked face pairs and
+native declaration count. It distinguishes association processing from upstream
+mating work. Screened, partial, failed, intersecting or unavailable pairs remain
+visible; no association in checked scope is not a no-connection conclusion.
+The explicit occurrence budget retains unchecked hardware with its known placement.
+Record limits fail instead of silently truncating. Parent identification/mating
+coverage is retained intact; complete fastener association is never claimed.
+
+Outputs and downstream connections
+LocationResult rederives placements, axes, hole candidates, contact membership,
+ambiguities and coverage from its exact parents. Versioned FastenerLocation records
+are bound to the full request and original physical occurrence, not names or aliases.
+Incoming: Universal CAD interpreter via the current feature package;
+4. Fastener identification; 2. Mating surfaces and constraints.
+Outgoing: Joining method proposals, Interpretation coverage and evidence, and
+Assembly connection query consume these records as their owner programs are built.
+Torque, tightening, assembly direction, insertion depth, thread engagement, joining
+method, fit/strength validation, physical approval and release remain outside this owner.
+Deferred diagnostic forwarding is unchanged.
+
+Validation limits
+Tests exercise actual generated STEP and kernel mating/feature evidence plus explicitly
+synthetic native semantic declarations. They do not establish real vendor reader
+acceptance, hardware standard conformity or physical assembly acceptance.
+Upstream programs, main run_workflow.py and the frozen mindmap are unchanged.
+
+Schemas/example: docs/FASTENER_LOCATIONS_AND_ASSOCIATIONS_INDEX.json
+Tests: tests/test_wi_cad_fastener_locations.py

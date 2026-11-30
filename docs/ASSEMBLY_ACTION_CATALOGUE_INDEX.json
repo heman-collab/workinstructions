@@ -1,0 +1,30 @@
+{
+  "name": "Assembly action catalogue",
+  "mindmap_bubble": "wi_action_plan",
+  "implementation": "work_instruction/assembly_action_plan.py",
+  "implementation_sha256": "f469319c0a5b600c619f3d4331fec363221708c5f590f85b15f659d130fd5428",
+  "documentation": "docs/ASSEMBLY_ACTION_CATALOGUE.txt",
+  "schemas": [
+    {
+      "class_name": "CatalogueRequest",
+      "path": "schemas/work_instruction/assembly-action-catalogue-request.v1.schema.json"
+    },
+    {
+      "class_name": "CanonicalPlan",
+      "path": "schemas/work_instruction/assembly-action-catalogue-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "CatalogueRequest",
+      "path": "examples/work_instruction/assembly-action-catalogue-request.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    },
+    {
+      "class_name": "CanonicalPlan",
+      "path": "examples/work_instruction/assembly-action-catalogue-result.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source-owner reload then catalogue-owner reload; downstream consumers never rerun physical owners."
+}

@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "ArtifactReference": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "location": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Location",
+          "type": "string"
+        },
+        "media_type": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "byte_count": {
+          "minimum": 0,
+          "title": "Byte Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "location",
+        "media_type",
+        "content_sha256",
+        "byte_count"
+      ],
+      "title": "ArtifactReference",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "recipe": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "step_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Step Ids",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "artifact": {
+      "$ref": "#/$defs/ArtifactReference"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "recipe",
+    "step_ids",
+    "assets",
+    "artifact"
+  ],
+  "title": "InstructionPage",
+  "type": "object"
+}

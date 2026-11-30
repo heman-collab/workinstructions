@@ -1,0 +1,79 @@
+TEST 5 — DESCRIPTION, MATERIAL AND CHEMISTRY INTERPRETATION
+
+Restored unchanged from Test 4 (full paths and hashes in CHEMISTRY_RESTORE_MANIFEST.json):
+backend/app/core/knowledge.py — source/evidence contracts
+backend/domain_packs/ev_battery/chemistry_classifier.py — chemistry alias matching
+backend/domain_packs/ev_battery/chemistry_knowledge.py — original chemistry references
+backend/domain_packs/ev_battery/material_knowledge.py — original material references
+backend/domain_packs/ev_battery/universal_battery.py — expanded battery/material adapter
+backend/domain_packs/ev_battery/battery_knowledge.json — expanded source-linked vocabulary
+
+New files:
+backend/app/services/description_model.py — general model schema, source-quote
+validation, OpenAI Responses API transport and optional Ollama transport
+backend/app/services/bom_semantics.py — reference support plus model reasoning,
+normalized quantity context, exact-input deduplication, provider-failure stop
+run_description_understanding.py — description-only command
+tests/test_bom_semantics.py and tests/test_description_model_transport.py
+
+Updated backend/app/services/bom_parser.py automatically enriches each parsed
+row after quantity normalization and parent/duplicate validation. Existing
+run_workflow.py receives enriched rows through this parser. Model conclusions
+are candidates in description_understanding; they do not automatically change
+manufacturing routes, material identities or arithmetic inputs. That downstream
+promotion step remains separate from this description stage.
+
+Model intelligence is not restricted to the reference catalogue or part families.
+The restored references remain finite alias rules; units, schemas, evidence
+validation and arithmetic deliberately remain deterministic. Nothing here trains
+new weights or guarantees understanding of every chemistry or description.
+
+SETUP (OpenAI requested by user; no credentials saved in these files)
+Use an OpenAI API key in the local OPENAI_API_KEY environment variable.
+Set STONAIR_DESCRIPTION_PROVIDER=openai (also the default).
+Set STONAIR_DESCRIPTION_MODEL to a Responses API model ID available to your
+account and supporting Structured Outputs. A ChatGPT product name is not a
+model ID. This script does not reuse the current chat's credentials.
+Do not put API keys in the BOM, source code, reports or chat messages.
+
+PowerShell, after credentials have been configured securely:
+$env:STONAIR_DESCRIPTION_PROVIDER='openai'
+$env:STONAIR_DESCRIPTION_MODEL='<your API model ID>'
+python run_description_understanding.py --bom '<path to BOM.xlsx>'
+
+The provided requirements.txt plus Python's standard HTTP library are sufficient;
+no additional API SDK is required. An optional provider implementing interpret
+and identity can be supplied to parse_bom(description_model=provider).
+
+Data sent to the selected provider: per-row description, material, specification,
+chemistry, parent label/ID, normalized quantities, basis/recipe/assumption notes,
+reference hints and gaps. Credentials are only used in the authorization header.
+OpenAI requests specify store=false. Model calls use a 45-second timeout and
+4096-token output limit, exact-input reuse within one run, no automatic retry
+loop, and stop further calls after a connection/provider error. Calls currently
+run sequentially; runtime grows with the number of distinct model inputs.
+
+If no model is configured, model_not_configured is reported explicitly. No
+rule/reference result is mislabeled as an AI result. If a model is configured
+but unavailable, model_unavailable is reported without changing BOM values.
+Source-quote and schema validation do not establish semantic correctness. All
+model statements, including its claimed 'stated' attributes, remain candidates.
+
+QUANTITY LIMIT
+The model can explain how the description relates to the supplied quantities.
+It cannot turn counts into mass without physical inputs or establish a complete
+formulation from a chemistry family. No stoichiometric or inferred constituent
+mass calculation has been added. Test 4's material_mass_allocation.py expects
+separate validated mass/composition contracts; copying it into this stage would
+not supply those missing inputs, so it has not been connected here.
+
+VALIDATION
+Automated tests cover integration, restored examples, source quote rejection,
+quantity preservation, provider failure, response refusal/incompleteness and
+OpenAI request shape using mocked transport. Live model quality remains untested
+until an API key and model ID are configured. No API call was made during setup.
+
+Official API references:
+https://developers.openai.com/api/docs/guides/structured-outputs
+https://developers.openai.com/api/docs/quickstart
+Optional local transport: https://docs.ollama.com/api/chat

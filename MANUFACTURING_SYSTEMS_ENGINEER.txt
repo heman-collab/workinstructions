@@ -1,0 +1,160 @@
+MANUFACTURING SYSTEMS ENGINEER — GIGA FACTORY 6
+Implemented 2026-10-02
+
+OWNERSHIP AND CONNECTION
+route_state_planner.py (5A) -> manufacturing_systems_engineer.py ->
+universal_operation_agent.py -> engineering_calculation_engine.py (Step 4)
+Operator result -> coordinator -> planner.apply_feedback -> revised selected demand.
+The coordinator owns the flowline, precedence dispatch, state allocation and result
+ledgers. It never decomposes processes, schedules resources or contains physical
+manufacturing formulas. Universal refers to the contracts and interchangeable
+models, not a guarantee that every process has sufficient physical data.
+
+ENTRY POINTS
+ManufacturingSystemsEngineer(folder, operator=None, planner=None, discovery=None,
+                             max_iterations=2, max_families=2).run(document)
+python manufacturing_systems_engineer.py INPUT.json --output OUTPUT.json
+The simple CLI runs offline. For bounded online discovery and the copper route:
+python tools/run_busbar_flowline_test.py
+Add --offline to test without internet/Ollama. This does not change global settings.
+
+SHARED INPUT CONTRACT (flowline_contract.py)
+{
+  "batch_id": "declared-production-batch",
+  "planner_input": { existing RouteStatePlanner input },
+  "operation_contracts": [
+    {
+      "part_id": "part", "route_id": "route", "operation_id": "operation",
+      "input_bindings": {"stock": {"parameter":"mass", "unit":"kg"}},
+      "target_bindings": {"finished": {"parameter":"mass", "unit":"kg"}},
+      "request": {
+        "operation_context": { Step 4 parameters, requests, conditions, scenarios },
+        "machine_configuration": { exact manufacturer/model/configuration if known },
+        "tool_configuration": { tool identity/configuration if known },
+        "result_contract": [
+          {"id":"feed", "category":"required_inputs", "state_id":"stock",
+           "stream_id":"operation:feed", "binding":"@demand.required_material_mass",
+           "unit":"kg", "quantity_basis":"total_for_selection", "meaning":"..."},
+          {"id":"output", "category":"outgoing_state", "state_id":"finished",
+           "stream_id":"operation:accepted", "binding":"@material.accepted_mass",
+           "unit":"kg", "quantity_basis":"total_for_selection",
+           "target_parameter":"mass", "meaning":"..."}
+        ]
+      }
+    }
+  ],
+  "scenarios":[{"scenario_id":"base", "selection_id":"selected",
+                "operation_scenarios":{}}]
+}
+Input and target measurements are populated by the coordinator, not overwritten by
+caller templates. Bindings must identify every input/output state. Each state keeps
+its exact ID and quantity basis. Part/route/operation keys use the planner's stable
+JSON-array identity; identically named operations in different parts cannot collide.
+Output parameter names must be distinct for multiple target ports. Additional
+calculated outgoing properties may use state_parameter; declared target geometry
+never becomes an achieved incoming measurement in the next operation.
+
+Results retain exact state_id, stream_id, quantities/units/bases, machine/tool
+selection, assumptions, numerical model/equation and source provenance. A required
+material/resource result needs a stream_id and total_for_selection basis. Per-piece
+quantities must first be explicitly converted by Step 4, not relabelled as totals.
+
+Material categories remain distinct: required_inputs, outgoing_state, additions,
+scrap, reusable_remnants, losses, rejected_outputs, material_retention and
+acceptance_yield. Acceptance must say mass or count. accumulation explicitly
+represents material held within an operation; add a result contract for it (or a
+justified not_applicable declaration). Consumables, energy and time are separate.
+No missing category becomes zero. Not-applicable declarations require a rationale.
+
+FLOW AND FEEDBACK
+1. Call 5A with selected routes and final demand.
+2. Perform initial family-based discovery independently of calculation success.
+3. Probe operations downstream-to-upstream for required input quantities using
+   Step 4. These probes are planning requests, not produced material or consumption.
+4. Apply returned input requirements through planner.apply_feedback. Its exact
+   target signature, units, selection and ports must match. Separate retention,
+   acceptance and machine constraints accompany the feedback unchanged.
+5. Replan and dispatch in topological order. Allocate only each consumer's demand
+   from its upstream state pool. Procurement creates explicitly hypothetical
+   external supply at the declared boundary, not observed inventory.
+6. Check both the operator model's closure and the actual mapped port ledger via
+   Step 4. Only usable calculated quantities become dependent material states.
+7. If forward simulation revises demand/constraints, repeat within the configured
+   limit (1..4). Unchanged requests are cached. Limits leave partial results and
+   pending recalculation visible. No operation alternatives are silently selected.
+
+Planner feedback is stored in selection-local operation_flows under
+operator_feedback[selection_id]. It includes output_demands, required_inputs,
+quantity_basis, provenance, separate yield records, machine selection/constraints
+and assumptions. A stale absolute demand, ambiguous interval or mismatched port
+does not fall back to a formerly assumed yield. Other route selections stay intact.
+Fixed-coproduct split and assembly planning continue to use the existing 5A rules.
+Each consumer receives an allocation, not the whole shared producer's output.
+
+CONSERVATION AND AGGREGATION
+The mapped mass check consumes actual allocated feeds, additional material not
+already in those feeds, all mapped outgoing primary mass ports, disjoint material
+exits and accumulation. It delegates mass_closure to Step 4. Count/volume-only
+ports need explicit mass conversion data; no density or equal-piece assumption is
+invented. This is total-mass closure, not elemental/chemical balance.
+For additions already counted inside an input port, explicitly supply
+included_in_input_state:<state_id> in that result contract. Otherwise additions are
+additional feed. Reuse/recycling credits and reject disposition are never invented.
+
+Per-operation, per-part and batch aggregates are projected simulation totals for
+one selected scenario. Only final-demand deliveries count as final product;
+intermediate transfers never inflate final output. Unallocated/surplus state pools
+are returned in remaining_states. External raw-material requirements come from
+5A and are separately available by part. Planning probes and earlier iterations
+are never added to production/resource totals.
+
+Default consumption identity is (operation key, category, physical stream_id).
+Two alternative equations for that same stream cannot be added. For consumption
+shared across operations, provide the SAME accounting_id, accounting_scope:
+whole_selected_batch, and owner_operation_key on every reference. A single_operation
+event must name its own operation as owner. The owner must contain the same event.
+Matching duplicates count once; contradictory quantities, units, machine identities
+or scopes are withheld and all affected totals become partial. Shared consumption
+is attributed to its explicitly named owner's part; no allocation fraction is guessed.
+
+Each aggregate retains ledger IDs and conditional/provisional flags. Incomplete
+contributions produce partial totals with known subtotals, not complete estimates.
+Valid independent resource estimates remain visible when material execution is
+blocked, with their forward_material_status and partial aggregate label. Dimensional
+groups are kept separate. Summed processing time is machine time, not elapsed
+factory time or a production schedule.
+
+BOUNDED EVIDENCE AND ASSUMPTIONS
+The online busbar runner uses existing manufacturing_engineer.Discovery and
+engineering_evidence.MachineEvidence; no machine database was created. Exact model
+configurations stay attached to specifications. Step 4 may seek one alternative
+configuration when needed parameters are missing. Every candidate is a simulation
+candidate; successful numerical calculations do not establish factory suitability.
+
+Step 4 now optionally revisits missing parameters even for explicitly supplied
+equations: resolve_missing_assumptions=True, max_assumption_calls=4. It reuses the
+existing structured model and numerical basis catalog, keeps request IDs/bindings,
+and caches each attempt. It cannot invent empirical yield, cycle time or geometry.
+Lossless material yield and ideal conversion are excluded unless the caller opts
+into allow_ideal_scenarios. No applicable basis, timeout or exhausted budget is
+reported explicitly. Formula generation remains the existing bounded provisional
+fallback for missing applicable models, not a substitute for missing numbers.
+
+TEST ARTIFACTS
+tests/test_route_state_feedback.py: exact/scoped feedback, stale demand, unit/port
+validation, split and assembly feedback preservation.
+tests/test_manufacturing_systems_engineer.py: real Step 4 numerical control cases,
+forward conservation, compound demand, scenarios, shared material allocation,
+energy deduplication/conflicts, bounded feedback, ambiguous ranges and assumptions.
+examples/copper_busbar_flowline.json: the preserved four-operation real BOM route;
+equipment families are labelled engineering inferences, not new decomposition.
+tools/run_busbar_flowline_test.py: live evidence-seeking test and status report.
+No synthetic numerical test constant is used as an empirical busbar parameter.
+
+LIMITATIONS TO KEEP VISIBLE
+No automatic scheduling, circular-flow convergence, unknown physical quantity-basis
+conversion, automatic Cartesian product of scenarios or ungrounded waste allocation.
+Scalar feedback requires exact target demand within Step 4 tolerance; correlated
+interval reuse remains unresolved. A multi-operation factory may need explicit
+auxiliary boundaries beyond the supplied contracts. Compound operations can require
+more than one machine; a single discovered candidate is not proof of full coverage.

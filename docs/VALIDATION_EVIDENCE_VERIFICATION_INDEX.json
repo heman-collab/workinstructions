@@ -1,0 +1,29 @@
+{
+  "mindmap_bubble": "wi_native",
+  "implementation": "work_instruction/native_validation_evidence.py",
+  "implementation_sha256": "b6e4821ff9c51038b9f42283f4d18efe91e1936310f21821983f6c77f734e704",
+  "documentation": "docs/VALIDATION_EVIDENCE_VERIFICATION.txt",
+  "schemas": [
+    {
+      "class_name": "VerificationRequest",
+      "path": "schemas/work_instruction/validation-evidence-verification-request.v1.schema.json"
+    },
+    {
+      "class_name": "VerificationResult",
+      "path": "schemas/work_instruction/validation-evidence-verification-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "VerificationRequest",
+      "path": "examples/work_instruction/validation-evidence-verification-request.v1.json",
+      "purpose": "Synthetic offline contract example; no production qualification or approval"
+    },
+    {
+      "class_name": "VerificationResult",
+      "path": "examples/work_instruction/validation-evidence-verification-result.v1.json",
+      "purpose": "Synthetic offline contract example; no production qualification or approval"
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source-owner fixture reload, then structural validation. Evidence and coverage reuse requires identical inputs; no downstream physical redispatch."
+}

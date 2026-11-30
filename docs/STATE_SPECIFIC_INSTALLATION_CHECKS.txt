@@ -1,0 +1,22 @@
+Program 19: State-specific installation checks
+
+Frozen owner wi_state_motion; work_instruction/state_motion_bridge.py.
+InstallationRequest binds canonical install proposal, source-versioned obstacle
+manifest, path alternatives, clearance policy and engine revision. build_motion
+uses current included objects/fixtures/tool/handling context, preserves every
+moving member, and verifies exact final poses and catalogue frames. Position and
+insert are supported; mounting remains with its separate owner.
+
+check_installation dispatches bounded distinct state/path/policy/engine-bound
+attempts to the shared engine interface. Native reports bind the exact MotionRequest
+and validation check, every segment and requested phase. Missing engines, stale
+reports, partial coverage or environment/start limitations cannot pass. Original
+reports survive unchanged in attempt records. An individual path failure remains
+an obstruction report; exhaustion does not prove universal impossibility.
+
+paths_from_starts uses Program 20's deterministic verified candidate output.
+No collision algorithm, support physics, sequence search, or final state acceptance
+is implemented here. Program 23 supplies the physical motion engine; absence is
+reported explicitly, never replaced with an optimistic bounding-box approval.
+
+Explicitly unsupported segment representations cannot establish a pass. Engine and clearance-policy revisions must be shared validation dependencies. Start-generation omissions remain explicit operational coverage metadata; original limitations still prevent a full installation pass.

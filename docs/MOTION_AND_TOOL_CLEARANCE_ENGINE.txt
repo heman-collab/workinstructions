@@ -1,0 +1,30 @@
+Program 23: Motion and tool-clearance engine
+
+Frozen owner wi_motion; work_instruction/assembly_motion_validator.py.
+EngineRequest binds exact MotionRequest, validation request, original path
+alternatives, environment manifest, qualified geometry records, phase mapping,
+clearance/uncertainty policy and bounded pair count. EngineAdapter provides the
+shared Program 19/21 callback interface for explicitly prepared requests.
+
+Supported kernel: continuous linear translation of qualified axis-aligned boxes
+(including signed axis-permutation orientations). Swept relative-motion interval
+tests cover moving/obstacle and simultaneous moving-member pairs; endpoint-only
+sampling is not used. Exact nominal-box overlap reports collision/clearance
+violation. Conservative-envelope or uncertainty-bound overlap is unresolved;
+separation proves clearance only within the explicitly qualified envelope model.
+
+Each shape retains original geometry/source/placement references. Tolerance-
+assessed geometry expands bounds by supplied accuracy, manufacturing and pose
+uncertainty amounts. Missing bounds cannot establish that scope. Numerical
+tolerance is a separate conservative boundary check, not a manufacturing
+allowance. Clearance is an explicit per-axis box-envelope allowance in mm, not
+a general Euclidean closest-surface distance. Nominal-only reports say so.
+
+Intended contact is limited to explicitly sourced final boundary contact at
+t=1 with zero clearance, on the final segment. Target bodies are never hidden.
+Earlier contact or penetration remains tested. Rotations, curved/combined paths,
+non-axis-aligned boxes, flexible/deforming motion, composed tool-plus-adapter
+engagement/working/withdrawal sweeps and human ergonomics are unsupported or
+unresolved. Tool geometry is never silently omitted to gain a pass. Budgets,
+unavailable geometry, incomplete categories and unassessed phases remain visible.
+No support, torque, ranking, action generation, sequence search or release occurs.

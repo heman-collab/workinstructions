@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "diagnostic-cad-proposals/1",
+      "default": "diagnostic-cad-proposals/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "query": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "outcome": {
+      "enum": [
+        "clear",
+        "collision",
+        "unresolved",
+        "failed"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "coverage": {
+      "enum": [
+        "full_requested_scope",
+        "partial"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "evaluations": {
+      "minimum": 0,
+      "title": "Evaluations",
+      "type": "integer"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "explanation": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Explanation",
+      "type": "string"
+    },
+    "scope": {
+      "const": "hypothetical_parts_only_translation",
+      "default": "hypothetical_parts_only_translation",
+      "title": "Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "query",
+    "outcome",
+    "coverage",
+    "evaluations",
+    "evidence",
+    "explanation"
+  ],
+  "title": "SolidMotionReceipt",
+  "type": "object"
+}

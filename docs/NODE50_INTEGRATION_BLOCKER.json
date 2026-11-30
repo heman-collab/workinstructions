@@ -1,0 +1,43 @@
+{
+  "node_number": 50,
+  "node_id": "wi_reviewed_joining",
+  "status": "resolved",
+  "connection_id": "LINK103",
+  "source": "wi_recipe",
+  "target": "wi_reviewed_joining",
+  "required_handoff": "Submit explicit joining declarations from the existing assembly recipe or optional authored step content to the current planning request.",
+  "finding": "Resolved LINK103 by tracing specification references into the existing ValidationRequest.specifications inventory. Authored recipe, catalogue, exact joint/occurrence/query references, declaration validation and separate reviews are retained; missing/stale references reject. No backend file was missing.",
+  "inspected_code": [
+    "work_instruction/assembly_contracts.py: AssemblyJoint, CanonicalRecipe, RecipeHandoff",
+    "work_instruction/manual_assembly_adapter.py: convert_recipe",
+    "work_instruction/authored_workflow.py: generate_snapshot",
+    "work_instruction/assembly_joint_rules.py: JoiningSpecification, ValidationRequest",
+    "work_instruction/reviewed_joining_bridge.py: JoiningHandoffRequest",
+    "work_instruction/workflow_runtime.py: NativeRun input schema and wi_reviewed_joining binding"
+  ],
+  "reproduction": "tests/test_wi_node50_runtime_integration.py::test_node50_recipe_reference_is_not_a_joining_declaration",
+  "why_existing_inputs_do_not_close_this_edge": "Explicit owner specifications, scoped welding input and scoped proposal drafts are separate supported inputs. They do not resolve the full declaration behind an authored recipe specification reference or establish its current recipe-to-CAD occurrence/query mapping. A reference-only record cannot be cast to JoiningSpecification.",
+  "required_interface": [
+    "An authored-source-owned export or resolver of full JoiningSpecification records and separate supplied review provenance, bound to the exact recipe and source revisions.",
+    "Explicit current CAD occurrence, joint and connection-query mappings; reject absent, ambiguous or stale mappings and declarations.",
+    "Transport those records to the existing validator and reviewed-joining owner without deriving engineering facts from authored prose or treating authored content as approval."
+  ],
+  "runtime_repairs_completed": [
+    "Validate the resolved typed request against current connection evidence, including explicit JSON and reference-based requests.",
+    "Revoke the previous joining handoff and saved request before refresh, including when the validator dependency is missing.",
+    "Publish original unresolved joining findings as needs_information."
+  ],
+  "resume_at": 60,
+  "unadvanced_nodes": [],
+  "stop_rule": "workinstruction_integration.md: Stop only for genuine blockers, missing UI information, missing backend interface, or platform limits.",
+  "production_release_claimed": false,
+  "historical_finding": "The canonical RecipeHandoff carries a catalogue whose AssemblyJoint contains a specification RecordReference or an unresolved reason. It does not carry the corresponding JoiningSpecification records. The native joining validator requires full source-bound specifications, current connection query IDs, engineering fields and requirements, behavior, hardware and tooling declarations. No source-owned recipe-to-specification resolver or submission interface exists in the inspected authored and native workflow paths.",
+  "resolved_by": [
+    "work_instruction/recipe_joining_bridge.py",
+    "work_instruction/workflow_runtime.py"
+  ],
+  "resolution_tests": [
+    "tests/test_wi_node50_runtime_integration.py"
+  ],
+  "resolution": "Existing full declarations are resolved by exact reference; the previous missing-backend-file interpretation was incorrect. The native input editor accepts the authored recipe and exposes its schema through the existing schemas endpoint."
+}

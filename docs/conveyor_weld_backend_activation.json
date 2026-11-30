@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-11-29T08:55:52.890961+00:00",
+  "backend": "reloaded_idle_backend_with_tested_fixes",
+  "new_workflow_started": false,
+  "draft_http_bytes_match_published_file": true,
+  "artifact_sha256": "6c0ce9decc273feae6dd6115e0c776690ab89b02c883c752ff73e9713062b4fb",
+  "job_count": 10
+}

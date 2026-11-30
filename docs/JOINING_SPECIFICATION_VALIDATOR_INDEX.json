@@ -1,0 +1,23 @@
+{
+  "name": "Joining specification validator",
+  "mindmap_bubble": "wi_joint_rules",
+  "implementation": "work_instruction/assembly_joint_rules.py",
+  "documentation": "docs/JOINING_SPECIFICATION_VALIDATOR.txt",
+  "schemas": [
+    {
+      "class_name": "ValidationRequest",
+      "path": "schemas/work_instruction/joining-specification-validator-request.v1.schema.json"
+    },
+    {
+      "class_name": "ValidationResult",
+      "path": "schemas/work_instruction/joining-specification-validator-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "ValidationRequest",
+      "path": "examples/work_instruction/joining-specification-validator-request.v1.json",
+      "purpose": "Synthetic source-bound declarations for offline contract verification; no real-joint suitability or production approval."
+    }
+  ]
+}

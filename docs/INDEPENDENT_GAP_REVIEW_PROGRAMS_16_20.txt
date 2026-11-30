@@ -1,0 +1,63 @@
+Programs 16-20 independent gap review
+Date: 2026-11-28 (America/New_York)
+
+User authorized independent review agents in this session. Three read-only agents
+reviewed search/handoff (16-17), validation/install (18-19), and starts (20).
+Suspected defects below were reproduced before being reported and fixed. The
+original reproduction scripts remain in the session workspace; permanent focused
+regressions are tests/test_wi_search_independent_regressions.py. Earlier self-gap
+regressions are tests/test_wi_search_checkpoint_regressions.py.
+
+16.1 Physical tool identity: canonical action.tools is a tooling-package reference,
+not a physical device. Added explicit source-bound ToolSelection and inventory
+Device records, physical-asset scoring, alias rejection and validation dependencies.
+
+17.1 Search attempt identity collided with initial journal idempotency keys.
+Attempt namespaces now bind the model and exclude reserved initial/history keys.
+
+17.2 Cancellation lost an already complete initial state. Initial goal satisfaction
+now seeds a zero-step incumbent before any cancellation/resource cutoff.
+
+17.3 Direct callbacks omitted declared validation policy/context yet could accept.
+Engine now requires exact shared policy/dependency references in callback bundles.
+
+17.4 Frozen bounded owner alternatives were only a record type. Added explicit
+owner routing, global request budgets, response evidence and persisted fingerprints.
+New owner candidates require an upstream canonical revision before adoption.
+
+17.5 Follow-up: alternative calls bypassed cooperative time and memory ceilings.
+Deadline/cancellation/retained-size checks now run between every owner dispatch;
+retained exchanges and explicit omissions count toward memory accounting. A single
+synchronous call can still overshoot; this documented cooperative limit is not
+native-engine interruption or hard process-RSS enforcement.
+
+18.1 Group membership falsely implied motion and reference-role reorientation was
+missed. Moving members now follow exact pose changes and introduction/removal roles.
+
+18.2 Product geometry accepted stale scene provenance. Current canonical scene
+references are required for relevant product geometry.
+
+18.3 Installation checks could complete without a path. Motion owners now require
+exact path bindings. Follow-up corrected mounting owner to frozen ID wi_attach;
+regression builds a canonical wi_attach check, rather than testing a guessed name.
+
+18.4 External obstacle parent frames were unqualified. Missing explicit common-world
+transforms now remain environment limitations and prevent a full motion pass.
+
+19.1 Explicitly unsupported motion segments could be promoted by an engine pass.
+The adapter now rejects unsupported movement representations before dispatch.
+
+20.1 Any space constraint incorrectly implied modeled workspace. Workspace,
+staging, fixture travel and handling-space kinds now each need an explicit bound
+or sourced nonrequirement. Contradictory bounds/nonrequirements reject.
+
+20.2 Bounded start omissions vanished during installation handoff. Original
+generation omissions and attempt counts now propagate separately from limitations
+that invalidate a particular candidate.
+
+Other self-review fixes: avoid field/method fingerprint shadowing; bind clearance,
+engine and applicability revisions to shared validation requests; retain milestone
+execution obligations; preserve source reports even when aggregate scope is partial.
+
+Final verification, review closure and installed hashes are recorded in
+INDEPENDENT_GAP_REVIEW_PROGRAMS_16_20_CLOSURE.txt after checkpoint checks complete.

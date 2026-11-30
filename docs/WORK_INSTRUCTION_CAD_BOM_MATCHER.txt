@@ -1,0 +1,149 @@
+cad_bom_matcher.py
+Frozen mindmap owner: plan_matcher
+Additive WI boundary: work_instruction/cad_bom_matcher.py
+Existing upstream implementation: cad_bom_matcher.py (unchanged)
+Category: Assembly scene preparation
+
+Purpose
+Bind CAD/BOM associations, quantity comparisons and property disagreements to exact
+current sources and retained occurrence identities. Preserve every occurrence,
+unused definition and BOM row. Source declarations, unverified checks and ambiguous
+or conflicting associations remain visible. No source winner, physical suitability,
+sequence, instruction or release approval is produced.
+
+Current inputs and provenance
+MatchingRequest consumes the current Assembly structure and part identity result,
+optional same-adapter CAD metadata and PMI result, and the existing work-instruction
+BomPreparation. ContractContext supplies exact parent/source/evidence references.
+Optional declarations explicitly identify product fields, instance/definition-to-row
+associations, the requested occurrence population, quantity scope and property meaning.
+All supplied declarations and observations must be bound in the current context.
+
+Actual build/reload requires the corresponding structure/metadata runtime packages
+and exact BOM source bytes. Existing owner reload APIs validate CAD/source/artifact
+bytes and current captured reports. The prepared BOM is rederived from its retained
+parser JSON and quantity-basis declarations and compared with the supplied rows.
+The spreadsheet is not parsed again. Original parser/native extraction remains its
+owner's responsibility; source hash verification does not authenticate extraction.
+MatchingEngine records this adapter, unchanged matcher, requirements/reconciliation,
+unit and prepared-input code hashes plus Pint version. Changed sources, mappings,
+scope, meaning declarations, observations or implementation invalidate reuse.
+
+Identity and the unchanged matcher
+The parser's component_id may be a generic line identifier or generated row locator.
+It is never automatically a product part number. Exact raw BOM "part number",
+"product revision" and "part revision" fields supply product identity evidence.
+Finite numeric scalar fields are rendered as text without rounding; integers use
+their integer text and floats their round-trip representation. Original raw values
+remain in the prepared parser report. This is not numeric identity equivalence or
+revision ordering. CAD source metadata uses exact part_number/product_revision
+fields. Other field meanings need explicit source-evidenced IdentityDeclaration.
+Display names may only suggest candidates through the unchanged matcher.
+
+Supported known product identities are projected into upstream.match_cad_bom,
+retaining its full input/output report. Separate repeated occurrences remain separate
+instances. Explicit associations cannot override known product number/revision
+contradictions. Competing declarations retain every implicated BOM row and evidence;
+no first declaration or first source wins. CAD definition and occurrence claims both
+matter: one never silently overrides the other. Artifact source revision labels are
+recorded independently of product revisions; different artifact labels alone are
+not product conflicts.
+
+The unchanged upstream API requires every BOM row to have a part number. An explicit
+association to a row whose product number is unknown therefore follows a separate,
+typed source-declaration path. Exact occurrence/definition and row IDs and current
+evidence are validated; known CAD or product-revision contradictions still block it.
+The association may be retained as matched, but product-number agreement remains
+unverified. No synthetic product number is created and known CAD identity evidence
+is not removed to make the old function accept the association. Rows without known
+product identity remain in all original/canonical outputs, even when the upstream
+comparison cannot consume them.
+
+The result contains one scoped OccurrenceMatch per retained occurrence and canonical
+OccurrenceMapping records. Missing definitions remain not assessed, with declarations
+retained; no surrogate definition is invented. Occurrences outside the requested
+population remain in the inventory with explicit scope gaps. Suppressed and unresolved
+configuration states are preserved. Unassociated BOM rows remain visible; labels such
+as unmatched or bom_only do not establish physical absence.
+
+Quantity scope
+QuantityScope declares that an original row quantity is total for the exact requested
+retained CAD population. It must bind the actual occurrence IDs and the original
+quantity basis, with current evidence. It does not expand a hierarchy or multiply
+by build quantity. The existing unit owner converts declared piece units; only
+positive integer piece counts and supported per_assembly/run_total bases are compared.
+Zero, fractional, missing, non-piece, per_parent and unresolved quantities retain
+their original values and explicit unsupported/unresolved reasons, never a rounded
+or fabricated replacement.
+
+Known matched occurrences are counted once. Identity conflicts and unresolved
+associations retain every possibly affected row and prevent a falsely balanced count.
+QuantityReconciliation separates the known count, expected converted value, unresolved
+occurrences, and balanced/mismatch only within the declared population. A balanced
+subset or a population including retained suppressed records is not whole-source
+assembly or physical-configuration acceptance. Missing product identity without an
+explicit association does not become a definite quantity mismatch.
+
+Property comparison and scope
+The boundary consumes exact CAD metadata properties and the parsed BOM material
+designation, plus supplied ScopedObservation records with source status, units,
+purpose, basis and evidence. It does not infer material from names, grade from a
+generic specification string, density from material labels or physical values from
+graphical annotations.
+
+Supplied BOM properties must explicitly declare bom_scope=per_associated_occurrence
+before any per-occurrence comparison. The default is unresolved. A row_total remains
+a row total: it is neither divided among CAD instances nor compared with each one.
+The parsed material designation has explicit per-item meaning. Unassessed original
+observations and concrete reasons remain in MatchingData and the scene handoff.
+
+Only resolved occurrence-to-row associations with counterpart properties enter
+Part requirements and evidence reconciliation. That existing owner accepts definition
+or feature IDs, not occurrences. Each comparison therefore retains its original
+observations and exact occurrence-definition-row scope, projects copies to the real
+definition ID only inside a distinct PropertyComparison record, and never publishes
+the nested result as a definition-wide requirement or coordinator reconciliation.
+One occurrence's BOM material or measurement cannot spread to its siblings.
+
+Material/property disagreements remain independent of identity associations and
+quantity counts. Supported unit equivalence and unsupported property meanings are
+handled by the existing requirements owner. Inherited metadata discrepancies attach
+only when their exact CAD property was compared, and to an affected BOM row when
+the discrepancy explicitly identifies one. Unrelated discrepancies still remain
+in the complete metadata_discrepancies collection; a tolerance issue does not turn
+an otherwise resolved material-only comparison into a material conflict.
+
+Outputs and integration
+MatchingResult contains the original versioned request and MatchingData: source
+bindings, product identity evidence, upstream input/output, occurrence outcomes,
+canonical mappings, quantity reconciliation, original property observations,
+scoped comparisons, unassessed reasons, metadata discrepancies and coverage.
+The denominator remains retained source identities; complete assembly recovery is
+not established by this service. The record budget fails rather than truncating a
+report into an apparently complete result.
+
+scene_matching_handoff replays the current package and returns exact parent/result
+references with full MatchingData for Planning scene adapter. owner_payload wraps
+that handoff in the existing canonical OwnerPayload contract. The later scene owner
+uses this service and must not repeat matching. It also consumes the independent
+Interpretation coverage and evidence handoff for CAD limitations.
+
+No coordinator stage is added: cad_entry currently has interpretation -> scene ->
+reconciliation, and its reconciliations field belongs to Part requirements and
+evidence reconciliation. No fictitious matcher binding or naked property comparison
+is injected there. The future scene binding will retain the named matcher service's
+payload while preserving these source and scope checks. Upstream programs, the
+existing workflow/coordinator and main run_workflow.py remain unchanged.
+
+APIs
+  build_matching(request, structured, metadata_package, bom_originals)
+  reload_matching(serialized, current_request, structured, metadata_package, bom_originals)
+  scene_matching_handoff(package, current_request)
+  owner_payload(package, current_request)
+
+Tests and limitations
+Focused tests exercise actual existing matching, unit, requirements and parent
+validation code. Native semantic/geometry reports are explicitly synthetic fixtures;
+the real CSV parser test supplies actual CSV bytes and a retained parser artifact.
+These checks do not establish real vendor-reader or end-to-end physical acceptance.
+See WORK_INSTRUCTION_BUILD_STATUS.json for the accepted suite and independent review.

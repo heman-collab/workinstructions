@@ -1,0 +1,58 @@
+{
+  "html_sha256": "3d13881ec6174b19e686e8118567af91e2e9415d4663122b1bcee297f358352f",
+  "modes": [
+    "screen",
+    "print"
+  ],
+  "screen": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "steps": [
+      "step-1",
+      "step-2",
+      "step-3"
+    ],
+    "images": [
+      {
+        "loaded": true,
+        "alt": "step-1 static CAD target view; visual review pending",
+        "width": 1100
+      },
+      {
+        "loaded": true,
+        "alt": "step-2 static CAD target view; visual review pending",
+        "width": 1100
+      },
+      {
+        "loaded": true,
+        "alt": "step-3 static CAD target view; visual review pending",
+        "width": 1100
+      }
+    ],
+    "overflow": []
+  },
+  "print": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": []
+  },
+  "svg_label_checks": [
+    {
+      "file": "4691799fb0354e748a3c.svg",
+      "labels": 13,
+      "overflow": []
+    },
+    {
+      "file": "ca98f3e6583e270d12e2.svg",
+      "labels": 7,
+      "overflow": []
+    },
+    {
+      "file": "d94064844d76d246afbd.svg",
+      "labels": 20,
+      "overflow": []
+    }
+  ],
+  "browser_errors": [],
+  "note": "Browser-generated PDF is a test inspection artifact; not an implemented PDF export product."
+}

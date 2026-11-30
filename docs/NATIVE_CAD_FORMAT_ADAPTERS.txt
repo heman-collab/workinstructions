@@ -1,0 +1,153 @@
+Native CAD format adapters
+Mindmap bubble: cad_native_adapter | Category: CAD interpretation
+Implementation: cad_format_adapters.py | Revision: wi-cad-format-adapters-2
+Schema: cad-format-adapters/1
+
+Responsibility and implementation boundary
+This is an executable extensible registry, reader dispatch service and typed
+native-data handoff. It selects explicitly verified format/version capabilities,
+checks supplied current runtime/license/macro policy, retains source semantics
+before geometry conversion, and reports field availability and conversion losses.
+It is not a universal native reader, a CAD application installer or a substitute
+for individually verified vendor integrations and licensed translators.
+
+No built-in Creo, SOLIDWORKS, NX, CATIA, Inventor or Solid Edge reader is registered.
+No real vendor reader or CAD kernel was available for acceptance in this build.
+Tests exercise actual intake/hash/shared contracts and explicitly synthetic reader
+callbacks. Registering a product name does not establish support. Real support
+requires a verified provider implementation, supported versions, runtime/licensing
+evidence, macro-safe behavior and acceptance against real files.
+
+Registry and input
+AdapterSpecification binds one actual format and exact supported versions to an
+intake.ReaderCapability, verification record, runtime version, license policy and
+explicit capabilities for every output field. Native, neutral, mesh, drawing and
+analysis families have separate capability declarations; no family implies that
+all fields exist. AdapterRegistry rejects duplicate adapter/reader binding IDs.
+Overlapping format/version support is permitted, but dispatch requires explicit
+preference when more than one adapter matches. No arbitrary first match wins.
+
+RuntimeState is captured provider/host evidence, not an automatic license check.
+The caller supplies current runtime availability/version, licensing state,
+macro-disable status and evidence. A changed runtime record invalidates reuse.
+The module does not authenticate these external assertions. Real integration
+acceptance must verify them against the installed reader or translator.
+
+AdapterRequest includes the full validated intake snapshot, registry/runtime
+snapshots, optional explicit preferred adapter, conversion policy and output
+budgets. adapt_cad(request, originals, drivers=...) replays intake validation
+against exact original bytes before any provider invocation. The source package,
+hashes, selected root/configuration, dependency gaps and settings remain bound
+through the intake/request fingerprints. Files are never opened by extension.
+Missing source bytes, model format or version prevent dispatch. A declared CAD
+name/version and a STEP header alone cannot prove actual supported format/version.
+Unversioned formats can use a provider-verified explicit version such as
+'unversioned'; there is no wildcard match for an unknown native version.
+
+Intake integration
+intake_inspectors(intake_request, registry, runtimes, drivers) supplies callbacks
+for the existing CAD intake and geometry validation API, without changing it.
+Every assignment must match the exact registered ReaderCapability. Only an
+available, version-matched, appropriately licensed and macro-disabled runtime is
+bound. Missing callbacks remain explicit intake gaps. Callback invocation retains
+the exact source/reader/request scope; intake owns original-byte validation.
+The verified inspector discovers actual format/version and any supported units,
+dependencies and geometry checks. It must not claim checks it did not perform.
+
+Execution and macro boundary
+BoundAdapter carries an exact specification plus explicit inspect, read_semantics
+and read_geometry functions. The host supplies trusted implementations; arbitrary
+untrusted Python callbacks are not sandboxed by this module. Integrations must open
+CAD documents read-only with macros disabled and must not execute embedded code.
+This module launches no vendor application, macro, shell command or network request.
+
+The service checks the current binding, then calls read_semantics on the original
+package. It validates and freezes SemanticReport before any supported geometry
+phase. Geometry capability determines whether that phase is requested. Unsupported
+geometry invokes no callback, requires no geometry binding or conversion permission,
+and returns geometry=None with an unsupported field outcome and no artifact bytes.
+Semantic evidence remains available. A supported geometry phase with a missing
+callback fails explicitly at that phase after retaining the successful semantics.
+GeometryInvocation includes that exact semantic report. Neutral conversion must
+be explicitly enabled and is never attempted after semantic extraction fails.
+Geometry failure retains the earlier semantic report. Missing bindings and reader
+exceptions yield explicit failures; malformed provider contracts are rejected.
+Native semantics are not reconstructed from converted geometry.
+
+Native semantics and source identity
+SourceEntity retains source ID/revision/hash, source document ID, configuration,
+native/neutral entity ID and kind. Display names are separate and never identity
+keys. IDs remain scoped to their original file revision, not a cross-revision
+canonical identity claim. All reported sources must belong to the preserved intake
+inventory; root-source configuration must match the selected configuration.
+
+SemanticReport retains individual NativeInstances, definition links, source
+instance paths, parent links, active/suppressed/unresolved state and local RigidPose
+transforms. Repeated occurrences can share one definition without being merged.
+Transforms use the existing shared mm/right-handed pose contract. Linked records,
+parent graph and frame consistency are checked; unresolved information remains
+explicit. This program does not compose world transforms or decide assembly order.
+Assembly structure and part identity owns the later structure/identity processing.
+
+SourceProperty keeps original declared values/quantities, entity links and property
+IDs. Metadata, feature history, material assignments, semantic PMI and graphical
+annotations remain separate. DeclaredMate preserves original source constraints
+and participant links; geometry contact does not create a mate. CAD metadata and
+PMI owns later semantic interpretation and downstream reconciliation.
+
+Geometry and field/loss reporting
+GeometryReport binds the exact request, intake, specification, runtime and prior
+semantic report. GeometryAsset retains its exact source entity, representation,
+format, frame, mm normalization basis and content-hashed ArtifactReference.
+The verified provider performs normalization; this service validates the shared
+output contract and bytes, not the underlying CAD geometry algorithm. Unsupported
+or unassessed normalization must stay unavailable, never receive guessed units.
+Both original and newly generated artifact bytes are separate read-only mappings.
+The caller persists them through its artifact-storage owner; this service does not
+write files or overwrite originals.
+
+Every field reports recognized, partial, not_present, unsupported or not_assessed
+with its original scope and explanation. Recognized requires extracted records;
+unsupported fields cannot emit data or claim inspected absence. Missing transforms
+or unresolved instance definitions cannot become complete source-tree claims.
+An empty result never silently becomes proof of absence.
+In particular, retained mate identities contradict not_present for declared_mates;
+retained occurrence identities contradict not_present for assembly_tree. An empty
+decoded-record list does not erase those source identities. Such claims are rejected
+at execution and snapshot validation. Partial/not_assessed outcomes retain the
+known identities without inventing missing records. True absence remains valid
+when the report contains no corresponding records or contradicting identities.
+
+Translated geometry additionally requires a TranslationEffect for every semantic
+field: preserved, lost or not_assessed. These describe the converted artifact,
+separately from the retained original SemanticReport. For example, mates may remain
+available in the native report while being lost in the neutral geometry export.
+Unassessed/unsupported native data cannot claim a known preserved/lost result.
+Field completeness does not establish complete assembly coverage or engineering
+approval; intake's missing-reference coverage and diagnostics remain unchanged.
+
+Result lifecycle and connections
+AdaptedPackage contains AdapterResult plus exact original and geometry bytes.
+Outcome 'reported' means the registered scope was reported; it is not a recipe,
+release, manufacturing-feasibility verdict or claim of complete native support.
+RunDiagnostic records preserve intake gaps and add reader/field/conversion gaps.
+reload_adapted_package validates recorded scopes, summaries, diagnostics and actual
+byte hashes. It does not rerun/authenticate the native provider. assert_current
+requires the exact current request, including registry, runtime and settings.
+Revision-1 result snapshots require recomputation under implementation revision 2;
+historical artifacts are not rewritten. Request/provider report schemas are unchanged.
+
+CAD intake and geometry validation -> this program: preserved package and verified
+format/version/dependency/validity evidence via the existing intake API.
+This program -> Assembly structure and part identity: source entities, individual
+instances, document/configuration IDs, native paths and local transforms.
+This program -> CAD metadata and PMI: original properties, annotations, material
+assignments, declared mates and per-field coverage/loss evidence.
+This program -> universal_cad_interpreter.py: future normalized geometry handoff;
+only a supported STEP artifact can use that existing file interpreter. No automatic
+conversion, file materialization or legacy interpreter invocation is added here.
+Interpretation coverage and evidence may consume these preserved field reports.
+
+Main run_workflow.py, upstream interpreters, existing work-instruction application
+programs and the frozen mindmap are unchanged. Native vendor integration and the
+later structure/metadata/interpreter consumers require their own acceptance work.

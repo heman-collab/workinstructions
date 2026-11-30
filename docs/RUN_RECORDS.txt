@@ -1,0 +1,228 @@
+RUN RECORDS AND DIAGNOSTIC REPORTING
+====================================
+Mindmap bubble: wi_run_records
+Category: Run commands and diagnostics
+Program: run_records.py
+Schema: work-instruction-run-records/1
+
+Why this program comes next
+---------------------------
+The four Shared contracts and units WI boundaries now exist. Run records is the
+shared reporting/publication dependency in the next mindmap category. It gives
+the future single work-instruction workflow, CAD coordinator and scoped commands
+one reporting service. It is not another workflow runner.
+
+What it does
+------------
+- Creates an immutable run manifest binding invocation/run/parent identity,
+  source and evidence revisions/hashes, code/schema/runtime versions, the
+  effective-settings reference and the requested output profile.
+- Records correlated owner/stage/attempt events in an integrity-checked journal.
+- Preserves explicit succeeded, invalid_input, needs_information, failed,
+  cancelled, budget_limited, skipped, not_checked and pending outcomes.
+- Stores scoped diagnostics, model telemetry, owner-validated checkpoint
+  references, information exchanges and immutable request-revision lineage.
+- Produces machine-readable and readable reports without inventing stage results.
+- Publishes a checksummed, coherent artifact set with an independent receipt.
+  A committed diagnostic package can retain a blocked validated planning request.
+
+Public APIs
+-----------
+RunStore(root)
+  Select a dedicated local output directory. Constructor validates path safety;
+  it does not create a run. Existing symlink/junction/reparse components are
+  rejected. Callers supply all input locations in the manifest for explicit
+  input/output collision checks.
+
+create_run(RunManifest | dict) -> RecordReference
+  Writes a versioned immutable manifest. The same run ID and exact manifest are
+  an idempotent retry; changed metadata conflicts. Existing runs are never
+  overwritten. A child may retain a caller-supplied parent-run reference.
+  Parent references can point outside this store; they are not authenticated.
+
+append_event(RunEvent | dict, expected_manifest=RecordReference) -> EventEntry
+  Checks run/manifest/context identity, sequential integrity, clock-session
+  elapsed time and stage-attempt correlation. Returns the committed entry.
+  Exact event-ID/payload retries return the prior entry; changed retries fail.
+  A new execution attempt uses a new attempt ID. This service never retries work.
+  A success/failure terminal event needs its matching open owner/stage/attempt.
+  Explicit skipped/not_checked/pending results can report work that never started.
+
+read_report(run_id, expected_manifest=None) -> RunReport
+  Reopens and checks the stored manifest, every event fingerprint, sequence and
+  previous-entry hash. Missing sequence entries, changed payloads and unsupported
+  versions are rejected. summary() and summary_text() retain owner statuses.
+  Unfinished starts remain pending, with their original request references.
+
+publish(PublicationRequest | dict, {artifact_id: bytes}) -> PublicationReceipt
+  Requires candidate bytes to match supplied size/hash, one current event/context
+  snapshot, and the recorded owner's output scope and publication decision.
+  Validates profiles and safe relative paths, stages and verifies all files,
+  then commits the directory as one immutable publication.
+  Exact retries revalidate the existing artifact set and return its receipt.
+  Changed payloads under an existing publication ID fail. New IDs preserve
+  previous committed artifacts and history; no overwrite policy is offered.
+  An exact historical retry does not establish compatibility with current inputs.
+
+read_publication(run_id, publication_id) -> PublicationReceipt
+  Verifies the completion marker, exact file set, every size/hash, candidate
+  metadata, report snapshot and generated summaries before returning success.
+  The report's owner scope and the publication receipt remain separate records.
+
+incomplete_records() -> tuple[str, ...]
+  Lists abandoned staging files/directories relative to the store root.
+  It neither publishes partial work nor deletes history. A fresh exact retry can
+  complete a publication while earlier interrupted staging remains inspectable.
+
+Status and ownership
+--------------------
+RunEvent.output_scope reuses the shared OutputScope contract. Requested profile,
+produced profile, command outcome, engineering completeness, declared validation
+scope, search quality, coverage, integrity, review and future execution conditions
+remain distinct. Required gate/proof references are structurally checked by that
+contract. The reporter does not perform their underlying owner checks.
+
+A PublicationRequest must match the latest recorded output-scope event for its
+current request, including the same owner and a related publication-decision
+reference. The supplied scope must have publication=pending. Its original state
+is retained in the report. Only the verified PublicationReceipt establishes that
+this artifact set committed. The workflow may subsequently record its own updated
+outcome; successful publication never promotes engineering completeness.
+
+No profile, event, report or publication receipt authorizes production release.
+Source authenticity, checkpoint validity and owner decisions remain supplied
+claims/references. Hash integrity is not authentication or engineering approval.
+
+Provenance, time and telemetry
+-----------------------------
+ContractContext carries source-content hashes separately from evidence-record
+fingerprints. The manifest records one effective-settings snapshot reference and
+checks any supplied context settings against it. Callers must record applicable
+interpreter/kernel/model versions, or explicitly report their absence; the
+service does not discover or fabricate versions.
+
+All event timestamps must be timezone-aware UTC. elapsed_ns is a caller-supplied
+monotonic duration since clock_session_id began; it cannot decrease within that
+session. A restarted process uses a new clock-session ID. No elapsed total across
+clock sessions or machine-clock adjustments is invented.
+
+Model events preserve response/cache_hit/failed/cancelled/budget_limited identity.
+Unknown token and latency values remain null, distinct from zero. Summary totals
+are labeled known sums, with counts of events missing metrics. They cover only
+reported calls, not unwrapped work or actual provider billing. Model dispatch,
+budget reservation and cache validity remain with Model-call metering and cache.
+
+Information, revisions and checkpoints
+-------------------------------------
+Information events retain the complete shared InformationExchange: original
+question/owner/source binding, supplied answer/provider and owner verdict.
+Recording an accepted answer does not apply it or change the current request.
+
+A separate request_revised event supplies previous/revised request references,
+owner verdict references, an invalidation record and the new context. It must
+advance the same request ID to a new revision and fingerprint. Events/artifacts
+bound to stale context then fail. Existing outcomes remain historical; a previous
+request's successful outcome is not presented as the revised request's outcome.
+An old attempt cannot finish under a newly revised context. Owners should close
+or record cancellation of old work before revision, then use distinct attempts.
+
+State/search checkpoints carry the creating owner, exact checkpoint reference,
+owner validation reference and bound context. The reporter stores those
+references only. It cannot validate checkpoint internals, restore state, resume
+search or use a model cache hit as resumed execution.
+
+Filesystem layout and publication rules
+--------------------------------------
+root/
+  .run-records.lock
+  runs/<run-id>/
+    manifest.json
+    events/000000000001.json ...
+    publications/<publication-id>/
+      publication.json
+      report.json
+      summary.json
+      summary.txt
+      artifacts/<declared relative paths>
+      COMPLETE.json
+
+The root must be separate from all declared input paths. IDs and artifact path
+segments use a portable ASCII filename vocabulary; traversal, absolute paths,
+Windows reserved names/alternate streams, case collisions and file/directory
+collisions are rejected. Existing output bytes are not overwritten.
+
+Cooperating processes use one nonblocking OS lock per root (msvcrt on Windows,
+flock on POSIX). A competing operation raises StoreBusyError and leaves retry
+policy to its caller. The OS releases the lock on process death; no stale-lock
+age guessing or force-unlock deletion is needed.
+
+Manifest creation and each journal entry are staged, flushed and renamed.
+Publication stages all related files, checks their hashes, and writes its
+completion receipt before a final atomic directory rename. Only a final
+publications/<publication-id> directory accepted by read_publication is committed.
+A receipt inside .pending-publication-* is preparation, never publication.
+
+Interrupted staging remains visibly pending. PublicationError.failure provides
+an IncompletePublication record; an INCOMPLETE.json is written when possible.
+A process killed before error handling may leave only pending files; inspection
+still reports them. If interruption occurs after rename, the service verifies
+the final set and returns the actual committed receipt on retry.
+
+These are local-filesystem process-crash guarantees. Power-loss durability,
+distributed/network-filesystem transactions, adversarial file replacement and
+access-control services are outside this implementation. File data is fsynced;
+portable directory fsync is unavailable on Windows. Corrupt/incompatible records
+are reported, not silently repaired or replaced.
+
+Runnable library example
+------------------------
+From the project directory, the shipped records can exercise the service:
+
+  from pathlib import Path
+  from run_records import RunStore, RunReport, PublicationRequest
+
+  example = RunReport.model_validate_json(
+      Path('examples/work_instruction/run-report.json').read_text())
+  store = RunStore('output/reporting-example')
+  binding = store.create_run(example.manifest)
+  for entry in example.events:
+      store.append_event(entry.event, expected_manifest=binding)
+  publication = PublicationRequest.model_validate_json(
+      Path('examples/work_instruction/run-publication-request.json').read_text())
+  receipt = store.publish(publication, {'draft': b'Diagnostic draft\n'})
+  print(receipt.publication_status, receipt.requested_completion)
+  # committed blocked
+
+Examples contain illustrative versions and placeholder source/evidence hashes.
+They demonstrate reporting, not verified CAD data or a generated instruction.
+
+Schemas, tests and integration
+------------------------------
+docs/RUN_RECORDS_INDEX.json indexes 12 schemas and four example records.
+Acceptance command:
+  python -m pytest tests/test_wi_run_records.py tests/test_wi_assembly_contracts.py tests/test_wi_complete_contracts.py tests/test_wi_planning_settings.py tests/test_wi_assembly_measurements.py tests/test_wi_assembly_requirements.py tests/test_routing_requirements.py -q -W error
+
+629 focused tests pass: 83 new reporting cases, 511 existing WI cases and 35
+existing reconciliation cases. Tests include real subprocess crash/lock checks,
+publication fault injection, prior-output preservation, corrupt/stale artifacts,
+Windows junction rejection, multiple artifact files, source/revision/attempt
+bindings, exact retry behavior and requested-versus-published profile separation.
+The complete upstream application/CAD test suite was not rerun.
+
+Mindmap connections now have this callable service:
+  wi_plan / wi_cad_entry / intake / wi_auto_cli / wi_manual_service -> reporting
+  meter / wi_state / wi_sequence / wi_generate -> correlated owner records
+  wi_contracts / wi_settings -> versioned schemas, status and settings provenance
+  reporting -> immutable publication receipts for the requesting caller
+
+Those callers still require explicit integration. The reporter does not own
+workflow scheduling, CLI exit codes, engineering checks, checkpoint execution,
+model budgets/cache, worksheet storage or question resolution. Main run_workflow
+and all existing upstream programs remain unchanged.
+
+Next program in this category: Work-instruction workflow (wi_plan), the single
+work-instruction entry point. Its implementation must report unavailable domain
+stages explicitly until those owner programs are built and integrated.
+
+Frozen reference:
+C:/Users/himan/Downloads/Stonair/train test 4/Gigafactory Work Instructions/docs/Full_Process_Mindmap.html

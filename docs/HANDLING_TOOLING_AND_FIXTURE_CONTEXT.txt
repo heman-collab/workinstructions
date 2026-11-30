@@ -1,0 +1,158 @@
+Handling, tooling and fixture context
+Mindmap bubble: handling_context | Category: Operations and workplace
+Implementation: handling_fixture_context.py | Revision: wi-handling-fixture-context-2
+Schema: handling-fixture-context/1
+
+Purpose
+Organize supplied handling task, load, equipment, attachment and dated evidence
+facts. Return unresolved facts and requests for the existing specialist owners.
+Normalized means that supplied context is internally usable; it never means
+device suitability, accessible tooling, safe lifting or factory execution readiness.
+The fixed suitability and execution_readiness outputs remain not_assessed.
+
+Input and public API
+HandlingContextRequest contains the shared source/settings ContractContext,
+HandlingTask, optional current ActionCatalogue and actual OperationContextResult
+and WorkplaceContextResult, plus equipment evidence in a WorkplaceContextResult.
+It also contains versioned Device and DeviceUse records, EquipmentEvidence
+mappings, optional joining-owner ToolSelection and explicit CompanyPolicy records.
+Call normalize_handling_context(request) for a deterministic immutable result.
+HandlingContextResult.model_validate_json checks derived fields against its exact
+request; assert_current(request) rejects changed requests before reuse.
+
+HandlingTask binds the particular operation declaration, action/site/station/phase,
+load, before/after planning states, optional state-owner transition and per-occurrence
+poses. Intended poses remain distinct from recorded before/after-state poses.
+Accepted transitions must retain their real resulting state; pending transitions
+and proposed after states are not committed by this component. Shared states
+retain planning_simulation provenance. An optional supplied execution-observation
+reference is separate; neither a plan nor a receipt is promoted to factory truth.
+Unknown early scope/state stays needs_information instead of fabricating actions.
+
+The load must relate to both the selected operation and its canonical action.
+An occurrence's membership in the same assembly is insufficient. Direct action
+occurrences and explicitly targeted groups provide physical scope; joint-only
+actions resolve their members without using contextual joint metadata to override
+an explicit occurrence target. A complete declared group containing a target may
+extend the load to a subassembly; this does not prove rigidity or handling suitability.
+Current catalogue/model-owned operation occurrence, group, joint and part-definition
+targets resolve through their actual physical membership. Definitions never replace
+the canonical action's occurrence identity. Unknown source/fixture mappings stay
+unresolved_load_scope; matching text IDs alone cannot establish a relationship.
+Contradictory known load/operation/action scopes are rejected before handoff.
+
+The six task modes are manual_lifting, mechanical_lifting, holding, clamping,
+support and tool_operation. Manual lifting preserves sourced grip, reach, posture
+and frequency declarations. This component does not calculate ergonomics.
+
+LoadProperties preserves the exact load occurrence inventory, source references,
+optional mass and weight-force, optional centre of mass with its original frame,
+dimensions and geometry references. MeasuredFact uses existing MeasurementObservation
+and QuantityTarget contracts and the unchanged shared measurement engine. Conversion
+retains source units, quantity meaning, attribution and evidence status. Mass is
+never converted to weight force. Range/uncertainty expressions remain unresolved;
+no scalar is substituted. A tolerance/uncertainty quantity cannot stand in for a
+physical value. Negative mass/force magnitudes, dimensions and capacities remain
+unresolved. Source owners still own CAD property extraction and authentication.
+
+Device identifies the exact equipment asset, source revision, type (device/tool/
+fixture/adapter), documented uses, geometry, capabilities, ratings and restrictions.
+RatedCapacity preserves its original mass/force meaning and arrangement/orientation
+conditions. The program does not compare rated capacity with load to approve use,
+compute derating, select a fixture, invent a load path or manufacture lifting points.
+DeviceUse binds the exact task and devices/adapters to a supplied attachment,
+lifting points, load path, restrictions and source evidence. Every adapter retains
+its own capability, geometry, capacity and dated evidence gaps.
+
+Equipment evidence and temporal validity
+Reuse Workplace and exposure context's public normalizer and contracts; no second
+date/provider rules engine is introduced. An explicit source projection constructs
+WorkplaceRecord facts with equipment subjects and these exact properties:
+- availability: available or unavailable
+- inspection, calibration, adapter_compatibility: passed, failed or not_required
+Other/unknown values stay unresolved. not_required is only a supplied, sourced,
+current declaration for that scope; it is not a regulatory determination here.
+EquipmentEvidence maps each fact's exact record reference to its device and exact
+DeviceUse. The use includes task, load, pose, station, arrangement and adapters.
+An adapter_compatibility fact therefore belongs to that particular arrangement.
+Catalogue listings and selected-tool references cannot fill an availability slot.
+
+Each document retains original provider identity, responsibility scope, source,
+planned/declared/observed basis, observation time, validity basis, period, conditions
+and review triggers. Source/provider authentication and live verification remain
+not_performed under the workplace owner's contracts. Site and equipment evidence
+use the same explicit as_of instant. Expired/future/missing/changed/conflicting or
+out-of-scope evidence cannot establish current availability or fill another check.
+Adverse evidence is preserved. Unused documents and inventory remain in the input
+history; they do not establish a device's actual use or availability.
+
+Selected tools and company policy
+ToolSelection retains the joining_tooling owner's candidate/selected tool, adapters,
+task, selection scope and original evidence. It performs no matching, ranking or
+selection. A selected tool still needs its actual use, availability/calibration and
+specialist access/support checks. No lifting capability follows from selection.
+CompanyPolicy is optional and has no built-in values. A trigger needs explicit
+adoption evidence and compatible physical quantity meanings. The supplied comparison
+is evaluated only as a company policy trigger; it is never a regulatory limit or
+proof of a suitable device. Triggered policies produce their explicit check request.
+Threshold comparisons preserve exact original values for the same declared unit.
+Across units, equivalence allows at most eight floating-point spacings at the
+converted magnitude, consistent with the existing operation/workplace normalizers.
+This handles conversion roundoff only, with no fixed absolute floor or engineering
+tolerance. Original observations and conversion receipts are not rounded or edited.
+Thus 0.7 kg at least 700 g triggers, while 700 g greater than 0.7 kg does not.
+
+Outputs, connections and ownership
+The result retains its complete request, normalized quantities, per-use/per-device
+availability, policy outcomes, unresolved facts and required_not_performed checks:
+- Joining tooling requirements (joining_tooling): matching/ranking/selection and
+  adapter compatibility from inventory/capability/availability/restriction facts.
+- Support and stability owner (wi_state_support): exact state, pose, load, fixture,
+  attachment and holding/clamping/support facts; calculations remain with that owner.
+- Execution/physical coordinator (wi_execution): route geometry and unresolved
+  motion/access/support checks to the established owners.
+- Safety applicability and controls (cad_osha): task/site/device facts, limitations
+  and explicit adopted company trigger requests, without a compliance certificate.
+- Independent subassembly planning (wi_independent): build/transfer/mount hypotheses
+  with load, device and pose evidence; readiness is not inferred.
+Assembly state and transitions retains state semantics and acceptance. The Assembly
+planning coordinator supplies current contexts and requests refreshes. Operations,
+workplace, CAD property and source-projection owners retain their original work.
+
+Invalidation and diagnostics
+DependentCheck registers an exact handling-result dependency. context_invalidation
+invalidates registered checks when the complete context changes, retaining history;
+it never edits a receipt or reassigns it to a different task/state. This is conservative
+invalidation, including changed evidence evaluation time. It does not detect physical
+site changes itself; their owner must supply a new observation/context.
+context_diagnostics and handling_context_event reuse Run records and diagnostic
+reporting contracts and retain source/settings context, references and findings.
+The existing run store owns persistence and publication. No new reporting engine,
+automatic safety acceptance or instruction/release path is created.
+
+Workflow binding
+bind_handling_context(project, projection_revision=...) returns an OwnerBinding for
+handling_context's early_context/state_context calls. The caller supplies an explicit
+captured-source projection and registers it with the existing WI coordinator. The
+binding checks the exact invocation, actual current operation/workplace payloads,
+current catalogue and, when supplied, candidate-step state references. Cancellation
+or budget termination preserves completed payloads without reporting readiness.
+Unimplemented source/state/tool-selection owners still need their production
+projection/integration; this module does not guess native CAD or legacy file formats.
+No automatic registration, native device access or main run_workflow change is made.
+
+Acceptance
+tests/test_wi_handling_fixture_context.py uses actual immutable contracts and
+synthetic, explicitly supplied source/domain evidence. It covers quantities,
+uncertainty, device/adapter and source identities, per-use scope, temporal evidence,
+selected tools, adopted policy triggers, invalidation/events and workflow handoffs.
+The indexed example is synthetic and is not approved equipment or workplace data.
+
+Correctness review fix: 2026-11-26
+tests/test_wi_handling_fixture_context_regressions.py adds 28 focused cases for
+load/operation relationships and threshold boundaries. Before the fix, 10 cases
+failed and 18 controls passed. The fixes change only this bubble's implementation;
+existing source owners, shared unit calculations and specialist ownership remain
+unchanged. Request schema and example stay unchanged. Implementation revision 2
+changes result/workflow identity, so revision-1 results must be recomputed rather
+than reused under the corrected checks. No new architecture responsibility is added.

@@ -1,0 +1,1314 @@
+{
+  "batch_id": "synthetic-four-operation-numerical-control",
+  "description": "Flowline regression fixtures use the real planner, operator and Step 4.\n\nAll machines, rates, yields and removal allocations here are explicitly synthetic\ntest scenarios. These are integration checks, not manufacturing predictions.\nNo network, Ollama or real machine is invoked.\n",
+  "planner_input": {
+    "operations": [
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-1",
+        "name": "Synthetic material transformation stage-1",
+        "dependencies": [],
+        "requirements": {},
+        "rationale": "Explicit synthetic regression fixture, not an empirical manufacturing route",
+        "equipment_families": [
+          {
+            "name": "Synthetic fixture equipment",
+            "required_capability": "Test declared flow only"
+          }
+        ]
+      },
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-2",
+        "name": "Synthetic material transformation stage-2",
+        "dependencies": [
+          "stage-1"
+        ],
+        "requirements": {},
+        "rationale": "Explicit synthetic regression fixture, not an empirical manufacturing route",
+        "equipment_families": [
+          {
+            "name": "Synthetic fixture equipment",
+            "required_capability": "Test declared flow only"
+          }
+        ]
+      },
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-3",
+        "name": "Synthetic material transformation stage-3",
+        "dependencies": [
+          "stage-2"
+        ],
+        "requirements": {},
+        "rationale": "Explicit synthetic regression fixture, not an empirical manufacturing route",
+        "equipment_families": [
+          {
+            "name": "Synthetic fixture equipment",
+            "required_capability": "Test declared flow only"
+          }
+        ]
+      },
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-4",
+        "name": "Synthetic material transformation stage-4",
+        "dependencies": [
+          "stage-3"
+        ],
+        "requirements": {},
+        "rationale": "Explicit synthetic regression fixture, not an empirical manufacturing route",
+        "equipment_families": [
+          {
+            "name": "Synthetic fixture equipment",
+            "required_capability": "Test declared flow only"
+          }
+        ]
+      }
+    ],
+    "states": [
+      {
+        "state_id": "stock",
+        "part_id": "sample-part",
+        "external_supply": true,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        }
+      },
+      {
+        "state_id": "state1",
+        "part_id": "sample-part",
+        "external_supply": false,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        }
+      },
+      {
+        "state_id": "state2",
+        "part_id": "sample-part",
+        "external_supply": false,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        }
+      },
+      {
+        "state_id": "state3",
+        "part_id": "sample-part",
+        "external_supply": false,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        }
+      },
+      {
+        "state_id": "product",
+        "part_id": "sample-part",
+        "external_supply": false,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        }
+      }
+    ],
+    "selected_routes": {
+      "sample-part": "sample-route"
+    },
+    "operation_flows": [
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-1",
+        "inputs": [
+          "stock"
+        ],
+        "outputs": [
+          "state1"
+        ],
+        "kind": "transform",
+        "provenance": {
+          "basis": "synthetic numerical control"
+        }
+      },
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-2",
+        "inputs": [
+          "state1"
+        ],
+        "outputs": [
+          "state2"
+        ],
+        "kind": "transform",
+        "provenance": {
+          "basis": "synthetic numerical control"
+        }
+      },
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-3",
+        "inputs": [
+          "state2"
+        ],
+        "outputs": [
+          "state3"
+        ],
+        "kind": "transform",
+        "provenance": {
+          "basis": "synthetic numerical control"
+        }
+      },
+      {
+        "part_id": "sample-part",
+        "route_id": "sample-route",
+        "operation_id": "stage-4",
+        "inputs": [
+          "state3"
+        ],
+        "outputs": [
+          "product"
+        ],
+        "kind": "transform",
+        "provenance": {
+          "basis": "synthetic numerical control"
+        }
+      }
+    ],
+    "final_demands": [
+      {
+        "state_id": "product",
+        "quantity": {
+          "value": 0.72,
+          "unit": "kg",
+          "source": "Synthetic integration-test quantity; not empirical data"
+        }
+      }
+    ]
+  },
+  "operation_contracts": [
+    {
+      "part_id": "sample-part",
+      "route_id": "sample-route",
+      "operation_id": "stage-1",
+      "input_bindings": {
+        "stock": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "state1": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {
+            "material_retention": {
+              "value": 0.8,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "acceptance_yield_mass": {
+              "value": 0.9,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "scrap_fraction": {
+              "value": 0.5,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "remnant_of_unscrapped": {
+              "value": 0.6,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "addition_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "accumulation_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "mass_rate": {
+              "value": 0.01,
+              "unit": "kg/s",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            },
+            "operating_input_power": {
+              "value": 2,
+              "unit": "kW",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            }
+          },
+          "conditions": {
+            "same_material_boundary_and_run": true,
+            "disjoint_mass_destinations": true,
+            "acceptance_is_mass_based": true,
+            "retention_precedes_acceptance": true,
+            "yield_includes_all_mass_exits": true,
+            "rate_applies_to_material_and_configuration": true,
+            "constant_average_input_power": true
+          },
+          "calculation_requests": [
+            {
+              "id": "demand",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "removed",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "incoming.stock.mass",
+                "yield_fraction": "material_retention"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "scrap_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@removed.loss_mass",
+                "yield_fraction": "scrap_fraction"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "remnant_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@scrap_allocation.loss_mass",
+                "yield_fraction": "remnant_of_unscrapped"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.stock.mass",
+                "scrap_mass": "@scrap_allocation.output_mass",
+                "remnant_mass": "@remnant_allocation.output_mass",
+                "loss_mass": "@remnant_allocation.loss_mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "time",
+              "model": "mass_throughput_time",
+              "bindings": {
+                "mass": "incoming.stock.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "energy",
+              "model": "operating_power_energy",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            }
+          ]
+        },
+        "machine_configuration": {
+          "manufacturer": "Synthetic fixture only",
+          "model": "FIXTURE-01",
+          "configuration": "fixture setup"
+        },
+        "result_contract": [
+          {
+            "id": "outgoing_state",
+            "category": "outgoing_state",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic outgoing_state",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:outgoing_state",
+            "state_id": "state1",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "required_inputs",
+            "category": "required_inputs",
+            "binding": "@demand.required_material_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic required_inputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:required_inputs",
+            "state_id": "stock"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic additions",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:additions"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic scrap",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:scrap"
+          },
+          {
+            "id": "reusable_remnants",
+            "category": "reusable_remnants",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic reusable_remnants",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:reusable_remnants"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic losses",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:losses"
+          },
+          {
+            "id": "rejected_outputs",
+            "category": "rejected_outputs",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic rejected_outputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:rejected_outputs"
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic accumulation",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:accumulation"
+          },
+          {
+            "id": "material_retention",
+            "category": "material_retention",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "meaning": "Explicit synthetic material_retention",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:material_retention"
+          },
+          {
+            "id": "acceptance_yield",
+            "category": "acceptance_yield",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "meaning": "Explicit synthetic acceptance_yield",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:acceptance_yield",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "processing_time",
+            "category": "processing_time",
+            "binding": "@time.duration",
+            "unit": "s",
+            "meaning": "Explicit synthetic processing_time",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:processing_time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "meaning": "Explicit synthetic energy",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-1:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Synthetic boundary excludes media",
+            "applicability": "not_applicable",
+            "rationale": "Explicit regression fixture excludes consumed media"
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "sample-part",
+      "route_id": "sample-route",
+      "operation_id": "stage-2",
+      "input_bindings": {
+        "state1": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "state2": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {
+            "material_retention": {
+              "value": 0.8,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "acceptance_yield_mass": {
+              "value": 0.9,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "scrap_fraction": {
+              "value": 0.5,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "remnant_of_unscrapped": {
+              "value": 0.6,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "addition_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "accumulation_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "mass_rate": {
+              "value": 0.01,
+              "unit": "kg/s",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            },
+            "operating_input_power": {
+              "value": 2,
+              "unit": "kW",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            }
+          },
+          "conditions": {
+            "same_material_boundary_and_run": true,
+            "disjoint_mass_destinations": true,
+            "acceptance_is_mass_based": true,
+            "retention_precedes_acceptance": true,
+            "yield_includes_all_mass_exits": true,
+            "rate_applies_to_material_and_configuration": true,
+            "constant_average_input_power": true
+          },
+          "calculation_requests": [
+            {
+              "id": "demand",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "removed",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "incoming.state1.mass",
+                "yield_fraction": "material_retention"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "scrap_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@removed.loss_mass",
+                "yield_fraction": "scrap_fraction"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "remnant_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@scrap_allocation.loss_mass",
+                "yield_fraction": "remnant_of_unscrapped"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.state1.mass",
+                "scrap_mass": "@scrap_allocation.output_mass",
+                "remnant_mass": "@remnant_allocation.output_mass",
+                "loss_mass": "@remnant_allocation.loss_mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "time",
+              "model": "mass_throughput_time",
+              "bindings": {
+                "mass": "incoming.state1.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "energy",
+              "model": "operating_power_energy",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            }
+          ]
+        },
+        "machine_configuration": {
+          "manufacturer": "Synthetic fixture only",
+          "model": "FIXTURE-01",
+          "configuration": "fixture setup"
+        },
+        "result_contract": [
+          {
+            "id": "outgoing_state",
+            "category": "outgoing_state",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic outgoing_state",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:outgoing_state",
+            "state_id": "state2",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "required_inputs",
+            "category": "required_inputs",
+            "binding": "@demand.required_material_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic required_inputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:required_inputs",
+            "state_id": "state1"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic additions",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:additions"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic scrap",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:scrap"
+          },
+          {
+            "id": "reusable_remnants",
+            "category": "reusable_remnants",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic reusable_remnants",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:reusable_remnants"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic losses",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:losses"
+          },
+          {
+            "id": "rejected_outputs",
+            "category": "rejected_outputs",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic rejected_outputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:rejected_outputs"
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic accumulation",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:accumulation"
+          },
+          {
+            "id": "material_retention",
+            "category": "material_retention",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "meaning": "Explicit synthetic material_retention",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:material_retention"
+          },
+          {
+            "id": "acceptance_yield",
+            "category": "acceptance_yield",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "meaning": "Explicit synthetic acceptance_yield",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:acceptance_yield",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "processing_time",
+            "category": "processing_time",
+            "binding": "@time.duration",
+            "unit": "s",
+            "meaning": "Explicit synthetic processing_time",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:processing_time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "meaning": "Explicit synthetic energy",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-2:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Synthetic boundary excludes media",
+            "applicability": "not_applicable",
+            "rationale": "Explicit regression fixture excludes consumed media"
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "sample-part",
+      "route_id": "sample-route",
+      "operation_id": "stage-3",
+      "input_bindings": {
+        "state2": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "state3": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {
+            "material_retention": {
+              "value": 0.8,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "acceptance_yield_mass": {
+              "value": 0.9,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "scrap_fraction": {
+              "value": 0.5,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "remnant_of_unscrapped": {
+              "value": 0.6,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "addition_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "accumulation_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "mass_rate": {
+              "value": 0.01,
+              "unit": "kg/s",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            },
+            "operating_input_power": {
+              "value": 2,
+              "unit": "kW",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            }
+          },
+          "conditions": {
+            "same_material_boundary_and_run": true,
+            "disjoint_mass_destinations": true,
+            "acceptance_is_mass_based": true,
+            "retention_precedes_acceptance": true,
+            "yield_includes_all_mass_exits": true,
+            "rate_applies_to_material_and_configuration": true,
+            "constant_average_input_power": true
+          },
+          "calculation_requests": [
+            {
+              "id": "demand",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "removed",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "incoming.state2.mass",
+                "yield_fraction": "material_retention"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "scrap_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@removed.loss_mass",
+                "yield_fraction": "scrap_fraction"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "remnant_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@scrap_allocation.loss_mass",
+                "yield_fraction": "remnant_of_unscrapped"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.state2.mass",
+                "scrap_mass": "@scrap_allocation.output_mass",
+                "remnant_mass": "@remnant_allocation.output_mass",
+                "loss_mass": "@remnant_allocation.loss_mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "time",
+              "model": "mass_throughput_time",
+              "bindings": {
+                "mass": "incoming.state2.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "energy",
+              "model": "operating_power_energy",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            }
+          ]
+        },
+        "machine_configuration": {
+          "manufacturer": "Synthetic fixture only",
+          "model": "FIXTURE-01",
+          "configuration": "fixture setup"
+        },
+        "result_contract": [
+          {
+            "id": "outgoing_state",
+            "category": "outgoing_state",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic outgoing_state",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:outgoing_state",
+            "state_id": "state3",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "required_inputs",
+            "category": "required_inputs",
+            "binding": "@demand.required_material_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic required_inputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:required_inputs",
+            "state_id": "state2"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic additions",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:additions"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic scrap",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:scrap"
+          },
+          {
+            "id": "reusable_remnants",
+            "category": "reusable_remnants",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic reusable_remnants",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:reusable_remnants"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic losses",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:losses"
+          },
+          {
+            "id": "rejected_outputs",
+            "category": "rejected_outputs",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic rejected_outputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:rejected_outputs"
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic accumulation",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:accumulation"
+          },
+          {
+            "id": "material_retention",
+            "category": "material_retention",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "meaning": "Explicit synthetic material_retention",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:material_retention"
+          },
+          {
+            "id": "acceptance_yield",
+            "category": "acceptance_yield",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "meaning": "Explicit synthetic acceptance_yield",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:acceptance_yield",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "processing_time",
+            "category": "processing_time",
+            "binding": "@time.duration",
+            "unit": "s",
+            "meaning": "Explicit synthetic processing_time",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:processing_time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "meaning": "Explicit synthetic energy",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-3:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Synthetic boundary excludes media",
+            "applicability": "not_applicable",
+            "rationale": "Explicit regression fixture excludes consumed media"
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "sample-part",
+      "route_id": "sample-route",
+      "operation_id": "stage-4",
+      "input_bindings": {
+        "state3": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "product": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {
+            "material_retention": {
+              "value": 0.8,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "acceptance_yield_mass": {
+              "value": 0.9,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "scrap_fraction": {
+              "value": 0.5,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "remnant_of_unscrapped": {
+              "value": 0.6,
+              "unit": "1",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "addition_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "accumulation_mass": {
+              "value": 0,
+              "unit": "kg",
+              "source": "Synthetic integration-test quantity; not empirical data"
+            },
+            "mass_rate": {
+              "value": 0.01,
+              "unit": "kg/s",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            },
+            "operating_input_power": {
+              "value": 2,
+              "unit": "kW",
+              "source": "Synthetic integration-test quantity; not empirical data",
+              "machine": {
+                "manufacturer": "Synthetic fixture only",
+                "model": "FIXTURE-01",
+                "configuration": "fixture setup"
+              }
+            }
+          },
+          "conditions": {
+            "same_material_boundary_and_run": true,
+            "disjoint_mass_destinations": true,
+            "acceptance_is_mass_based": true,
+            "retention_precedes_acceptance": true,
+            "yield_includes_all_mass_exits": true,
+            "rate_applies_to_material_and_configuration": true,
+            "constant_average_input_power": true
+          },
+          "calculation_requests": [
+            {
+              "id": "demand",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "removed",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "incoming.state3.mass",
+                "yield_fraction": "material_retention"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "scrap_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@removed.loss_mass",
+                "yield_fraction": "scrap_fraction"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "remnant_allocation",
+              "model": "mass_forward",
+              "bindings": {
+                "input_mass": "@scrap_allocation.loss_mass",
+                "yield_fraction": "remnant_of_unscrapped"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.state3.mass",
+                "scrap_mass": "@scrap_allocation.output_mass",
+                "remnant_mass": "@remnant_allocation.output_mass",
+                "loss_mass": "@remnant_allocation.loss_mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "time",
+              "model": "mass_throughput_time",
+              "bindings": {
+                "mass": "incoming.state3.mass"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            },
+            {
+              "id": "energy",
+              "model": "operating_power_energy",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "condition_assumptions": {},
+              "rationale": "Synthetic fixture calculation with declared control boundary"
+            }
+          ]
+        },
+        "machine_configuration": {
+          "manufacturer": "Synthetic fixture only",
+          "model": "FIXTURE-01",
+          "configuration": "fixture setup"
+        },
+        "result_contract": [
+          {
+            "id": "outgoing_state",
+            "category": "outgoing_state",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic outgoing_state",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:outgoing_state",
+            "state_id": "product",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "required_inputs",
+            "category": "required_inputs",
+            "binding": "@demand.required_material_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic required_inputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:required_inputs",
+            "state_id": "state3"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic additions",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:additions"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic scrap",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:scrap"
+          },
+          {
+            "id": "reusable_remnants",
+            "category": "reusable_remnants",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic reusable_remnants",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:reusable_remnants"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic losses",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:losses"
+          },
+          {
+            "id": "rejected_outputs",
+            "category": "rejected_outputs",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic rejected_outputs",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:rejected_outputs"
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "meaning": "Explicit synthetic accumulation",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:accumulation"
+          },
+          {
+            "id": "material_retention",
+            "category": "material_retention",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "meaning": "Explicit synthetic material_retention",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:material_retention"
+          },
+          {
+            "id": "acceptance_yield",
+            "category": "acceptance_yield",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "meaning": "Explicit synthetic acceptance_yield",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:acceptance_yield",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "processing_time",
+            "category": "processing_time",
+            "binding": "@time.duration",
+            "unit": "s",
+            "meaning": "Explicit synthetic processing_time",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:processing_time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "meaning": "Explicit synthetic energy",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "stage-4:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Synthetic boundary excludes media",
+            "applicability": "not_applicable",
+            "rationale": "Explicit regression fixture excludes consumed media"
+          }
+        ]
+      }
+    }
+  ]
+}

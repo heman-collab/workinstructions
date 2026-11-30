@@ -1,0 +1,45 @@
+Program 33 - Manual worksheet to recipe (wi_manual_adapter)
+
+convert_recipe(ManualRecipeRequest) consumes an owner-verified Program 32 result.
+The output uses the existing CanonicalRecipe and RecipeHandoff, and the same
+generate.RenderRequest/render_instructions page renderer as automatic recipes.
+It is authored_manual_draft or diagnostic, never validated_planning_draft.
+No physical feasibility, observed execution, production release or coverage pass
+is inferred. Supplied engineering sources remain declarations pending review.
+
+The converter preserves canonical actions exactly, authored step order, grouping
+and contiguous splitting, bidirectional action/step mapping, occurrence allocation,
+quantity/unit data, prerequisites, joining method, tools/settings, safety,
+acceptance/readiness conditions and evidence. Omissions, unknown actions, changed
+dependencies, invalid split numbering/interleaving, repeated physical consumption,
+stale/conflicting/missing content declarations and unsupported engineering values
+block conversion. Scope is explicitly authored; this is not automatic whole-BOM
+or whole-plan coverage. Reference-only inspection actions do not consume parts.
+
+All six existing instruction-content categories require supplied or sourced
+not-required declarations. A not-required declaration cannot contradict canonical
+action data. Known source, mapping, quantity, geometry, joint and worksheet gaps
+travel in the original graph and recipe findings; the shared renderer now prints
+recipe findings on screen and paper. Future execution conditions remain open.
+
+The renderer still requires exact content and explicit required/optional assets
+for every step. Missing required images produce diagnostics. Manual rendering
+does not supply validated-motion imagery. Screen/print inspection and review
+remain separate requirements owned by the existing renderer/review programs.
+
+Use the existing service for validate/edit/compile with:
+python -B -m work_instruction.manual_assembly_service --request REQUEST.json
+  --output OUTPUT_DIR --run-id RUN_ID
+  --services work_instruction.manual_assembly_adapter:services
+The factory binds real graph/converter owners; it does not install an HTTP server,
+worksheet store or new workflow. CLI source preflight still requires real supplied
+files; synthetic contract examples are not production inputs.
+
+Native results are reused only from exact current owner caches. Reload the graph
+first, then reload_recipe(saved_json,current_request). A changed worksheet, source,
+action, declaration, step or owner version invalidates reuse. No downstream graph,
+physics, joining, geometry or sequence work is dispatched by conversion/rendering.
+
+Independent review update - Programs 31-34
+The shared renderer now requires verified_handoff() for manual_worksheet origin and the exact original content declarations. Native service compilation populates the owner cache; cold rendering requires explicit graph then recipe owner reload. Rendering never reconstructs graph/conversion ownership.
+See docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_31_34.txt.

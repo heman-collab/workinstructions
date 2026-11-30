@@ -1,0 +1,198 @@
+Diagnostic CAD sequence proposals
+=================================
+Mindmap bubble: wi_auto
+Category: Run commands and diagnostics
+Program: work_instruction/cad_sequence_proposal.py
+Implementation: wi-auto-3
+Schema family: diagnostic-cad-proposals/2
+
+Purpose and ownership
+---------------------
+This is the exploratory proposal engine from the frozen mindmap. It implements
+bounded geometric envelope-removal diagnostics and reverses successful removals
+into an assembly-order hypothesis. It can request scoped solid-motion checks from
+an explicitly supplied owner. It returns no CandidatePlan, accepted transition,
+ValidationBundle, recipe or instruction package, and never authorizes release.
+
+It does not select a CAD kernel, read CAD files, call a model service, infer a
+joining method, establish support/stability, or replace the planning pipeline.
+CAD proposal command now supplies standalone invocation, presentation and publication
+through the existing coordinator/reporter. See docs/CAD_PROPOSAL_COMMAND.txt.
+
+Inputs
+------
+ProposalRequest embeds the current AssemblyModel, ContractContext and resolved
+SettingsSnapshot. Source hashes/revisions, occurrence identities, hierarchy,
+placements and frame definitions remain in the model. Every occurrence must have
+one OccurrenceEnvelope: either an evidence-referenced Bounds record or an explicit
+missing-bounds reason. All supplied boxes must be in the declared common frame.
+The scene owner composes frames and establishes the bounds; this engine does not
+reinterpret placements or verify that a bounding box encloses a native solid.
+
+Bounds are canonical mm. Bounds.from_coordinates(..., unit=...) uses the existing
+shared conversion library. The source owner retains conversion/source evidence
+in the envelope evidence record; numeric coordinates do not establish source truth.
+
+UnitHypothesis records partition the exact occurrence inventory without overlap.
+Singletons are explicit too. A multi-occurrence unit is an unverified rigid-group/
+independent-build hypothesis, not a conclusion inferred from a CAD hierarchy.
+Fixed base units need explicit base evidence. Fixed bases are retained obstacles;
+their internal build order and stability remain unassessed. Interface references,
+unit assumptions and supplied group/base evidence are retained in the request.
+
+Solid checking additionally requires current GeometryBinding records and explicit
+OccurrenceSolidMapping records. Native resource IDs need not equal occurrence IDs;
+multiple occurrences may share a source solid. The motion query carries the full
+source model/placements, exact remaining-unit state, moving/obstacle occurrences,
+resource mapping, translation and evaluation allowance. Native handles remain in
+MotionCapability.geometry and are never serialized into result JSON.
+
+Settings and limits
+-------------------
+Resolve the wi_auto consumer through Planning settings resolver. The proposal
+requires an explicit search.travel_bound length and search.time_budget duration
+or disabled state; it never invents a physical clearance or a travel limit.
+The existing default count budgets retain their resolver provenance:
+
+- search.max_expansions: maximum unit/direction trials.
+- query.max_evaluations: total unit-envelope obstacle-pair checks.
+- solver.max_evaluations: total evaluations reported by the solid-motion owner.
+- search.travel_bound: maximum translation for each diagnostic trial.
+- search.time_budget: cooperative elapsed-time bound, or explicitly disabled.
+
+The engine retains one greedy order, within search.max_candidates. It performs no
+objective optimization or refinement search; search.objective_policy and
+search.max_refinements do not select extra algorithms. Numerical roundoff settings
+are not repurposed as engineering clearance or acceptance criteria.
+
+Counts describe logical diagnostic evaluations, not schema validation, JSON
+serialization or independent source preparation. A motion owner must honor its
+query.max_evaluations and cooperate with RunControl; a native call is not forcibly
+interrupted. Unreported evaluations after an owner failure remain unknown, rather
+than being reported as zero work. Cancellation is checked between trials/pairs
+and after owner calls. Completed checked work is retained on interruption.
+
+Geometric algorithm and evidence scope
+--------------------------------------
+1. Validate current inputs, settings, units, frames and source/solid mappings.
+   Missing obstacle bounds prevent a false clearance result. A required solid
+   capability with missing/stale bindings or handles does not fall back to boxes.
+2. Build conservative axis-aligned envelopes for the supplied unit hypotheses.
+3. Visit unit IDs in sorted order and directions in the requested order. Defaults
+   are +x, -x, +y, -y, +z, -z. Test the finite axis-aligned translation against the
+   remaining unit envelopes, including fixed bases, within the total pair budget.
+4. Require the translated unit to leave the remaining assembly envelope along the
+   tested axis before treating it as removed. An insufficient travel bound stays
+   explicit. Initial contact while moving away is excluded from swept blockage;
+   later contact and tangential envelope contact are conservatively blocked.
+5. In require_scoped_solids mode, ask the original motion owner to check the exact
+   hypothetical translation. Only a full-request-scope clear receipt can support
+   that removal. A scoped solid check can resolve a conservative box overlap.
+   Partial, unresolved, mismatched or stale receipts cannot establish clearance.
+6. Remove one supported hypothetical unit and restart against the new remaining
+   set. If none can be removed, retain the unresolved core. No alternative-order
+   branching, rotational removal or physical infeasibility proof is claimed.
+7. Reverse removal_order into proposed_order. Fixed bases are separately recorded
+   in the request. If unresolved_core is nonempty, proposed_order is only a partial
+   assembly suffix conditional on resolving/building that core first.
+
+Outputs
+-------
+ProposalResult includes the exact request/settings binding, every trial's actual
+checked/unchecked obstacle scope, optional query-bound motion receipts, removal
+and proposed orders, unresolved core, independent-build hypotheses, usage,
+termination reason and evidence limitations. Serialized results are checked for
+consistent geometry findings, state history, references, counters and ordering.
+
+coverage_summary is derived from retained trials and checked against them on load.
+It separates unit/occurrence counts, moving-target attempts from obstacle-only
+checks, removal hypotheses, unattempted movable units, fixed bases, missing bounds,
+full/partial envelope trials and motion receipts. It never claims exhaustive
+analysis or whole-plan coverage; termination/budget status remains separate.
+
+diagnostics retains structured RunDiagnostic findings for differing envelope/motion
+outcomes. Exact query binding establishes source/state/frame/motion identity. The
+optional MotionComparisonScope must additionally establish matching contact rules
+and zero clearance/tolerance before declaring a comparable discrepancy. Absent or
+different scopes remain explicitly unconfirmed; conservative envelope blockage
+refined by scoped solid clearance is informational. Contradictions stay unresolved.
+
+interface_records retains original connection-owner payloads without semantic
+translation. The CAD binding captures the actual current owner payload set and
+rejects supplied substitutions or omissions. interface_assessment distinguishes
+unassessed from owner_records_retained; the latter is not approval or a claim that
+interface types are understood. CAD proposal command displays these records and
+publishes the engine's supplied findings through the shared reporter.
+
+termination is completed, unresolved_core, needs_information, budget_limited,
+cancelled or failed. Completed means the requested diagnostic removal order was
+found, not engineering acceptance. A blocked envelope is not proof of infeasibility.
+Scope remains hypothetical parts-only translation: tooling, fixtures, workplace,
+support, joining and manufacturing validity require their original owners.
+
+Library and coordinator integration
+-----------------------------------
+  result = propose_sequence(request, motion=optional_capability, control=control)
+
+An optional emit(kind, record_reference, message) callback receives started,
+progress and finished events for callers with their own run context.
+
+  owners["wi_auto"] = bind_cad_proposals(
+      build_request, input_adapter_revision="source-projection-1", motion=capability)
+
+Register this CadOwnerBinding in the existing Assembly planning coordinator and
+select stage_scope("diagnostic_proposal"). build_request(CadInvocation) is an
+explicit source-owner projection into the typed input above. It is required
+because the future Planning scene adapter owns common-frame bounds and native
+geometry. It may use the current scene/connections and optional base/independent
+handoffs, but may not substitute their model, source, settings or native handles.
+
+Every envelope's bounds evidence must reference the exact current planning model,
+source scene model, scene-owner result or one of that owner's payloads. Stale
+revisions/hashes and unrelated current owner/configuration records are rejected
+before geometric work, including when bounds are explicitly unresolved.
+
+The binding validates the current CAD handoffs, then records correlated engine
+start/progress/finish events in the parent's existing RunStore. A successful
+diagnostic invocation may have an unresolved core. The complete typed proposal
+is returned in an OwnerPayload, with source/settings fingerprints retained.
+The parent still owns final workflow status and publication. No existing reporter
+or coordinator diagnostic-forwarding behavior was changed by this implementation.
+
+A KeyboardInterrupt from the motion callback returns a cancelled proposal and
+emits the engine's finished event. Earlier trials/receipts remain intact; the
+interrupted query has no receipt and its unreported evaluations remain unknown.
+wi-auto-3 and schema version 2 add required reporting fields and an optional motion
+comparison scope. Version 1 exports are retained for history, not silently accepted
+by the current engine. Regenerate earlier proposals against current inputs.
+
+Canonical planning handoff
+--------------------------
+map_to_catalogue(proposal, current_request, catalogue, mapping) requires an explicit
+CanonicalProposalMapping from Assembly action catalogue (wi_action_plan), with its
+owner-validation reference. It rejects stale request/model/catalogue hashes,
+missing units, altered occurrence membership, duplicate/unknown/stale/unsupported
+action references and actions that do not target the mapped occurrences.
+
+The output is PlanningProposalHandoff classified unvalidated_action_candidates.
+Partial orders keep their unresolved core. Required gates cannot be removed:
+Assembly state and transitions, Action validation coordinator, Assembly sequence
+search, then Whole-plan coverage validation. Mapping is structural and preserves
+the catalogue owner's semantic responsibility; it never promotes diagnostic
+motion receipts into authoritative state-transition validation or instructions.
+
+Tests and examples
+------------------
+tests/test_wi_cad_sequence_proposal.py tests actual box geometry, partial orders,
+explicit hypotheses, budgets/cancellation, source/settings/resource identity,
+scoped motion receipts, canonical mapping and real CAD-coordinator/run-journal
+integration. Solid callbacks are contract doubles; no CAD kernel is exercised.
+tests/test_wi_cad_sequence_proposal_regressions.py covers bounds-evidence provenance
+and interrupted motion callbacks, including retained CAD handoff/run events.
+tests/test_wi_cad_proposal_command.py covers the agreed summary, discrepancy and
+interface-uncertainty clarifications through the standalone diagnostic command.
+
+docs/DIAGNOSTIC_CAD_SEQUENCE_PROPOSALS_INDEX.json lists exported schemas and the
+synthetic example request/result. Example hashes/bounds are illustrative records,
+not real CAD source evidence. Load the request with ProposalRequest.model_validate_json
+and call propose_sequence; no source-file or network access is required.

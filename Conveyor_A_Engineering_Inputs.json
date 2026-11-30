@@ -1,0 +1,1158 @@
+{
+  "schema_version": "native-workflow-inputs/1",
+  "title": "Conveyor A - supplied aluminum 6061, 1/8-inch material; engineering checks pending",
+  "requirements": [
+    {
+      "record_id": "user-material:FR-LEG3",
+      "revision": "3",
+      "part_id": "cad-def-021fce2b538687bc58acb4b90ba8c51b77f0c4dbcc56fba03a381fa43a4e377e",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-LEG3",
+          "revision": "3",
+          "owner_id": "cad-def-021fce2b538687bc58acb4b90ba8c51b77f0c4dbcc56fba03a381fa43a4e377e",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/0/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG3:grade",
+          "revision": "3",
+          "owner_id": "cad-def-021fce2b538687bc58acb4b90ba8c51b77f0c4dbcc56fba03a381fa43a4e377e",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/0/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG3:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-021fce2b538687bc58acb4b90ba8c51b77f0c4dbcc56fba03a381fa43a4e377e",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/0/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG3:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-021fce2b538687bc58acb4b90ba8c51b77f0c4dbcc56fba03a381fa43a4e377e",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/0/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:FR-LEG1",
+      "revision": "3",
+      "part_id": "cad-def-358432ed5eafbf67f3841d757fb103e45f3bb17804490ea9ea37eb298bdce1e7",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-LEG1",
+          "revision": "3",
+          "owner_id": "cad-def-358432ed5eafbf67f3841d757fb103e45f3bb17804490ea9ea37eb298bdce1e7",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/1/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG1:grade",
+          "revision": "3",
+          "owner_id": "cad-def-358432ed5eafbf67f3841d757fb103e45f3bb17804490ea9ea37eb298bdce1e7",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/1/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG1:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-358432ed5eafbf67f3841d757fb103e45f3bb17804490ea9ea37eb298bdce1e7",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/1/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG1:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-358432ed5eafbf67f3841d757fb103e45f3bb17804490ea9ea37eb298bdce1e7",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/1/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:PRT0001",
+      "revision": "3",
+      "part_id": "cad-def-4f9e3e175f102fe6bb2c5add941db6f9ab8f643a44bea040438f1451a4ff3454",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:PRT0001",
+          "revision": "3",
+          "owner_id": "cad-def-4f9e3e175f102fe6bb2c5add941db6f9ab8f643a44bea040438f1451a4ff3454",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/2/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:PRT0001:grade",
+          "revision": "3",
+          "owner_id": "cad-def-4f9e3e175f102fe6bb2c5add941db6f9ab8f643a44bea040438f1451a4ff3454",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/2/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:PRT0001:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-4f9e3e175f102fe6bb2c5add941db6f9ab8f643a44bea040438f1451a4ff3454",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/2/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:PRT0001:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-4f9e3e175f102fe6bb2c5add941db6f9ab8f643a44bea040438f1451a4ff3454",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/2/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:FR-CROSS3",
+      "revision": "3",
+      "part_id": "cad-def-792111daab88199aff37d58ef8ddf539e22084585c17cdd2288bee350d38f2d9",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-CROSS3",
+          "revision": "3",
+          "owner_id": "cad-def-792111daab88199aff37d58ef8ddf539e22084585c17cdd2288bee350d38f2d9",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/3/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS3:grade",
+          "revision": "3",
+          "owner_id": "cad-def-792111daab88199aff37d58ef8ddf539e22084585c17cdd2288bee350d38f2d9",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/3/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS3:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-792111daab88199aff37d58ef8ddf539e22084585c17cdd2288bee350d38f2d9",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/3/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS3:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-792111daab88199aff37d58ef8ddf539e22084585c17cdd2288bee350d38f2d9",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/3/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:FR-LEG2",
+      "revision": "3",
+      "part_id": "cad-def-98ae10bfe460acef74a23a4f7d797504bb1c71d2e9ac96d9b887ee41b20c96a8",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-LEG2",
+          "revision": "3",
+          "owner_id": "cad-def-98ae10bfe460acef74a23a4f7d797504bb1c71d2e9ac96d9b887ee41b20c96a8",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/4/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG2:grade",
+          "revision": "3",
+          "owner_id": "cad-def-98ae10bfe460acef74a23a4f7d797504bb1c71d2e9ac96d9b887ee41b20c96a8",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/4/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG2:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-98ae10bfe460acef74a23a4f7d797504bb1c71d2e9ac96d9b887ee41b20c96a8",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/4/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG2:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-98ae10bfe460acef74a23a4f7d797504bb1c71d2e9ac96d9b887ee41b20c96a8",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/4/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:FR-RAIL2",
+      "revision": "3",
+      "part_id": "cad-def-9a943a2f030777c14d06fb78c2d38d2c0a04be2f44158ca2eb0c8ad862c476e9",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-RAIL2",
+          "revision": "3",
+          "owner_id": "cad-def-9a943a2f030777c14d06fb78c2d38d2c0a04be2f44158ca2eb0c8ad862c476e9",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/5/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-RAIL2:grade",
+          "revision": "3",
+          "owner_id": "cad-def-9a943a2f030777c14d06fb78c2d38d2c0a04be2f44158ca2eb0c8ad862c476e9",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/5/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-RAIL2:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-9a943a2f030777c14d06fb78c2d38d2c0a04be2f44158ca2eb0c8ad862c476e9",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/5/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-RAIL2:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-9a943a2f030777c14d06fb78c2d38d2c0a04be2f44158ca2eb0c8ad862c476e9",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/5/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:FR-CROSS1",
+      "revision": "3",
+      "part_id": "cad-def-a6acba5a3d9799f16dd95e73b5ef0a16513371e49de690ae106026252596989a",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-CROSS1",
+          "revision": "3",
+          "owner_id": "cad-def-a6acba5a3d9799f16dd95e73b5ef0a16513371e49de690ae106026252596989a",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/6/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS1:grade",
+          "revision": "3",
+          "owner_id": "cad-def-a6acba5a3d9799f16dd95e73b5ef0a16513371e49de690ae106026252596989a",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/6/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS1:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-a6acba5a3d9799f16dd95e73b5ef0a16513371e49de690ae106026252596989a",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/6/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS1:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-a6acba5a3d9799f16dd95e73b5ef0a16513371e49de690ae106026252596989a",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/6/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:FR-LEG4",
+      "revision": "3",
+      "part_id": "cad-def-c830106f98faee5d9d2a05baf10927e20dacb81c9dc9cf2d5337ad7db69db060",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-LEG4",
+          "revision": "3",
+          "owner_id": "cad-def-c830106f98faee5d9d2a05baf10927e20dacb81c9dc9cf2d5337ad7db69db060",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/7/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG4:grade",
+          "revision": "3",
+          "owner_id": "cad-def-c830106f98faee5d9d2a05baf10927e20dacb81c9dc9cf2d5337ad7db69db060",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/7/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG4:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-c830106f98faee5d9d2a05baf10927e20dacb81c9dc9cf2d5337ad7db69db060",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/7/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-LEG4:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-c830106f98faee5d9d2a05baf10927e20dacb81c9dc9cf2d5337ad7db69db060",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/7/observations/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "user-material:FR-CROSS2",
+      "revision": "3",
+      "part_id": "cad-def-fa8a27eeeb3a7d791b7746fd0f96014cd103cf24e6a2c728d5fcff095512f18d",
+      "part_revision": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+      "observations": [
+        {
+          "record_id": "user-material-observation:FR-CROSS2",
+          "revision": "3",
+          "owner_id": "cad-def-fa8a27eeeb3a7d791b7746fd0f96014cd103cf24e6a2c728d5fcff095512f18d",
+          "property": "material",
+          "quantity_kind": "text",
+          "value": "aluminum",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/8/observations/0"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS2:grade",
+          "revision": "3",
+          "owner_id": "cad-def-fa8a27eeeb3a7d791b7746fd0f96014cd103cf24e6a2c728d5fcff095512f18d",
+          "property": "material_grade",
+          "quantity_kind": "text",
+          "value": "6061",
+          "unit": null,
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Temper is not specified by this statement.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/8/observations/1"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS2:thickness",
+          "revision": "3",
+          "owner_id": "cad-def-fa8a27eeeb3a7d791b7746fd0f96014cd103cf24e6a2c728d5fcff095512f18d",
+          "property": "material_thickness",
+          "quantity_kind": "length",
+          "value": 0.125,
+          "unit": "inch",
+          "status": "declared",
+          "purpose": "physical_value",
+          "basis": "User declaration: Use aluminum 6061 1/8th inch thick across all material Nominal material thickness, not an overall bounding-box dimension or qualified WPS range.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "engineering",
+              "locator": "requirements/8/observations/2"
+            }
+          ]
+        },
+        {
+          "record_id": "user-material-observation:FR-CROSS2:temper-proposal",
+          "revision": "3",
+          "owner_id": "cad-def-fa8a27eeeb3a7d791b7746fd0f96014cd103cf24e6a2c728d5fcff095512f18d",
+          "property": "material_temper",
+          "quantity_kind": "text",
+          "value": "T6",
+          "unit": null,
+          "status": "proposed",
+          "purpose": "physical_value",
+          "basis": "Earlier best-judgment assumption authorized by user; latest 6061 declaration does not confirm a temper.",
+          "sources": [
+            {
+              "record": {
+                "$record": "input_record"
+              },
+              "binding": {
+                "source_id": "engineering-inputs",
+                "revision": {
+                  "$ref": "input_record.revision"
+                },
+                "content_sha256": {
+                  "$ref": "input_record.revision"
+                }
+              },
+              "kind": "inference",
+              "locator": "requirements/8/observations/3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

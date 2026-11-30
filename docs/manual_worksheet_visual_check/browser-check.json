@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "source snapshot import",
+    "drag",
+    "undo/redo",
+    "deletion and link cleanup",
+    "operation/method/hardware authoring",
+    "prerequisite port updates canonical dependencies",
+    "membership port connection",
+    "save/load roundtrip",
+    "authored order preserved",
+    "no JavaScript exceptions"
+  ],
+  "downloaded": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\docs\\manual_worksheet_visual_check\\worksheet-draft.json",
+  "screenshot": "worksheet-screen.png"
+}

@@ -1,0 +1,1129 @@
+[
+  {
+    "part": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5",
+    "saved_sha256": "bd44b7d443185318a4532eb4a27ba4263615e2eb27f74c74549504fa4535137a",
+    "current_sha256": "dbf74414cdfdb052ab8b2305db74b4fbd6e49699f2117cb07f0c9c74bf6c646f",
+    "differences": [
+      {
+        "path": "/surface_features/0/side_openings/0/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f13",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f7",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/0/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f14",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f8",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/0/area_mm2",
+        "saved": 34.2119439975919,
+        "current": 34.21194399759191,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/0/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/1/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f15",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f61",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/1/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f16",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f62",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/1/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/2/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f17",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f63",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/2/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f18",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f64",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/2/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/3/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f19",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f65",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/3/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f20",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f66",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/3/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/4/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f21",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f67",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/4/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f22",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f68",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/4/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/5/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f23",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f69",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/5/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f24",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f70",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/5/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/6/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f25",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f71",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/6/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f26",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f72",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/6/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/7/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f27",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f73",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/7/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f28",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f74",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/7/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/8/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f29",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f75",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/8/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f30",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f76",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/8/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/9/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f31",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f77",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/9/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f32",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f78",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/9/area_mm2",
+        "saved": 34.21194399759278,
+        "current": 34.2119439975928,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/9/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/10/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f33",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f79",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/10/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f34",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f80",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/10/area_mm2",
+        "saved": 34.21194399759278,
+        "current": 34.2119439975928,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/10/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/11/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f35",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f81",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/11/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f36",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f82",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/11/area_mm2",
+        "saved": 34.211943997592854,
+        "current": 34.21194399759287,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/11/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/12/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f37",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f83",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/12/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f38",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f84",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/12/area_mm2",
+        "saved": 34.211943997592854,
+        "current": 34.21194399759287,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/12/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/13/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f39",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f85",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/13/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f40",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f86",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/13/area_mm2",
+        "saved": 34.21194399759278,
+        "current": 34.2119439975928,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/13/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/14/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f41",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f87",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/14/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f42",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f88",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/14/area_mm2",
+        "saved": 34.21194399759278,
+        "current": 34.2119439975928,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/14/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/15/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f43",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f89",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/15/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f44",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f90",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/15/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/16/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f45",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f91",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/16/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f46",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f92",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/16/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/17/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f47",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f93",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/17/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f48",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f94",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/17/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/18/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f49",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f95",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/18/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f50",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f96",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/18/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/19/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f51",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f97",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/19/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f52",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f98",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/19/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/20/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f53",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f100",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/20/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f54",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f99",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/20/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/21/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f55",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f101",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/21/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f56",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f102",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/21/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/22/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f57",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f103",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/22/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f58",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f104",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/22/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/23/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f59",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f105",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/23/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f60",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f106",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/23/area_mm2",
+        "saved": 34.2119439975919,
+        "current": 34.21194399759191,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/23/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/24/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f7",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f13",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/24/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f8",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f14",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/24/area_mm2",
+        "saved": 34.21194399759191,
+        "current": 34.2119439975919,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/24/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/25/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f61",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f15",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/25/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f62",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f16",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/25/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/26/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f63",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f17",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/26/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f64",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f18",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/26/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/27/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f65",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f19",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/27/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f66",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f20",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/27/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/28/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f67",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f21",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/28/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f68",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f22",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/28/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/29/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f69",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f23",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/29/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f70",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f24",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/29/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/30/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f71",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f25",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/30/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f72",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f26",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/30/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/31/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f73",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f27",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/31/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f74",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f28",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/31/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/32/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f75",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f29",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/32/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f76",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f30",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/32/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/33/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f77",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f31",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/33/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f78",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f32",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/33/area_mm2",
+        "saved": 34.2119439975928,
+        "current": 34.21194399759278,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/33/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/34/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f79",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f33",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/34/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f80",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f34",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/34/area_mm2",
+        "saved": 34.2119439975928,
+        "current": 34.21194399759278,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/34/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/35/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f81",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f35",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/35/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f82",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f36",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/35/area_mm2",
+        "saved": 34.21194399759287,
+        "current": 34.211943997592854,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/35/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/36/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f83",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f37",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/36/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f84",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f38",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/36/area_mm2",
+        "saved": 34.21194399759287,
+        "current": 34.211943997592854,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/36/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/37/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f85",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f39",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/37/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f86",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f40",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/37/area_mm2",
+        "saved": 34.2119439975928,
+        "current": 34.21194399759278,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/37/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/38/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f87",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f41",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/38/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f88",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f42",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/38/area_mm2",
+        "saved": 34.2119439975928,
+        "current": 34.21194399759278,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/38/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/39/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f89",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f43",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/39/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f90",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f44",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/39/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/40/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f91",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f45",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/40/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f92",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f46",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/40/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/41/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f93",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f47",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/41/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f94",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f48",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/41/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/42/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f95",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f49",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/42/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f96",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f50",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/42/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/43/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f97",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f51",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/43/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f98",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f52",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/43/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/44/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f100",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f53",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/44/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f99",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f54",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/44/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/45/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f101",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f55",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/45/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f102",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f56",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/45/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/46/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f103",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f57",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/46/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f104",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f58",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/46/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/47/adjacent_face_ids/0",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f105",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f59",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/47/adjacent_face_ids/1",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f106",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f60",
+        "saved_type": "str",
+        "current_type": "str"
+      },
+      {
+        "path": "/surface_features/0/side_openings/47/area_mm2",
+        "saved": 34.21194399759191,
+        "current": 34.2119439975919,
+        "saved_type": "float",
+        "current_type": "float"
+      },
+      {
+        "path": "/surface_features/0/side_openings/47/wall_face_id",
+        "saved": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f9",
+        "current": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72:part:5:f11",
+        "saved_type": "str",
+        "current_type": "str"
+      }
+    ]
+  }
+]

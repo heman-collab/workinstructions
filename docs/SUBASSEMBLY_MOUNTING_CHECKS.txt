@@ -1,0 +1,22 @@
+Program 21: Subassembly mounting checks
+
+Frozen owner wi_attach; work_instruction/state_attachment_motion.py.
+MountingRequest binds the canonical unit, exact before/proposed states, build
+poses, source members, construction status, rigidity/load-transfer evidence,
+environment, path alternatives, clearance policy and engine revision.
+Complete and explicitly partial unit records remain distinct. Paths must start
+at the current build poses, end at the proposed poses and preserve member frames
+and rigid relative poses. Group membership is never rigidity qualification.
+
+check_mounting dispatches bounded exact-path motion and support callbacks. It
+retains native EngineAssessment objects and support receipts. A passing mounting
+path requires full motion coverage plus a separate canonical wi_state_support
+receipt covering all segments and explicitly referencing that MotionRequest.
+Clearance alone, endpoint support, missing rigidity, unassessed environment or
+unsupported representations cannot complete the mounting check. Attempts and
+omitted alternatives remain visible; exhaustion never proves impossibility.
+
+Lifting/reorientation/transfer are explicit MotionSegments. Actual capabilities
+remain with Programs 22/23; this adapter implements no physics, grip qualification,
+path generation or state completion. Native evidence is supplied owner planning
+evidence, not authenticated factory completion or safe-transfer certification.

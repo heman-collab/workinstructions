@@ -1,0 +1,65 @@
+{
+  "schema_version": "diagnostic-cad-proposals/2",
+  "mindmap_bubble": "wi_auto",
+  "name": "Diagnostic CAD sequence proposals",
+  "category": "Run commands and diagnostics",
+  "implementation": "work_instruction/cad_sequence_proposal.py",
+  "implementation_revision": "wi-auto-3",
+  "schemas": [
+    {
+      "class_name": "ProposalRequest",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-request.v2.schema.json"
+    },
+    {
+      "class_name": "ProposalResult",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-result.v2.schema.json"
+    },
+    {
+      "class_name": "HypotheticalState",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-hypothetical-state.v2.schema.json"
+    },
+    {
+      "class_name": "SolidMotionQuery",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-motion-query.v2.schema.json"
+    },
+    {
+      "class_name": "SolidMotionReceipt",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-motion-receipt.v2.schema.json"
+    },
+    {
+      "class_name": "RemovalTrial",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-removal-trial.v2.schema.json"
+    },
+    {
+      "class_name": "CanonicalProposalMapping",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-canonical-mapping.v2.schema.json"
+    },
+    {
+      "class_name": "PlanningProposalHandoff",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-planning-handoff.v2.schema.json"
+    },
+    {
+      "class_name": "ProposalCoverage",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-coverage.v2.schema.json"
+    },
+    {
+      "class_name": "MotionComparisonScope",
+      "path": "schemas/work_instruction/diagnostic-cad-proposal-motion-comparison-scope.v2.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "ProposalRequest",
+      "path": "examples/work_instruction/diagnostic-cad-proposal-request.v2.json",
+      "purpose": "Synthetic two-occurrence diagnostic example; no real CAD validation"
+    },
+    {
+      "class_name": "ProposalResult",
+      "path": "examples/work_instruction/diagnostic-cad-proposal-result.v2.json",
+      "purpose": "Synthetic two-occurrence diagnostic example; no real CAD validation"
+    }
+  ],
+  "tests": "tests/test_wi_cad_sequence_proposal.py",
+  "regression_tests": "tests/test_wi_cad_sequence_proposal_regressions.py",
+  "clarification_tests": "tests/test_wi_cad_proposal_command.py"
+}

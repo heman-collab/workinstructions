@@ -1,0 +1,53 @@
+{
+  "schema_version": "manual-worksheet-service/1",
+  "mindmap_bubble": "wi_manual_service",
+  "name": "Manual worksheet edit service",
+  "category": "Run commands and diagnostics",
+  "implementation": "work_instruction/manual_assembly_service.py",
+  "implementation_revision": "wi-manual-service-2",
+  "schemas": [
+    {
+      "class_name": "WorksheetSnapshot",
+      "path": "schemas/work_instruction/manual-worksheet-snapshot.v1.schema.json"
+    },
+    {
+      "class_name": "WorksheetEdit",
+      "path": "schemas/work_instruction/manual-worksheet-edit.v1.schema.json"
+    },
+    {
+      "class_name": "ManualRequest",
+      "path": "schemas/work_instruction/manual-worksheet-request.v1.schema.json"
+    },
+    {
+      "class_name": "ManualOwnerCall",
+      "path": "schemas/work_instruction/manual-worksheet-owner-call.v1.schema.json"
+    },
+    {
+      "class_name": "ManualOwnerReport",
+      "path": "schemas/work_instruction/manual-worksheet-owner-report.v1.schema.json"
+    },
+    {
+      "class_name": "ManualResult",
+      "path": "schemas/work_instruction/manual-worksheet-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "ManualRequest",
+      "path": "examples/work_instruction/manual-worksheet-edit-request.v1.json",
+      "purpose": "Synthetic incomplete draft; replace the owner graph schema, source inputs and owner bindings"
+    },
+    {
+      "class_name": "ManualRequest",
+      "path": "examples/work_instruction/manual-worksheet-request.v1.json",
+      "purpose": "Synthetic native graph/converter integration; no physical approval"
+    },
+    {
+      "class_name": "ManualResult",
+      "path": "examples/work_instruction/manual-worksheet-result.v1.json",
+      "purpose": "Synthetic native graph/converter integration; no physical approval"
+    }
+  ],
+  "tests": "tests/test_wi_manual_assembly_service.py",
+  "regression_tests": "tests/test_wi_manual_assembly_service_regressions.py"
+}

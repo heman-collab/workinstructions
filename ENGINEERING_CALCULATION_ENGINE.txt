@@ -1,0 +1,161 @@
+STEP 4 — UNIVERSAL ENGINEERING CALCULATION ENGINE
+
+Entry point: engineering_calculation_engine.py
+Physical models: engineering_models.py
+Input/evidence adapter: engineering_evidence.py
+Regression tests: tests/test_engineering_calculation.py
+Runnable synthetic example: examples/engineering_calculation.json
+
+Scope
+General-purpose architecture, finite model coverage. There is no machine catalog,
+machine-specific energy factor table, or part-family routing table. Local Ollama
+suggests registered models, input bindings and explicit assumptions. Python alone
+executes the registered mathematics. Unknown physics can use a separate restricted
+provisional model-generation fallback. Failed generation produces partial results.
+This is an operation calculation service, not a live factory controller.
+
+Connections
+Step 2 operations + optional Step 3 machine_candidates.json
+  -> engineering_evidence.adapt (shared operation format)
+  -> CalculationEngine.plan (provided plan, local AI, or declared signature)
+  -> existing specification_attribution.attribute_specifications
+  -> resolve provided/applicable sourced values
+  -> bounded manufacturing_engineer.Discovery.family reselection
+  -> contextual scenarios -> registered physical models -> unit/physical checks
+  -> JSON results with input snapshots, formulas, parameter evidence and gaps.
+
+Reused programs
+backend/app/core/measurements.py: units, dimensions, offsets, tagged part counts.
+backend/app/services/specification_attribution.py: exact-model specification roles.
+backend/app/services/brochure_pipeline.py: accessible document retrieval/provenance.
+backend/app/services/document_intelligence.py: structured PDF tables and text.
+process_engineering_agent.py: configured_model and local Ollama structured client.
+ollama_config.json: existing local model configuration.
+manufacturing_engineer.py: candidate discovery, now also accepts required_parameters
+and excluded_model_identities in a family request. Missing parameter names enter
+the first query; previously considered models cannot stop a replacement search.
+
+Commands (run from giga factory 6 using the existing project Python environment)
+  python engineering_calculation_engine.py --catalog
+  python engineering_calculation_engine.py examples/engineering_calculation.json --offline --output outputs/step4-example/result.json
+  python engineering_calculation_engine.py STEP2.json --machines STEP3.json --operation-id OPERATION_ID --output outputs/step4/result.json
+Online mode uses existing local Ollama; network retrieval/reselection is bounded.
+--offline disables AI and web calls. Supplied plans and cached source receipts
+still work. --max-reselections accepts 0..3 (default 2); each live discovery service
+uses at most two queries/two pages per round. Source retrieval is capped separately
+at two evidence URLs per considered candidate. Caches avoid repeated work.
+No automatic full BOM run, scheduled run or background worker is created.
+
+Shared operation record
+operation_id, part_id, part_name, route_id, name, dependencies
+requirements: material, material_condition, geometry, dimensions, tolerances,
+              quantity, production_target and any source annotations
+product_state: {current: {parameters: {...}}, upstream: {parameters: {...}}}
+equipment_families: [{name, required_capability, rationale, assumptions}]
+rationale, assumptions, suitability_assumptions: retained contextual information
+parameters: {name: {value OR range:[lo,hi], unit, basis?, source?}}
+selected_machine: {manufacturer, model, configuration, evidence, technical_sources?}
+candidate_machines: alternative candidate records (also joined from Step 3)
+conditions: {registered_condition_name: true OR false}
+calculation_requests: [{id, model, bindings:{model_input:parameter_name}, rationale?,
+                        condition_assumptions:{condition:reason}?}]
+scenarios: [{id, assumptions:{parameter:assumption}, condition_assumptions?:{...}}]
+
+Each numeric assumption needs value OR range, unit, rationale, basis and a
+nonempty applicability_conditions list. Supplied scenarios are explicitly user
+defined what-if values, not empirical defaults. AI cannot add arbitrary numerical
+constants: it can choose only three documented ideal scenarios (lossless yield,
+ideal conversion efficiency, full electrical nameplate load). All other numerical
+gaps remain unresolved until provided/sourced or explicitly scenarized. Qualitative
+suitability and AI confidence never turn into numerical production parameters.
+
+Bindings and quantity basis
+@earlier_request.output creates an explicit dependency on a previous calculation.
+current.mass and upstream.mass remain separate namespaces. Retained BOM mass is
+retained_mass, never silently promoted to processed mass or per-piece mass.
+No inferred zero setup time, zero energy, yield, runtime, density or heat capacity.
+All positive/nonnegative bounds and fractional efficiencies/yields are checked.
+Temperature differences require K or delta units, not absolute Celsius/Fahrenheit.
+Apparent kVA is not real kW. Counts are tagged units and cannot substitute for kg.
+
+Machine/configuration attribution
+Provided machine parameters need machine:{manufacturer,model,configuration}
+matching the selected candidate exactly. Aliases in calculation bindings cannot
+bypass this check. Replacements never inherit the previous machine's parameters.
+configuration:null explicitly means unresolved model-as-published configuration;
+it is retained and flagged, never described as a confirmed installed configuration.
+Cached Step 3 text/PDF bytes are used only if their stored hashes match.
+Conflicting source values are withheld. Maximum throughput is not average rate.
+Motor/mechanical output, optical output and installed power are not electrical
+operating input. A nameplate electrical value needs a load scenario, not P*t alone.
+
+Reselection and compatibility
+Original and alternative candidates are ranked by missing calculation inputs;
+known dimensional contradictions and Step 3 unsuitable status reject a candidate.
+Only unresolved machine parameters trigger internet reselection; a missing material
+heat capacity does not send the service into a machine search. Every replacement
+is a simulation_candidate with reason, old/new identity, evidence and unresolved
+compatibility checks. Material, tooling, tolerance and target fit remain unresolved
+where no validated comparison can establish them. No silent claim of full fit.
+
+Current model coverage (29 models)
+Mass: mass_from_count, mass_forward, mass_upstream, mass_closure.
+Operation material/quality: operation_forward_material, operation_material_ledger,
+operation_backward_mass_demand, acceptance_count_balance. These preserve separate
+material retention and acceptance yield; see UNIVERSAL_OPERATION_AGENT.txt.
+Geometry: rectangular_volume, cylinder_volume, mass_from_volume, volume_from_mass.
+Batch: batch_mass, batch_volume. Time: batch_time, feed_time.
+Throughput: mass_throughput_time, count_throughput_time.
+Work: force_work, rotation_work.
+Heat: temperature_rise, sensible_heat, latent_heat, conduction.
+Energy: work_input_energy, heat_input_energy, operating_power_energy,
+        rated_power_scenario, specific_energy.
+Model catalog includes equations, required parameters/units, applicability conditions,
+sources and limitations. Basic geometry/count/yield/batch models are engineering
+definitions with SI units, not empirical reference factors. Published references:
+https://www.bipm.org/en/measurement-units
+https://openstax.org/books/university-physics-volume-1/pages/7-1-work
+https://openstax.org/books/university-physics-volume-1/pages/7-4-power
+https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry
+https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer
+
+Extension contract
+Add a PhysicalModel with named dimensional inputs, outputs, equation, applicability
+conditions, source/basis and a pure Python function. Add independent reference cases,
+unit conversions, domain-boundary tests and uncertainty tests before use. The current
+interval solver uses corners and is valid for this registry's monotone/multilinear
+relationships. A nonmonotone plugin needs its own validated interval method; merely
+registering its function is insufficient. AI proposals never enter this registry.
+The separate provisional_engineering_models.py solver accepts only bounded arithmetic
+expressions validated against its AST whitelist; it never evals/executes Python.
+
+Model-generation fallback (version 2)
+See PROVISIONAL_MODEL_FALLBACK.txt. With no applicable registered model, locally
+installed qwen3:4b can propose equations with units and conditions. Reusable JSON
+models live in provisional_models, separate from engineering_models.REGISTRY.
+Generated models and their results remain provisional after mathematical validation.
+Missing numerical inputs to an applicable registered model do NOT trigger generation.
+Add desired_outputs:{output_name:{unit,meaning}} to the shared operation format.
+
+Output interpretation and limits
+calculated: numerical calculation passed under declared applicability.
+conditional_estimate: includes applicability/numerical scenarios or machine gaps.
+partial: missing parameters, unselected model or unresolved applicability.
+invalid_inputs: dimensional, finite-number or physical constraint failure.
+validation_failed: mass balance does not close (or interval closure is uncertain).
+complete_for_requested_models is NOT complete BOM/factory energy coverage.
+Ranges are independent scenario envelopes, not calibrated confidence intervals.
+Alternatives and scenarios are never summed. energy_total remains null until an
+explicit selected-route, non-overlapping-boundary aggregation layer is supplied.
+Cross-operation state propagation remains explicit input preparation; the engine
+does not silently transfer all mass or energy between route alternatives.
+Models for detailed machining mechanics, reactions, non-Newtonian mixing, radiation,
+refrigeration/COP, HVAC and other physics must be added and validated as needed.
+
+Validation
+Tests include every equation's independent reference case, temperature/quantity unit
+errors, intervals, upstream/current state separation, failed mass closure, missing
+basis, conflicts, cache tampering, exact configuration isolation, reselection limits,
+AI contract/failure behavior and model/executable-expression rejection.
+AI/network behavior is tested with deterministic fixtures; this does not constitute
+live internet or real-factory numerical validation. See outputs/step4-validation.

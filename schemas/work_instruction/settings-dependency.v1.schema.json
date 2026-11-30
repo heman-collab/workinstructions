@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "consumer_id": {
+      "minLength": 1,
+      "title": "Consumer Id",
+      "type": "string"
+    },
+    "snapshot_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Snapshot Sha256",
+      "type": "string"
+    },
+    "relevant_settings_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Relevant Settings Sha256",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "work-instruction-settings/1",
+      "default": "work-instruction-settings/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "subset_encoding": {
+      "const": "wi-settings-subset/1",
+      "default": "wi-settings-subset/1",
+      "title": "Subset Encoding",
+      "type": "string"
+    }
+  },
+  "required": [
+    "consumer_id",
+    "snapshot_sha256",
+    "relevant_settings_sha256"
+  ],
+  "title": "SettingsDependency",
+  "type": "object"
+}

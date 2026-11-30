@@ -1,0 +1,33 @@
+Programs 31-34 independent review closure (2026-11-28, America/New_York)
+Three separate reviewers completed read-only reviews and final fix rechecks.
+Four original confirmed findings plus one independently reproduced follow-up fixed.
+Added 12 regression cases covering the corrected behavior and valid controls.
+Final manual review regression suite: 10 passed in 10.89 seconds.
+Final independent motion suite: 7 passed in 90.85 seconds.
+Final compatibility suite: 124 passed in 152.09 seconds.
+Python -B; pytest -W error; no cache provider. JavaScript logic and actual Chromium
+interaction checks passed; final screenshot inspected. Native service-to-render
+reuse independently passed with graph/conversion redispatch prohibited.
+Schemas/examples and four Program 31-34 source indexes regenerated; shared service
+and renderer artifacts refreshed. Eight new saved request/result examples and ten
+existing instruction examples passed separate cold-load checks on final sources.
+No remaining confirmed actionable findings in the independently reviewed scope.
+The prior self-review completion record remains historical; this checkpoint adds
+the explicitly requested independent review. Protected mindmap and run_workflow.py
+hashes match the baseline. All 34 tracked programs remain complete within scope.
+Review: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_31_34.txt.
+Closure/source hashes: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_31_34_CLOSURE.txt.
+
+Installed source/test SHA-256:
+work_instruction/manual_assembly_worksheet.js: a6a1b7d75f152d3d2539bfd36528ca3caa82550e3e009c990ef21fbf564918fa
+work_instruction/manual_assembly_graph.py: 436c01e3b6e6e31ba3f1b6ea9ae741f51ad4cf8f53c0ab462a766d850d0ebdc2
+work_instruction/manual_assembly_adapter.py: 7890f0b23f9dff30b0193c998e07a152c361d4b3da83f9e9beedb4529ebd46b8
+work_instruction/action_motion_bridge.py: 66aaf7c1b32ab81b91b21ab42e2a26c5c3c07576d247f336c107c0b06a567a9f
+work_instruction/generate.py: c1fd568e35667b69935b0177901dc44302515a0c9b886b1b9e229689ad0a5208
+tests/test_wi_manual_independent_regressions.py: 9369bf2f4087b498a86c3d230db8e9661af8c176b757f98a61af1ba2dc8e2479
+tests/test_wi_motion_independent_regressions.py: 66b41edb49ebdd85d79851710315a305df89a8d4b3b9b144c6b34684c170c63c
+tests/test_wi_instruction_independent_regressions.py: 142d1eeb220d501602edd39361ae1f4bd73c512fa79cdf1a9d1dac6aed1c90ef
+
+Protected baseline SHA-256:
+Full_Process_Mindmap.html: eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f
+run_workflow.py: 62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6

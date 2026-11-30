@@ -1,0 +1,131 @@
+DISCOVERY AND CONTEXTUAL SCENARIOS
+
+Entry point: manufacturing_systems_engineer.py
+Opt-in document field:
+  "contextual_scenario_policy": {
+    "allow_hypothetical": true,
+    "allow_hypothetical_equipment": true
+  }
+Existing caller scenarios are preserved. Disabled by default. No machine catalog,
+manufacturer list, material constants or busbar yield defaults were introduced.
+
+Service ownership and changes
+-----------------------------
+process_engineering_agent.py
+  Existing Ollama transport. JSON schema supplied once, compact caller payloads,
+  explicit inference-deadline versus transport errors, token/timing diagnostics.
+manufacturing_engineer.py
+  Existing discovery. 2,800-character source excerpts; one model per extraction;
+  cached successful structured findings and six-hour successful search results;
+  relevance-ranked source URLs; structured OEM identity path before Qwen;
+  reject generic identity labels/unrelated capability quotes; timeout circuit.
+backend/app/services/brochure_pipeline.py
+  Reuses existing OEM identity extraction and HTML table preservation alongside
+  hash-addressed raw source/text/layout receipts. No source verification invented.
+engineering_evidence.py
+  Reuses existing specification_attribution.py with hash-checked cached tables.
+  Keeps exact model/configuration attribution and conflicting-value rejection.
+engineering_calculation_engine.py
+  Extends existing assumption service with opt-in coherent sensitivity recipes.
+  Known and applicable sourced parameters outrank generated choices. One targeted
+  missing-field repair per proposal, within a global call budget. Valid proposals
+  persist by exact context/model hash; invalid drafts may be repaired but are never
+  treated as validated cache results. All constraints are checked again on reuse.
+engineering_models.py
+  Registered generic plate_stock_retention, single_feed_material_scenario and
+  reference_mass_time equations. Geometry derives stock mass and material retention;
+  retention and acceptance remain distinct. Removal is partitioned into scrap,
+  reusable remnants and other losses; rejected formed material is separate.
+manufacturing_systems_engineer.py
+  Calls the existing Step 4 scenario service after initial discovery, then dispatches
+  through universal_operation_agent.py and feeds exact requirements back into
+  route_state_planner.py. Numerical completeness is separate from overall status.
+  Existing planner/operator remain the numerical feedback and state-flow owners.
+tools/run_busbar_flowline_test.py
+  --hypothetical enables the scenario test; otherwise previous behavior remains.
+  Sequential Qwen requests, two model CPU threads, 4,096 context tokens, 700 output
+  tokens, 90-second deadlines; at most eight proposal/repair calls for four operations.
+  Scenario configurations are fixed after initial evidence search in this test to
+  avoid repeating the same missing-data searches on every feedback iteration.
+
+Equations and boundaries
+-----------------------
+Plate recipe: net volume = known reference mass / chosen density.
+Part length = (net volume + round through-hole volume) / (width * thickness).
+Stock mass = density * stock length * stock width * stock thickness.
+Retention = reference mass / stock mass. Geometry currently requires scalar inputs.
+Backward demand = accepted output / (retention * mass acceptance).
+Formed mass = input * retention; rejected mass = formed * (1 - acceptance).
+Removed mass = input - formed. Removed-material fractions must sum to at most one.
+Duration = incoming mass / reference mass * reference duration (expected-workload
+sensitivity model, not integer batch planning).
+Energy = explicitly assumed/sourced operating input power * duration, or sourced
+electrical input rating * explicit load factor * duration. Unit conversions and
+mathematics remain in Step 4.
+
+Important limitations
+---------------------
+Universal contracts do not imply universal physical coverage. The added recipes
+only cover a single mass input/output with explicitly zero additions/accumulation.
+Mixtures, chemistry, multi-stream transformations, real tooling mechanics, complete
+nesting, feature placement, bends and integer batch effects need applicable models.
+Geometry cannot contradict a known machine envelope. Unknown limits remain unknown.
+Downstream mass recipes preserve upstream scenario context; they do not reconstruct
+new incompatible geometry or certify achieved dimensions.
+Model-generated values are UNSUPPORTED HYPOTHETICAL SENSITIVITY CHOICES. Qwen text
+claiming a value is "typical" or "standard" is not supporting evidence. Do not use
+these outputs as verified production consumption, yield or machine qualification.
+Hypothetical equipment has an explicit non-OEM identity. Actual model identities
+from sources remain simulation candidates until suitability is established.
+Consumables/auxiliary scope and suitability gaps can keep overall status partial
+even when demand, conservation and energy are numerically complete for the boundary.
+
+Tests
+-----
+tests/test_contextual_scenarios.py: complete feedback, provenance, cache isolation,
+known-value precedence, invalid partitions/additions, geometry intervals, targeted
+repair and known machine-envelope contradictions.
+tests/test_manufacturing_engineer.py: compact payload, deterministic OEM identity,
+generic-label/relevance rejection and timeout circuit, plus existing discovery tests.
+tests/test_engineering_calculation.py: reference cases for every registered model,
+exact model/configuration attribution and hash-checked deterministic table parsing.
+
+Live run artifacts and final numerical results are in outputs/discovery-stabilization.
+
+Evidence-first candidate resolution (2026-10-03)
+----------------------------------------------
+engineering_calculation_engine.py now uses select_machine for ordinary Step 4,
+contextual scenarios, and the input contract of generated provisional models.
+It checks five distinct eligible manufacturer/model/configuration candidates,
+including the initial selection. Initial selection has first priority, followed
+by ascending explicit rank within each pool, or stable upstream discovery order
+when no rank is supplied. This is not a sales/popularity ranking.
+All five are evaluated even when the initial machine has complete numerical data.
+The first sufficient candidate wins; otherwise the one with fewest missing inputs
+is retained as a conditional simulation candidate. Contradicted candidates are
+rejected and do not consume the five eligible slots. Hypothetical machines are
+not counted as discovered real candidates. Unknown suitability stays unresolved.
+
+Provided, valid, applicable values outrank sourced data. Both outrank assumptions.
+Exact configuration identities accompany specifications and machine assumptions;
+values from a replaced configuration cannot migrate to its replacement.
+engineering_evidence.py rechecks dimensional envelopes plus requirement-bound
+compatibility_evidence records for capability, material and tooling. Each record
+needs the exact machine, current requirement, status, evidence, rationale and
+applicability_conditions. Textual relevance alone does not certify suitability.
+
+manufacturing_engineer.py accepts candidate_limit up to five while retaining its
+existing page/query budgets and serial extraction. Step 4 makes bounded search
+rounds with exact configuration exclusions and reuses discovery/evidence caches.
+No scenario lock bypasses this check. If five cannot be found within those budgets,
+candidate_shortfall and bounded_search_exhausted remain explicit, including in the
+operation completeness report. Partial hypothetical estimates remain possible;
+the system never claims five evaluated when fewer were available. Assumptions
+fill remaining gaps only and retain their numerical basis, rationale and conditions.
+
+The existing operator -> systems engineer -> planner feedback carries the selected
+configuration, evidence audit and unresolved compatibility through recalculation.
+tests/test_evidence_first_candidates.py includes a full two-operation feedback
+regression with fifth-candidate replacement and independent material/energy checks.
+The previous live busbar report predates this change; these regressions use clearly
+synthetic fixtures and do not establish real machine suitability or new live results.

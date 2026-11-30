@@ -1,0 +1,31 @@
+Base support and stability (Program 7, wi_base)
+
+Public API: evaluate_support, reload_support. evaluate_static is the reusable
+intermediate-state statics kernel. Its output is conditional on supplied model,
+loads, qualifications and explicit acceptance policy, never a safe-assembly claim.
+Request/result provenance includes the full candidate/base input package,
+versioned contact/load cases and policy, current owner hashes and source scene.
+
+Implemented model: one unilateral rigid planar contact, a strictly convex CCW
+polygon or a flat circular footprint at explicit z in the analysis frame. The
+kernel sums forces in N and moments in N*mm about the support plane. With N=-Fz,
+centre of pressure is (My/N,-Mx/N). Signed boundary distance is compared with
+the sourced margin; Coulomb resultant friction compares |Fxy| with mu*N.
+Contact capacity compares N with a sourced qualified total normal capacity.
+The residual torsion Mz-x*Fy+y*Fx must meet the explicit near-zero threshold.
+No reaction distribution, local pressure or friction-torque capacity is inferred.
+
+Gravity uses owner-normalized masses/centres and current gravity; candidate
+orientation transforms centres once. Source solids and internal verified rigid
+load-transfer connectivity are required. Source context gaps withhold acceptance.
+Fixture reactions need scoped verification, availability and force/couple ratings.
+Every candidate remains in results even when no analysis was supplied. Case
+budgets are unresolved coverage, not a failed physical test.
+
+Unsupported: curved/rolling/compliant contact, dynamics/impact, nonzero free
+torsion, distributed local stress and unqualified fixture/contact assumptions.
+No guessed material, friction coefficient, load case or engineering threshold.
+Self review/reference tests cover eccentric gravity, external force and couple,
+support-plane offset, threshold boundaries, flat circles, invalid polygons,
+uplift, sliding, capacity, unsupported regimes, frames, nonfinite values,
+missing physical inputs and replay tampering.

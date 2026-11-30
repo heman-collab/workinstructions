@@ -1,0 +1,64 @@
+{
+  "version": "battery-knowledge-1",
+  "sources": {
+    "doe_storage": "https://www.energy.gov/sites/prod/files/oeprod/DocumentsandMedia/Utility_12-30-10_FINAL_lowres.pdf",
+    "doe_next": "https://www.energy.gov/cmei/ammto/breaking-it-down-next-generation-batteries",
+    "energizer": "https://data.energizer.com/ais-sds/",
+    "saft": "https://saft.com/en/battery-chemistries",
+    "saft_primary": "https://saft4u.saft.com/en/product/ls-lsh-lsp",
+    "doe_sulfur": "https://www.energy.gov/science/bes/articles/keeping-tabs-polysulfides-batteries",
+    "toshiba": "https://www.global.toshiba/ww/products-solutions/battery/scib/product-next/nb/nto.html",
+    "enersys": "https://www.enersys.com/495e23/globalassets/documents/corporate/sds-or-msds/amer/english/sds-853020.pdf",
+    "saft_materials": "https://saft4u.saft.com/en/download_file/78f22ae6-a0e0-47cd-b9ac-43f33b85b146/English",
+    "energizer_materials": "https://energizer.com/about-batteries/how-do-batteries-work/",
+    "doe_liion": "https://www.energy.gov/sites/default/files/2023-07/Technology%20Strategy%20Assessment%20-%20Lithium-ion_0.pdf"
+  },
+  "chemistries": [
+    {"id":"lithium_sulfur","name":"Lithium-sulfur","aliases":["lithium sulfur","lithium sulphur","Li-S"],"source":"doe_sulfur","resolution":"chemical_system"},
+    {"id":"lead_acid","name":"Lead-acid","aliases":["lead acid","lead-acid"],"source":"doe_storage","resolution":"chemical_system"},
+    {"id":"nicd","name":"Nickel-cadmium","aliases":["nickel cadmium","NiCd","Ni-Cd"],"source":"saft","resolution":"chemical_system"},
+    {"id":"nimh","name":"Nickel-metal hydride","aliases":["nickel metal hydride","NiMH","Ni-MH"],"source":"energizer","resolution":"chemical_system"},
+    {"id":"sodium_ion","name":"Sodium-ion","aliases":["sodium ion","Na-ion"],"source":"doe_next","resolution":"system_only_electrodes_unspecified"},
+    {"id":"sodium_sulfur","name":"Sodium-sulfur","aliases":["sodium sulfur","sodium sulphur","Na-S"],"source":"doe_storage","resolution":"chemical_system"},
+    {"id":"sodium_nickel_chloride","name":"Sodium-nickel-chloride","aliases":["sodium nickel chloride","Na-NiCl2"],"source":"doe_storage","resolution":"chemical_system"},
+    {"id":"vanadium_redox","name":"Vanadium redox flow","aliases":["vanadium redox","all vanadium flow","VRFB"],"source":"doe_storage","resolution":"chemical_system"},
+    {"id":"zinc_bromine","name":"Zinc-bromine","aliases":["zinc bromine","Zn-Br2"],"source":"doe_storage","resolution":"chemical_system"},
+    {"id":"alkaline_zinc_mno2","name":"Alkaline zinc-manganese dioxide","aliases":["alkaline zinc manganese dioxide","alkaline battery","alkaline batteries"],"source":"energizer","resolution":"chemical_system"},
+    {"id":"zinc_carbon","name":"Zinc-carbon","aliases":["zinc carbon","carbon zinc"],"source":"energizer","resolution":"chemical_system"},
+    {"id":"zinc_air","name":"Zinc-air","aliases":["zinc air","Zn-air"],"source":"energizer","resolution":"chemical_system"},
+    {"id":"silver_oxide","name":"Silver-oxide battery","aliases":["silver oxide battery","silver oxide cell"],"source":"energizer","resolution":"chemical_system"},
+    {"id":"lithium_fes2","name":"Lithium-iron disulfide","aliases":["lithium iron disulfide","Li-FeS2","Li/FeS2"],"source":"energizer","resolution":"chemical_system"},
+    {"id":"lithium_mno2","name":"Lithium-manganese dioxide","aliases":["lithium manganese dioxide","Li-MnO2","Li/MnO2"],"source":"energizer","resolution":"chemical_system"},
+    {"id":"lithium_socl2","name":"Lithium-thionyl chloride","aliases":["lithium thionyl chloride","Li-SOCl2","Li/SOCl2"],"source":"saft_primary","resolution":"chemical_system"}
+  ],
+  "descriptors": [
+    {"axis":"anode_material","value":"lithium_titanium_oxide","aliases":["LTO","lithium titanium oxide","lithium titanate"],"source":"toshiba"},
+    {"axis":"anode_material","value":"niobium_titanium_oxide","aliases":["NTO","niobium titanium oxide"],"source":"toshiba"},
+    {"axis":"carrier_system","value":"lithium_ion","aliases":["lithium ion","Li-ion"],"source":"doe_liion"},
+    {"axis":"architecture","value":"solid_state","aliases":["solid state","solid-state"],"source":"doe_next"},
+    {"axis":"architecture","value":"flow","aliases":["flow battery","flow batteries","redox flow"],"source":"doe_next"}
+  ],
+  "materials": [
+    {"id":"lead","name":"Lead","aliases":["Lead metal","Metallic lead"],"source":"enersys"},
+    {"id":"lead_dioxide","name":"Lead dioxide","aliases":["PbO2"],"source":"enersys"},
+    {"id":"sulfuric_acid","name":"Sulfuric acid","aliases":["Sulphuric acid","H2SO4"],"source":"enersys"},
+    {"id":"nickel_hydroxide","name":"Nickel hydroxide","aliases":["Ni(OH)2"],"source":"saft_materials"},
+    {"id":"cadmium_hydroxide","name":"Cadmium hydroxide","aliases":["Cd(OH)2"],"source":"saft_materials"},
+    {"id":"potassium_hydroxide","name":"Potassium hydroxide","aliases":["KOH"],"source":"energizer_materials"},
+    {"id":"manganese_dioxide","name":"Manganese dioxide","aliases":["MnO2"],"source":"energizer_materials"},
+    {"id":"zinc","name":"Zinc","aliases":["Zinc metal","Powdered zinc"],"source":"energizer_materials"},
+    {"id":"lto","name":"Lithium titanium oxide","aliases":["LTO","Lithium titanate"],"source":"toshiba"},
+    {"id":"nto","name":"Niobium titanium oxide","aliases":["NTO"],"source":"toshiba"}
+  ],
+  "material_aliases": {
+    "ev.battery.material.cathode.lfp": ["LFP","LiFePO4","Lithium iron phosphate active material"],
+    "ev.battery.material.cathode.nmc": ["NMC","NCM","Nickel manganese cobalt oxide"],
+    "ev.battery.material.cathode.nca": ["NCA"],
+    "ev.battery.material.cathode.lmo": ["LMO","LiMn2O4"],
+    "ev.battery.material.cathode.lco": ["LCO","LiCoO2"],
+    "ev.battery.material.anode.graphite": ["Natural graphite","Synthetic graphite","Natural graphite anode material","Synthetic graphite anode material"],
+    "ev.battery.material.current_collector.copper": ["Copper conductor","Copper current collector foil"],
+    "ev.battery.material.current_collector.aluminum": ["Aluminium","Aluminum current collector foil","Aluminum cell casing sheet"]
+  },
+  "policy": "Aliases normalize declared labels only. No role, grade, purity, formula, electrode pair or composition is inferred. Added records await scientific review. Internal engineering materials retain their own weaker provenance."
+}

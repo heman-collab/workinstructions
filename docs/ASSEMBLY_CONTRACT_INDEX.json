@@ -1,0 +1,172 @@
+{
+  "schema_version": "work-instruction-contracts/1",
+  "mindmap_bubble": "wi_contracts",
+  "schemas": [
+    {
+      "class": "ContractContext",
+      "path": "schemas/work_instruction/contract-context.v1.schema.json"
+    },
+    {
+      "class": "SettingsDependency",
+      "path": "schemas/work_instruction/settings-dependency.v1.schema.json"
+    },
+    {
+      "class": "SourcedQuantity",
+      "path": "schemas/work_instruction/sourced-quantity.v1.schema.json"
+    },
+    {
+      "class": "EvidenceRecord",
+      "path": "schemas/work_instruction/evidence-record.v1.schema.json"
+    },
+    {
+      "class": "AssemblyModel",
+      "path": "schemas/work_instruction/assembly-model.v1.schema.json"
+    },
+    {
+      "class": "AssemblyAction",
+      "path": "schemas/work_instruction/assembly-action.v1.schema.json"
+    },
+    {
+      "class": "ActionCatalogue",
+      "path": "schemas/work_instruction/action-catalogue.v1.schema.json"
+    },
+    {
+      "class": "AssemblyState",
+      "path": "schemas/work_instruction/assembly-state.v1.schema.json"
+    },
+    {
+      "class": "TransitionRequest",
+      "path": "schemas/work_instruction/transition-request.v1.schema.json"
+    },
+    {
+      "class": "TransitionRecord",
+      "path": "schemas/work_instruction/transition-record.v1.schema.json"
+    },
+    {
+      "class": "StateCheckpoint",
+      "path": "schemas/work_instruction/state-checkpoint.v1.schema.json"
+    },
+    {
+      "class": "MotionRequest",
+      "path": "schemas/work_instruction/motion-request.v1.schema.json"
+    },
+    {
+      "class": "ValidationRequest",
+      "path": "schemas/work_instruction/validation-request.v1.schema.json"
+    },
+    {
+      "class": "ValidationReceipt",
+      "path": "schemas/work_instruction/validation-receipt.v1.schema.json"
+    },
+    {
+      "class": "ValidationBundle",
+      "path": "schemas/work_instruction/validation-bundle.v1.schema.json"
+    },
+    {
+      "class": "CandidatePlan",
+      "path": "schemas/work_instruction/candidate-plan.v1.schema.json"
+    },
+    {
+      "class": "SearchCheckpoint",
+      "path": "schemas/work_instruction/search-checkpoint.v1.schema.json"
+    },
+    {
+      "class": "SearchResult",
+      "path": "schemas/work_instruction/search-result.v1.schema.json"
+    },
+    {
+      "class": "CoverageRequest",
+      "path": "schemas/work_instruction/coverage-request.v1.schema.json"
+    },
+    {
+      "class": "CoverageResult",
+      "path": "schemas/work_instruction/coverage-result.v1.schema.json"
+    },
+    {
+      "class": "CoverageAssessment",
+      "path": "schemas/work_instruction/coverage-assessment.v1.schema.json"
+    },
+    {
+      "class": "CanonicalRecipe",
+      "path": "schemas/work_instruction/canonical-recipe.v1.schema.json"
+    },
+    {
+      "class": "RecipeHandoff",
+      "path": "schemas/work_instruction/recipe-handoff.v1.schema.json"
+    },
+    {
+      "class": "IllustrationRequest",
+      "path": "schemas/work_instruction/illustration-request.v1.schema.json"
+    },
+    {
+      "class": "IllustrationAsset",
+      "path": "schemas/work_instruction/illustration-asset.v1.schema.json"
+    },
+    {
+      "class": "IllustrationManifest",
+      "path": "schemas/work_instruction/illustration-manifest.v1.schema.json"
+    },
+    {
+      "class": "InstructionPage",
+      "path": "schemas/work_instruction/instruction-page.v1.schema.json"
+    },
+    {
+      "class": "DocumentIntegrityReport",
+      "path": "schemas/work_instruction/document-integrity-report.v1.schema.json"
+    },
+    {
+      "class": "InstructionPackage",
+      "path": "schemas/work_instruction/instruction-package.v1.schema.json"
+    },
+    {
+      "class": "ReviewDecision",
+      "path": "schemas/work_instruction/review-decision.v1.schema.json"
+    },
+    {
+      "class": "RevisionChange",
+      "path": "schemas/work_instruction/revision-change.v1.schema.json"
+    },
+    {
+      "class": "DiagnosticEnvelope",
+      "path": "schemas/work_instruction/diagnostic-envelope.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class": "StateCheckpoint",
+      "path": "examples/work_instruction/state-checkpoint.json",
+      "record_sha256": "f7fd92e3e268c9ed146db9223be2733380d8d242885a2b250471665c0bb4e838"
+    },
+    {
+      "class": "MotionRequest",
+      "path": "examples/work_instruction/motion-request.json",
+      "record_sha256": "b4ced36dc68cfc0e28f401e73707fb43edb8087eae85f5b264e3d3a60e48cc52"
+    },
+    {
+      "class": "ValidationBundle",
+      "path": "examples/work_instruction/validation-bundle.json",
+      "record_sha256": "6bc2cd4f7aafeb1659ff6845b7a80d61c8c6b8ec66375875928ac7acfff44632"
+    },
+    {
+      "class": "RecipeHandoff",
+      "path": "examples/work_instruction/validated-recipe-handoff.json",
+      "record_sha256": "f6e71ab2695af0507af48fb3b946afc65e72c98e0fba5d9caed22ad8482cb823"
+    },
+    {
+      "class": "RecipeHandoff",
+      "path": "examples/work_instruction/manual-recipe-handoff.json",
+      "record_sha256": "b74d9ea3269d4b5a9e67da5d84f901b1785253fbbc8cfeb332d41450a9121948"
+    },
+    {
+      "class": "InstructionPackage",
+      "path": "examples/work_instruction/instruction-package.json",
+      "record_sha256": "84295c0e53dbda78c436ac334cf78b67d13086e672fe69effe8631a857526ae6"
+    },
+    {
+      "class": "RevisionChange",
+      "path": "examples/work_instruction/engineering-revision-change.json",
+      "record_sha256": "5846749057d617763b5ef39fe2b0f99ec2930648c5087bd935229611e3e4a2f5"
+    }
+  ],
+  "example_warning": "Illustrative fixtures with placeholder source/owner hashes. These are not real CAD checks, approvals or rendered artifacts."
+}

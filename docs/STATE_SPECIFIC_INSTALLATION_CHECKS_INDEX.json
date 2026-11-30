@@ -1,0 +1,29 @@
+{
+  "mindmap_bubble": "wi_state_motion",
+  "implementation": "work_instruction/state_motion_bridge.py",
+  "implementation_sha256": "789d492c664a872cc51ea4681e53c043925795cc5c37322c4ed967f743a63f19",
+  "documentation": "docs/STATE_SPECIFIC_INSTALLATION_CHECKS.txt",
+  "schemas": [
+    {
+      "class_name": "InstallationRequest",
+      "path": "schemas/work_instruction/state-installation-checks-request.v1.schema.json"
+    },
+    {
+      "class_name": "InstallationResult",
+      "path": "schemas/work_instruction/state-installation-checks-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "InstallationRequest",
+      "path": "examples/work_instruction/state-installation-checks-request.v1.json",
+      "purpose": "Synthetic offline contract example; no native physical qualification or production approval."
+    },
+    {
+      "class_name": "InstallationResult",
+      "path": "examples/work_instruction/state-installation-checks-result.v1.json",
+      "purpose": "Synthetic offline contract example; no native physical qualification or production approval."
+    }
+  ],
+  "saved_result_lifecycle": "Explicit upstream joining/geometry/catalogue reload; then structural validation with no downstream physics redispatch."
+}

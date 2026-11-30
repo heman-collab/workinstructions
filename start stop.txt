@@ -1,0 +1,14 @@
+stop:
+
+Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue |
+  Select-Object -ExpandProperty OwningProcess -Unique |
+  ForEach-Object { Stop-Process -Id $_ }
+
+
+start: 
+
+.\.venv\Scripts\python.exe -m work_instruction.standalone
+
+
+
+http://127.0.0.1:8765/files/566bd7577ff94d399ee8805d622cc18b/12b962342d9a415aa857444d3792fd3b/instructions.html

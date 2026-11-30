@@ -1,0 +1,80 @@
+Programs 21-25 independent gap review, 2026-11-28 (America/New_York)
+
+The independent review was performed by a separate review agent against the
+frozen root Full_Process_Mindmap.html and the installed implementation. Suspected
+issues were reproduced before reporting. Source fixes and regressions were then
+implemented by the primary agent. No physics qualification or production approval
+is implied by these software checks.
+
+21-25.1: Substituted support motion (Program 22)
+Reproduction: replacing a translating MotionRequest with end=start and marking
+its phase continuous produced SUPPORT_FORGED_STATIONARY passed
+full_requested_scope, while ORIGINAL_MOTION_MOVES was true.
+Fix: SupportRequest binds the original path alternatives, their exact proposal,
+moving membership and final target poses. A different segment history rejects.
+Regression: test_support_cannot_substitute_stationary_motion_for_bound_transfer.
+
+21-25.2: Geometry engine impersonated a support owner (Program 23)
+Reproduction: changing a requested check owner to wi_state_support produced
+GEOMETRY_ENGINE_SUPPORT_OWNER wi_state_support passed.
+Fix: geometric native-check receipts are restricted to wi_motion,
+wi_state_motion and wi_attach. Other owner/basis combinations reject.
+Regression: test_geometry_engine_cannot_issue_a_support_receipt.
+
+21-25.3: Passed subreceipt extracted from failed aggregate (Program 24)
+Reproduction: an original payload with status/outcome failed but a nested passed
+receipt produced ORIGINAL_FAILED_OUTER_RESULT verified complete.
+Fix: a declared payload kind identifies the authoritative receipt/envelope or
+typed motion/support/mounting result. Contradictory aggregate outcomes, methods,
+coverage and native findings reject; arbitrary recursive receipt extraction is
+removed. Original bytes, hash, limitations and assessed scope remain intact.
+Regression: test_failed_original_aggregate_cannot_supply_a_convenient_pass_subreceipt
+(failed, unresolved, unsupported and partial aggregates).
+
+21-25.4: Unsupported interior segment crashed mounting (Program 21)
+Reproduction: a valid MotionSegment(kind=unsupported) with no endpoint poses
+inside an otherwise bounded path reached relative() and raised IndexError.
+Fix: explicit unsupported representations are reported before rigid-pose checks;
+the attempt is unsupported and the aggregate receipt stays unresolved.
+Regression: test_unsupported_interior_mounting_segment_is_reported_without_crashing.
+
+21-25.5: Incomplete support basis labeled failed (Program 22)
+Reproduction: missing mass/COM evidence plus failing numerical statics emitted
+MISSING_MASS_AND_FAILING_NUMERICS failed partial. The state owner's native_failure
+helper did not treat that partial receipt as qualified failure, so the reproduced
+impact was misleading aggregate support status, not an accepted-state rejection.
+Fix: incomplete applicability stays unresolved; original failed calculations are
+retained separately for diagnosis.
+Regression: test_incomplete_load_basis_preserves_calculation_failure_without_claiming_state_failure.
+
+21-25.6: Malformed native metadata escaped validation (Program 24 follow-up)
+Reproduction: status=[] raised unhashable-list TypeError; null assessed_segments
+or limitations raised non-iterable TypeError. These were valid JSON containers
+but invalid metadata shapes.
+Fix: explicit metadata type/enum checks raise validation errors. Successful
+aggregate status labels use a closed set; arbitrary error labels cannot pass.
+Regression: test_malformed_native_metadata_is_a_validation_error (five cases).
+
+Primary-agent self-gap review also fixed:
+- rigid unit paths must preserve relative member poses;
+- engine geometry/source/pose, phase plan and original path must match;
+- verification binds the actual original motion and tested segments;
+- actual artifact bytes must match their size/hash; absent bytes stay unresolved;
+- ambiguous duplicate JSON keys reject;
+- planning requirement evidence binds exact requirement content, due action and
+  specialist owner; changed acceptance text/revision invalidates reuse;
+- incomplete support applicability preserves failing calculations but cannot
+  promote them to a qualified state failure.
+- execution/both-phase prerequisite rules are retained with exact sources,
+  predicates, elapsed criteria and before/after/due steps; missing applicability
+  and incorrect candidate representation/order block the affected coverage.
+  This was first raised by independent source inspection; its original runtime
+  attempt was invalidated by a source update and is not counted as an independent
+  pre-fix reproduction. Dedicated positive/unresolved regressions test the fix.
+
+Capability review: qualified continuous box translation is implemented. Complete
+tool/adapter operating-envelope composition, general rotations and moving
+continuous support remain explicit unsupported/unresolved capabilities. They
+were not described as implemented or physically qualified by the reviewer.
+
+Final recheck and test results are recorded in the companion closure file.

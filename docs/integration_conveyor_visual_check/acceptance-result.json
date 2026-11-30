@@ -1,0 +1,55 @@
+{
+  "cad_file": "C:/Users/himan/Downloads/Stonair/CAD/Roller conveyor/Rev. 1A/Creo/step/assyconveyora_asm.stp",
+  "source_sha256": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+  "job_id": "dbd681c7f5174befb4e9024bd7afabd3",
+  "initial_revision_id": "b95ca5ee5b6c40938daf08defdffd402",
+  "status": "needs_information",
+  "requested_completion": "blocked",
+  "publication": "complete",
+  "artifact": null,
+  "release_authorized": false,
+  "blockers": [
+    {
+      "owner": "parse",
+      "missing": [
+        "Matching BOM file and explicit quantity basis"
+      ],
+      "issues": []
+    },
+    {
+      "owner": "cad_task_mates",
+      "missing": [
+        "Supply settings"
+      ],
+      "issues": []
+    },
+    {
+      "owner": "ops_context",
+      "missing": [
+        "Supply inputs, declarations"
+      ],
+      "issues": []
+    },
+    {
+      "owner": "workplace_context",
+      "missing": [
+        "Supply as_of, scope, inputs, providers, records"
+      ],
+      "issues": []
+    },
+    {
+      "owner": "safety_sources",
+      "missing": [
+        "Supply as_of, declared_scope, inputs, sources, rules"
+      ],
+      "issues": []
+    },
+    {
+      "owner": "wi_plan",
+      "missing": [],
+      "issues": [
+        "validated_planning_draft cannot complete with current owner results; produced output is explicitly diagnostic"
+      ]
+    }
+  ]
+}

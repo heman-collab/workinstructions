@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:8765",
+  "headings": [
+    "Scope and result",
+    "CAD layout reference",
+    "Candidate step 1 · FR-LEG1",
+    "Candidate step 2 · FR-RAIL2",
+    "Candidate step 3 · FR-CROSS2",
+    "Candidate step 4 · FR-CROSS3",
+    "Candidate step 5 · FR-CROSS1",
+    "Candidate step 6 · PRT0001",
+    "Candidate step 7 · FR-LEG3",
+    "Candidate step 8 · FR-LEG4",
+    "Candidate step 9 · FR-LEG2",
+    "CAD part checklist",
+    "Information still needed for production",
+    "Analysis limitations"
+  ],
+  "checks": [
+    "review status visible",
+    "no horizontal overflow at desktop/mobile",
+    "native candidate steps readable"
+  ]
+}

@@ -1,0 +1,102 @@
+Interpretation coverage and evidence
+Frozen mindmap owner: cad_coverage
+Program: cad_interpretation_coverage.py
+
+Purpose
+Summarize exactly what current CAD owners supplied, checked, recognized, could not
+support, explicitly found not present, or did not assess. The report is an evidence
+inventory with scoped consumer input availability. It does not recognize geometry,
+reconcile CAD/BOM disagreements, choose engineering decisions or approve a plan.
+
+Inputs and current evidence
+CoverageRequest accepts optional typed results from CAD intake and geometry
+validation, Native CAD format adapters, Assembly structure and part identity,
+CAD metadata and PMI, and the six CAD interpretation task owners. Full embedded
+parents are discovered recursively. Repeated identical parents count once;
+contradictory parent results, overlapping source/evidence/settings bindings fail.
+Context IDs may differ when owners have different scopes; shared bindings must agree.
+ExpectedOwner records retain a reference to a result not yet supplied, without
+pretending its owner executed or guessing why it is missing. Raw adapter properties
+do not imply the metadata classification owner has run.
+
+The public build and reload APIs require CoverageRuntime with actual owner packages.
+They replay the maximal owner packages through their public reload APIs, preserving
+actual source/artifact/BOM byte checks and current STEP/kernel/code checks where
+those owners require them. Every embedded owner needs a corresponding runtime
+package. Duplicate runtime results and byte inventories must agree. Captured native
+reports remain captured evidence, not proof of fresh authenticated vendor execution.
+
+Outputs and scopes
+CoverageResult retains the complete original request, unique source bindings,
+canonical definitions/occurrences, exact owner references and explicit/embedded
+provenance, scoped CoverageRows, ChannelSummaries, first-class Findings and named
+ConsumerAvailability results. Each original row has its owner reference, original
+status, locator and immutable canonical JSON evidence. Related row IDs connect
+shared definition evidence to occurrences without creating duplicate definitions.
+
+Known occurrences include suppressed, unresolved and out-of-request-scope records.
+The denominator is retained source identities, never an assertion that all source
+assembly content was recovered. A missing structure result is unknown inventory,
+not a complete empty assembly. Unused definitions stay in the definition inventory.
+Source entities keep their file/revision/document/configuration/entity identity.
+Display labels are never identity. Native face IDs and executed kernel face IDs
+are separate. Per-face role coverage comes from the executed feature owner's own
+coverage records. No edge-role coverage or complete feature recovery is invented.
+
+Definition, occurrence, native-entity, pair, query and assembly scopes remain
+separate. Geometric mating budgets and explicit relation queries retain their
+checked/unvisited populations. Native declarations keep their participant scope,
+even outside the geometric request. Physical assembly subtotal and complete scoped
+mass remain distinct. Source properties and candidate associations retain their
+original evidence strength, alternatives, issues and limitations.
+
+Only explicit owner not_present outcomes become not_present. Zero holes, empty
+candidate lists, budget exhaustion, missing results and unknown fields do not.
+ChannelSummary counts emitted scoped records, not whole-assembly completeness.
+An output record limit fails the build rather than returning an apparently complete
+truncated report.
+
+Consumer input availability
+ConsumerQuery names a consumer, optional known occurrence scope and required input
+channels. The default scene query asks for inventory, hierarchy, units, placement
+and executed geometry with an explicit occurrence geometry mapping. Optional mass,
+metadata, feature roles or fastener information does not block these inputs.
+A required missing mass, frame mapping, unit or hierarchy relation is missing input
+even when its owner's report exists. Feature and connection reports remain bounded
+evidence; availability does not establish complete recovery or physical acceptance.
+Empty or unknown inventory is no_known_population, not ready.
+
+scene_evidence_handoff replays the current report and returns a versioned reference,
+explicit query availability, source/owner references and limitations for Planning
+scene adapter. It is not a planning scene. The scene owner must consume the exact
+referenced coverage/parent records and perform its own required construction and
+validation. This downstream owner is pending at this implementation milestone.
+Saved JSON alone is not a current-source check; use reload_interpretation_coverage
+and the public handoff before use. Source/settings/mapping/owner/scope changes require
+a new report, and changed bytes fail replay.
+
+Existing legacy manufacturing-route coverage in cad_scope_coverage.py, scope_coverage
+and manufacturing_sequence_planner remains unchanged. Those old mindmap links concern
+route/stock/dependency coverage, which this CAD interpretation owner does not duplicate.
+
+APIs
+  build_interpretation_coverage(request, CoverageRuntime(packages)) -> CoveragePackage
+  reload_interpretation_coverage(serialized, current_request, runtime) -> CoveragePackage
+  scene_evidence_handoff(package, current_request, consumer_id) -> SceneEvidenceHandoff
+
+Example
+The exported request uses the existing synthetic tetrahedron STL intake example.
+It deliberately has no assembly structure, features or native metadata owners.
+Recreate its PreservedIntake with the exact original example bytes, refresh the
+coverage owner_sha256 for the current installed code, then build with that package.
+The output must preserve missing capabilities and no_known_population for scene
+input availability. No native vendor support or physical acceptance is established.
+
+Validation
+Focused public API tests use generated STEP/kernel geometry for shared definitions,
+faces, scoped mappings, bounded mates, fastener locations and physical values; native
+semantic properties/declarations and discrepancies are explicitly synthetic fixtures.
+They check stale snapshots, actual source-byte tampering, embedded-parent consistency,
+missing inputs, first-class disagreements, current scene evidence handoff and schema
+examples. See WORK_INSTRUCTION_BUILD_STATUS.json for exact accepted test counts and
+independent review findings. No upstream program or main run_workflow.py changed.

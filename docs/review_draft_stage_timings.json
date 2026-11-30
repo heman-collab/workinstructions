@@ -1,0 +1,23 @@
+{
+  "revision": "12b962342d9a415aa857444d3792fd3b",
+  "scope": "Observed file write intervals, not profiler measurements",
+  "stages": [
+    {
+      "stage": "cad_task_mates",
+      "seconds_between_saved_request_and_result": 182.66
+    },
+    {
+      "stage": "cad_task_fasteners",
+      "seconds_between_saved_request_and_result": 91.83
+    },
+    {
+      "stage": "cad_task_properties",
+      "seconds_between_saved_request_and_result": 192.02
+    },
+    {
+      "stage": "cad_task_fastener_locations",
+      "seconds_between_saved_request_and_result": 295.1
+    }
+  ],
+  "coverage_note": "cad_interpretation_coverage._runtime calls the original reload validators again for retained source owners."
+}

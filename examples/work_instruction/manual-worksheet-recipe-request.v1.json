@@ -1,0 +1,887 @@
+{
+  "schema_version": "work-instruction-contracts/1",
+  "record_id": "manual-recipe",
+  "revision": "1",
+  "graph": {
+    "schema_version": "work-instruction-contracts/1",
+    "record_id": "graph-request:result",
+    "revision": "4b8366464d89ab960f5e6562dd5958d230246c62b9b1a9a65855e6aff846829b",
+    "request": {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "graph-request",
+      "revision": "1",
+      "snapshot": {
+        "schema_version": "manual-worksheet-service/1",
+        "record_id": "worksheet",
+        "revision": "1",
+        "assembly_id": "example",
+        "assembly_revision": "1",
+        "inputs": {
+          "schema_version": "work-instruction-contracts/1",
+          "sources": [
+            {
+              "source_id": "manual-source",
+              "revision": "1",
+              "kind": "manual_worksheet",
+              "declared_format": "authored registry",
+              "location": "synthetic:manual",
+              "availability": "available",
+              "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "issue": null,
+              "dependency_source_ids": [],
+              "declared_unit": null
+            },
+            {
+              "source_id": "bom",
+              "revision": "1",
+              "kind": "bom",
+              "declared_format": "synthetic",
+              "location": "synthetic:bom",
+              "availability": "available",
+              "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+              "issue": null,
+              "dependency_source_ids": [],
+              "declared_unit": null
+            }
+          ],
+          "bom_rows": [
+            {
+              "row_id": "bracket-row",
+              "source_id": "bom",
+              "source_row_id": "1",
+              "part_id": "bracket",
+              "quantity": {
+                "value": 1.0,
+                "unit": "each",
+                "basis": "per_assembly",
+                "issue": null
+              },
+              "parent_part_id": null,
+              "description": null
+            },
+            {
+              "row_id": "bolt-row",
+              "source_id": "bom",
+              "source_row_id": "2",
+              "part_id": "bolt",
+              "quantity": {
+                "value": 1.0,
+                "unit": "each",
+                "basis": "per_assembly",
+                "issue": null
+              },
+              "parent_part_id": null,
+              "description": null
+            }
+          ],
+          "occurrences": [],
+          "mappings": []
+        },
+        "graph_schema": "manual-assembly-worksheet/1",
+        "graph_json": "{\"authored_occurrences\":[{\"bom_row_id\":\"bracket-row\",\"definition_id\":\"bracket\",\"evidence_status\":\"declared\",\"occurrence_id\":\"bracket-1\",\"parent_occurrence_id\":null,\"source_id\":\"manual-source\"},{\"bom_row_id\":\"bolt-row\",\"definition_id\":\"bolt\",\"evidence_status\":\"declared\",\"occurrence_id\":\"bolt-1\",\"parent_occurrence_id\":null,\"source_id\":\"manual-source\"}],\"boxes\":[{\"action\":null,\"box_id\":\"bracket\",\"group_id\":null,\"kind\":\"part\",\"label\":\"Bracket\",\"note\":\"\",\"occurrence_id\":\"bracket-1\",\"x\":0.0,\"y\":0.0},{\"action\":null,\"box_id\":\"bolt\",\"group_id\":null,\"kind\":\"part\",\"label\":\"Bolt\",\"note\":\"\",\"occurrence_id\":\"bolt-1\",\"x\":240.0,\"y\":0.0},{\"action\":null,\"box_id\":\"assembly\",\"group_id\":\"unit\",\"kind\":\"subassembly\",\"label\":\"Assembly\",\"note\":\"\",\"occurrence_id\":null,\"x\":0.0,\"y\":200.0},{\"action\":{\"authored_by\":\"engineer\",\"completion_conditions\":[],\"depends_on\":[],\"effects\":[],\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"authored-place\",\"record_sha256\":\"870f0006227649b9e05ec7e72adeaf3257c8f584b2d457040d25b5d54ee2cd0e\",\"revision\":\"1\"}],\"group_ids\":[],\"joint_ids\":[],\"kind\":\"position\",\"method\":\"Place in authored target\",\"occurrences\":[{\"occurrence_id\":\"bracket-1\",\"quantity\":1,\"role\":\"introduced\"}],\"original_action_kind\":null,\"parameters\":[],\"preconditions\":[],\"provenance\":\"authored\",\"record_id\":\"place\",\"revision\":\"1\",\"safety_requirements\":[],\"schema_version\":\"work-instruction-contracts/1\",\"tools\":[],\"unsupported_reason\":null},\"box_id\":\"op-place\",\"group_id\":null,\"kind\":\"operation\",\"label\":\"Place bracket\",\"note\":\"\",\"occurrence_id\":null,\"x\":480.0,\"y\":0.0},{\"action\":{\"authored_by\":\"engineer\",\"completion_conditions\":[],\"depends_on\":[\"place\"],\"effects\":[],\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"authored-fasten\",\"record_sha256\":\"3b667f21b15b8f9328826a68d77c1edaf389ac220436439ee73b6f3785af4e87\",\"revision\":\"1\"}],\"group_ids\":[],\"joint_ids\":[],\"kind\":\"fasten\",\"method\":\"Authored fastening method\",\"occurrences\":[{\"occurrence_id\":\"bolt-1\",\"quantity\":1,\"role\":\"introduced\"},{\"occurrence_id\":\"bracket-1\",\"quantity\":1,\"role\":\"reference\"}],\"original_action_kind\":null,\"parameters\":[],\"preconditions\":[],\"provenance\":\"authored\",\"record_id\":\"fasten\",\"revision\":\"1\",\"safety_requirements\":[],\"schema_version\":\"work-instruction-contracts/1\",\"tools\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"tool\",\"record_sha256\":\"880403af1a8d8fa463fc19823969522855f3e7e01283bb6ec443bccd2941aa84\",\"revision\":\"1\"}],\"unsupported_reason\":null},\"box_id\":\"op-fasten\",\"group_id\":null,\"kind\":\"operation\",\"label\":\"Fasten\",\"note\":\"\",\"occurrence_id\":null,\"x\":720.0,\"y\":0.0}],\"cad_viewer\":\"unavailable\",\"declarations\":[{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"place\",\"record_sha256\":\"73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"method\",\"disposition\":\"supplied\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"place:method\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored method scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"place\",\"record_sha256\":\"73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"tools\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"place:tools\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored tools scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"place\",\"record_sha256\":\"73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"settings\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"place:settings\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored settings scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"place\",\"record_sha256\":\"73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"safety\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"place:safety\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored safety scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"place\",\"record_sha256\":\"73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"acceptance\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"place:acceptance\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored acceptance scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"place\",\"record_sha256\":\"73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"readiness\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"place:readiness\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored readiness scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"fasten\",\"record_sha256\":\"4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"method\",\"disposition\":\"supplied\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"fasten:method\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored method scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"fasten\",\"record_sha256\":\"4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"tools\",\"disposition\":\"supplied\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"fasten:tools\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored tools scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"fasten\",\"record_sha256\":\"4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"settings\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"fasten:settings\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored settings scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"fasten\",\"record_sha256\":\"4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"safety\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"fasten:safety\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored safety scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"fasten\",\"record_sha256\":\"4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"acceptance\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"fasten:acceptance\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored acceptance scope\"},{\"action\":{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"fasten\",\"record_sha256\":\"4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064\",\"revision\":\"1\"},\"author\":\"engineer\",\"category\":\"readiness\",\"disposition\":\"not_required\",\"evidence\":[{\"fingerprint_version\":\"wi-canonical-json/1\",\"record_id\":\"declaration-source\",\"record_sha256\":\"980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c\",\"revision\":\"1\"}],\"record_id\":\"fasten:readiness\",\"review_required\":true,\"revision\":\"1\",\"schema_version\":\"work-instruction-contracts/1\",\"text\":\"Synthetic authored readiness scope\"}],\"frames\":[],\"joints\":[],\"links\":[{\"evidence\":[],\"kind\":\"membership\",\"link_id\":\"member-1\",\"source_box\":\"bracket\",\"target_box\":\"assembly\"},{\"evidence\":[],\"kind\":\"membership\",\"link_id\":\"member-2\",\"source_box\":\"bolt\",\"target_box\":\"assembly\"},{\"evidence\":[],\"kind\":\"prerequisite\",\"link_id\":\"before\",\"source_box\":\"op-place\",\"target_box\":\"op-fasten\"}],\"notes\":\"\",\"physical_validation\":\"unassessed\",\"schema_version\":\"manual-assembly-worksheet/1\",\"scope_description\":\"Synthetic two-part demonstration only\",\"scope_occurrence_ids\":[\"bracket-1\",\"bolt-1\"],\"steps\":[{\"actions\":[{\"action_id\":\"place\",\"segment\":1}],\"step_id\":\"step-place\",\"text\":\"Place in authored target\",\"title\":\"position\",\"wording_provenance\":\"authored\"},{\"actions\":[{\"action_id\":\"fasten\",\"segment\":1}],\"step_id\":\"step-fasten\",\"text\":\"Authored fastening method\",\"title\":\"fasten\",\"wording_provenance\":\"authored\"}]}",
+        "authored_by": "engineer",
+        "previous_snapshot": null,
+        "edit_request": null,
+        "validation_scope": "unassessed",
+        "release_authorized": false
+      },
+      "context": {
+        "assembly_id": "example",
+        "assembly_revision": "1",
+        "request": {
+          "record_id": "manual-call",
+          "revision": "1",
+          "record_sha256": "52cff36c95732603b5969f7b09dc7e8a5a03f25412284e12a87fb5383da98f7e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "manual-source",
+            "revision": "1",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "source_id": "bom",
+            "revision": "1",
+            "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        ],
+        "settings": [],
+        "dependencies": [
+          {
+            "record_id": "worksheet",
+            "revision": "1",
+            "record_sha256": "18ccca2be95180691c469eea76d3a5ca52a80b463c0d8359b95565f36f2faa42",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "owner_sha256": "5104217f6fa0a26eacf215b0ca348c062e28f2eaf841e38c9a8ab320bf003eb5"
+    },
+    "document": {
+      "schema_version": "manual-assembly-worksheet/1",
+      "boxes": [
+        {
+          "box_id": "bracket",
+          "kind": "part",
+          "label": "Bracket",
+          "x": 0.0,
+          "y": 0.0,
+          "occurrence_id": "bracket-1",
+          "group_id": null,
+          "action": null,
+          "note": ""
+        },
+        {
+          "box_id": "bolt",
+          "kind": "part",
+          "label": "Bolt",
+          "x": 240.0,
+          "y": 0.0,
+          "occurrence_id": "bolt-1",
+          "group_id": null,
+          "action": null,
+          "note": ""
+        },
+        {
+          "box_id": "assembly",
+          "kind": "subassembly",
+          "label": "Assembly",
+          "x": 0.0,
+          "y": 200.0,
+          "occurrence_id": null,
+          "group_id": "unit",
+          "action": null,
+          "note": ""
+        },
+        {
+          "box_id": "op-place",
+          "kind": "operation",
+          "label": "Place bracket",
+          "x": 480.0,
+          "y": 0.0,
+          "occurrence_id": null,
+          "group_id": null,
+          "action": {
+            "schema_version": "work-instruction-contracts/1",
+            "record_id": "place",
+            "revision": "1",
+            "kind": "position",
+            "occurrences": [
+              {
+                "occurrence_id": "bracket-1",
+                "role": "introduced",
+                "quantity": 1
+              }
+            ],
+            "joint_ids": [],
+            "group_ids": [],
+            "depends_on": [],
+            "method": "Place in authored target",
+            "tools": [],
+            "parameters": [],
+            "preconditions": [],
+            "completion_conditions": [],
+            "effects": [],
+            "evidence": [
+              {
+                "record_id": "authored-place",
+                "revision": "1",
+                "record_sha256": "870f0006227649b9e05ec7e72adeaf3257c8f584b2d457040d25b5d54ee2cd0e",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "safety_requirements": [],
+            "authored_by": "engineer",
+            "provenance": "authored",
+            "original_action_kind": null,
+            "unsupported_reason": null
+          },
+          "note": ""
+        },
+        {
+          "box_id": "op-fasten",
+          "kind": "operation",
+          "label": "Fasten",
+          "x": 720.0,
+          "y": 0.0,
+          "occurrence_id": null,
+          "group_id": null,
+          "action": {
+            "schema_version": "work-instruction-contracts/1",
+            "record_id": "fasten",
+            "revision": "1",
+            "kind": "fasten",
+            "occurrences": [
+              {
+                "occurrence_id": "bolt-1",
+                "role": "introduced",
+                "quantity": 1
+              },
+              {
+                "occurrence_id": "bracket-1",
+                "role": "reference",
+                "quantity": 1
+              }
+            ],
+            "joint_ids": [],
+            "group_ids": [],
+            "depends_on": [
+              "place"
+            ],
+            "method": "Authored fastening method",
+            "tools": [
+              {
+                "record_id": "tool",
+                "revision": "1",
+                "record_sha256": "880403af1a8d8fa463fc19823969522855f3e7e01283bb6ec443bccd2941aa84",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "parameters": [],
+            "preconditions": [],
+            "completion_conditions": [],
+            "effects": [],
+            "evidence": [
+              {
+                "record_id": "authored-fasten",
+                "revision": "1",
+                "record_sha256": "3b667f21b15b8f9328826a68d77c1edaf389ac220436439ee73b6f3785af4e87",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "safety_requirements": [],
+            "authored_by": "engineer",
+            "provenance": "authored",
+            "original_action_kind": null,
+            "unsupported_reason": null
+          },
+          "note": ""
+        }
+      ],
+      "links": [
+        {
+          "link_id": "member-1",
+          "kind": "membership",
+          "source_box": "bracket",
+          "target_box": "assembly",
+          "evidence": []
+        },
+        {
+          "link_id": "member-2",
+          "kind": "membership",
+          "source_box": "bolt",
+          "target_box": "assembly",
+          "evidence": []
+        },
+        {
+          "link_id": "before",
+          "kind": "prerequisite",
+          "source_box": "op-place",
+          "target_box": "op-fasten",
+          "evidence": []
+        }
+      ],
+      "frames": [],
+      "authored_occurrences": [
+        {
+          "occurrence_id": "bracket-1",
+          "definition_id": "bracket",
+          "source_id": "manual-source",
+          "parent_occurrence_id": null,
+          "bom_row_id": "bracket-row",
+          "evidence_status": "declared"
+        },
+        {
+          "occurrence_id": "bolt-1",
+          "definition_id": "bolt",
+          "source_id": "manual-source",
+          "parent_occurrence_id": null,
+          "bom_row_id": "bolt-row",
+          "evidence_status": "declared"
+        }
+      ],
+      "joints": [],
+      "steps": [
+        {
+          "step_id": "step-place",
+          "title": "position",
+          "text": "Place in authored target",
+          "wording_provenance": "authored",
+          "actions": [
+            {
+              "action_id": "place",
+              "segment": 1
+            }
+          ]
+        },
+        {
+          "step_id": "step-fasten",
+          "title": "fasten",
+          "text": "Authored fastening method",
+          "wording_provenance": "authored",
+          "actions": [
+            {
+              "action_id": "fasten",
+              "segment": 1
+            }
+          ]
+        }
+      ],
+      "declarations": [
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "place:method",
+          "revision": "1",
+          "action": {
+            "record_id": "place",
+            "revision": "1",
+            "record_sha256": "73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "method",
+          "disposition": "supplied",
+          "text": "Synthetic authored method scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "place:tools",
+          "revision": "1",
+          "action": {
+            "record_id": "place",
+            "revision": "1",
+            "record_sha256": "73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "tools",
+          "disposition": "not_required",
+          "text": "Synthetic authored tools scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "place:settings",
+          "revision": "1",
+          "action": {
+            "record_id": "place",
+            "revision": "1",
+            "record_sha256": "73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "settings",
+          "disposition": "not_required",
+          "text": "Synthetic authored settings scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "place:safety",
+          "revision": "1",
+          "action": {
+            "record_id": "place",
+            "revision": "1",
+            "record_sha256": "73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "safety",
+          "disposition": "not_required",
+          "text": "Synthetic authored safety scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "place:acceptance",
+          "revision": "1",
+          "action": {
+            "record_id": "place",
+            "revision": "1",
+            "record_sha256": "73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "acceptance",
+          "disposition": "not_required",
+          "text": "Synthetic authored acceptance scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "place:readiness",
+          "revision": "1",
+          "action": {
+            "record_id": "place",
+            "revision": "1",
+            "record_sha256": "73d697e6df886be7c9ac0a50a6a39a619bd87ed92893ed19690fd7aebee3d272",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "readiness",
+          "disposition": "not_required",
+          "text": "Synthetic authored readiness scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "fasten:method",
+          "revision": "1",
+          "action": {
+            "record_id": "fasten",
+            "revision": "1",
+            "record_sha256": "4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "method",
+          "disposition": "supplied",
+          "text": "Synthetic authored method scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "fasten:tools",
+          "revision": "1",
+          "action": {
+            "record_id": "fasten",
+            "revision": "1",
+            "record_sha256": "4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "tools",
+          "disposition": "supplied",
+          "text": "Synthetic authored tools scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "fasten:settings",
+          "revision": "1",
+          "action": {
+            "record_id": "fasten",
+            "revision": "1",
+            "record_sha256": "4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "settings",
+          "disposition": "not_required",
+          "text": "Synthetic authored settings scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "fasten:safety",
+          "revision": "1",
+          "action": {
+            "record_id": "fasten",
+            "revision": "1",
+            "record_sha256": "4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "safety",
+          "disposition": "not_required",
+          "text": "Synthetic authored safety scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "fasten:acceptance",
+          "revision": "1",
+          "action": {
+            "record_id": "fasten",
+            "revision": "1",
+            "record_sha256": "4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "acceptance",
+          "disposition": "not_required",
+          "text": "Synthetic authored acceptance scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "fasten:readiness",
+          "revision": "1",
+          "action": {
+            "record_id": "fasten",
+            "revision": "1",
+            "record_sha256": "4b2be4dee0b8ea646bfa582145d4d6b2b45de1a91b3005d7833d277a4c1eb064",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "category": "readiness",
+          "disposition": "not_required",
+          "text": "Synthetic authored readiness scope",
+          "evidence": [
+            {
+              "record_id": "declaration-source",
+              "revision": "1",
+              "record_sha256": "980164a903d9d892cc49cba760b592a8c89f6c9cba3676121b243927ca22390c",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "author": "engineer",
+          "review_required": true
+        }
+      ],
+      "scope_occurrence_ids": [
+        "bracket-1",
+        "bolt-1"
+      ],
+      "scope_description": "Synthetic two-part demonstration only",
+      "notes": "",
+      "physical_validation": "unassessed",
+      "cad_viewer": "unavailable"
+    },
+    "catalogue": {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "worksheet:catalogue",
+      "revision": "18ccca2be95180691c469eea76d3a5ca52a80b463c0d8359b95565f36f2faa42",
+      "context": {
+        "assembly_id": "example",
+        "assembly_revision": "1",
+        "request": {
+          "record_id": "manual-call",
+          "revision": "1",
+          "record_sha256": "52cff36c95732603b5969f7b09dc7e8a5a03f25412284e12a87fb5383da98f7e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "manual-source",
+            "revision": "1",
+            "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          {
+            "source_id": "bom",
+            "revision": "1",
+            "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        ],
+        "settings": [],
+        "dependencies": [
+          {
+            "record_id": "worksheet",
+            "revision": "1",
+            "record_sha256": "18ccca2be95180691c469eea76d3a5ca52a80b463c0d8359b95565f36f2faa42",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "model": {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "worksheet:model",
+        "revision": "18ccca2be95180691c469eea76d3a5ca52a80b463c0d8359b95565f36f2faa42",
+        "context": {
+          "assembly_id": "example",
+          "assembly_revision": "1",
+          "request": {
+            "record_id": "manual-call",
+            "revision": "1",
+            "record_sha256": "52cff36c95732603b5969f7b09dc7e8a5a03f25412284e12a87fb5383da98f7e",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "sources": [
+            {
+              "source_id": "manual-source",
+              "revision": "1",
+              "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            {
+              "source_id": "bom",
+              "revision": "1",
+              "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+            }
+          ],
+          "settings": [],
+          "dependencies": [
+            {
+              "record_id": "worksheet",
+              "revision": "1",
+              "record_sha256": "18ccca2be95180691c469eea76d3a5ca52a80b463c0d8359b95565f36f2faa42",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        },
+        "inputs": {
+          "schema_version": "work-instruction-contracts/1",
+          "sources": [
+            {
+              "source_id": "manual-source",
+              "revision": "1",
+              "kind": "manual_worksheet",
+              "declared_format": "authored registry",
+              "location": "synthetic:manual",
+              "availability": "available",
+              "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "issue": null,
+              "dependency_source_ids": [],
+              "declared_unit": null
+            },
+            {
+              "source_id": "bom",
+              "revision": "1",
+              "kind": "bom",
+              "declared_format": "synthetic",
+              "location": "synthetic:bom",
+              "availability": "available",
+              "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+              "issue": null,
+              "dependency_source_ids": [],
+              "declared_unit": null
+            }
+          ],
+          "bom_rows": [
+            {
+              "row_id": "bracket-row",
+              "source_id": "bom",
+              "source_row_id": "1",
+              "part_id": "bracket",
+              "quantity": {
+                "value": 1.0,
+                "unit": "each",
+                "basis": "per_assembly",
+                "issue": null
+              },
+              "parent_part_id": null,
+              "description": null
+            },
+            {
+              "row_id": "bolt-row",
+              "source_id": "bom",
+              "source_row_id": "2",
+              "part_id": "bolt",
+              "quantity": {
+                "value": 1.0,
+                "unit": "each",
+                "basis": "per_assembly",
+                "issue": null
+              },
+              "parent_part_id": null,
+              "description": null
+            }
+          ],
+          "occurrences": [],
+          "mappings": []
+        },
+        "frames": [],
+        "authored_occurrences": [
+          {
+            "occurrence_id": "bracket-1",
+            "definition_id": "bracket",
+            "source_id": "manual-source",
+            "parent_occurrence_id": null,
+            "bom_row_id": "bracket-row",
+            "evidence_status": "declared"
+          },
+          {
+            "occurrence_id": "bolt-1",
+            "definition_id": "bolt",
+            "source_id": "manual-source",
+            "parent_occurrence_id": null,
+            "bom_row_id": "bolt-row",
+            "evidence_status": "declared"
+          }
+        ],
+        "groups": [
+          {
+            "group_id": "unit",
+            "occurrence_ids": [
+              "bracket-1",
+              "bolt-1"
+            ],
+            "rigidity": "unresolved",
+            "evidence": []
+          }
+        ],
+        "joints": []
+      },
+      "actions": [
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "place",
+          "revision": "1",
+          "kind": "position",
+          "occurrences": [
+            {
+              "occurrence_id": "bracket-1",
+              "role": "introduced",
+              "quantity": 1
+            }
+          ],
+          "joint_ids": [],
+          "group_ids": [],
+          "depends_on": [],
+          "method": "Place in authored target",
+          "tools": [],
+          "parameters": [],
+          "preconditions": [],
+          "completion_conditions": [],
+          "effects": [],
+          "evidence": [
+            {
+              "record_id": "authored-place",
+              "revision": "1",
+              "record_sha256": "870f0006227649b9e05ec7e72adeaf3257c8f584b2d457040d25b5d54ee2cd0e",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "safety_requirements": [],
+          "authored_by": "engineer",
+          "provenance": "authored",
+          "original_action_kind": null,
+          "unsupported_reason": null
+        },
+        {
+          "schema_version": "work-instruction-contracts/1",
+          "record_id": "fasten",
+          "revision": "1",
+          "kind": "fasten",
+          "occurrences": [
+            {
+              "occurrence_id": "bolt-1",
+              "role": "introduced",
+              "quantity": 1
+            },
+            {
+              "occurrence_id": "bracket-1",
+              "role": "reference",
+              "quantity": 1
+            }
+          ],
+          "joint_ids": [],
+          "group_ids": [],
+          "depends_on": [
+            "place"
+          ],
+          "method": "Authored fastening method",
+          "tools": [
+            {
+              "record_id": "tool",
+              "revision": "1",
+              "record_sha256": "880403af1a8d8fa463fc19823969522855f3e7e01283bb6ec443bccd2941aa84",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "parameters": [],
+          "preconditions": [],
+          "completion_conditions": [],
+          "effects": [],
+          "evidence": [
+            {
+              "record_id": "authored-fasten",
+              "revision": "1",
+              "record_sha256": "3b667f21b15b8f9328826a68d77c1edaf389ac220436439ee73b6f3785af4e87",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "safety_requirements": [],
+          "authored_by": "engineer",
+          "provenance": "authored",
+          "original_action_kind": null,
+          "unsupported_reason": null
+        }
+      ]
+    },
+    "status": "valid",
+    "issues": [],
+    "physical_validation": "unassessed",
+    "authored_order": "not_verified_feasible",
+    "release_authorized": false
+  },
+  "owner_sha256": "7890f0b23f9dff30b0193c998e07a152c361d4b3da83f9e9beedb4529ebd46b8"
+}

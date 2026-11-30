@@ -1,0 +1,32 @@
+{
+  "mindmap_bubble": "wi_action_motion",
+  "implementation": "work_instruction/action_motion_bridge.py",
+  "implementation_sha256": "66aaf7c1b32ab81b91b21ab42e2a26c5c3c07576d247f336c107c0b06a567a9f",
+  "sources": {
+    "work_instruction/action_motion_bridge.py": "66aaf7c1b32ab81b91b21ab42e2a26c5c3c07576d247f336c107c0b06a567a9f"
+  },
+  "documentation": "docs/STANDALONE_MOTION_STUDY.txt",
+  "schemas": [
+    {
+      "class_name": "StudyRequest",
+      "path": "schemas/work_instruction/standalone-motion-study-request.v1.schema.json"
+    },
+    {
+      "class_name": "StudyResult",
+      "path": "schemas/work_instruction/standalone-motion-study-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "StudyRequest",
+      "path": "examples/work_instruction/standalone-motion-study-request.v1.json",
+      "purpose": "Synthetic offline sample, not engineering qualification"
+    },
+    {
+      "class_name": "StudyResult",
+      "path": "examples/work_instruction/standalone-motion-study-result.v1.json",
+      "purpose": "Synthetic offline sample, not engineering qualification"
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source/graph/converter/diagnostic owner reload; exact current inputs and source hashes; no downstream domain replay"
+}

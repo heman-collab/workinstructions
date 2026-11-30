@@ -1,0 +1,187 @@
+CAD proposal command
+====================
+Mindmap bubble: wi_auto_cli
+Category: Run commands and diagnostics
+Program: run_cad_assembly_proposal.py
+Implementation: wi-auto-cli-2
+Schema family: cad-proposal-command/1
+
+Responsibility
+--------------
+This is the frozen mindmap's standalone diagnostic command. It performs input,
+settings, output-collision and dependency preflight; invokes the existing Assembly
+planning coordinator's prepare/plan diagnostic scope; presents its actual records;
+and publishes a coherent artifact set through Run records and diagnostic reporting.
+It does not invoke an instruction-generation pipeline or main run_workflow.py.
+
+The command binds Diagnostic CAD sequence proposals itself. Geometry/bounds, CAD
+interpretation, connections, unit/base semantics and motion checks remain with
+their existing owners. Source/kernel services must be explicitly registered.
+Missing owners produce needs_information diagnostics, not fabricated geometry.
+This command is implemented; the remaining domain owners and real CAD integration
+are still required before arbitrary uploaded CAD/BOM can yield a proposal.
+
+Invocation
+----------
+  python run_cad_assembly_proposal.py --bom reconstructed_bom.json --config diagnostic_command.json
+
+Optional:
+  --output ABSOLUTE_OUTPUT_ROOT
+  --services trusted_project_module:make_services
+
+--config is a versioned CommandRequest JSON, containing the existing instruction
+envelope (CAD/BOM sources, revisions, hashes, run identity and output policy),
+CadConfiguration, SettingsRequest, quantity bases, evidence and requirements.
+Schema and synthetic template: docs/CAD_PROPOSAL_COMMAND_INDEX.json.
+The template is not a real CAD example: replace its source paths/hashes, explicit
+policy provenance, interpreter/kernel versions and source-owner bindings.
+
+--bom accepts the shared work-instruction-bom-handoff/1 envelope, or the existing
+parser's source_sha256/rows shape mapped by plan.adapt_prepared_bom. It must match
+the selected original BOM source and explicit quantity bases. Unknown reconstructed
+or legacy shapes require an explicit upstream-to-shared-contract adapter; this
+command does not reinterpret manufacturing routes or infer occurrence quantities.
+Original CAD/BOM source files must remain readable and match declared hashes.
+
+The settings consumer list must include wi_cad_entry, wi_auto, wi_run_records and
+each selected CAD owner that has a settings consumer (including wi_interfaces).
+Settings resolution retains all applicable default provenance. Diagnostic travel
+and time policy must be explicitly resolved; no engineering distance is invented.
+Instruction-level elapsed_seconds, when supplied, bounds cooperative execution
+in addition to the diagnostic owner's budgets. Native calls must cooperate.
+
+CadConfiguration must include stage_scope("diagnostic_proposal"). Explicit base
+and independent-unit preparation may also be selected with their required stages.
+Canonical action/search/instruction stages are rejected by this command.
+Owner requests for additional context remain unresolved; the command does not
+invent operation/workplace/handling context or run a second planning workflow.
+
+Explicit services
+-----------------
+Library API:
+  run_command(bom_path, config_path, services=services, output=None, control=None)
+
+services may be a CommandServices object or a factory taking the resolved-shape
+CommandRequest (its settings are still the original SettingsRequest). The command
+uses Planning settings resolver itself and passes the resulting snapshot to owners.
+--services imports an explicitly trusted Python module:factory; it is executable
+project configuration, not an arbitrary JSON plugin specification.
+
+  CommandServices(
+      cad=CadServices({"module_61": interpreter_binding,
+                       "wi_scene": scene_binding,
+                       "wi_interfaces": connection_binding}),
+      build_proposal=source_owner_projection,
+      input_adapter_revision="project-source-projection-1",
+      motion=optional_motion_capability)
+
+Bindings above must be actual owner implementations. build_proposal(CadInvocation)
+returns the existing ProposalRequest using current owner/model/settings evidence.
+The command registers bind_cad_proposals; a second wi_auto implementation cannot
+be substituted through CadServices. Native handles are passed in memory by the
+scene/motion owners, never loaded from serialized Python objects.
+
+The coordinator supplies the shared reconciliation stage when no explicit owner
+binding is registered. It validates source/runtime identity, prepared products,
+geometry, requirements and each actual handoff. These rules are not duplicated
+or weakened by the command. Source files, BOM artifact and configuration are
+captured, fingerprinted and rechecked before publication. A changed input causes
+failed command status; retained diagnostics describe only the captured inputs.
+
+Agreed reporting clarifications
+------------------------------
+Coverage is derived by Diagnostic CAD sequence proposals from its request/trials.
+The summary separates unit and physical-occurrence counts, moving-target attempts,
+obstacle-only checks, removal hypotheses, unattempted movable units, fixed bases,
+missing bounds, full/partial envelope trials and solid receipts/no-receipt queries.
+Termination and budget/cancellation status remain separate. A complete order is
+not exhaustive exploration, whole-plan coverage or manufacturing feasibility.
+
+The proposal owner emits structured discrepancy findings with both original
+evidence scopes. Matching request/query bindings establish source, hypothetical
+state, frame and translation identity. Motion owners must additionally report
+comparison_scope with contact rules, clearance, tolerance and supporting evidence.
+Only full-scope receipts with equivalent declared contact rules and zero clearance/
+tolerance support like-for-like comparison against this exact envelope algorithm.
+Otherwise differences are explicitly scope-unconfirmed. Blocked envelopes refined
+by clear solids are informational; clear envelopes with comparable collision
+receipts produce an unresolved warning. No automatic conflict resolution is added.
+
+Connection-owner payloads are retained losslessly by the proposal binding and
+displayed without interpreting their fields or changing their statuses. Supplied
+substituted/partial payload sets are rejected. interface_assessment=owner_records_retained
+means only that records were retained; it does not mean interfaces were understood
+or approved. If absent, the engine reports unassessed. A missing required connection
+owner blocks the coordinator. Missing semantics never establish feasibility.
+
+Outputs and status
+------------------
+Shared RunStore layout:
+  OUTPUT_ROOT/runs/RUN_ID/publications/diagnostic-ATTEMPT/
+    artifacts/automatic_sequence_proposal.json
+    artifacts/automatic_sequence_proposal.txt
+    artifacts/effective_settings.json
+    report.json, summary.json, summary.txt, publication.json, COMPLETE.json
+
+automatic_sequence_proposal.json is CommandResult: exact request, captured input
+references, effective settings, coordinator reports, optional typed ProposalResult,
+command decision and separate OutputScope. No proposal is invented when blocked.
+Readable output shows owner-derived coverage/discrepancies and original connection
+records. Structured proposal findings are also recorded in the run journal under
+their original wi_auto owner. Existing coordinator diagnostic forwarding is unchanged.
+
+The JSON artifact describes the pre-publication decision (publication=pending).
+The reporter's verified COMPLETE.json and PublicationReceipt establish commitment;
+the returned result and stdout summary report that receipt's completion separately.
+Do not relabel engineering scope after publication. A successfully written blocked,
+failed or cancelled diagnostic set still retains its non-success command outcome.
+
+Final rendering and artifact preparation are guarded before recording the command
+outcome. If they fail or are interrupted, one bounded fallback attempts to publish
+the retained typed proposal/reports with minimal readable output and an explicit
+failed/cancelled decision. The domain work and renderer are not rerun. Publication
+uses the journal head returned by the outcome append. Late journal/publication
+failures return available records through the library API with publication=failed;
+an unavailable journal is disclosed, not claimed as updated. A verified existing
+commit still takes precedence over an interruption after atomic publication.
+
+Exit codes:
+  0   Requested diagnostic invocation succeeded, including unresolved-core results.
+  1   Owner/runtime/reporting failure or inputs changed during execution.
+  2   Invalid inputs/configuration/settings, missing files or output collisions.
+  3   Required owners/information/evidence are unavailable.
+  4   Diagnostic or cooperative execution budget stopped the requested work.
+  5   Artifact publication failed; no successful-delivery claim.
+  130 Cancellation/KeyboardInterrupt, retaining checked work where available.
+
+Every output remains diagnostic, physically unassessed and not released. Whole-plan
+coverage remains not_checked; the diagnostic coverage summary is a separate concept.
+The command never produces a recipe, instruction package or accepted action plan.
+
+Use a new explicit run ID for another invocation. Existing runs/artifacts are never
+overwritten or implicitly resumed. Output roots cannot overlap any input, including
+the command configuration and BOM artifact. The shared reporter owns atomic set
+publication, checksums, collision protection and incomplete-publication detection.
+
+Tests and compatibility
+-----------------------
+tests/test_wi_cad_proposal_command.py exercises the actual coordinator, engine,
+settings resolver and RunStore with explicit source/native-owner contract doubles.
+It tests CLI execution, effective policy, boundaries, partial/cancelled outcomes,
+uncertainty retention, comparable discrepancies and publication/failure behavior.
+These tests do not claim CAD-kernel or physical-manufacturing validation.
+
+tests/test_wi_cad_proposal_command_regressions.py covers final reporting/cancellation,
+fallback and journal/publication failures, and stale serialized result bindings.
+wi-auto-cli-2 validates the complete context against the command request, source
+bindings, effective settings and captured-input metadata even when no proposal or
+coordinator report exists. Equivalent binding order remains valid. Schema shapes
+are unchanged; correctly bound earlier records remain readable, stale mixtures do
+not. No diagnostic algorithm or owner responsibility changes are introduced.
+
+The reporting clarifications advance the diagnostic engine to wi-auto-3 and its
+schema to diagnostic-cad-proposals/2 because coverage is now required. New
+coverage/diagnostic/interface fields and optional motion comparison scope are
+exported with current schemas/examples; v1 exports remain historical. Earlier saved
+proposals need regeneration, not silent migration. Upstream programs, main run_workflow,
+the shared reporter and the existing coordinators are unchanged.

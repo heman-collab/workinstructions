@@ -1,0 +1,33 @@
+{
+  "schema_version": "cad-intake-validation/1",
+  "mindmap_bubble": "cad_intake_validation",
+  "name": "CAD intake and geometry validation",
+  "category": "CAD interpretation",
+  "implementation": "cad_intake_validation.py",
+  "implementation_revision": "wi-cad-intake-validation-2",
+  "documentation": "docs/CAD_INTAKE_AND_GEOMETRY_VALIDATION.txt",
+  "schemas": [
+    {
+      "class_name": "IntakeRequest",
+      "path": "schemas/work_instruction/cad-intake-request.v1.schema.json"
+    },
+    {
+      "class_name": "IntakeResult",
+      "path": "schemas/work_instruction/cad-intake-result.v1.schema.json"
+    },
+    {
+      "class_name": "InspectionReport",
+      "path": "schemas/work_instruction/cad-intake-inspection-report.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "IntakeRequest",
+      "path": "examples/work_instruction/cad-intake-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Synthetic tetrahedron; no assembly or manufacturing approval"
+    }
+  ],
+  "tests": "tests/test_wi_cad_intake_validation.py",
+  "regression_tests": "tests/test_wi_cad_intake_validation_regressions.py"
+}

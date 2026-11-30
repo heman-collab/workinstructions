@@ -1,0 +1,53 @@
+Programs 26-30 closure - 2026-11-28 (America/New_York)
+
+Programs 26-30 checkpoint (2026-11-28, America/New_York)
+Implemented in the requested original folder. Self-gap and independent reviews
+completed. Five independently reproduced core findings plus two print-summary
+follow-ups fixed; regressions and final independent rechecks completed.
+Final focused suite: 36 passed in 175.19 seconds.
+Compatibility/focused run: 314 passed; one stale shared-example fingerprint failed
+after the additive receipt field. Artifacts refreshed; corrected artifact test:
+1 passed in 1.40 seconds. The final focused suite covers subsequent presentation fixes.
+Python -B, pytest -W error, no cache provider. Ten request/result schemas and ten
+synthetic offline examples, five indexes and shared recipe schemas/examples updated.
+All ten saved examples passed separate cold-process loading after explicit upstream
+owner reloads, with downstream coverage/physics/geometry/joining redispatch disabled.
+Actual browser screen/print preview inspected; long SVG labels fixed and rechecked.
+Source-hash indexes match final installed files. Protected mindmap and
+run_workflow.py remain unchanged. No production release or PDF export is claimed.
+Review: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_26_30.txt.
+Closure: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_26_30_CLOSURE.txt.
+
+Next incomplete program: 31. Manual assembly worksheet.
+STOPPED at the required five-program checkpoint. Start a new session before
+continuing. Program 31 has not been started.
+
+Independent review: five reproduced core issues closed; final inspected-review
+regression independently passed (1 passed in 16.44s). Final presentation-source
+recheck confirmed restored per-parent quantity diagnostics, state/recovery effects
+and tool selections. No remaining actionable finding in reviewed scope.
+
+Visual evidence: docs/instruction_visual_check/ contains browser hash/asset checks
+and screen/print PNGs for the final synthetic sample. Browser-generated PDF is
+a test artifact only, not a newly implemented output format. General rotations,
+trajectory animation, non-root display frames and CAD tessellation extraction are
+not silently invented; missing capabilities remain explicit.
+
+Runtime: C:\Users\himan\.codex\worktrees\a26d\train test 4\.implementation-16-20\venv\Scripts\python.exe
+Exporter/reuse check: tools/export_instruction_programs.py [--cold-check].
+Schema-generation warnings are errors; an unrelated CadQuery/pyparsing import
+diagnostic under global interpreter -W error is not counted as a passing export.
+The final exporter run and all pytest verification completed successfully.
+
+Installed implementation SHA-256:
+work_instruction/cad_instruction_output.py: 39e4808e4a6910f40b3e9caca7e77fa2676b659886a38c5cb9d991f596869d7e
+work_instruction/assembly_recipe_adapter.py: 3d8a51eacba6edf9b4e392d896a8446cde6f88731b13845ddfca6d1c1d4231d3
+work_instruction/cad_instruction_illustrations.py: 1136faa8223b2ced2a8e04f48fd3ba639e79e2d0d276846612ed3b3ed91fc9ec
+work_instruction/generate.py: 664d9364bdb98225ea9d97974c9581f90e4e62adb4a520db27e9be552497747b
+work_instruction/assembly_review.py: 6b1f91bba27ec4fc38fec1842c8acdfe3917ef4f5d17ca2ec94d9451ed494e45
+work_instruction/assembly_contracts.py: 768ce15c42b9c8e170530c6ef64f55f092743821f197b4a0e0aa36139346f909
+work_instruction/assembly_plan_validation.py: 9618c1ab85be6cc4f94a135f90b32972662e990b523e43978f814d449a70e989
+
+Protected baseline SHA-256:
+Full_Process_Mindmap.html: eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f
+run_workflow.py: 62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6

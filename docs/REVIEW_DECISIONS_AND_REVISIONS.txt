@@ -1,0 +1,30 @@
+Program 30 - Review decisions and revisions (wi_decisions)
+
+Owner: work_instruction/assembly_review.py; frozen node wi_decisions.
+Immutable ReviewSnapshot records bind recipe, sourced declarations, coverage,
+geometry, assets, pages and current integrity. ReviewLog appends supplied decisions
+with reviewer/evidence provenance; changing an existing decision ID rejects.
+Latest scope decisions take precedence, including rejection/changes requested.
+Changed targets/context make prior decisions stale; older acceptance is not revived.
+
+classify_edit computes actual before/after field diffs and affected steps. Changes
+to sequence, dependencies, occurrences/quantity, methods, tools/settings, evidence,
+applicability, safety sources, criteria or geometry require engineering rebuild/
+revalidation plus content/visual review. Invalidations route to catalogue, coverage,
+content, recipe, illustrations and rendering owners; this module does not perform
+their work. Before/after snapshots and all supplied provenance remain preserved.
+
+Wording is ambiguous by default. Editorial wording classification requires an
+exact before/after meaning-preservation declaration from the engineering action
+owner (wi_action_plan); visual/content ownership alone cannot grant it. This is
+an ownership contract, not authentication of a person's identity. Canonical fact
+changes remain engineering even if a meaning declaration is supplied. Layout-only
+changes need content/visual re-review and integrity checking.
+
+apply_decisions records completed scope review only; owner invalidation/rebuild
+requests remain explicit. Content/visual decisions cannot replace engineering
+review. Ambiguous edits remain pending despite submitted acceptances. No decision,
+complete draft, reviewer name or polished artifact authorizes production release.
+
+Focused tests cover revision staleness, decision immutability, last-decision
+precedence, editorial/engineering/ambiguous classification and scoped approval.

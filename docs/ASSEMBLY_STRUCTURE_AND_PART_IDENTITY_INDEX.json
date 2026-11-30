@@ -1,0 +1,34 @@
+{
+  "schema_version": "cad-assembly-structure/1",
+  "identity_schema": "cad-source-identity/1",
+  "mindmap_bubble": "cad_structure",
+  "name": "Assembly structure and part identity",
+  "category": "CAD interpretation",
+  "implementation": "cad_assembly_structure.py",
+  "implementation_revision": "wi-cad-assembly-structure-2",
+  "documentation": "docs/ASSEMBLY_STRUCTURE_AND_PART_IDENTITY.txt",
+  "schemas": [
+    {
+      "class_name": "StructureRequest",
+      "path": "schemas/work_instruction/cad-assembly-structure-request.v1.schema.json"
+    },
+    {
+      "class_name": "StructureResult",
+      "path": "schemas/work_instruction/cad-assembly-structure-result.v1.schema.json"
+    },
+    {
+      "class_name": "SourceIdentity",
+      "path": "schemas/work_instruction/cad-assembly-structure-identity.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "StructureRequest",
+      "path": "examples/work_instruction/cad-assembly-structure-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Preserved synthetic tetrahedron with unavailable adapter semantics; no invented structure or native reader support"
+    }
+  ],
+  "tests": "tests/test_wi_cad_assembly_structure.py",
+  "regression_tests": "tests/test_wi_cad_assembly_structure_regressions.py"
+}

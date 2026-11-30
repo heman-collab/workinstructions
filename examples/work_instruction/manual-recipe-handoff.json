@@ -1,0 +1,583 @@
+{
+  "schema_version": "work-instruction-contracts/1",
+  "catalogue": {
+    "schema_version": "work-instruction-contracts/1",
+    "record_id": "manual-catalogue",
+    "revision": "1",
+    "context": {
+      "assembly_id": "motor-module",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "instruction-request",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "worksheet",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "settings": [
+        {
+          "consumer_id": "wi_execution",
+          "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "schema_version": "work-instruction-settings/1",
+          "subset_encoding": "wi-settings-subset/1"
+        }
+      ],
+      "dependencies": [
+        {
+          "record_id": "engineering-specifications",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "model": {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "manual-model",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "worksheet",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "inputs": {
+        "schema_version": "work-instruction-contracts/1",
+        "sources": [
+          {
+            "source_id": "worksheet",
+            "revision": "A",
+            "kind": "manual_worksheet",
+            "declared_format": "json",
+            "location": "worksheet.json",
+            "availability": "available",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issue": null,
+            "dependency_source_ids": [],
+            "declared_unit": null
+          }
+        ],
+        "bom_rows": [],
+        "occurrences": [],
+        "mappings": []
+      },
+      "frames": [],
+      "authored_occurrences": [
+        {
+          "occurrence_id": "base",
+          "definition_id": "base",
+          "source_id": "worksheet",
+          "parent_occurrence_id": null,
+          "bom_row_id": null,
+          "evidence_status": "declared"
+        },
+        {
+          "occurrence_id": "motor",
+          "definition_id": "motor",
+          "source_id": "worksheet",
+          "parent_occurrence_id": null,
+          "bom_row_id": null,
+          "evidence_status": "declared"
+        }
+      ],
+      "groups": [],
+      "joints": []
+    },
+    "actions": [
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "position",
+        "revision": "1",
+        "kind": "position",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [],
+        "group_ids": [],
+        "depends_on": [],
+        "method": "Supplied position method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      },
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "tighten",
+        "revision": "1",
+        "kind": "tighten",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [],
+        "group_ids": [],
+        "depends_on": [
+          "position"
+        ],
+        "method": "Supplied tighten method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      },
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "inspect",
+        "revision": "1",
+        "kind": "inspect",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [],
+        "group_ids": [],
+        "depends_on": [
+          "tighten"
+        ],
+        "method": "Supplied inspect method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      }
+    ]
+  },
+  "recipe": {
+    "schema_version": "work-instruction-contracts/1",
+    "record_id": "recipe",
+    "revision": "1",
+    "context": {
+      "assembly_id": "motor-module",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "instruction-request",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "worksheet",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "settings": [
+        {
+          "consumer_id": "wi_execution",
+          "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "schema_version": "work-instruction-settings/1",
+          "subset_encoding": "wi-settings-subset/1"
+        }
+      ],
+      "dependencies": [
+        {
+          "record_id": "engineering-specifications",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "catalogue": {
+      "record_id": "manual-catalogue",
+      "revision": "1",
+      "record_sha256": "428564d0c8587a49201b6208cfba3ec1784e3f01a321cfbc19c0f5ff1b55d61d",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "origin": "manual_worksheet",
+    "origin_record": {
+      "record_id": "authored-worksheet",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "physical_scope": "unassessed",
+    "actions": [
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "position",
+        "revision": "1",
+        "kind": "position",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [],
+        "group_ids": [],
+        "depends_on": [],
+        "method": "Supplied position method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      },
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "tighten",
+        "revision": "1",
+        "kind": "tighten",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [],
+        "group_ids": [],
+        "depends_on": [
+          "position"
+        ],
+        "method": "Supplied tighten method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      },
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "inspect",
+        "revision": "1",
+        "kind": "inspect",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [],
+        "group_ids": [],
+        "depends_on": [
+          "tighten"
+        ],
+        "method": "Supplied inspect method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Position motor",
+        "text": "Follow the sourced positioning method.",
+        "wording_provenance": "template",
+        "actions": [
+          {
+            "action_id": "position",
+            "segment": 1
+          }
+        ]
+      },
+      {
+        "step_id": "S2",
+        "title": "Finish positioning",
+        "text": "Confirm the specified position.",
+        "wording_provenance": "authored",
+        "actions": [
+          {
+            "action_id": "position",
+            "segment": 2
+          }
+        ]
+      },
+      {
+        "step_id": "S3",
+        "title": "Tighten and inspect",
+        "text": "Apply the sourced settings and inspect.",
+        "wording_provenance": "model_assisted",
+        "actions": [
+          {
+            "action_id": "tighten",
+            "segment": 1
+          },
+          {
+            "action_id": "inspect",
+            "segment": 1
+          }
+        ]
+      }
+    ],
+    "action_to_steps": [
+      {
+        "action": {
+          "record_id": "position",
+          "revision": "1",
+          "record_sha256": "b3b13c9c4e45ed502244530bbc9b5aefaa3db8c8b929bf7e16084a7dbc93db92",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "step_ids": [
+          "S1",
+          "S2"
+        ]
+      },
+      {
+        "action": {
+          "record_id": "tighten",
+          "revision": "1",
+          "record_sha256": "901f8f6e7cca54ae61b8f50417c9e259c4e3d38db95da054bd958bba24ef9456",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "step_ids": [
+          "S3"
+        ]
+      },
+      {
+        "action": {
+          "record_id": "inspect",
+          "revision": "1",
+          "record_sha256": "f83ca695d7dba13e3f69f9607eb8710497d05738c428704fd85dc1e80e1b02f3",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "step_ids": [
+          "S3"
+        ]
+      }
+    ],
+    "status": "ready_for_rendering",
+    "findings": [],
+    "release_authorized": false
+  },
+  "candidate": null,
+  "coverage": null,
+  "planning_condition_evidence": []
+}

@@ -1,0 +1,10 @@
+{
+  "node": 40,
+  "connection": "CADARCH_15",
+  "status": "resolved",
+  "reason": "Historical assessment, superseded by the resolution below: CADARCH_15 has no native reviewed-joining-to-operation declaration interface. reviewed_joining_bridge.Consumer accepts only Base planning input handoff, Independent subassembly planning, Subassembly action compiler and Assembly action catalogue. OperationInput(kind=reviewed_joining) accepts caller declarations but does not extract/authenticate them against the actual JoiningHandoff, joint/action identities, review provenance and unresolved findings. A source-owner projection contract is required; synthetic input-kind tests do not prove this connection. Sequential audit stops under workinstruction_integration.md missing-backend-interface rule.",
+  "implemented": "NativeRun now uses bind_operation_context for exact invocation and current catalogue checks; failed refresh removes previous ready product.",
+  "remaining_incoming_edges": [],
+  "resume": "Node 40 source projections are integrated and tested. Continue using INTEGRATION_SEQUENCE.md for the current audit position.",
+  "resolution": "Existing joining handoff is reloaded against the current owner request, then transported losslessly by operation_source_bridge; graph and recipe use their native validators. No new joining consumer or engineering rules needed."
+}

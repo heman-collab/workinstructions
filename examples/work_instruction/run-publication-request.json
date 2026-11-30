@@ -1,0 +1,113 @@
+{
+  "schema_version": "work-instruction-run-records/1",
+  "publication_id": "draft-1",
+  "run": {
+    "record_id": "run-1",
+    "revision": "1",
+    "record_sha256": "ec696293694b575735b5b5ef924cd45783bf1d2d83425a6918edb90bdbe1f7ed",
+    "fingerprint_version": "wi-canonical-json/1"
+  },
+  "context": {
+    "assembly_id": "assembly",
+    "assembly_revision": "A",
+    "request": {
+      "record_id": "request",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "sources": [
+      {
+        "source_id": "CAD",
+        "revision": "A",
+        "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "settings": [],
+    "dependencies": [
+      {
+        "record_id": "specification",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "event_head_sha256": "51db15669bacd0851362e7e7a3ca8c3982d7f336d9479131ca1d5ac1e4dd9b03",
+  "owner_id": "wi_plan",
+  "owner_publication_decision": {
+    "record_id": "publish-decision",
+    "revision": "1",
+    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "fingerprint_version": "wi-canonical-json/1"
+  },
+  "output_scope": {
+    "schema_version": "work-instruction-contracts/1",
+    "request": {
+      "record_id": "request",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "requested_profile": "validated_planning_draft",
+    "produced_profile": "diagnostic",
+    "requested_completion": "blocked",
+    "command_outcome": "succeeded",
+    "engineering_completeness": "incomplete",
+    "validation_scope": "partial",
+    "search_quality": "no_complete_candidate",
+    "optimality_evidence": null,
+    "coverage": "blocked",
+    "document_integrity": "not_checked",
+    "review": "pending",
+    "publication": "pending",
+    "gate_report": null,
+    "open_execution_requirement_ids": [
+      "inspect-before-use"
+    ],
+    "release_authorized": false
+  },
+  "artifacts": [
+    {
+      "artifact_id": "draft",
+      "relative_path": "pages/draft.txt",
+      "record": {
+        "record_id": "draft",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "content_sha256": "b3b288822f43379018b3f6705a636018253f8ad905ca046b04a2ae534fa0ab0b",
+      "byte_count": 17,
+      "media_type": "text/plain",
+      "profile": "diagnostic",
+      "context": {
+        "assembly_id": "assembly",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "CAD",
+            "revision": "A",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "settings": [],
+        "dependencies": [
+          {
+            "record_id": "specification",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      }
+    }
+  ],
+  "collision_policy": "immutable_new_publication_or_exact_retry"
+}

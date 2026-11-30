@@ -1,0 +1,75 @@
+{
+  "schema_version": "work-instruction-measurements/1",
+  "source": {
+    "schema_version": "work-instruction-measurements/1",
+    "record_id": "source-pose-1",
+    "revision": "1",
+    "parent_frame_id": "world",
+    "child_frame_id": "motor-frame",
+    "supplied_translation_unit": "inch",
+    "convention": "right_handed_column_vectors",
+    "matrix": [
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      2.0,
+      0.0,
+      0.0,
+      1.0,
+      -3.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "attribution": {
+      "subject_id": "motor-1",
+      "role": "declared_dimension",
+      "purpose": "physical_value",
+      "basis": "One supplied occurrence",
+      "sources": [
+        {
+          "record_id": "source-specification",
+          "revision": "A",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "evidence_status": "declared",
+      "verification_report": null
+    }
+  },
+  "status": "normalized",
+  "pose": {
+    "parent_frame_id": "world",
+    "child_frame_id": "motor-frame",
+    "translation_unit": "mm",
+    "convention": "right_handed_column_vectors",
+    "matrix": [
+      0.0,
+      -1.0,
+      0.0,
+      25.4,
+      1.0,
+      0.0,
+      0.0,
+      50.8,
+      0.0,
+      0.0,
+      1.0,
+      -76.19999999999999,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "unit_engine_version": "stonair-measurements-2",
+  "issues": [],
+  "validation_scope": "translation_units_only",
+  "engineering_suitability": "not_assessed"
+}

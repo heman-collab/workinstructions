@@ -1,0 +1,128 @@
+CAD intake and geometry validation
+Mindmap bubble: cad_intake_validation | Category: CAD interpretation
+Implementation: cad_intake_validation.py | Revision: wi-cad-intake-validation-2
+Schema: cad-intake-validation/1
+
+Responsibility
+Preserve the captured original package and hashes; inspect actual file contents;
+report length-unit evidence, reference gaps, open-shell and topology findings.
+Repairs are separate proposals. Intake never changes or translates a source,
+assumes a missing dependency is present, or grants complete assembly coverage.
+
+API and original retention
+validate_cad_intake(IntakeRequest, originals, inspectors=...) returns PreservedIntake.
+originals maps stable source IDs to immutable bytes, not display names or paths.
+IntakeRequest retains the complete supplied file inventory, original SourceRecords,
+relative package paths, shared context, selected root/configuration, declared CAD
+system/version, limits and explicit reader capabilities. Source hashes/revisions
+must match the shared context. Actual bytes must match every available source hash;
+missing/extra bytes and conflicting identities are rejected before reader execution.
+Unknown file format is distinct from unavailable bytes: retain unknown-format
+uploads as available SourceRecords so their bytes are preserved.
+
+PreservedIntake.originals is a copied, read-only mapping of exact original bytes.
+The manifest retains source hashes, locations, relative paths and byte counts.
+The caller must persist these bytes alongside the JSON result using its artifact
+storage owner. JSON alone is not an original-file backup. This API performs no disk
+writes, extraction, network fetches, embedded macro execution or automatic repair.
+An intake package is an explicit inventory of captured files. Compressed/native
+containers remain preserved opaque files until a verified adapter interprets them;
+this program does not claim their internal dependencies have been inventoried.
+
+Content identification
+Extensions, including .prt and .asm, never select a vendor or reader. STEP Part 21
+is recognized by its exchange header, with missing end-marker reporting. The
+header does not establish full STEP syntax, schema/version or geometry validity.
+Binary STL uses its exact triangle-count/byte-length structure, including headers
+beginning with 'solid'. ASCII STL candidates undergo full supported facet grammar
+validation. Binary STL has no unique magic; the structural basis stays explicit.
+Compound-file and ZIP signatures identify containers only, not native CAD formats.
+Other content remains unidentified until an explicitly assigned verified reader
+reports its format/version. Caller declarations are retained as declarations.
+
+Geometry checks available now
+STL validation checks finite normals/vertices, nonempty facet syntax, exact-vertex
+boundary edges (open shells), degenerate/duplicate facets, nonmanifold edges and
+edge orientation conflicts. No tolerance-based welding, rescaling or repair occurs.
+Zero-area detection uses exact integer arithmetic for the parsed finite floating-
+point coordinates. This avoids rounding, overflow and underflow in the cross
+product, without treating a thin nonzero-area facet as degenerate by tolerance.
+Each finding retains method, scope, checked facet count and issue count. These
+mesh checks do not establish B-rep validity, vertex-link manifoldness, absence of
+self-intersections, support, joining/tooling feasibility or suitability for use.
+Malformed mesh syntax is recorded separately and geometry remains not_checked.
+Byte/facet limits preserve originals while reporting actual unchecked work.
+
+Native reader boundary
+ReaderAssignment connects a source to an explicitly supplied ReaderCapability:
+reader record/version fingerprint, verified formats/versions, supported checks,
+original/translated geometry basis and verification basis. No native reader
+registry or universal translator is implemented here. An explicitly supplied
+Inspector receives the full immutable request, source/reader/request fingerprints
+and read-only original package. InspectionReport must match this exact scope,
+format/version and capability; otherwise the handoff is rejected. The request
+fingerprint includes all source/settings/configuration/limit/capability inputs.
+
+Reader reports preserve file units, dependencies, checked/unchecked geometry and
+limitations. Missing callbacks and reader crashes leave those checks unavailable.
+Successfully checked mesh defects cannot be overwritten by a reader's pass; the
+discrepancy is retained. A reader's translated basis remains explicit and is not
+permission to alter the original. Reader verification/authenticity, licensing,
+vendor-specific dependency discovery and actual B-rep algorithms belong to
+Native CAD format adapters. No native CAD kernel was installed for this build.
+
+Units and dependencies
+Declared units and reader file evidence retain their original strings and scopes.
+Shared Measurements and unit conversion validates recognized length units; intake
+does not duplicate conversion rules or change geometry. Missing, unrecognized and
+same-scope conflicting units stay explicit. Different entity scopes are not
+collapsed into a global unit. STL has no authoritative file length-unit metadata.
+
+References include SourceRecord.dependency_source_ids, caller-supplied required
+references and reader-discovered references. Original reference text is retained;
+the mapping to a target source ID must be explicit. No filename, basename or label
+matching occurs. Only a captured, hash-verified available target is present.
+An unresolved declaration may adopt one consistent explicit mapping from caller,
+shared-source or reader evidence. The original declarations remain unchanged in
+the request and inspection report. Different known targets for the same owner and
+reference are rejected. Unmapped references remain unresolved; mapped absent or
+unavailable files remain missing. Missing files/references force
+assembly_coverage=incomplete. Otherwise coverage is not_established, never complete.
+complete_for_file describes a reader's file-local dependency inventory (or STL's
+non-assembly representation), not the entire assembly or CAD interpretation.
+
+Handoffs and snapshot validation
+cad_source -> this bubble: explicit captured source package and declarations.
+This bubble -> Native CAD format adapters: preserved originals, root/configuration,
+content detection, source revisions/hashes, required references and capabilities.
+This bubble -> CAD coverage reporting: manifest, units, dependency/geometry gaps,
+original inspection scope, limitations and separate repair proposals.
+RunDiagnostic records can be forwarded to Run records and diagnostic reporting.
+No workflow/coordinator/main run_workflow changes are required or made by this module.
+Future adapter/coverage programs must consume these typed handoffs when implemented.
+
+reload_cad_intake(serialized, current_request, originals) is the supported stored
+snapshot boundary. It revalidates the request and bytes and replays deterministic
+intake with captured successful reader reports; a changed or fabricated derived
+summary is rejected. PreservedIntake.assert_current uses the same boundary.
+The replay verifies consistency, not authenticity or a new native reader run.
+Snapshots containing reader crashes cannot reproduce their failure and require
+a new reader run for current handoff; preserve those artifacts as history.
+Any changed configuration, source, settings, reader capability or limits requires
+fresh intake. A repair must become a separate revision and repeat validation.
+Revision-1 result snapshots require recomputation under revision 2; historical
+artifacts are retained, but their former geometry/dependency decisions are not
+accepted as current. Request and inspection-report schemas remain unchanged.
+
+Validation scope
+Tests use actual generated ASCII/binary STL bytes and simple package inventories.
+Native-reader cases use explicitly synthetic reports and exercise contract scope,
+capability limits and unavailable/error handling. They are not native CAD import
+acceptance tests. The example tetrahedron is synthetic and carries no approval.
+
+Format/geometry references consulted for implementation
+Library of Congress, STL binary layout:
+https://wwws.loc.gov/preservation/digital/formats/fdd/fdd000505.shtml
+Open CASCADE, BRepCheck_Analyzer and separate shell-closure checking (future adapter):
+https://www.occt3d.com/dev/doc/refman/html/class_b_rep_check___analyzer.html
+https://occt3d.com/dev/doc/refman/html/class_b_rep_check___shell.html

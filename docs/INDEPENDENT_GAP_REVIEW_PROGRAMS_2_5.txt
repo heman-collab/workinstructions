@@ -1,0 +1,149 @@
+Independent gap review: Programs 2-5
+Date: 2026-11-27 (America/New_York)
+Repository: C:\Users\himan\Downloads\Stonair\train test 4\gigafactory work instrctions 2
+
+Scope and method
+Three independent review agents examined the frozen architecture, documentation,
+implementation and focused tests. One reviewed Program 2, one Program 3, and one
+Programs 4-5. Suspected issues were reproduced using public APIs and validated
+model operations. No implementation, test or BUILD_STATUS files were changed.
+Program 6 remains paused. This report does not implement the recommended fixes.
+
+Architecture reference: root Full_Process_Mindmap.html. The docs copy named in
+workinstruction.md is absent, as already documented by the repository.
+
+Outcome
+Eight correctness/provenance findings and one shared architecture/performance gap:
+- Program 2: one P1 and two P2 findings.
+- Program 3: two P1 findings and one P2 finding.
+- Program 4: shared P2 semantic-replay gap; no further concrete correctness defect
+  found in review targeting, allocation withholding or tooling preservation.
+- Program 5: two P2 correctness/provenance findings and the shared replay gap.
+The existing COMPLETE labels should not be treated as closure of these new gaps.
+
+P1 denotes a high-priority incorrect eligibility/completeness outcome. P2 denotes
+an actionable correctness, provenance or architecture issue at normal priority.
+
+PROGRAM 2: Joining tooling requirements
+
+2.1 [P1] Wrong engineering meaning can satisfy a composite torque rating
+Location: joining_tooling_requirements.py:469-486; helper at 371-390.
+The rating conversion checks subject, purpose, status and dimensions but not the
+measurement attribution role. Relabeling all three rating observations in the
+existing combination fixture as breakaway_torque while retaining rating.role=torque
+produced capability=eligible and rank=1. Original conversion records retained the
+breakaway_torque roles, demonstrating that units alone admitted the mismatch.
+Fix: check semantic roles or require an explicit supported role mapping for range
+and accuracy observations. Incompatible evidence must not establish eligibility.
+
+2.2 [P2] Unsupported access evidence becomes a proven obstruction
+Location: joining_tooling_requirements.py:498; rank filtering at 523-524.
+The blocked-status exception accepts coverage=unsupported. Calling the fixture's
+feedback(req, status='blocked', coverage='unsupported'), then assessing the updated
+request, produced access=blocked, rank=None and no suggested tool.
+Fix: reject the contradictory combination or retain access=unknown. Supported
+partial obstruction may exclude a candidate; unsupported coverage cannot prove it.
+
+2.3 [P2] Physical asset aliases bypass combination deduplication
+Location: joining_tooling_requirements.py:284-287.
+Deduplication uses Device record references rather than ordered physical asset
+identities/configurations. Two tool-only combinations with the same asset owner
+and target, geometry and output interface, but different Device record IDs, were
+both eligible at rank 1. They had differing 10-40 and 10-30 N*m rating declarations.
+Neither chain had adapters: this was the same physical chain, not valid different
+adapter configurations.
+Fix: deduplicate by physical asset chain and explicit configuration, preserving
+conflicting alias/rating evidence instead of separate physical alternatives.
+
+PROGRAM 3: Joining specification validator
+
+3.1 [P1] Contradictory joint and WPS process declarations return complete
+Location: work_instruction/assembly_joint_rules.py:471-477; separate joint checks
+at 453 and procedure-favoring tooling field merge at 358.
+Using the welding fixture, a joint process declaration and requirement demanded
+GMAW while the applicable WPS process declared GTAW. validate_joining returned:
+  WPS_CONFLICT: complete []
+The two field sets are validated independently and never reconciled.
+Fix: compare overlapping joint/procedure values and requirements using their
+original evidence. Return conflicts instead of silently preferring either source.
+This is supplied-evidence consistency, not independent WPS qualification.
+
+3.2 [P1] Failed required calculation criterion disappears behind numeric agreement
+Location: work_instruction/assembly_joint_rules.py:311-331.
+A linked full_thread_engagement/1 calculation with 8 mm usable engagement and
+12 mm required engagement returned criterion=not_satisfied and margin=-0.004 m.
+A required engagement_margin field matching that negative output nevertheless
+returned validator=complete, findings=[], and eligible hardware.
+The code checks calculated status and numeric agreement but ignores the explicit
+failed criterion. This calculation already records failure against a supplied
+requirement; preserving it does not require a broader physical-approval claim.
+Fix: retain the failed required criterion as a finding and withhold eligibility.
+
+3.3 [P2] Member-bearing outputs are incorrectly required to belong to hardware
+Location: work_instruction/assembly_joint_rules.py:317-319.
+All linked observations must match case.hardware_occurrence_id. The supported
+side_bearing_pressure/1 result belongs to the loaded member. A matching
+20,000,000 Pa average_bearing_pressure specification attributed to the correct
+member_occurrence_id returned conflicting with calculation_scope, despite matching
+query, method, values and units.
+Fix: use method/output-specific physical subject attribution, preferably exposed
+by the calculation owner. Preserve hardware scope for hardware outputs.
+
+PROGRAM 5: Base planning input handoff
+
+5.1 [P2] Stale physical-property dependency versions pass the current-engine check
+Location: work_instruction/joining_support_bridge.py:118-119.
+Only the physical owner file hash is compared. Starting with the properties=True
+fixture, changing the property request's engine.pint_version to '0.0-stale',
+rebuilding through validated replacements and refreshing the context reference
+still allowed prepare_base_inputs to succeed and retain that stale version.
+Measurement-code dependency bindings are likewise outside this comparison.
+Fix: verify the relevant complete physical-property dependency stamp. Distinguish
+recorded geometry-execution provenance from current live CAD availability.
+
+5.2 [P2] Unrelated normalized workplace facts erase missing base-context findings
+Location: work_instruction/joining_support_bridge.py:244-247.
+A current attributed paint_color='blue' fact for unrelated-site, category='other',
+with no required facts, legitimately normalized through the workplace owner.
+Supplying that result with a current reference to BaseInputRequest caused intake
+to produce no workplace-related findings, despite no support-surface or external-
+load context. Other unrelated missing-input findings remained.
+Fix: bind applicable workplace/task scope and explicit required base-context facts
+or evidenced nonrequirements. Normalization alone does not establish relevance.
+
+PROGRAMS 4 AND 5: Shared architecture/performance gap
+
+4/5.1 [P2] Integrity replay repeats complete declaration-validation derivation
+Locations: work_instruction/reviewed_joining_bridge.py:167-175 and
+work_instruction/joining_support_bridge.py:276-280.
+This is NOT another public validate_joining dispatch. Nested Pydantic validation
+with revalidate_instances='always' invokes ValidationResult's semantic _derive.
+After preparing fixtures and instrumenting assembly_joint_rules._derive:
+  prepare_base_inputs(existing_request): 2 declaration-validation derivations
+  reload_joining_handoff(saved_json, current_request,
+      'Base planning input handoff'): 2 derivations
+The frozen Program 5 architecture prohibits repeating declaration validation and
+requires verified reusable handoffs. Program 4's documentation acknowledges saved-
+contract integrity checking, but this executes full semantic rule evaluation.
+Existing tests guard the public entry point and miss this internal distinction.
+Fix: separate verified-result integrity/binding checks from semantic evaluation,
+retaining tamper detection. Test both the derivation and public-dispatch boundaries.
+
+Validation evidence
+- Program 2 existing focused suite: 42 passed, warnings treated as errors.
+- Program 3: all three findings reproduced through public validated APIs; no new
+  complete-suite pass is claimed by this review.
+- Programs 4-5: targeted public-API and derivation-count reproductions confirmed.
+  A regression run was stopped after four passing tests when the reviewer was
+  asked to finalize; no complete-suite pass is claimed.
+- Existing passing tests do not cover the reported counterexamples.
+
+Reviewed source SHA256 fingerprints
+joining_tooling_requirements.py
+  DCA04BC42FD8D397573DE8E88BE9D5A2FCD4D5C0127528238BD4BE8F40711E40
+work_instruction/assembly_joint_rules.py
+  8D59B5B36779A76963766D24E8FC51EFC07F231DD9C3F98829735F191AE085E8
+work_instruction/reviewed_joining_bridge.py
+  0A131CC83135C269FAB4718BB15FCBB2B0D6A3D3551CE1F2DC29DC2B16EF628A
+work_instruction/joining_support_bridge.py
+  17A62B3400E76731DDC6D7342BBC362ED22E8BEE68E9C7C263015600B2CD5CC7

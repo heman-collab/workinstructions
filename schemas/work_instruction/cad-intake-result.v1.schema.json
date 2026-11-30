@@ -1,0 +1,1184 @@
+{
+  "$defs": {
+    "ContractContext": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly_id": {
+          "minLength": 1,
+          "title": "Assembly Id",
+          "type": "string"
+        },
+        "assembly_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assembly Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "$ref": "#/$defs/SettingsDependency"
+          },
+          "title": "Settings",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assembly_revision",
+        "request",
+        "sources",
+        "settings",
+        "dependencies"
+      ],
+      "title": "ContractContext",
+      "type": "object"
+    },
+    "DeclaredOrigin": {
+      "additionalProperties": false,
+      "properties": {
+        "cad_system": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Cad System",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "cad_system"
+      ],
+      "title": "DeclaredOrigin",
+      "type": "object"
+    },
+    "DependencyFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/RequiredReference"
+        },
+        "status": {
+          "enum": [
+            "present",
+            "missing",
+            "unresolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "status",
+        "target"
+      ],
+      "title": "DependencyFinding",
+      "type": "object"
+    },
+    "FileAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "detection": {
+          "$ref": "#/$defs/FormatFinding"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/UnitEvidence"
+          },
+          "title": "Units",
+          "type": "array"
+        },
+        "unit_state": {
+          "enum": [
+            "known",
+            "missing",
+            "unrecognized",
+            "conflicted"
+          ],
+          "title": "Unit State",
+          "type": "string"
+        },
+        "dependency_inventory": {
+          "enum": [
+            "complete_for_file",
+            "partial",
+            "not_checked"
+          ],
+          "title": "Dependency Inventory",
+          "type": "string"
+        },
+        "geometry": {
+          "items": {
+            "$ref": "#/$defs/GeometryCheck"
+          },
+          "title": "Geometry",
+          "type": "array"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InspectionReport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_id",
+        "detection",
+        "units",
+        "unit_state",
+        "dependency_inventory",
+        "geometry",
+        "issues",
+        "limitations"
+      ],
+      "title": "FileAssessment",
+      "type": "object"
+    },
+    "FileManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/PackageFile"
+        },
+        "byte_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Byte Count"
+        },
+        "preserved": {
+          "title": "Preserved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file",
+        "byte_count",
+        "preserved"
+      ],
+      "title": "FileManifest",
+      "type": "object"
+    },
+    "FormatFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Format"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "basis": {
+          "enum": [
+            "content_signature",
+            "content_structure",
+            "verified_reader",
+            "unidentified"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "basis",
+        "detail"
+      ],
+      "title": "FormatFinding",
+      "type": "object"
+    },
+    "GeometryCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "enum": [
+            "open_shells",
+            "topology"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_checked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "method": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Method",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scope",
+          "type": "string"
+        },
+        "checked_entities": {
+          "minimum": 0,
+          "title": "Checked Entities",
+          "type": "integer"
+        },
+        "issue_count": {
+          "minimum": 0,
+          "title": "Issue Count",
+          "type": "integer"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "status",
+        "method",
+        "scope",
+        "checked_entities",
+        "issue_count",
+        "detail"
+      ],
+      "title": "GeometryCheck",
+      "type": "object"
+    },
+    "InspectionReport": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cad-intake-validation/1",
+          "default": "cad-intake-validation/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/InspectionScope"
+        },
+        "format": {
+          "minLength": 1,
+          "title": "Format",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Version",
+          "type": "string"
+        },
+        "units": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/UnitEvidence"
+          },
+          "title": "Units",
+          "type": "array"
+        },
+        "references": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequiredReference"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "dependency_inventory": {
+          "default": "not_checked",
+          "enum": [
+            "complete_for_file",
+            "partial",
+            "not_checked"
+          ],
+          "title": "Dependency Inventory",
+          "type": "string"
+        },
+        "geometry": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GeometryCheck"
+          },
+          "title": "Geometry",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "scope",
+        "format",
+        "version",
+        "limitations"
+      ],
+      "title": "InspectionReport",
+      "type": "object"
+    },
+    "InspectionScope": {
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceBinding"
+        },
+        "reader": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "request",
+        "source",
+        "reader"
+      ],
+      "title": "InspectionScope",
+      "type": "object"
+    },
+    "IntakeLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_bytes": {
+          "default": 134217728,
+          "exclusiveMinimum": 0,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "max_mesh_facets": {
+          "default": 200000,
+          "exclusiveMinimum": 0,
+          "title": "Max Mesh Facets",
+          "type": "integer"
+        }
+      },
+      "title": "IntakeLimits",
+      "type": "object"
+    },
+    "IntakeRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cad-intake-validation/1",
+          "default": "cad-intake-validation/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/PackageFile"
+          },
+          "minItems": 1,
+          "title": "Files",
+          "type": "array"
+        },
+        "root_source_id": {
+          "minLength": 1,
+          "title": "Root Source Id",
+          "type": "string"
+        },
+        "declared_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeclaredOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "selected_configuration": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Configuration"
+        },
+        "required_references": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequiredReference"
+          },
+          "title": "Required References",
+          "type": "array"
+        },
+        "readers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ReaderAssignment"
+          },
+          "title": "Readers",
+          "type": "array"
+        },
+        "limits": {
+          "$ref": "#/$defs/IntakeLimits"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "files",
+        "root_source_id"
+      ],
+      "title": "IntakeRequest",
+      "type": "object"
+    },
+    "PackageFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRecord"
+        }
+      },
+      "required": [
+        "path",
+        "source"
+      ],
+      "title": "PackageFile",
+      "type": "object"
+    },
+    "ReaderAssignment": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "capability": {
+          "$ref": "#/$defs/ReaderCapability"
+        }
+      },
+      "required": [
+        "source_id",
+        "capability"
+      ],
+      "title": "ReaderAssignment",
+      "type": "object"
+    },
+    "ReaderCapability": {
+      "additionalProperties": false,
+      "description": "Supplied verified capability, not a registry or authenticity certificate.",
+      "properties": {
+        "reader": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "formats": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Formats",
+          "type": "array"
+        },
+        "versions": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Versions",
+          "type": "array"
+        },
+        "checks": {
+          "default": [],
+          "items": {
+            "enum": [
+              "units",
+              "dependencies",
+              "open_shells",
+              "topology"
+            ],
+            "type": "string"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "geometry_basis": {
+          "enum": [
+            "original",
+            "translated"
+          ],
+          "title": "Geometry Basis",
+          "type": "string"
+        },
+        "verification_basis": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Verification Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reader",
+        "formats",
+        "versions",
+        "geometry_basis",
+        "verification_basis"
+      ],
+      "title": "ReaderCapability",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RepairProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceBinding"
+        },
+        "check": {
+          "enum": [
+            "open_shells",
+            "topology"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "suggestion": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Suggestion",
+          "type": "string"
+        },
+        "disposition": {
+          "const": "proposed_only",
+          "default": "proposed_only",
+          "title": "Disposition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "check",
+        "suggestion"
+      ],
+      "title": "RepairProposal",
+      "type": "object"
+    },
+    "RequiredReference": {
+      "additionalProperties": false,
+      "properties": {
+        "owner_source_id": {
+          "minLength": 1,
+          "title": "Owner Source Id",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference",
+          "type": "string"
+        },
+        "target_source_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Source Id"
+        }
+      },
+      "required": [
+        "owner_source_id",
+        "reference"
+      ],
+      "title": "RequiredReference",
+      "type": "object"
+    },
+    "RunDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "information",
+            "warning",
+            "error",
+            "blocker"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Message",
+          "type": "string"
+        },
+        "affected": {
+          "items": {
+            "$ref": "#/$defs/ScopeTarget"
+          },
+          "minItems": 1,
+          "title": "Affected",
+          "type": "array"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scope",
+          "type": "string"
+        },
+        "recovery": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Recovery",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "affected",
+        "scope",
+        "recovery"
+      ],
+      "title": "RunDiagnostic",
+      "type": "object"
+    },
+    "ScopeTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "assembly",
+            "source",
+            "occurrence",
+            "part",
+            "feature",
+            "joint",
+            "group",
+            "action",
+            "state",
+            "requirement",
+            "path_segment",
+            "step",
+            "asset",
+            "page",
+            "tool",
+            "fixture"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target_id"
+      ],
+      "title": "ScopeTarget",
+      "type": "object"
+    },
+    "SettingsDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "work-instruction-settings/1",
+          "default": "work-instruction-settings/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subset_encoding": {
+          "const": "wi-settings-subset/1",
+          "default": "wi-settings-subset/1",
+          "title": "Subset Encoding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "snapshot_sha256",
+        "relevant_settings_sha256"
+      ],
+      "title": "SettingsDependency",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "SourceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "bom",
+            "cad",
+            "prepared_input",
+            "manual_recipe",
+            "manual_worksheet",
+            "engineering",
+            "settings"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "declared_format": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Declared Format",
+          "type": "string"
+        },
+        "location": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Location",
+          "type": "string"
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unsupported",
+            "unresolved"
+          ],
+          "title": "Availability",
+          "type": "string"
+        },
+        "content_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Sha256"
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue"
+        },
+        "dependency_source_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Dependency Source Ids",
+          "type": "array"
+        },
+        "declared_unit": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Declared Unit"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "kind",
+        "declared_format",
+        "location",
+        "availability"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    },
+    "UnitEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scope",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "declared",
+            "file"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit",
+        "scope",
+        "basis",
+        "detail"
+      ],
+      "title": "UnitEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "cad-intake-validation/1",
+      "default": "cad-intake-validation/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "implementation_revision": {
+      "const": "wi-cad-intake-validation-2",
+      "default": "wi-cad-intake-validation-2",
+      "title": "Implementation Revision",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/IntakeRequest"
+    },
+    "manifest": {
+      "items": {
+        "$ref": "#/$defs/FileManifest"
+      },
+      "title": "Manifest",
+      "type": "array"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/FileAssessment"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/DependencyFinding"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "repair_proposals": {
+      "items": {
+        "$ref": "#/$defs/RepairProposal"
+      },
+      "title": "Repair Proposals",
+      "type": "array"
+    },
+    "assembly_coverage": {
+      "enum": [
+        "not_established",
+        "incomplete"
+      ],
+      "title": "Assembly Coverage",
+      "type": "string"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/RunDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "request",
+    "manifest",
+    "files",
+    "dependencies",
+    "repair_proposals",
+    "assembly_coverage",
+    "diagnostics"
+  ],
+  "title": "IntakeResult",
+  "type": "object"
+}

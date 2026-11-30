@@ -1,0 +1,121 @@
+{
+  "additionalProperties": false,
+  "description": "Unique target/obstacle counts and trial scope, never whole-plan coverage.",
+  "properties": {
+    "total_units": {
+      "minimum": 0,
+      "title": "Total Units",
+      "type": "integer"
+    },
+    "total_occurrences": {
+      "minimum": 0,
+      "title": "Total Occurrences",
+      "type": "integer"
+    },
+    "attempted_units": {
+      "minimum": 0,
+      "title": "Attempted Units",
+      "type": "integer"
+    },
+    "attempted_occurrences": {
+      "minimum": 0,
+      "title": "Attempted Occurrences",
+      "type": "integer"
+    },
+    "obstacle_only_occurrences": {
+      "minimum": 0,
+      "title": "Obstacle Only Occurrences",
+      "type": "integer"
+    },
+    "removal_hypotheses_units": {
+      "minimum": 0,
+      "title": "Removal Hypotheses Units",
+      "type": "integer"
+    },
+    "removal_hypotheses_occurrences": {
+      "minimum": 0,
+      "title": "Removal Hypotheses Occurrences",
+      "type": "integer"
+    },
+    "unattempted_movable_units": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Unattempted Movable Units",
+      "type": "array"
+    },
+    "fixed_base_units": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Fixed Base Units",
+      "type": "array"
+    },
+    "missing_bounds_occurrences": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Missing Bounds Occurrences",
+      "type": "array"
+    },
+    "complete_envelope_trials": {
+      "minimum": 0,
+      "title": "Complete Envelope Trials",
+      "type": "integer"
+    },
+    "partial_envelope_trials": {
+      "minimum": 0,
+      "title": "Partial Envelope Trials",
+      "type": "integer"
+    },
+    "full_motion_receipts": {
+      "minimum": 0,
+      "title": "Full Motion Receipts",
+      "type": "integer"
+    },
+    "partial_motion_receipts": {
+      "minimum": 0,
+      "title": "Partial Motion Receipts",
+      "type": "integer"
+    },
+    "motion_queries_without_receipts": {
+      "minimum": 0,
+      "title": "Motion Queries Without Receipts",
+      "type": "integer"
+    },
+    "scope": {
+      "const": "retained_trials_only",
+      "default": "retained_trials_only",
+      "title": "Scope",
+      "type": "string"
+    },
+    "exhaustive_analysis": {
+      "const": false,
+      "default": false,
+      "title": "Exhaustive Analysis",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "total_units",
+    "total_occurrences",
+    "attempted_units",
+    "attempted_occurrences",
+    "obstacle_only_occurrences",
+    "removal_hypotheses_units",
+    "removal_hypotheses_occurrences",
+    "unattempted_movable_units",
+    "fixed_base_units",
+    "missing_bounds_occurrences",
+    "complete_envelope_trials",
+    "partial_envelope_trials",
+    "full_motion_receipts",
+    "partial_motion_receipts",
+    "motion_queries_without_receipts"
+  ],
+  "title": "ProposalCoverage",
+  "type": "object"
+}

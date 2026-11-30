@@ -1,0 +1,25 @@
+Base selection (Program 8, wi_selection)
+
+select_base consumes the exact candidate inventory and support-owner result.
+An explicit sourced RankingPolicy orders fewer members, fewer fixtures and/or
+larger support margin. Unknown preference values remain unknown; deterministic
+display order does not conceal engineering ties. Fixture-assisted candidates
+are eligible when the support owner and required downstream checks qualify.
+Physics eligibility always precedes preference ranking.
+
+Starting-group build, intermediate-state support and sequence feedback use the
+shared ValidationBundle contracts. Candidate, current support, phase, owner,
+source context, complete member scope and before/proposed state are checked.
+Failed/blocked and partial/missing results stay distinct. A static pass alone
+does not establish buildability. Passed outcomes are scoped supplied native
+owner reports, not authenticated production approval.
+
+Finite attempt fingerprints include the exact candidate, support, policy,
+current state and feedback. Unchanged work is not endlessly requested. Missing
+inputs or exhausted budgets remain provisional/unresolved. Selection/support
+changes emit invalidations for supplied dependent prerequisites and actions.
+The result retains ranked alternatives, rationale/issues, ties, coverage and
+versioned requests; reload_selection rejects stale or altered data.
+
+This owner does not recalculate support, propose a rated fixture, discover CAD
+connections, run sequence search or perform a native physical validation.

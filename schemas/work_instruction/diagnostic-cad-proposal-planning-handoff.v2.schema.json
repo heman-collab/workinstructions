@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "CanonicalProposalMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "diagnostic-cad-proposals/2",
+          "default": "diagnostic-cad-proposals/2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "proposal": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "catalogue": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/UnitActionMapping"
+          },
+          "title": "Units",
+          "type": "array"
+        },
+        "owner_id": {
+          "const": "wi_action_plan",
+          "default": "wi_action_plan",
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "owner_validation": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "proposal",
+        "catalogue",
+        "units",
+        "owner_validation"
+      ],
+      "title": "CanonicalProposalMapping",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "UnitActionMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "unit_id": {
+          "minLength": 1,
+          "title": "Unit Id",
+          "type": "string"
+        },
+        "occurrences": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Occurrences",
+          "type": "array"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit_id",
+        "occurrences",
+        "actions"
+      ],
+      "title": "UnitActionMapping",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "diagnostic-cad-proposals/2",
+      "default": "diagnostic-cad-proposals/2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "proposal": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "catalogue": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "mapping": {
+      "$ref": "#/$defs/CanonicalProposalMapping"
+    },
+    "unresolved_core": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Unresolved Core",
+      "type": "array"
+    },
+    "classification": {
+      "const": "unvalidated_action_candidates",
+      "default": "unvalidated_action_candidates",
+      "title": "Classification",
+      "type": "string"
+    },
+    "required_gates": {
+      "default": [
+        "wi_state",
+        "wi_execution",
+        "wi_sequence",
+        "wi_review"
+      ],
+      "items": {
+        "enum": [
+          "wi_state",
+          "wi_execution",
+          "wi_sequence",
+          "wi_review"
+        ],
+        "type": "string"
+      },
+      "title": "Required Gates",
+      "type": "array"
+    },
+    "release_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Release Authorized",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "proposal",
+    "catalogue",
+    "mapping",
+    "unresolved_core"
+  ],
+  "title": "PlanningProposalHandoff",
+  "type": "object"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Prerequisite constraints",
+  "mindmap_bubble": "wi_precedence",
+  "implementation": "work_instruction/assembly_precedence.py",
+  "implementation_sha256": "9694f7e66379df470ed574f3da54f6ce289d26cf1ee63c79b7bc3e2c723581cb",
+  "documentation": "docs/PREREQUISITE_CONSTRAINTS.txt",
+  "schemas": [
+    {
+      "class_name": "ConstraintRequest",
+      "path": "schemas/work_instruction/prerequisite-constraints-request.v1.schema.json"
+    },
+    {
+      "class_name": "ConstraintResult",
+      "path": "schemas/work_instruction/prerequisite-constraints-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "ConstraintRequest",
+      "path": "examples/work_instruction/prerequisite-constraints-request.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    },
+    {
+      "class_name": "ConstraintResult",
+      "path": "examples/work_instruction/prerequisite-constraints-result.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source-owner reload then catalogue-owner reload; downstream consumers never rerun physical owners."
+}

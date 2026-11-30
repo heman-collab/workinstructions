@@ -1,0 +1,58 @@
+/* Browser regression using Chromium's documented DevTools protocol; no packages. */
+const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const output=path.join(root,'docs','manual_worksheet_visual_check');fs.mkdirSync(output,{recursive:true});
+const chrome=process.env.WI_TEST_CHROMIUM;
+if(!chrome)throw Error('Set WI_TEST_CHROMIUM to the installed Chromium executable.');
+const profile=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'wi-worksheet-browser-'));
+const child=spawn(chrome,['--headless=new','--no-first-run','--no-default-browser-check','--disable-background-networking','--remote-debugging-port=0','--user-data-dir='+profile],{windowsHide:true});
+let socket;const pending=new Map();let nextId=0;const errors=[];
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function main(){
+  const url=await new Promise((resolve,reject)=>{let log='';const timeout=setTimeout(()=>reject(Error('Chromium startup timeout')),25000);child.stderr.on('data',data=>{log+=data;const match=log.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(match){clearTimeout(timeout);resolve(match[1]);}});child.on('error',reject);});
+  socket=new WebSocket(url);await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
+  socket.onmessage=event=>{const value=JSON.parse(event.data);if(value.method==='Runtime.exceptionThrown')errors.push(value.params);if(value.id){const item=pending.get(value.id);pending.delete(value.id);if(value.error)item.reject(Error(JSON.stringify(value.error)));else item.resolve(value.result);}};
+  const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++nextId;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));});
+  const target=await send('Target.createTarget',{url:'about:blank'});const attached=await send('Target.attachToTarget',{targetId:target.targetId,flatten:true});
+  const call=(m,p={})=>send(m,p,attached.sessionId);
+  const evaluate=async expression=>{const result=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
+  const until=async expression=>{for(let i=0;i<80;i++){if(await evaluate(expression))return;await delay(100);}throw Error('Timed out: '+expression);};
+  await call('Page.enable');await call('Runtime.enable');await call('Emulation.setDeviceMetricsOverride',{width:1540,height:1050,deviceScaleFactor:1,mobile:false});
+  await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:output});
+  await call('Page.navigate',{url:pathToFileURL(path.join(root,'work_instruction/manual_assembly_worksheet.html')).href});
+  await until("document.readyState==='complete'");
+  const load=async file=>{const dom=await call('DOM.getDocument');const found=await call('DOM.querySelector',{nodeId:dom.root.nodeId,selector:'#open'});await call('DOM.setFileInputFiles',{nodeId:found.nodeId,files:[file]});await until("document.querySelectorAll('.box').length===5");};
+  await load(path.join(root,'examples/work_instruction/manual-worksheet-snapshot.v1.json'));
+  assert.equal(await evaluate("document.querySelectorAll('#links path').length"),3);
+  const rect=await evaluate("(()=>{const r=document.querySelector('[data-box-id=bracket] h3').getBoundingClientRect();return {x:r.x+40,y:r.y+15}})()");
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',x:rect.x,y:rect.y,button:'left',clickCount:1});
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:rect.x+55,y:rect.y+75,button:'left',buttons:1});
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:rect.x+55,y:rect.y+75,button:'left',clickCount:1});
+  assert.equal(await evaluate("document.querySelector('[data-box-id=bracket]').style.left"),'55px');
+  await evaluate("document.querySelector('#undo').click()");assert.equal(await evaluate("document.querySelector('[data-box-id=bracket]').style.left"),'0px');
+  await evaluate("document.querySelector('#redo').click()");assert.equal(await evaluate("document.querySelector('[data-box-id=bracket]').style.left"),'55px');
+  await evaluate("document.querySelector('#delete').click()");assert.equal(await evaluate("document.querySelectorAll('.box').length"),4);assert.equal(await evaluate("document.querySelectorAll('#links path').length"),2);
+  await evaluate("document.querySelector('#undo').click()");assert.equal(await evaluate("document.querySelectorAll('.box').length"),5);
+  await evaluate("document.querySelector('#operation').click()");assert.equal(await evaluate("document.querySelectorAll('.box').length"),6);
+  await evaluate("document.querySelector('#boxLabel').value='Inspect hardware';document.querySelector('#actionKind').value='inspect';document.querySelector('#method').value='Authored hardware inspection';document.querySelector('#actionMember').value='bolt-1';document.querySelector('#memberRole').value='reference';document.querySelector('#addMember').click()");
+  const authored=await evaluate("JSON.parse(document.querySelector('#details').value).action");assert.equal(authored.kind,'inspect');assert.equal(authored.occurrences[0].occurrence_id,'bolt-1');
+  await evaluate("document.querySelector('#linkKind').value='prerequisite';document.querySelector('[data-box-id=op-place] button[aria-label$=\"output port\"]').click();document.querySelector('.box.selected button[aria-label$=\"input port\"]').click()");
+  assert.deepEqual(await evaluate("JSON.parse(document.querySelector('#details').value).action.depends_on"),['place']);
+  await evaluate("document.querySelector('#undo').click();document.querySelector('#linkKind').value='membership'");
+  await evaluate("document.querySelector('#delete').click()");assert.equal(await evaluate("document.querySelectorAll('.box').length"),5);
+  // Add a subassembly and connect a membership port; undo both mutations.
+  await evaluate("document.querySelector('#group').click(); document.querySelector('[data-box-id=assembly] button[aria-label$=\"output port\"]').click(); document.querySelector('.box.selected button[aria-label$=\"input port\"]').click()");
+  assert.equal(await evaluate("document.querySelectorAll('#links path').length"),4);
+  await evaluate("document.querySelector('#undo').click(); document.querySelector('#undo').click()");
+  await evaluate("document.querySelector('#author').value='browser-test-author';document.querySelector('#revision').value='browser-2';document.querySelector('#save').click()");
+  let downloaded;for(let i=0;i<80;i++){downloaded=fs.readdirSync(output).filter(f=>/^worksheet-draft.*\.json$/.test(f)).map(f=>path.join(output,f)).sort((a,b)=>fs.statSync(b).mtimeMs-fs.statSync(a).mtimeMs)[0];if(downloaded)break;await delay(100);}assert.ok(downloaded,'Draft download');
+  const saved=JSON.parse(fs.readFileSync(downloaded,'utf8'));assert.equal(saved.document.boxes[0].x,55);assert.equal(saved.author,'browser-test-author');assert.equal(saved.base_snapshot.revision,'1');
+  const original=JSON.parse(saved.base_snapshot.graph_json);assert.deepEqual(saved.document.steps,original.steps);assert.deepEqual(saved.document.links,original.links);
+  await load(downloaded);assert.equal(await evaluate("document.querySelector('[data-box-id=bracket]').style.left"),'55px');
+  const screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(output,'worksheet-screen.png'),Buffer.from(screenshot.data,'base64'));
+  assert.equal(errors.length,0,JSON.stringify(errors));
+  fs.writeFileSync(path.join(output,'browser-check.json'),JSON.stringify({passed:true,checks:['source snapshot import','drag','undo/redo','deletion and link cleanup','operation/method/hardware authoring','prerequisite port updates canonical dependencies','membership port connection','save/load roundtrip','authored order preserved','no JavaScript exceptions'],downloaded,screenshot:'worksheet-screen.png'},null,2));
+  console.log('Browser worksheet interaction checks passed; screenshot and draft saved.');
+  await send('Browser.close');
+}
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{if(socket)socket.close();child.kill();});

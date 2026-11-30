@@ -1,0 +1,37 @@
+{
+  "schema_version": "assembly-connection-query/1",
+  "mindmap_bubble": "wi_interfaces",
+  "name": "Assembly connection query",
+  "category": "Interfaces and joining",
+  "implementation": "work_instruction/assembly_interfaces.py",
+  "implementation_revision": "wi-assembly-connection-query-1",
+  "documentation": "docs/ASSEMBLY_CONNECTION_QUERY.txt",
+  "schemas": [
+    {
+      "class_name": "ConnectionRequest",
+      "path": "schemas/work_instruction/assembly-connection-query-request.v1.schema.json"
+    },
+    {
+      "class_name": "ConnectionResult",
+      "path": "schemas/work_instruction/assembly-connection-query-result.v1.schema.json"
+    },
+    {
+      "class_name": "ReviewedJoiningOverlay",
+      "path": "schemas/work_instruction/assembly-connection-query-reviewed-overlay.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "ConnectionRequest",
+      "path": "examples/work_instruction/assembly-connection-query-request.v1.json",
+      "cad_original": "examples/work_instruction/assembly-connection-query-source.v1.step",
+      "bom_original": "examples/work_instruction/assembly-connection-query-bom.v1.json",
+      "purpose": "Captured real generated STEP mating evidence; synthetic occurrence/native and BOM declarations. Offline retrieval needs no CAD runtime or fresh geometry import."
+    }
+  ],
+  "tests": [
+    "tests/test_wi_assembly_interfaces.py",
+    "tests/test_wi_assembly_interfaces_contracts.py",
+    "tests/test_wi_assembly_interfaces_review.py"
+  ]
+}

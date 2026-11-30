@@ -1,0 +1,564 @@
+{
+  "schema_version": "safety-rule-registry/1",
+  "record_id": "registry-request",
+  "revision": "1",
+  "context": {
+    "assembly_id": "motor-module",
+    "assembly_revision": "A",
+    "request": {
+      "record_id": "instruction-request",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "sources": [
+      {
+        "source_id": "bom",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "source_id": "cad",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "settings": [
+      {
+        "consumer_id": "wi_execution",
+        "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "schema_version": "work-instruction-settings/1",
+        "subset_encoding": "wi-settings-subset/1"
+      }
+    ],
+    "dependencies": [
+      {
+        "record_id": "engineering-specifications",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "as_of": "2026-11-26T00:00:00Z",
+  "declared_scope": {
+    "jurisdictions": [
+      {
+        "country": "US",
+        "subdivision": "SYNTHETIC",
+        "coverage": "state_plan",
+        "authority": "Synthetic test authority; not a real regulation",
+        "basis": "Explicit test scope only"
+      }
+    ],
+    "industries": [
+      "synthetic-assembly"
+    ],
+    "industry_coverage": "listed",
+    "site_ids": [
+      "test-site"
+    ],
+    "description": "Synthetic site scope; not a legal applicability determination",
+    "evidence": [
+      {
+        "record_id": "scope",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "record": {
+        "record_id": "scope",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "record": {
+        "record_id": "document-bytes",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "record": {
+        "record_id": "provider",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "record": {
+        "record_id": "review-evidence",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "record": {
+        "record_id": "adoption",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "record": {
+        "record_id": "change",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "record": {
+        "record_id": "conflict",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "schema_version": "safety-rule-registry/1",
+      "record_id": "document",
+      "revision": "1",
+      "document_id": "synthetic-document-family",
+      "title": "SYNTHETIC TEST DOCUMENT",
+      "source_class": "binding_requirement",
+      "edition": "test-edition-1",
+      "captured_record": {
+        "record_id": "document-bytes",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "location": "synthetic://test-document",
+      "retrieved_at": "2026-11-22T00:00:00Z",
+      "retrieved_by": {
+        "record_id": "provider",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "retrieval_method": "Supplied captured test bytes",
+      "scope": {
+        "jurisdictions": [
+          {
+            "country": "US",
+            "subdivision": "SYNTHETIC",
+            "coverage": "state_plan",
+            "authority": "Synthetic test authority; not a real regulation",
+            "basis": "Explicit test scope only"
+          }
+        ],
+        "industries": [
+          "synthetic-assembly"
+        ],
+        "industry_coverage": "listed",
+        "site_ids": [
+          "test-site"
+        ],
+        "description": "Synthetic site scope; not a legal applicability determination",
+        "evidence": [
+          {
+            "record_id": "scope",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "effective_from": "2026-11-16T00:00:00Z",
+      "effective_until": null,
+      "gaps": []
+    }
+  ],
+  "rules": [
+    {
+      "schema_version": "safety-rule-registry/1",
+      "record_id": "rule",
+      "revision": "1",
+      "rule_id": "synthetic-rule-family",
+      "structured_rule_version": "1",
+      "source": {
+        "record_id": "document",
+        "revision": "1",
+        "record_sha256": "c710000ede318f26a982e2559372743df1cc100df45375b0fa3dc482fbcc773a",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "authority": "binding_requirement",
+      "scope": {
+        "jurisdictions": [
+          {
+            "country": "US",
+            "subdivision": "SYNTHETIC",
+            "coverage": "state_plan",
+            "authority": "Synthetic test authority; not a real regulation",
+            "basis": "Explicit test scope only"
+          }
+        ],
+        "industries": [
+          "synthetic-assembly"
+        ],
+        "industry_coverage": "listed",
+        "site_ids": [
+          "test-site"
+        ],
+        "description": "Synthetic site scope; not a legal applicability determination",
+        "evidence": [
+          {
+            "record_id": "scope",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "statement": "Synthetic conditional test instruction",
+      "effective_from": "2026-11-16T00:00:00Z",
+      "effective_until": null,
+      "citations": [
+        {
+          "citation_id": "citation",
+          "document": {
+            "record_id": "document",
+            "revision": "1",
+            "record_sha256": "c710000ede318f26a982e2559372743df1cc100df45375b0fa3dc482fbcc773a",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "section": "TEST section 1",
+          "page": 1,
+          "locator": null,
+          "quoted_text": "Synthetic test content"
+        }
+      ],
+      "extraction": {
+        "method": "authored",
+        "producer": "test-source-owner",
+        "implementation_version": "test-1",
+        "extracted_at": "2026-11-23T00:00:00Z",
+        "model_identifier": null
+      },
+      "required_facts": [
+        {
+          "fact_id": "test-condition",
+          "description": "Supplied synthetic task condition",
+          "provider_role": "test-site-owner",
+          "subject_kind": "task",
+          "value_kind": "boolean",
+          "quantity_kind": null
+        }
+      ],
+      "applicability": {
+        "kind": "fact",
+        "fact_id": "test-condition",
+        "operator": "equals",
+        "expected": true
+      },
+      "controls": [
+        {
+          "control_id": "test-control",
+          "description": "Synthetic control definition",
+          "phase": "test phase",
+          "required_evidence_ids": [
+            "test-evidence"
+          ],
+          "citation_ids": [
+            "citation"
+          ]
+        }
+      ],
+      "evidence_definitions": [
+        {
+          "evidence_id": "test-evidence",
+          "description": "Synthetic evidence definition",
+          "provider_role": "test-evidence-owner",
+          "acceptance_criteria": "Supplied test acceptance criteria",
+          "validity_requirement": "Supplied test validity scope"
+        }
+      ],
+      "gaps": []
+    }
+  ],
+  "reviewers": [
+    {
+      "schema_version": "safety-rule-registry/1",
+      "record_id": "reviewer",
+      "revision": "1",
+      "identity": {
+        "record_id": "provider",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "role": "Synthetic responsible reviewer",
+      "organization": "Synthetic organization",
+      "purposes": [
+        "source_review",
+        "rule_review",
+        "lifecycle_review",
+        "policy_adoption_review"
+      ],
+      "scope": {
+        "jurisdictions": [
+          {
+            "country": "US",
+            "subdivision": "SYNTHETIC",
+            "coverage": "state_plan",
+            "authority": "Synthetic test authority; not a real regulation",
+            "basis": "Explicit test scope only"
+          }
+        ],
+        "industries": [
+          "synthetic-assembly"
+        ],
+        "industry_coverage": "listed",
+        "site_ids": [
+          "test-site"
+        ],
+        "description": "Synthetic site scope; not a legal applicability determination",
+        "evidence": [
+          {
+            "record_id": "scope",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "authentication": "not_performed"
+    }
+  ],
+  "reviews": [
+    {
+      "schema_version": "safety-rule-registry/1",
+      "record_id": "review:document",
+      "revision": "1",
+      "subject": {
+        "record_id": "document",
+        "revision": "1",
+        "record_sha256": "c710000ede318f26a982e2559372743df1cc100df45375b0fa3dc482fbcc773a",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "purpose": "source_review",
+      "reviewer": {
+        "record_id": "reviewer",
+        "revision": "1",
+        "record_sha256": "a1843a3e1a8e9704ab414d6bd40565cd0752f8e58b35ecb9d1072c2a1391edab",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "scope": {
+        "jurisdictions": [
+          {
+            "country": "US",
+            "subdivision": "SYNTHETIC",
+            "coverage": "state_plan",
+            "authority": "Synthetic test authority; not a real regulation",
+            "basis": "Explicit test scope only"
+          }
+        ],
+        "industries": [
+          "synthetic-assembly"
+        ],
+        "industry_coverage": "listed",
+        "site_ids": [
+          "test-site"
+        ],
+        "description": "Synthetic site scope; not a legal applicability determination",
+        "evidence": [
+          {
+            "record_id": "scope",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "outcome": "approved",
+      "reviewed_at": "2026-11-25T00:00:00Z",
+      "valid_until": "2026-12-26T00:00:00Z",
+      "checks": [
+        "identity",
+        "version",
+        "classification",
+        "scope",
+        "effective_dates"
+      ],
+      "evidence": [
+        {
+          "record_id": "review-evidence",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "rationale": "Explicit synthetic review of this exact record",
+      "limitations": [],
+      "waiver": "not_granted"
+    },
+    {
+      "schema_version": "safety-rule-registry/1",
+      "record_id": "review:rule",
+      "revision": "1",
+      "subject": {
+        "record_id": "rule",
+        "revision": "1",
+        "record_sha256": "a8cd0c95491c056f5070e547e6eec134a158840dded74816229f16dc255815fa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "purpose": "rule_review",
+      "reviewer": {
+        "record_id": "reviewer",
+        "revision": "1",
+        "record_sha256": "a1843a3e1a8e9704ab414d6bd40565cd0752f8e58b35ecb9d1072c2a1391edab",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "scope": {
+        "jurisdictions": [
+          {
+            "country": "US",
+            "subdivision": "SYNTHETIC",
+            "coverage": "state_plan",
+            "authority": "Synthetic test authority; not a real regulation",
+            "basis": "Explicit test scope only"
+          }
+        ],
+        "industries": [
+          "synthetic-assembly"
+        ],
+        "industry_coverage": "listed",
+        "site_ids": [
+          "test-site"
+        ],
+        "description": "Synthetic site scope; not a legal applicability determination",
+        "evidence": [
+          {
+            "record_id": "scope",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "outcome": "approved",
+      "reviewed_at": "2026-11-25T00:00:00Z",
+      "valid_until": "2026-12-26T00:00:00Z",
+      "checks": [
+        "citations",
+        "structured_rule",
+        "scope",
+        "authority",
+        "effective_dates"
+      ],
+      "evidence": [
+        {
+          "record_id": "review-evidence",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "rationale": "Explicit synthetic review of this exact record",
+      "limitations": [],
+      "waiver": "not_granted"
+    }
+  ],
+  "adoptions": [],
+  "lifecycle": [],
+  "conflicts": [],
+  "invocation": null
+}

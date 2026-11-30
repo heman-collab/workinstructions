@@ -1,0 +1,227 @@
+{
+  "schema_version": "operation-context/1",
+  "record_id": "operations",
+  "revision": "1",
+  "context": {
+    "assembly_id": "motor-module",
+    "assembly_revision": "A",
+    "request": {
+      "record_id": "instruction-request",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "sources": [
+      {
+        "source_id": "bom",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "source_id": "cad",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "settings": [
+      {
+        "consumer_id": "wi_execution",
+        "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "schema_version": "work-instruction-settings/1",
+        "subset_encoding": "wi-settings-subset/1"
+      }
+    ],
+    "dependencies": [
+      {
+        "record_id": "engineering-specifications",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "record": {
+        "record_id": "route",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "manufacturing_route",
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "entities": [
+        {
+          "kind": "part",
+          "target_id": "motor"
+        },
+        {
+          "kind": "occurrence",
+          "target_id": "motor"
+        },
+        {
+          "kind": "action",
+          "target_id": "position"
+        },
+        {
+          "kind": "action",
+          "target_id": "inspect"
+        },
+        {
+          "kind": "station",
+          "target_id": "station-1"
+        },
+        {
+          "kind": "station",
+          "target_id": "station-2"
+        },
+        {
+          "kind": "step",
+          "target_id": "S1"
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "schema_version": "operation-context/1",
+      "record_id": "op-1",
+      "revision": "1",
+      "source": {
+        "record_id": "route",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "authorship": "automatic",
+      "author": "manufacturing-route-owner",
+      "condition_basis": "planned",
+      "condition_scope": "production route A",
+      "operation_type": "positioning",
+      "process": null,
+      "task_phase": "assembly",
+      "action": {
+        "kind": "action",
+        "target_id": "position",
+        "owner": {
+          "record_id": "route",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      },
+      "targets": [
+        {
+          "kind": "occurrence",
+          "target_id": "motor",
+          "owner": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        },
+        {
+          "kind": "part",
+          "target_id": "motor",
+          "owner": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        }
+      ],
+      "presentation_steps": [
+        {
+          "kind": "step",
+          "target_id": "S1",
+          "owner": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        }
+      ],
+      "station": {
+        "kind": "station",
+        "target_id": "station-1",
+        "owner": {
+          "record_id": "route",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      },
+      "state": null,
+      "dependencies": [],
+      "parameters": [
+        {
+          "subject": {
+            "kind": "occurrence",
+            "target_id": "motor",
+            "owner": {
+              "record_id": "route",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          },
+          "observation": {
+            "schema_version": "work-instruction-measurements/1",
+            "record_id": "length",
+            "revision": "1",
+            "value": 1.0,
+            "unit": "in",
+            "quantity_kind": "length",
+            "representation": "scalar",
+            "supplied_expression": null,
+            "source_field": null,
+            "unresolved_reason": null,
+            "attribution": {
+              "subject_id": "motor",
+              "role": "travel",
+              "purpose": "physical_value",
+              "basis": "specified stroke",
+              "sources": [
+                {
+                  "record_id": "route",
+                  "revision": "1",
+                  "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "fingerprint_version": "wi-canonical-json/1"
+                }
+              ],
+              "evidence_status": "declared",
+              "verification_report": null
+            }
+          },
+          "target": {
+            "quantity_kind": "length",
+            "unit": "mm",
+            "convention": "explicit"
+          }
+        }
+      ],
+      "materials": [],
+      "conditions": [],
+      "review_evidence": [],
+      "review_scope": null,
+      "missing_facts": [],
+      "conflicting_facts": []
+    }
+  ],
+  "invocation": null
+}

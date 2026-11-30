@@ -1,0 +1,1440 @@
+{
+  "schema_version": "giga-flowline-input-1",
+  "batch_id": "copper-busbar-one-piece-reporting-scenario",
+  "description": "One existing four-operation copper busbar candidate route. The BOM states 0.18 kg retained copper; one piece is an explicit reporting scenario, not a stated production order. This fixture contains no assumed numerical yield, machine power, duration, scrap or stock geometry.",
+  "provenance": {
+    "bom": "Training data set/made up/EV_Battery_Test_BOM_1_Row.xlsx",
+    "bom_source_reference": "sha256:275a8e31a84582fabda4f9595264c2a4c99207d4360554d17cfd673e43600917:sheet:Test BOM:row:2",
+    "route_input": "outputs/one-row-busbar-test/material_plan_input.json",
+    "route_basis": "Existing reconstruction candidate, selected for this test only; conditional operations have not been confirmed necessary.",
+    "family_basis": "Explicit engineer-inferred equipment families added because the earlier Step 2 local-model run did not finish; these are test-context assumptions, not returned Step 2 findings."
+  },
+  "planner_input": {
+    "process_engineering": {
+      "operations": [
+        {
+          "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1",
+          "operation_id_basis": "generated_source_position",
+          "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+          "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+          "part_name": "Unplated copper busbar",
+          "process_name": "Blank / cut profile and pierce specified openings (conditional)",
+          "dependencies": [],
+          "sequence": 1,
+          "intended_transformation": null,
+          "requirements": {
+            "material": ";Electrolytic tough-pitch copper",
+            "material_condition": null,
+            "geometry": null,
+            "dimensions": null,
+            "tolerances": null,
+            "quantity": null,
+            "production_target": null,
+            "retained_mass": {
+              "value": "0.18",
+              "unit": "kg",
+              "quantity_kind": "mass",
+              "basis": "component retained mass as stated"
+            },
+            "material_specification": "C11000; unplated; test assumption (Test BOM!I2)"
+          },
+          "source_pointer": "/components/0/reference_candidates/0/steps/0",
+          "route_selection": "alternative_not_selected",
+          "source_step": {
+            "sequence": 1,
+            "operation": "Blank / cut profile and pierce specified openings (conditional)",
+            "source_ids": [
+              "TEST-MAT-001"
+            ],
+            "shared_process_key": "f53169beab47d191",
+            "machines": [],
+            "rejected_machines": [],
+            "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+            "energy_kwh": null
+          },
+          "source_references": [
+            "sha256:275a8e31a84582fabda4f9595264c2a4c99207d4360554d17cfd673e43600917:sheet:Test BOM:row:2"
+          ],
+          "test_dependency_basis": "Inferred scenario: use authored candidate sequence; BOM does not declare process dependencies.",
+          "name": "Blank / cut profile and pierce specified openings (conditional)",
+          "equipment_families": [
+            {
+              "name": "Copper busbar punching and shearing machine",
+              "required_capability": "Cut a copper stock profile and punch openings using suitable tooling. Geometry, thickness and hole specification remain unknown.",
+              "rationale": "Engineer-inferred discovery family from the existing operation text; candidate suitability requires material, geometry, tooling and capacity checks.",
+              "basis": "inferred",
+              "provenance": {
+                "source": "Copper busbar flowline test adapter",
+                "source_operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1",
+                "reason": "Earlier Step 2 timeout left no equipment families."
+              }
+            }
+          ],
+          "rationale": "Execute the existing conditional copper busbar route without changing decomposition. Each discovered model remains a simulation candidate.",
+          "suitability_assumptions": [
+            "Known material is C11000 copper under the BOM's test assumption; stock condition and drawing are unknown.",
+            "No model is confirmed suitable until the relevant material, tooling, dimension and capacity requirements are resolved.",
+            "Distinct families within this compound operation are capability requirements, not evidence that a single selected machine covers all of them."
+          ]
+        },
+        {
+          "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2",
+          "operation_id_basis": "generated_source_position",
+          "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+          "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+          "part_name": "Unplated copper busbar",
+          "process_name": "Form conductor / bend and machine connection features if required",
+          "dependencies": [
+            "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1"
+          ],
+          "sequence": 2,
+          "intended_transformation": null,
+          "requirements": {
+            "material": ";Electrolytic tough-pitch copper",
+            "material_condition": null,
+            "geometry": null,
+            "dimensions": null,
+            "tolerances": null,
+            "quantity": null,
+            "production_target": null,
+            "retained_mass": {
+              "value": "0.18",
+              "unit": "kg",
+              "quantity_kind": "mass",
+              "basis": "component retained mass as stated"
+            },
+            "material_specification": "C11000; unplated; test assumption (Test BOM!I2)"
+          },
+          "source_pointer": "/components/0/reference_candidates/0/steps/1",
+          "route_selection": "alternative_not_selected",
+          "source_step": {
+            "sequence": 2,
+            "operation": "Form conductor / bend and machine connection features if required",
+            "source_ids": [
+              "TEST-MAT-001"
+            ],
+            "shared_process_key": "fa50f5abe22beeaa",
+            "machines": [],
+            "rejected_machines": [],
+            "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+            "energy_kwh": null
+          },
+          "source_references": [
+            "sha256:275a8e31a84582fabda4f9595264c2a4c99207d4360554d17cfd673e43600917:sheet:Test BOM:row:2"
+          ],
+          "test_dependency_basis": "Inferred scenario: use authored candidate sequence; BOM does not declare process dependencies.",
+          "name": "Form conductor / bend and machine connection features if required",
+          "equipment_families": [
+            {
+              "name": "CNC busbar bending machine",
+              "required_capability": "Bend copper conductor stock; tooling, angle, bend radius and material temper remain unknown.",
+              "rationale": "Engineer-inferred discovery family from the existing operation text; candidate suitability requires material, geometry, tooling and capacity checks.",
+              "basis": "inferred",
+              "provenance": {
+                "source": "Copper busbar flowline test adapter",
+                "source_operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2",
+                "reason": "Earlier Step 2 timeout left no equipment families."
+              }
+            },
+            {
+              "name": "CNC busbar machining center",
+              "required_capability": "Machine connection features only if required by a later drawing; this capability is separate from bending.",
+              "rationale": "Engineer-inferred discovery family from the existing operation text; candidate suitability requires material, geometry, tooling and capacity checks.",
+              "basis": "inferred",
+              "provenance": {
+                "source": "Copper busbar flowline test adapter",
+                "source_operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2",
+                "reason": "Earlier Step 2 timeout left no equipment families."
+              }
+            }
+          ],
+          "rationale": "Execute the existing conditional copper busbar route without changing decomposition. Each discovered model remains a simulation candidate.",
+          "suitability_assumptions": [
+            "Known material is C11000 copper under the BOM's test assumption; stock condition and drawing are unknown.",
+            "No model is confirmed suitable until the relevant material, tooling, dimension and capacity requirements are resolved.",
+            "Distinct families within this compound operation are capability requirements, not evidence that a single selected machine covers all of them."
+          ]
+        },
+        {
+          "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3",
+          "operation_id_basis": "generated_source_position",
+          "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+          "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+          "part_name": "Unplated copper busbar",
+          "process_name": "Clean and remove burrs; protect functional surfaces",
+          "dependencies": [
+            "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2"
+          ],
+          "sequence": 3,
+          "intended_transformation": null,
+          "requirements": {
+            "material": ";Electrolytic tough-pitch copper",
+            "material_condition": null,
+            "geometry": null,
+            "dimensions": null,
+            "tolerances": null,
+            "quantity": null,
+            "production_target": null,
+            "retained_mass": {
+              "value": "0.18",
+              "unit": "kg",
+              "quantity_kind": "mass",
+              "basis": "component retained mass as stated"
+            },
+            "material_specification": "C11000; unplated; test assumption (Test BOM!I2)"
+          },
+          "source_pointer": "/components/0/reference_candidates/0/steps/2",
+          "route_selection": "alternative_not_selected",
+          "source_step": {
+            "sequence": 3,
+            "operation": "Clean and remove burrs; protect functional surfaces",
+            "source_ids": [
+              "TEST-MAT-001"
+            ],
+            "shared_process_key": "be9622ac1ca7b956",
+            "machines": [],
+            "rejected_machines": [],
+            "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+            "energy_kwh": null
+          },
+          "source_references": [
+            "sha256:275a8e31a84582fabda4f9595264c2a4c99207d4360554d17cfd673e43600917:sheet:Test BOM:row:2"
+          ],
+          "test_dependency_basis": "Inferred scenario: use authored candidate sequence; BOM does not declare process dependencies.",
+          "name": "Clean and remove burrs; protect functional surfaces",
+          "equipment_families": [
+            {
+              "name": "Metal deburring machine",
+              "required_capability": "Remove burrs from unplated copper busbar edges while protecting functional surfaces.",
+              "rationale": "Engineer-inferred discovery family from the existing operation text; candidate suitability requires material, geometry, tooling and capacity checks.",
+              "basis": "inferred",
+              "provenance": {
+                "source": "Copper busbar flowline test adapter",
+                "source_operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3",
+                "reason": "Earlier Step 2 timeout left no equipment families."
+              }
+            },
+            {
+              "name": "Industrial parts cleaning machine",
+              "required_capability": "Clean unplated copper busbar surfaces; cleaning media, cleanliness target and drying requirements remain unknown.",
+              "rationale": "Engineer-inferred discovery family from the existing operation text; candidate suitability requires material, geometry, tooling and capacity checks.",
+              "basis": "inferred",
+              "provenance": {
+                "source": "Copper busbar flowline test adapter",
+                "source_operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3",
+                "reason": "Earlier Step 2 timeout left no equipment families."
+              }
+            }
+          ],
+          "rationale": "Execute the existing conditional copper busbar route without changing decomposition. Each discovered model remains a simulation candidate.",
+          "suitability_assumptions": [
+            "Known material is C11000 copper under the BOM's test assumption; stock condition and drawing are unknown.",
+            "No model is confirmed suitable until the relevant material, tooling, dimension and capacity requirements are resolved.",
+            "Distinct families within this compound operation are capability requirements, not evidence that a single selected machine covers all of them."
+          ]
+        },
+        {
+          "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4",
+          "operation_id_basis": "generated_source_position",
+          "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+          "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+          "part_name": "Unplated copper busbar",
+          "process_name": "Inspect dimensions, features and cleanliness",
+          "dependencies": [
+            "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3"
+          ],
+          "sequence": 4,
+          "intended_transformation": null,
+          "requirements": {
+            "material": ";Electrolytic tough-pitch copper",
+            "material_condition": null,
+            "geometry": null,
+            "dimensions": null,
+            "tolerances": null,
+            "quantity": null,
+            "production_target": null,
+            "retained_mass": {
+              "value": "0.18",
+              "unit": "kg",
+              "quantity_kind": "mass",
+              "basis": "component retained mass as stated"
+            },
+            "material_specification": "C11000; unplated; test assumption (Test BOM!I2)"
+          },
+          "source_pointer": "/components/0/reference_candidates/0/steps/3",
+          "route_selection": "alternative_not_selected",
+          "source_step": {
+            "sequence": 4,
+            "operation": "Inspect dimensions, features and cleanliness",
+            "source_ids": [
+              "TEST-MAT-001"
+            ],
+            "shared_process_key": "c6dc35d60888f12d",
+            "machines": [],
+            "rejected_machines": [],
+            "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+            "energy_kwh": null
+          },
+          "source_references": [
+            "sha256:275a8e31a84582fabda4f9595264c2a4c99207d4360554d17cfd673e43600917:sheet:Test BOM:row:2"
+          ],
+          "test_dependency_basis": "Inferred scenario: use authored candidate sequence; BOM does not declare process dependencies.",
+          "name": "Inspect dimensions, features and cleanliness",
+          "equipment_families": [
+            {
+              "name": "Optical coordinate measuring machine",
+              "required_capability": "Inspect busbar dimensions and features; drawing tolerances and inspection plan are missing.",
+              "rationale": "Engineer-inferred discovery family from the existing operation text; candidate suitability requires material, geometry, tooling and capacity checks.",
+              "basis": "inferred",
+              "provenance": {
+                "source": "Copper busbar flowline test adapter",
+                "source_operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4",
+                "reason": "Earlier Step 2 timeout left no equipment families."
+              }
+            },
+            {
+              "name": "Technical cleanliness inspection system",
+              "required_capability": "Inspect technical cleanliness; acceptance limits, sample preparation and cleanliness test method are unknown.",
+              "rationale": "Engineer-inferred discovery family from the existing operation text; candidate suitability requires material, geometry, tooling and capacity checks.",
+              "basis": "inferred",
+              "provenance": {
+                "source": "Copper busbar flowline test adapter",
+                "source_operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4",
+                "reason": "Earlier Step 2 timeout left no equipment families."
+              }
+            }
+          ],
+          "rationale": "Execute the existing conditional copper busbar route without changing decomposition. Each discovered model remains a simulation candidate.",
+          "suitability_assumptions": [
+            "Known material is C11000 copper under the BOM's test assumption; stock condition and drawing are unknown.",
+            "No model is confirmed suitable until the relevant material, tooling, dimension and capacity requirements are resolved.",
+            "Distinct families within this compound operation are capability requirements, not evidence that a single selected machine covers all of them."
+          ]
+        }
+      ]
+    },
+    "states": [
+      {
+        "state_id": "copper_0",
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "material": "C11000 copper (unplated; BOM test assumption)",
+        "material_condition": null,
+        "geometry": null,
+        "dimensions": null,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        },
+        "external_supply": true,
+        "provenance": {
+          "source": "EV_Battery_Test_BOM_1_Row.xlsx / Test BOM!F2:M2",
+          "basis": "Test assumption: one serial retained-copper stream, no later copper addition"
+        },
+        "test_boundary": "Qualified copper stock through finished independent busbar; smelting/refining and battery assembly excluded"
+      },
+      {
+        "state_id": "copper_1",
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "material": "C11000 copper (unplated; BOM test assumption)",
+        "material_condition": null,
+        "geometry": null,
+        "dimensions": null,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        },
+        "external_supply": false,
+        "provenance": {
+          "source": "EV_Battery_Test_BOM_1_Row.xlsx / Test BOM!F2:M2",
+          "basis": "Test assumption: one serial retained-copper stream, no later copper addition"
+        },
+        "test_boundary": "Qualified copper stock through finished independent busbar; smelting/refining and battery assembly excluded"
+      },
+      {
+        "state_id": "copper_2",
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "material": "C11000 copper (unplated; BOM test assumption)",
+        "material_condition": null,
+        "geometry": null,
+        "dimensions": null,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        },
+        "external_supply": false,
+        "provenance": {
+          "source": "EV_Battery_Test_BOM_1_Row.xlsx / Test BOM!F2:M2",
+          "basis": "Test assumption: one serial retained-copper stream, no later copper addition"
+        },
+        "test_boundary": "Qualified copper stock through finished independent busbar; smelting/refining and battery assembly excluded"
+      },
+      {
+        "state_id": "copper_3",
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "material": "C11000 copper (unplated; BOM test assumption)",
+        "material_condition": null,
+        "geometry": null,
+        "dimensions": null,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        },
+        "external_supply": false,
+        "provenance": {
+          "source": "EV_Battery_Test_BOM_1_Row.xlsx / Test BOM!F2:M2",
+          "basis": "Test assumption: one serial retained-copper stream, no later copper addition"
+        },
+        "test_boundary": "Qualified copper stock through finished independent busbar; smelting/refining and battery assembly excluded"
+      },
+      {
+        "state_id": "copper_4",
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "material": "C11000 copper (unplated; BOM test assumption)",
+        "material_condition": null,
+        "geometry": null,
+        "dimensions": null,
+        "quantity_basis": {
+          "unit": "kg",
+          "basis": "total_for_selection"
+        },
+        "external_supply": false,
+        "provenance": {
+          "source": "EV_Battery_Test_BOM_1_Row.xlsx / Test BOM!F2:M2",
+          "basis": "Test assumption: one serial retained-copper stream, no later copper addition"
+        },
+        "test_boundary": "Qualified copper stock through finished independent busbar; smelting/refining and battery assembly excluded"
+      }
+    ],
+    "operation_flows": [
+      {
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+        "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1",
+        "inputs": [
+          "copper_0"
+        ],
+        "outputs": [
+          "copper_1"
+        ],
+        "kind": "transform",
+        "basis": "inferred",
+        "provenance": {
+          "source_operation": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1",
+          "basis": "Per-part test adapter: serial material continuity in listed proposal order"
+        },
+        "assumptions": [
+          "Retained copper stream only; auxiliary chemicals and waste liquids not quantified.",
+          "No additional copper mass enters after initial stock in this test."
+        ],
+        "unresolved": [
+          "No operation yield, scrap, reject rate or starting blank mass supplied in the BOM."
+        ]
+      },
+      {
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+        "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2",
+        "inputs": [
+          "copper_1"
+        ],
+        "outputs": [
+          "copper_2"
+        ],
+        "kind": "transform",
+        "basis": "inferred",
+        "provenance": {
+          "source_operation": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2",
+          "basis": "Per-part test adapter: serial material continuity in listed proposal order"
+        },
+        "assumptions": [
+          "Retained copper stream only; auxiliary chemicals and waste liquids not quantified.",
+          "No additional copper mass enters after initial stock in this test."
+        ],
+        "unresolved": [
+          "No operation yield, scrap, reject rate or starting blank mass supplied in the BOM."
+        ]
+      },
+      {
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+        "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3",
+        "inputs": [
+          "copper_2"
+        ],
+        "outputs": [
+          "copper_3"
+        ],
+        "kind": "transform",
+        "basis": "inferred",
+        "provenance": {
+          "source_operation": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3",
+          "basis": "Per-part test adapter: serial material continuity in listed proposal order"
+        },
+        "assumptions": [
+          "Retained copper stream only; auxiliary chemicals and waste liquids not quantified.",
+          "No additional copper mass enters after initial stock in this test."
+        ],
+        "unresolved": [
+          "No operation yield, scrap, reject rate or starting blank mass supplied in the BOM."
+        ]
+      },
+      {
+        "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+        "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+        "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4",
+        "inputs": [
+          "copper_3"
+        ],
+        "outputs": [
+          "copper_4"
+        ],
+        "kind": "transform",
+        "basis": "inferred",
+        "provenance": {
+          "source_operation": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4",
+          "basis": "Per-part test adapter: serial material continuity in listed proposal order"
+        },
+        "assumptions": [
+          "Retained copper stream only; auxiliary chemicals and waste liquids not quantified.",
+          "No additional copper mass enters after initial stock in this test."
+        ],
+        "unresolved": [
+          "No operation yield, scrap, reject rate or starting blank mass supplied in the BOM."
+        ]
+      }
+    ],
+    "selected_routes": {
+      "TEST-PART-001:subpart:3dc8976e02af": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0"
+    },
+    "final_demands": [
+      {
+        "state_id": "copper_4",
+        "quantity": {
+          "value": 0.18,
+          "unit": "kg"
+        }
+      }
+    ],
+    "test_basis": {
+      "quantity": {
+        "value": 1,
+        "unit": "piece"
+      },
+      "status": "assumed_per_part_reporting_basis_not_declared_batch_demand",
+      "retained_mass": {
+        "value": 0.18,
+        "unit": "kg"
+      },
+      "source": "EV_Battery_Test_BOM_1_Row.xlsx / Test BOM!F2:M2"
+    },
+    "assumptions": [
+      "Serial material links are test-adapter assumptions, not automatically learned relationships.",
+      "Candidate geometry-dependent operations are not confirmed necessary.",
+      "No rates inferred from similarity scores."
+    ]
+  },
+  "operation_contracts": [
+    {
+      "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+      "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+      "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1",
+      "input_bindings": {
+        "copper_0": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "copper_1": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {},
+          "conditions": {},
+          "calculation_requests": [
+            {
+              "id": "backward",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "rationale": "Calculate gross copper demand only if retention and mass acceptance are supported. No added copper is part of this declared test boundary; auxiliary consumables remain separate.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output."
+              }
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.copper_0.mass"
+              },
+              "rationale": "Account for each declared copper destination independently, without presuming zero waste or 100% acceptance.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output.",
+                "disjoint_mass_destinations": "Scrap, reusable remnants, process losses and rejected parts are separate non-overlapping destinations in this declared contract."
+              }
+            },
+            {
+              "id": "time",
+              "model": "batch_time",
+              "bindings": {},
+              "rationale": "Use machine-specific cycle time, batches and setup only if supported; no cycle or setup duration assumed.",
+              "condition_assumptions": {}
+            },
+            {
+              "id": "energy",
+              "model": "rated_power_scenario",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "rationale": "Use the selected exact configuration's sourced rated input power with an explicit supported load factor and processing duration.",
+              "condition_assumptions": {}
+            }
+          ],
+          "desired_outputs": [
+            "Required copper mass",
+            "Accepted outgoing copper mass",
+            "Distinct scrap, reusable remnants, loss and rejects",
+            "Mass retention and mass acceptance",
+            "Processing duration and electrical input energy"
+          ],
+          "assumptions": [
+            "Required copper mass assumes no later copper addition in the declared test boundary; process chemicals and other consumables are separately unresolved.",
+            "Every numerical material yield, removed-stream quantity and time/energy parameter is missing until supplied, sourced or supported by an explicit engineering scenario."
+          ]
+        },
+        "result_contract": [
+          {
+            "id": "required_feed",
+            "category": "required_inputs",
+            "meaning": "Gross copper demand for this operation, including acceptance rejects; no added copper in the declared boundary.",
+            "binding": "@backward.required_material_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_0",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:feed",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:feed",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]"
+          },
+          {
+            "id": "accepted",
+            "category": "outgoing_state",
+            "meaning": "Accepted outgoing copper mass, independently calculated from available incoming state and disjoint removals.",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_1",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:accepted",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "meaning": "Copper additions only; other substances require independent material states.",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:additions",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:additions",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "meaning": "Copper cuttings and punched material disposed as scrap; not reusable stock or rejected formed parts.",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:scrap",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:scrap",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]"
+          },
+          {
+            "id": "remnants",
+            "category": "reusable_remnants",
+            "meaning": "Reusable copper offcuts with distinct destination; no automatic recycling credit.",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:remnants",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:remnants",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "meaning": "Other copper process loss with separate material disposition.",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:losses",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:losses",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]"
+          },
+          {
+            "id": "rejects",
+            "category": "rejected_outputs",
+            "meaning": "Formed copper parts rejected at inspection; subsequent rework or scrap disposition is unknown.",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:rejects",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:rejects",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]"
+          },
+          {
+            "id": "retention",
+            "category": "material_retention",
+            "meaning": "Formed copper including rejected parts divided by all copper entering the operation.",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "quantity_basis": "total_for_selection"
+          },
+          {
+            "id": "acceptance",
+            "category": "acceptance_yield",
+            "meaning": "Accepted copper mass divided by formed copper mass; distinct from count acceptance.",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "quantity_basis": "total_for_selection",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "time",
+            "category": "processing_time",
+            "meaning": "Machine cycle and setup duration for this operation boundary.",
+            "binding": "@time.duration",
+            "unit": "s",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:time",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "meaning": "Selected machine electrical input scenario; missing auxiliary machines or shared facilities are not silently included.",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:energy",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Applicable tooling consumption, cleaning media, fluids and other consumed supplies.",
+            "applicability": "unknown",
+            "rationale": "No consumables quantities or applicability are supplied by the BOM; not treated as zero."
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "meaning": "Material remaining within the operation boundary",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:1:accumulation"
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+      "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+      "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2",
+      "input_bindings": {
+        "copper_1": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "copper_2": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {},
+          "conditions": {},
+          "calculation_requests": [
+            {
+              "id": "backward",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "rationale": "Calculate gross copper demand only if retention and mass acceptance are supported. No added copper is part of this declared test boundary; auxiliary consumables remain separate.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output."
+              }
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.copper_1.mass"
+              },
+              "rationale": "Account for each declared copper destination independently, without presuming zero waste or 100% acceptance.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output.",
+                "disjoint_mass_destinations": "Scrap, reusable remnants, process losses and rejected parts are separate non-overlapping destinations in this declared contract."
+              }
+            },
+            {
+              "id": "time",
+              "model": "batch_time",
+              "bindings": {},
+              "rationale": "Use machine-specific cycle time, batches and setup only if supported; no cycle or setup duration assumed.",
+              "condition_assumptions": {}
+            },
+            {
+              "id": "energy",
+              "model": "rated_power_scenario",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "rationale": "Use the selected exact configuration's sourced rated input power with an explicit supported load factor and processing duration.",
+              "condition_assumptions": {}
+            }
+          ],
+          "desired_outputs": [
+            "Required copper mass",
+            "Accepted outgoing copper mass",
+            "Distinct scrap, reusable remnants, loss and rejects",
+            "Mass retention and mass acceptance",
+            "Processing duration and electrical input energy"
+          ],
+          "assumptions": [
+            "Required copper mass assumes no later copper addition in the declared test boundary; process chemicals and other consumables are separately unresolved.",
+            "Every numerical material yield, removed-stream quantity and time/energy parameter is missing until supplied, sourced or supported by an explicit engineering scenario."
+          ]
+        },
+        "result_contract": [
+          {
+            "id": "required_feed",
+            "category": "required_inputs",
+            "meaning": "Gross copper demand for this operation, including acceptance rejects; no added copper in the declared boundary.",
+            "binding": "@backward.required_material_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_1",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:feed",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:feed",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]"
+          },
+          {
+            "id": "accepted",
+            "category": "outgoing_state",
+            "meaning": "Accepted outgoing copper mass, independently calculated from available incoming state and disjoint removals.",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_2",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:accepted",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "meaning": "Copper additions only; other substances require independent material states.",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:additions",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:additions",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "meaning": "Copper cuttings and punched material disposed as scrap; not reusable stock or rejected formed parts.",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:scrap",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:scrap",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]"
+          },
+          {
+            "id": "remnants",
+            "category": "reusable_remnants",
+            "meaning": "Reusable copper offcuts with distinct destination; no automatic recycling credit.",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:remnants",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:remnants",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "meaning": "Other copper process loss with separate material disposition.",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:losses",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:losses",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]"
+          },
+          {
+            "id": "rejects",
+            "category": "rejected_outputs",
+            "meaning": "Formed copper parts rejected at inspection; subsequent rework or scrap disposition is unknown.",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:rejects",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:rejects",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]"
+          },
+          {
+            "id": "retention",
+            "category": "material_retention",
+            "meaning": "Formed copper including rejected parts divided by all copper entering the operation.",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "quantity_basis": "total_for_selection"
+          },
+          {
+            "id": "acceptance",
+            "category": "acceptance_yield",
+            "meaning": "Accepted copper mass divided by formed copper mass; distinct from count acceptance.",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "quantity_basis": "total_for_selection",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "time",
+            "category": "processing_time",
+            "meaning": "Machine cycle and setup duration for this operation boundary.",
+            "binding": "@time.duration",
+            "unit": "s",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:time",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "meaning": "Selected machine electrical input scenario; missing auxiliary machines or shared facilities are not silently included.",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:energy",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Applicable tooling consumption, cleaning media, fluids and other consumed supplies.",
+            "applicability": "unknown",
+            "rationale": "No consumables quantities or applicability are supplied by the BOM; not treated as zero."
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "meaning": "Material remaining within the operation boundary",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:2:accumulation"
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+      "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+      "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3",
+      "input_bindings": {
+        "copper_2": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "copper_3": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {},
+          "conditions": {},
+          "calculation_requests": [
+            {
+              "id": "backward",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "rationale": "Calculate gross copper demand only if retention and mass acceptance are supported. No added copper is part of this declared test boundary; auxiliary consumables remain separate.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output."
+              }
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.copper_2.mass"
+              },
+              "rationale": "Account for each declared copper destination independently, without presuming zero waste or 100% acceptance.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output.",
+                "disjoint_mass_destinations": "Scrap, reusable remnants, process losses and rejected parts are separate non-overlapping destinations in this declared contract."
+              }
+            },
+            {
+              "id": "time",
+              "model": "batch_time",
+              "bindings": {},
+              "rationale": "Use machine-specific cycle time, batches and setup only if supported; no cycle or setup duration assumed.",
+              "condition_assumptions": {}
+            },
+            {
+              "id": "energy",
+              "model": "rated_power_scenario",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "rationale": "Use the selected exact configuration's sourced rated input power with an explicit supported load factor and processing duration.",
+              "condition_assumptions": {}
+            }
+          ],
+          "desired_outputs": [
+            "Required copper mass",
+            "Accepted outgoing copper mass",
+            "Distinct scrap, reusable remnants, loss and rejects",
+            "Mass retention and mass acceptance",
+            "Processing duration and electrical input energy"
+          ],
+          "assumptions": [
+            "Required copper mass assumes no later copper addition in the declared test boundary; process chemicals and other consumables are separately unresolved.",
+            "Every numerical material yield, removed-stream quantity and time/energy parameter is missing until supplied, sourced or supported by an explicit engineering scenario."
+          ]
+        },
+        "result_contract": [
+          {
+            "id": "required_feed",
+            "category": "required_inputs",
+            "meaning": "Gross copper demand for this operation, including acceptance rejects; no added copper in the declared boundary.",
+            "binding": "@backward.required_material_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_2",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:feed",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:feed",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]"
+          },
+          {
+            "id": "accepted",
+            "category": "outgoing_state",
+            "meaning": "Accepted outgoing copper mass, independently calculated from available incoming state and disjoint removals.",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_3",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:accepted",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "meaning": "Copper additions only; other substances require independent material states.",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:additions",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:additions",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "meaning": "Copper cuttings and punched material disposed as scrap; not reusable stock or rejected formed parts.",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:scrap",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:scrap",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]"
+          },
+          {
+            "id": "remnants",
+            "category": "reusable_remnants",
+            "meaning": "Reusable copper offcuts with distinct destination; no automatic recycling credit.",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:remnants",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:remnants",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "meaning": "Other copper process loss with separate material disposition.",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:losses",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:losses",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]"
+          },
+          {
+            "id": "rejects",
+            "category": "rejected_outputs",
+            "meaning": "Formed copper parts rejected at inspection; subsequent rework or scrap disposition is unknown.",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:rejects",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:rejects",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]"
+          },
+          {
+            "id": "retention",
+            "category": "material_retention",
+            "meaning": "Formed copper including rejected parts divided by all copper entering the operation.",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "quantity_basis": "total_for_selection"
+          },
+          {
+            "id": "acceptance",
+            "category": "acceptance_yield",
+            "meaning": "Accepted copper mass divided by formed copper mass; distinct from count acceptance.",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "quantity_basis": "total_for_selection",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "time",
+            "category": "processing_time",
+            "meaning": "Machine cycle and setup duration for this operation boundary.",
+            "binding": "@time.duration",
+            "unit": "s",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:time",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "meaning": "Selected machine electrical input scenario; missing auxiliary machines or shared facilities are not silently included.",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:energy",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Applicable tooling consumption, cleaning media, fluids and other consumed supplies.",
+            "applicability": "unknown",
+            "rationale": "No consumables quantities or applicability are supplied by the BOM; not treated as zero."
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "meaning": "Material remaining within the operation boundary",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:3:accumulation"
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "TEST-PART-001:subpart:3dc8976e02af",
+      "route_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0",
+      "operation_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4",
+      "input_bindings": {
+        "copper_3": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "target_bindings": {
+        "copper_4": {
+          "parameter": "mass",
+          "unit": "kg"
+        }
+      },
+      "request": {
+        "operation_context": {
+          "parameters": {},
+          "conditions": {},
+          "calculation_requests": [
+            {
+              "id": "backward",
+              "model": "operation_backward_mass_demand",
+              "bindings": {
+                "accepted_mass": "target.mass"
+              },
+              "rationale": "Calculate gross copper demand only if retention and mass acceptance are supported. No added copper is part of this declared test boundary; auxiliary consumables remain separate.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output."
+              }
+            },
+            {
+              "id": "material",
+              "model": "operation_forward_material",
+              "bindings": {
+                "input_mass": "incoming.copper_3.mass"
+              },
+              "rationale": "Account for each declared copper destination independently, without presuming zero waste or 100% acceptance.",
+              "condition_assumptions": {
+                "same_material_boundary_and_run": "Conditional copper-only operation boundary on total_for_selection basis.",
+                "acceptance_is_mass_based": "Only copper mass acceptance is requested here; no count-to-mass yield conversion is permitted.",
+                "retention_precedes_acceptance": "Material removed before acceptance inspection remains separate from rejected formed output.",
+                "disjoint_mass_destinations": "Scrap, reusable remnants, process losses and rejected parts are separate non-overlapping destinations in this declared contract."
+              }
+            },
+            {
+              "id": "time",
+              "model": "batch_time",
+              "bindings": {},
+              "rationale": "Use machine-specific cycle time, batches and setup only if supported; no cycle or setup duration assumed.",
+              "condition_assumptions": {}
+            },
+            {
+              "id": "energy",
+              "model": "rated_power_scenario",
+              "bindings": {
+                "duration": "@time.duration"
+              },
+              "rationale": "Use the selected exact configuration's sourced rated input power with an explicit supported load factor and processing duration.",
+              "condition_assumptions": {}
+            }
+          ],
+          "desired_outputs": [
+            "Required copper mass",
+            "Accepted outgoing copper mass",
+            "Distinct scrap, reusable remnants, loss and rejects",
+            "Mass retention and mass acceptance",
+            "Processing duration and electrical input energy"
+          ],
+          "assumptions": [
+            "Required copper mass assumes no later copper addition in the declared test boundary; process chemicals and other consumables are separately unresolved.",
+            "Every numerical material yield, removed-stream quantity and time/energy parameter is missing until supplied, sourced or supported by an explicit engineering scenario."
+          ]
+        },
+        "result_contract": [
+          {
+            "id": "required_feed",
+            "category": "required_inputs",
+            "meaning": "Gross copper demand for this operation, including acceptance rejects; no added copper in the declared boundary.",
+            "binding": "@backward.required_material_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_3",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:feed",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:feed",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]"
+          },
+          {
+            "id": "accepted",
+            "category": "outgoing_state",
+            "meaning": "Accepted outgoing copper mass, independently calculated from available incoming state and disjoint removals.",
+            "binding": "@material.accepted_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "state_id": "copper_4",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:accepted",
+            "target_parameter": "mass"
+          },
+          {
+            "id": "additions",
+            "category": "additions",
+            "meaning": "Copper additions only; other substances require independent material states.",
+            "binding": "@material.addition_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:additions",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:additions",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]"
+          },
+          {
+            "id": "scrap",
+            "category": "scrap",
+            "meaning": "Copper cuttings and punched material disposed as scrap; not reusable stock or rejected formed parts.",
+            "binding": "@material.scrap_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:scrap",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:scrap",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]"
+          },
+          {
+            "id": "remnants",
+            "category": "reusable_remnants",
+            "meaning": "Reusable copper offcuts with distinct destination; no automatic recycling credit.",
+            "binding": "@material.remnant_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:remnants",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:remnants",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]"
+          },
+          {
+            "id": "losses",
+            "category": "losses",
+            "meaning": "Other copper process loss with separate material disposition.",
+            "binding": "@material.loss_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:losses",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:losses",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]"
+          },
+          {
+            "id": "rejects",
+            "category": "rejected_outputs",
+            "meaning": "Formed copper parts rejected at inspection; subsequent rework or scrap disposition is unknown.",
+            "binding": "@material.rejected_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:rejects",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:rejects",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]"
+          },
+          {
+            "id": "retention",
+            "category": "material_retention",
+            "meaning": "Formed copper including rejected parts divided by all copper entering the operation.",
+            "binding": "@material.material_retention",
+            "unit": "1",
+            "quantity_basis": "total_for_selection"
+          },
+          {
+            "id": "acceptance",
+            "category": "acceptance_yield",
+            "meaning": "Accepted copper mass divided by formed copper mass; distinct from count acceptance.",
+            "binding": "@material.acceptance_yield_mass",
+            "unit": "1",
+            "quantity_basis": "total_for_selection",
+            "yield_basis": "mass"
+          },
+          {
+            "id": "time",
+            "category": "processing_time",
+            "meaning": "Machine cycle and setup duration for this operation boundary.",
+            "binding": "@time.duration",
+            "unit": "s",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:time",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:time"
+          },
+          {
+            "id": "energy",
+            "category": "energy",
+            "meaning": "Selected machine electrical input scenario; missing auxiliary machines or shared facilities are not silently included.",
+            "binding": "@energy.input_energy",
+            "unit": "kWh",
+            "quantity_basis": "total_for_selection",
+            "accounting_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:energy",
+            "accounting_scope": "single_operation",
+            "owner_operation_key": "[\"TEST-PART-001:subpart:3dc8976e02af\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0\",\"TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4\"]",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:energy"
+          },
+          {
+            "id": "consumables",
+            "category": "consumables",
+            "meaning": "Applicable tooling consumption, cleaning media, fluids and other consumed supplies.",
+            "applicability": "unknown",
+            "rationale": "No consumables quantities or applicability are supplied by the BOM; not treated as zero."
+          },
+          {
+            "id": "accumulation",
+            "category": "accumulation",
+            "meaning": "Material remaining within the operation boundary",
+            "binding": "@material.accumulation_mass",
+            "unit": "kg",
+            "quantity_basis": "total_for_selection",
+            "stream_id": "TEST-PART-001:subpart:3dc8976e02af:reference_candidates:0:step:4:accumulation"
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "selected",
+      "selection_id": "selected",
+      "operation_scenarios": {}
+    }
+  ],
+  "limitations": [
+    "Stock geometry, finished geometry, thickness, hole sizes, forming details and tolerances are missing.",
+    "No machine has been predetermined. Internet discovery must identify source-supported model candidates; candidate identity does not establish suitability.",
+    "Compound source operations are preserved; one candidate cannot automatically satisfy every equipment family of a compound operation.",
+    "Existing registered equations must not manufacture absent numerical inputs. Unresolved assumptions remain explicit and totals remain partial.",
+    "The copper material boundary excludes unidentified auxiliary materials; consumables applicability is unresolved, not zero."
+  ]
+}

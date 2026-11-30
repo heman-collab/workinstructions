@@ -1,0 +1,371 @@
+{
+  "$defs": {
+    "ConsumerAvailability": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "$ref": "#/$defs/ConsumerQuery"
+        },
+        "status": {
+          "enum": [
+            "inputs_available",
+            "inputs_available_with_limitations",
+            "missing_inputs",
+            "no_known_population"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/InputAvailability"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "authority": {
+          "const": "input_availability_only_not_planning_or_engineering_approval",
+          "default": "input_availability_only_not_planning_or_engineering_approval",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "status",
+        "inputs"
+      ],
+      "title": "ConsumerAvailability",
+      "type": "object"
+    },
+    "ConsumerQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "occurrence_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occurrence Ids"
+        },
+        "inputs": {
+          "default": [
+            "inventory",
+            "hierarchy",
+            "units",
+            "placement",
+            "geometry"
+          ],
+          "items": {
+            "enum": [
+              "inventory",
+              "hierarchy",
+              "units",
+              "placement",
+              "geometry",
+              "features",
+              "metadata",
+              "mates",
+              "fasteners",
+              "locations",
+              "mass"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Inputs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "consumer_id"
+      ],
+      "title": "ConsumerQuery",
+      "type": "object"
+    },
+    "InputAvailability": {
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "enum": [
+            "inventory",
+            "hierarchy",
+            "units",
+            "placement",
+            "geometry",
+            "features",
+            "metadata",
+            "mates",
+            "fasteners",
+            "locations",
+            "mass"
+          ],
+          "title": "Input",
+          "type": "string"
+        },
+        "occurrence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Occurrence Id"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "partial",
+            "unavailable",
+            "not_assessed",
+            "outside_scope"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input",
+        "occurrence_id",
+        "status",
+        "rows",
+        "detail"
+      ],
+      "title": "InputAvailability",
+      "type": "object"
+    },
+    "OwnerEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "enum": [
+            "intake",
+            "adapters",
+            "structure",
+            "catalogue",
+            "metadata",
+            "features",
+            "mates",
+            "fasteners",
+            "locations",
+            "properties"
+          ],
+          "title": "Owner",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origins": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Origins",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "result_supplied",
+            "reference_only",
+            "not_supplied"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "result",
+        "expected_reference",
+        "origins",
+        "status"
+      ],
+      "title": "OwnerEvidence",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "cad-interpretation-coverage/1",
+      "default": "cad-interpretation-coverage/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "coverage_result": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "availability": {
+      "$ref": "#/$defs/ConsumerAvailability"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceBinding"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "owners": {
+      "items": {
+        "$ref": "#/$defs/OwnerEvidence"
+      },
+      "title": "Owners",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "consumer": {
+      "const": "Planning scene adapter",
+      "default": "Planning scene adapter",
+      "title": "Consumer",
+      "type": "string"
+    },
+    "authority": {
+      "const": "evidence_reference_not_a_planning_scene_or_acceptance",
+      "default": "evidence_reference_not_a_planning_scene_or_acceptance",
+      "title": "Authority",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "coverage_result",
+    "availability",
+    "sources",
+    "owners",
+    "limitations"
+  ],
+  "title": "SceneEvidenceHandoff",
+  "type": "object"
+}

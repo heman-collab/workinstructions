@@ -1,0 +1,21 @@
+Program 20: Starting position candidates
+
+Frozen owner wi_start; work_instruction/start_position_planner.py.
+generate_starts reuses source-bound final poses and supplied approach directions.
+from_geometry_approach preserves Program 10's original axis/query references.
+Explicit local source envelopes are transformed once into the common world frame.
+Conservative directional projections determine bounded straight translation starts
+using sourced clearance, min/max travel and additional-distance candidates.
+No universal clearance, direction, cost or travel default is invented.
+
+All manifest moving members remain in every target/start segment. Source geometry,
+placements, before/proposed states and frames are exact. Declared workspace,
+staging, fixture-travel and handling envelopes constrain the swept AABB endpoints
+for supported translations. Missing workspace/context/envelopes are explicit
+limitations. Coincident starts consolidate without dropping approach provenance.
+Attempt/travel/space exhaustion is bounded search exhaustion, not impossibility.
+No rotational/combined path is invented. These are unvalidated candidate poses,
+never collision approval; the installation adapter forwards them to the shared
+motion engine. verify_result deterministically rejects modified saved output.
+
+Workspace, staging, fixture-travel and handling-space coverage are tracked separately. Each needs a supplied bound or sourced nonrequirement; a fixture-travel envelope does not imply workspace coverage. Candidate omissions and generation-attempt counts survive the installation handoff separately from limitations that invalidate a candidate.

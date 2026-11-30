@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "isolated_storage": "outputs\\qa-weld-editor",
+  "checks": [
+    "size length side persist",
+    "rejected joint removed from steps",
+    "HTML and JSON updated",
+    "blank fields retained",
+    "native sequence hash unchanged",
+    "stale edits rejected",
+    "edits survive backend reload"
+  ]
+}

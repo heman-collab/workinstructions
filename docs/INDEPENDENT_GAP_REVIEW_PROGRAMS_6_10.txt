@@ -1,0 +1,58 @@
+Independent gap review: Programs 6-10
+Session date: 2026-11-27 (America/New_York)
+
+Three independent read-only reviewers examined the installed repository against
+the frozen mindmap. Every listed finding was reproduced before being reported.
+Source and test changes were made by the implementing agent; reviewers rechecked
+the installed fixes independently. Final closure evidence is in the companion
+INDEPENDENT_GAP_REVIEW_PROGRAMS_6_10_CLOSURE.txt.
+
+7.1 Unsupported applicability became physical failure.
+Reproductions: unqualified contact with eccentric load, dynamic eccentric load,
+and rolling contact with sliding failure returned failed. Correction preserves
+numerical diagnostics while leaving overall unsupported applicability unresolved.
+Follow-up 7.1a: an unverified fixture reaction could likewise cause a failed
+aggregate. Per-case unresolved reaction/model prerequisites now remain unresolved.
+
+7.2 Local support records could contradict their current evidence hashes.
+Reproductions: policy margin 1 -> 0 and contact friction .5 -> 100 with retained
+old self-reference were accepted. Correction checks policy, analysis, contact,
+case, direct/fixture load and fixture identities/references for contradictions.
+The same invariant was applied to new selection, unit and geometry declarations.
+
+7.3 Follow-up: the same physical load could be included directly and through a
+fixture reaction. Correction rejects duplicate load IDs across both channels
+and in the reusable static kernel. Distinct physical load records remain valid.
+
+8.1 Native feedback could be rewrapped for changed support, or omit context.
+Reproductions: unchanged receipts accepted under revised support; 54 inherited
+dependencies and all settings could be removed without losing passed status.
+Correction binds the original validation context to current support/candidate,
+all inherited dependencies/settings, exact phase/state and complete member scope.
+
+8.2 Blocked bundle envelopes promoted unresolved checks to physical exclusion.
+Correction requires substantive full native failed checks. Unknown, unsupported,
+proposal, partial, empty-evidence and unresolved-geometry reports remain unknown.
+Current native failed checks still block and current complete feedback can pass.
+
+9.1 Receiving priorities survived changed mount poses.
+Reproduction: mount translation changed 1000 mm, UnitTarget hash changed, old
+priority remained. Correction binds both priority and original access request
+environment/context to the exact target, including membership/poses/requirements.
+
+9.2 Proposal failures created physical blockers and receiving priorities.
+Reproductions: proposal receipt established priority; empty proposal failure
+blocked internal build. Correction uses full substantive native failure evidence.
+
+9.3 Explicit/generated scope-ID collisions produced different units with the
+same scope/record identity. Correction checks the complete source/generated/
+declared scope inventory for uniqueness before retention.
+
+9.4 Build/transfer poses could silently refer to different unit child frames.
+Reproduction: unit-frame-A -> unrelated-frame-B plus a native transfer receipt
+gave passed. Correction requires one explicit unit frame across supplied poses.
+
+No actionable Program 6 or Program 10 finding was reproduced by the reviewers.
+Regression coverage: tests/test_wi_planning_independent_regressions.py plus each
+program's focused suite. The regression suite also ensures none of the five
+downstream consumers replays joining-owner semantic derivation.

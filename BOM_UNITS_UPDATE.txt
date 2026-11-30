@@ -1,0 +1,88 @@
+BOM intake + shared unit/dimension engine
+=======================================
+
+Step 1 only: structured BOM extraction and physical measurements.
+No new machine-discovery, energy, training or UI workflow was added.
+
+Maintained files
+backend/app/core/measurements.py
+  Reuses the COMPLETE original Pint-backed measurement engine, including its
+  item-count registration and dimensional arithmetic. The earlier scoped copy
+  had accidentally omitted registration of stonair_piece; that is restored.
+  Adds amount of substance, luminous intensity and mass per item to the kind
+  vocabulary, plus SI-base output and an explicit dimensional formula.
+
+backend/app/services/bom_parser.py
+  New explicit home for the existing structured BOM parser. Calls the shared
+  unit adapter for every supported physical column. Preserves raw fields,
+  source SHA256 and row/sheet references. It does not infer manufacturing routes.
+
+backend/app/services/bom_measurements.py
+  New BOM-specific adapter, not a replacement conversion engine.
+  Reads units from headers, scalar cell text or associated unit columns.
+  Reconciles equivalent observations and reports conflicts/missing units.
+  Derives line mass only from a stated per-item mass and valid item count.
+
+backend/domain_packs/ev_battery/bom_reconstruction.py
+  Backward-compatible imports plus unchanged reference-similarity helpers.
+  Parsing delegates to app.services.bom_parser; no duplicate parser remains.
+
+backend/domain_packs/mechanical/machine_workflow.py
+  Small compatibility change: dimensional constraints consume normalized BOM
+  measurements (converted to the existing millimetre contract) instead of
+  interpreting the original cells as bare numbers.
+
+run_workflow.py now imports the named BOM parser directly.
+The historical extract_workflow.py refuses to overwrite these maintained upgrades.
+
+Physics basis
+Physical quantity = numeric value x unit. Conversion preserves dimensions.
+The seven SI base dimensions are mass, length, time, electric current,
+thermodynamic temperature, amount of substance and luminous intensity.
+Derived quantities carry products/powers of these dimensions. Engineering
+outputs retain convenient canonical units (kg, m, kWh, kW, etc.) and also expose
+their coherent base-unit representation.
+The additional [item] tag is an application safeguard for counts, not an
+eighth SI base dimension. Same dimensions alone do not prove same meaning:
+energy/torque and real/apparent power retain semantic checks.
+
+References (primary sources)
+BIPM SI Brochure: https://www.bipm.org/en/si-brochure-9
+BIPM quantity dimension: https://jcgm.bipm.org/vim/en/1.7.html
+Pint temperature handling: https://pint.readthedocs.io/en/stable/user/nonmult.html
+
+Supported examples
+Weight (lb): 2                 -> 0.90718474 kg
+Thickness: "0.16 inch"        -> 0.004064 m -> 4.064 mm for machine constraints
+Volume (L): 2                  -> 0.002 m^3
+Density (g/cm3): 2.7           -> 2700 kg/m^3
+Temperature (degC): -5         -> 268.15 K
+Unit mass (oz): 4, Qty: 3 pcs  -> 0.3401942775 kg
+Mass kg: 1 + Weight g: 1000    -> consistent observations, not two masses to sum
+
+Interpretation rules
+- Preserve SI prefix case: MW and mW differ.
+- Missing physical units are unresolved; do not guess them from part names.
+- A bare quantity uses the documented count convention. An explicit quantity
+  such as 3 m retains its physical meaning and cannot multiply per-item mass.
+- Do not multiply an already stated total mass by quantity a second time.
+- Explicit unit declarations must agree. Unitless numeric separators involving
+  commas, ambiguous ton/gallon units, ranges and composite dimension strings
+  remain unresolved rather than being guessed.
+- Mass cannot become energy by unit conversion. Volume alone does not give
+  mass without density and an explicit calculation/basis.
+- Formula cells are retained as evidence and flagged; not evaluated.
+- Units embedded in free-form descriptions are still handled by the existing
+  description interpreter. This update handles declared measurement columns
+  and scalar unit-bearing cells; it is not universal document understanding.
+
+Validation
+82 tests passed, including the original measurement-engine conversion/error
+tests and new BOM unit integration tests across JSON and XLSX.
+Existing CSV parsing and manufacturing/OEM regression tests also pass.
+Test 2: 152 rows, 323 route requests, 201 distinct discovery duties. No stated
+mass strings changed from the previous smoke run; zero measurement issues.
+The smoke run was offline. No live brochure results are claimed.
+
+Source application remains unchanged. The maintained Test 5 folder and the
+previously extracted Test 5 delivery receive this update; the ZIP is refreshed.

@@ -1,0 +1,181 @@
+MEASUREMENTS AND UNIT CONVERSION - WORK-INSTRUCTION BOUNDARY
+==========================================================
+Mindmap bubble: module_29 / Measurements and unit conversion
+Category: Shared contracts and units
+Existing shared owner: backend/app/core/measurements.py
+New WI adapter: work_instruction/assembly_measurements.py
+Schema version: work-instruction-measurements/1
+
+What this adds
+-------------
+The existing shared program already owns the unit registry and dimensional
+arithmetic. This adapter implements its work-instruction boundary: typed source
+attribution, explicit quantity/target mappings, unresolved diagnostics and pose
+translation-unit conversion. It is an implementation helper for the existing
+mindmap bubble, not an additional architecture bubble.
+
+A supplied 1 inch length can become 25.4 millimetres while retaining the original
+value, original unit, source revision/hash, subject, role, basis and evidence
+status. A degree/radian conversion preserves angle meaning. Conversion never
+turns a proposed observation into verified engineering evidence.
+
+Public APIs
+-----------
+assembly_target(quantity_kind)
+  Explicitly selects the agreed assembly unit convention:
+    length -> mm; angle -> degree; duration -> s.
+  Other specialist targets require an explicit QuantityTarget. The adapter
+  does not silently choose new canonical units for specialist owners.
+
+convert_measurement(ConversionRequest | dict) -> ConversionResult
+  Uses the existing normalize_quantity contract boundary, which delegates to
+  the unchanged upstream measurement engine. Both declared input quantity kind
+  and expected target kind must agree. The result retains the complete request,
+  normalized quantity or unresolved issues, and the unit-engine schema version.
+
+calculate_measurement(ArithmeticRequest | dict) -> ArithmeticResult
+  Delegates explicit add/subtract/multiply/divide to the existing dimensional
+  arithmetic owner. Both original operands and their attribution are retained.
+  The result quantity kind and unit are required caller inputs; dimensions do
+  not determine the engineering meaning automatically. Result scope is
+  dimensional_arithmetic_only and evidence status is always derived_unverified.
+
+normalize_pose_units(SourcePose | dict) -> PoseConversionResult
+  Converts only matrix translation entries 3, 7 and 11 into mm. Rotation, frame
+  IDs, matrix ordering and handedness are retained. It neither composes frames
+  nor interprets CAD. The supplied matrix is checked against the existing
+  right-handed rigid-pose contract. Source units are mandatory for conversion.
+
+Input and output contracts
+--------------------------
+MeasurementObservation is a versioned, identified source observation with:
+  finite scalar value, explicit unit and quantity kind (or explicit missing
+  fields); representation; source field/expression and unresolved reason;
+  subject ID, role, purpose, basis, versioned source references and evidence
+  status, including the original owner report for a supplied verified label.
+
+Purpose distinguishes physical values, numerical roundoff, manufacturing
+tolerance, required clearance and uncertainty. These categories are preserved;
+converting them to the same units does not make them interchangeable.
+
+MeasurementObservation.from_sourced_quantity adapts the existing SourcedQuantity
+contract. It keeps its field name, sources and scalar or unresolved expression.
+The caller supplies the subject/role/basis/purpose/evidence attribution explicitly.
+
+QuantityTarget requires the expected quantity kind and target unit. The named
+assembly-mm-degree-second/1 convention is checked against its exact documented
+mapping. An explicit specialist target can request N, Pa, K, delta_degC, N*m, J,
+dimensionless coefficients or other compatible units for supported quantity kinds.
+
+ConversionRequest and ArithmeticRequest are versioned records. Results carry
+their full requests, so originals and provenance are never replaced by converted
+numbers. ConversionResult, ArithmeticResult and PoseConversionResult re-evaluate
+their derived fields on deserialization and reject inconsistent saved values.
+They are immutable and use the shared versioned canonical fingerprint encoding.
+
+Missing, ambiguous and unsupported data
+--------------------------------------
+- Missing value, unit or quantity kind returns unresolved diagnostics and no
+  normalized value. A target cannot supply the missing source meaning.
+- A range or uncertainty expression is retained with its source reason. It is
+  never replaced by a midpoint, average, nominal value or inferred scalar.
+- Unknown/incompatible units, invalid absolute temperatures and nonfinite
+  conversion results return unit_conversion_error.
+- Unsupported structural fields, schema versions, numeric strings, booleans,
+  NaN/Infinity or unknown quantity-kind vocabulary are rejected by the schemas.
+- A supplied source status remains unchanged by unit conversion, including
+  inferred/proposed/conflicting/rejected. Normalized means unit-normalized only.
+- Source hashes/reports are caller-supplied references. Source authentication,
+  conflict decisions and engineering applicability remain with their owners.
+
+Arithmetic safeguards
+---------------------
+Addition/subtraction requires identical quantity meaning, subject, role, purpose
+and basis on both operands and the declared result. Numerical roundoff cannot
+be added to required clearance as if they were the same measurement. Friction
+and ratio meanings remain distinct even though both use dimensionless units.
+
+Multiplication/division requires explicit result meaning, role, purpose and
+basis. This is dimensional arithmetic, not proof of a physical model, safe load,
+required torque, clearance or manufacturing estimate. No engineering values or
+default operands are supplied.
+
+Conflicting revisions/fingerprints of the same observation, source or verification
+report block arithmetic with explicit issues. Rejected/conflicting/unresolved
+operand evidence and any explicit unresolved_reason also block arithmetic. The input records
+remain intact. Even two verified operands do not make the computed result a
+verified engineering conclusion. Absolute-temperature arithmetic requires a
+specialist difference model and is rejected by the existing engine.
+
+Conversion and frame boundaries
+------------------------------
+Always retain and reuse the original observation or SourcePose. Repeating a
+conversion of the same original is deterministic. Passing a normalized output
+object back as raw input is rejected by the distinct input schemas. A caller
+must not relabel an already converted number with its old source unit.
+
+The upstream library may report canonical names such as 'millimeter' or 'meter'.
+These are compatible with the explicitly requested mm/m targets. The original
+unit spelling remains in the request.
+
+SourcePose accepts only the stated right-handed, column-vector 4x4 convention.
+Scaling/shear, reflections, malformed homogeneous matrices and identical parent/
+child frames are rejected. Translation units never modify rotation or frame
+identity. Scene/CAD owners still perform coordinate-frame composition and source
+geometry verification. Numerical rigid-matrix roundoff checks are not physical
+clearance or manufacturing tolerance assessments.
+
+Connections and integration
+---------------------------
+The adapter supplies the existing mindmap connections:
+  module_29 -> wi_contracts: typed quantity meaning and unit conventions;
+  module_29 -> wi_scene: original-to-mm pose translations and scalar mappings;
+  module_29 -> plan_contract: attributed normalized observations and issues;
+  module_29 -> wi_settings: explicit numerical-setting conversions and provenance.
+
+Existing assembly_contracts.normalize_quantity and Planning settings resolver
+remain compatible and continue using the same upstream unit owner. This stage
+does not rewrite them, add another unit registry or connect the future scene,
+reconciliation or workflow programs prematurely.
+
+Schemas, examples and tests
+--------------------------
+docs/ASSEMBLY_MEASUREMENTS_INDEX.json lists eight JSON schemas and four examples:
+  measurement-inch-to-mm.json
+  measurement-unresolved-range.json
+  measurement-dimensional-addition.json
+  pose-inch-to-mm.json
+
+Examples contain placeholder source hashes and illustrate the data boundary.
+They are not verified engineering inputs.
+
+From the project directory:
+  from work_instruction.assembly_measurements import (
+      ConversionRequest, ConversionResult, convert_measurement)
+  from pathlib import Path
+  saved = ConversionResult.model_validate_json(
+      Path('examples/work_instruction/measurement-inch-to-mm.json').read_text())
+  result = convert_measurement(saved.request)
+  print(result.quantity.normalized)
+  print(result.request.observation.attribution)
+
+Acceptance tests:
+  python -m pytest tests/test_wi_assembly_measurements.py tests/test_wi_assembly_contracts.py tests/test_wi_complete_contracts.py tests/test_wi_planning_settings.py -q -W error
+
+107 measurement-boundary cases pass, including seven arithmetic provenance
+regressions added during review. Six defect cases failed against the previous
+implementation; all seven pass after the fix, including valid reuse of the exact
+same observation as both explicit operands. The combined WI suite now has 511
+passing cases; 35 reused upstream reconciliation checks also pass. Tests exercise
+unit conversions, incompatible meanings, attribution, explicit unresolved data,
+arithmetic, serialization, immutable inputs and pose conversion without frame
+changes. No CAD kernel, model service or network call is required.
+
+Next category responsibility
+----------------------------
+Part requirements and evidence reconciliation now consumes this unit boundary
+through work_instruction/assembly_requirements.py. See docs/ASSEMBLY_REQUIREMENTS.txt
+for its supported comparisons, explicit unresolved cases and workflow handoff.
+
+The original mindmap remains the architecture reference:
+C:/Users/himan/Downloads/Stonair/train test 4/Gigafactory Work Instructions/docs/Full_Process_Mindmap.html

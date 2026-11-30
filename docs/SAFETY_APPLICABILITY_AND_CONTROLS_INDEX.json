@@ -1,0 +1,32 @@
+{
+  "schema_version": "safety-applicability/1",
+  "mindmap_bubble": "cad_osha",
+  "name": "Safety applicability and controls",
+  "category": "Operations and workplace",
+  "implementation": "osha_safety_bridge.py",
+  "implementation_revision": "wi-safety-applicability-2",
+  "documentation": "docs/SAFETY_APPLICABILITY_AND_CONTROLS.txt",
+  "schemas": [
+    {
+      "class_name": "SafetyRequest",
+      "path": "schemas/work_instruction/safety-applicability-request.v1.schema.json"
+    },
+    {
+      "class_name": "SafetyResult",
+      "path": "schemas/work_instruction/safety-applicability-result.v1.schema.json"
+    },
+    {
+      "class_name": "SafetyInvalidation",
+      "path": "schemas/work_instruction/safety-applicability-invalidation.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "SafetyRequest",
+      "path": "examples/work_instruction/safety-applicability-request.v1.json",
+      "purpose": "Entirely synthetic rules, contexts and evidence; no real legal or physical acceptance"
+    }
+  ],
+  "tests": "tests/test_wi_safety_applicability.py",
+  "regression_tests": "tests/test_wi_safety_applicability_regressions.py"
+}

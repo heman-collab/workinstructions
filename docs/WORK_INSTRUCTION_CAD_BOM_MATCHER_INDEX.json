@@ -1,0 +1,34 @@
+{
+  "schema_version": "wi-cad-bom-matching/1",
+  "mindmap_bubble": "plan_matcher",
+  "name": "cad_bom_matcher.py",
+  "category": "Assembly scene preparation",
+  "implementation": "work_instruction/cad_bom_matcher.py",
+  "upstream_unchanged": "cad_bom_matcher.py",
+  "implementation_revision": "wi-cad-bom-matcher-1",
+  "documentation": "docs/WORK_INSTRUCTION_CAD_BOM_MATCHER.txt",
+  "schemas": [
+    {
+      "class_name": "MatchingRequest",
+      "path": "schemas/work_instruction/wi-cad-bom-matching-request.v1.schema.json"
+    },
+    {
+      "class_name": "MatchingResult",
+      "path": "schemas/work_instruction/wi-cad-bom-matching-result.v1.schema.json"
+    },
+    {
+      "class_name": "SceneMatchingHandoff",
+      "path": "schemas/work_instruction/wi-cad-bom-matching-scene-handoff.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "MatchingRequest",
+      "path": "examples/work_instruction/wi-cad-bom-matching-request.v1.json",
+      "cad_original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "bom_original": "examples/work_instruction/wi-cad-bom-matching-source.v1.csv",
+      "purpose": "Real CSV parser artifact with unavailable CAD structure; no fabricated occurrences, empty assembly acceptance or quantity balance"
+    }
+  ],
+  "tests": "tests/test_wi_cad_bom_matcher.py"
+}

@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "condition_id": {
+      "minLength": 1,
+      "title": "Condition Id",
+      "type": "string"
+    },
+    "owner_id": {
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "action": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "before_state": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "proposed_state": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "unresolved"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "elapsed_seconds": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Elapsed Seconds"
+    },
+    "clock_basis": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clock Basis"
+    },
+    "authority": {
+      "const": "supplied_owner_planning_evidence_not_authenticated_execution",
+      "default": "supplied_owner_planning_evidence_not_authenticated_execution",
+      "title": "Authority",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "condition_id",
+    "owner_id",
+    "action",
+    "before_state",
+    "proposed_state",
+    "requirements",
+    "evidence",
+    "status"
+  ],
+  "title": "ConditionEvidence",
+  "type": "object"
+}

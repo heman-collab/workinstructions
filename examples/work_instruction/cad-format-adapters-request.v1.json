@@ -1,0 +1,147 @@
+{
+  "schema_version": "cad-format-adapters/1",
+  "record_id": "unavailable-adapter-example",
+  "revision": "1",
+  "intake": {
+    "schema_version": "cad-intake-validation/1",
+    "record_id": "intake-request:intake",
+    "revision": "1",
+    "implementation_revision": "wi-cad-intake-validation-2",
+    "request": {
+      "schema_version": "cad-intake-validation/1",
+      "record_id": "intake-request",
+      "revision": "1",
+      "context": {
+        "assembly_id": "assembly",
+        "assembly_revision": "1",
+        "request": {
+          "record_id": "workflow-request",
+          "revision": "1",
+          "record_sha256": "3e95dcdb355e239fa4316d1c8a769170423f16f39d917cb206037c056e6a1813",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "model",
+            "revision": "1",
+            "content_sha256": "248079e47f1b954b73aaf6b4a51691fc8cc22a8f4971455cb1f3362e685004b5"
+          }
+        ],
+        "settings": [],
+        "dependencies": []
+      },
+      "files": [
+        {
+          "path": "synthetic-tetra.stl",
+          "source": {
+            "source_id": "model",
+            "revision": "1",
+            "kind": "cad",
+            "declared_format": "caller-declared",
+            "location": "captured-upload:model",
+            "availability": "available",
+            "content_sha256": "248079e47f1b954b73aaf6b4a51691fc8cc22a8f4971455cb1f3362e685004b5",
+            "issue": null,
+            "dependency_source_ids": [],
+            "declared_unit": "mm"
+          }
+        }
+      ],
+      "root_source_id": "model",
+      "declared_origin": {
+        "cad_system": "declared system",
+        "version": "v1"
+      },
+      "selected_configuration": "selected configuration",
+      "required_references": [],
+      "readers": [],
+      "limits": {
+        "max_bytes": 134217728,
+        "max_mesh_facets": 200000
+      }
+    },
+    "manifest": [
+      {
+        "file": {
+          "path": "synthetic-tetra.stl",
+          "source": {
+            "source_id": "model",
+            "revision": "1",
+            "kind": "cad",
+            "declared_format": "caller-declared",
+            "location": "captured-upload:model",
+            "availability": "available",
+            "content_sha256": "248079e47f1b954b73aaf6b4a51691fc8cc22a8f4971455cb1f3362e685004b5",
+            "issue": null,
+            "dependency_source_ids": [],
+            "declared_unit": "mm"
+          }
+        },
+        "byte_count": 451,
+        "preserved": true
+      }
+    ],
+    "files": [
+      {
+        "source_id": "model",
+        "detection": {
+          "format": "stl_ascii",
+          "version": null,
+          "basis": "content_structure",
+          "detail": "ASCII STL grammar candidate; facet syntax is checked separately"
+        },
+        "units": [
+          {
+            "unit": "mm",
+            "scope": "file",
+            "basis": "declared",
+            "detail": "Caller source declaration; no geometry rescaled"
+          }
+        ],
+        "unit_state": "known",
+        "dependency_inventory": "complete_for_file",
+        "geometry": [
+          {
+            "check": "open_shells",
+            "status": "passed",
+            "method": "exact-vertex STL mesh checks; no welding/repair",
+            "scope": "All facets in this mesh; excludes self-intersections, vertex-link manifoldness and B-rep validity",
+            "checked_entities": 4,
+            "issue_count": 0,
+            "detail": "0 boundary edges"
+          },
+          {
+            "check": "topology",
+            "status": "passed",
+            "method": "exact-vertex STL mesh checks; no welding/repair",
+            "scope": "All facets in this mesh; excludes self-intersections, vertex-link manifoldness and B-rep validity",
+            "checked_entities": 4,
+            "issue_count": 0,
+            "detail": "0 degenerate facets, 0 nonmanifold edges, 0 orientation conflicts, 0 duplicate facets"
+          }
+        ],
+        "inspection": null,
+        "issues": [],
+        "limitations": [
+          "File checks do not establish complete assembly coverage or manufacturing feasibility",
+          "STL carries no authoritative length unit or assembly reference semantics; mesh checks exclude self-intersections and B-rep validity"
+        ]
+      }
+    ],
+    "dependencies": [],
+    "repair_proposals": [],
+    "assembly_coverage": "not_established",
+    "diagnostics": []
+  },
+  "registry": {
+    "schema_version": "cad-format-adapters/1",
+    "record_id": "empty-verified-registry",
+    "revision": "1",
+    "adapters": []
+  },
+  "runtimes": [],
+  "preferred_adapter": null,
+  "allow_neutral_conversion": false,
+  "max_entities": 100000,
+  "max_output_bytes": 134217728
+}

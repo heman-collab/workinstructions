@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "checks": [
+    "internal connection objects never rendered as answer fields",
+    "technical dependency explained",
+    "placeholder submission disabled"
+  ]
+}

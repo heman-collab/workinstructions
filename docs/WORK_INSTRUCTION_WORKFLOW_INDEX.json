@@ -1,0 +1,59 @@
+{
+  "schema_version": "work-instruction-workflow/1",
+  "mindmap_bubble": "wi_plan",
+  "name": "Work-instruction workflow",
+  "category": "Run commands and diagnostics",
+  "implementation": "work_instruction/plan.py",
+  "schemas": [
+    {
+      "class_name": "WorkflowRequest",
+      "path": "schemas/work_instruction/workflow-request.v1.schema.json"
+    },
+    {
+      "class_name": "WorkflowResult",
+      "path": "schemas/work_instruction/workflow-result.v1.schema.json"
+    },
+    {
+      "class_name": "StageCall",
+      "path": "schemas/work_instruction/workflow-stage-call.v1.schema.json"
+    },
+    {
+      "class_name": "OwnerResult",
+      "path": "schemas/work_instruction/workflow-owner-result.v1.schema.json"
+    },
+    {
+      "class_name": "OwnerPayload",
+      "path": "schemas/work_instruction/workflow-owner-payload.v1.schema.json"
+    },
+    {
+      "class_name": "Continuation",
+      "path": "schemas/work_instruction/workflow-continuation.v1.schema.json"
+    },
+    {
+      "class_name": "BomPreparation",
+      "path": "schemas/work_instruction/workflow-bom-preparation.v1.schema.json"
+    },
+    {
+      "class_name": "AnswerDecision",
+      "path": "schemas/work_instruction/workflow-answer-decision.v1.schema.json"
+    },
+    {
+      "class_name": "GateReport",
+      "path": "schemas/work_instruction/workflow-gate-report.v1.schema.json"
+    },
+    {
+      "class_name": "RevisionRecord",
+      "path": "schemas/work_instruction/workflow-revision-record.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "WorkflowRequest",
+      "path": "examples/work_instruction/workflow-missing-inputs.v1.json",
+      "purpose": "Explicit missing-input diagnostic; no fabricated CAD/BOM data"
+    }
+  ],
+  "tests": "tests/test_wi_workflow.py",
+  "implementation_revision": "wi-plan-2",
+  "regression_tests": "tests/test_wi_correctness_regressions.py"
+}

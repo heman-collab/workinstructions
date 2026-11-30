@@ -1,0 +1,30 @@
+{
+  "name": "Structural base candidates",
+  "mindmap_bubble": "wi_structural",
+  "implementation": "work_instruction/structural_base_planner.py",
+  "implementation_sha256": "a72a0fdb5e0e4eba795583a7d7f019059caac7af3c7be432dc92fd3528e040bf",
+  "documentation": "docs/STRUCTURAL_BASE_CANDIDATES.txt",
+  "schemas": [
+    {
+      "class_name": "CandidateRequest",
+      "path": "schemas/work_instruction/structural-base-candidates-request.v1.schema.json"
+    },
+    {
+      "class_name": "CandidateResult",
+      "path": "schemas/work_instruction/structural-base-candidates-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "CandidateRequest",
+      "path": "examples/work_instruction/structural-base-candidates-request.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    },
+    {
+      "class_name": "CandidateResult",
+      "path": "examples/work_instruction/structural-base-candidates-result.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    }
+  ],
+  "saved_result_lifecycle": "Cold joining validator artifacts require explicit owner reload once; downstream consumers never derive joining semantics."
+}

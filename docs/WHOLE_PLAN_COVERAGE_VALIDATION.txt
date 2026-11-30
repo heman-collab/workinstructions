@@ -1,0 +1,32 @@
+Program 25: Whole-plan coverage validation
+
+Frozen owner wi_review; work_instruction/assembly_plan_validation.py.
+PlanCoverageRequest binds candidate, canonical catalogue, complete state-owner
+journal, detailed goals, requirement records, inventory basis, original evidence
+verification results and output profile. Exact accepted steps and initial/final
+states are checked against the state owner's history. Earlier accepted history
+supplying initially completed actions also needs verified original evidence.
+
+validate_plan covers the full occurrence/joint inventory and detailed requested
+action/milestone goals. A complete search candidate with a narrow goal does not
+establish complete assembly coverage. Unsupported actions, catalogue gaps,
+invalidated work, missing native evidence and unknown requirement classifications
+cannot pass. Planning/both-phase requirement evidence must belong to the due
+action and declared specialist owner. Requirements retain their source revisions.
+The exact requirement fingerprint must occur in the original validation inputs;
+changing acceptance text cannot reuse a previous requirement's owner report.
+
+Future execution requirements need sourced applicability/acceptance and a due
+candidate action. They remain open future obligations; observing future factory
+completion is not required for validated_planning_draft. Canonical future action
+conditions remain mapped to their original steps. Complete-draft is never release
+authorization or a physical execution-readiness claim. Manual structural output
+is a different profile and cannot use this gate as a substitute.
+Execution/both-phase prerequisite rules are separately retained as original
+NormalizedConstraint records, including predicate, sources, elapsed criterion and
+before/after/due actions. Their sourced applicability and candidate step/order
+representation are checked without requiring future clock observations.
+
+reload_coverage rejects changed engineering inputs or altered results, reusing
+the state owner's transition rules and structural native evidence verifier.
+No support, geometry, joining, inventory or sequence engine is duplicated.

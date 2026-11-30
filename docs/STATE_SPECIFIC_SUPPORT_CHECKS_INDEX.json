@@ -1,0 +1,29 @@
+{
+  "mindmap_bubble": "wi_state_support",
+  "implementation": "work_instruction/state_support_bridge.py",
+  "implementation_sha256": "dad894859eb7a0fe84825fd2f0f12c7760bcb7b2d338b9061625fa1f2336226d",
+  "documentation": "docs/STATE_SPECIFIC_SUPPORT_CHECKS.txt",
+  "schemas": [
+    {
+      "class_name": "SupportRequest",
+      "path": "schemas/work_instruction/state-support-checks-request.v1.schema.json"
+    },
+    {
+      "class_name": "SupportResult",
+      "path": "schemas/work_instruction/state-support-checks-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "SupportRequest",
+      "path": "examples/work_instruction/state-support-checks-request.v1.json",
+      "purpose": "Synthetic offline contract example; no production qualification or approval"
+    },
+    {
+      "class_name": "SupportResult",
+      "path": "examples/work_instruction/state-support-checks-result.v1.json",
+      "purpose": "Synthetic offline contract example; no production qualification or approval"
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source-owner fixture reload, then structural validation. Evidence and coverage reuse requires identical inputs; no downstream physical redispatch."
+}

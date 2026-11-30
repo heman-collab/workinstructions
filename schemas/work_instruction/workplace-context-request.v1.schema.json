@@ -1,0 +1,1583 @@
+{
+  "$defs": {
+    "AssessmentDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "assessment",
+          "default": "assessment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "assessment_type": {
+          "enum": [
+            "hazard",
+            "exposure"
+          ],
+          "title": "Assessment Type",
+          "type": "string"
+        },
+        "declared_status": {
+          "enum": [
+            "assessed",
+            "unassessed",
+            "unsupported"
+          ],
+          "title": "Declared Status",
+          "type": "string"
+        },
+        "covered_scope": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Covered Scope",
+          "type": "array"
+        },
+        "unassessed_scope": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unassessed Scope",
+          "type": "array"
+        },
+        "unsupported_scope": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unsupported Scope",
+          "type": "array"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "review_scope": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Scope"
+        },
+        "relevant_changes": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Relevant Changes",
+          "type": "array"
+        },
+        "nonroutine_work": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Nonroutine Work",
+          "type": "array"
+        },
+        "operating_exposure_conditions": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Operating Exposure Conditions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assessment_type",
+        "declared_status",
+        "covered_scope"
+      ],
+      "title": "AssessmentDetails",
+      "type": "object"
+    },
+    "ChemicalDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "chemical",
+          "default": "chemical",
+          "title": "Kind",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/EntityReference"
+        },
+        "product_identifier": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Product Identifier"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Manufacturer"
+        },
+        "chemical_identity": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chemical Identity"
+        },
+        "sds": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "operating_exposure_conditions": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Operating Exposure Conditions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "product",
+        "product_identifier",
+        "manufacturer"
+      ],
+      "title": "ChemicalDetails",
+      "type": "object"
+    },
+    "ContractContext": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly_id": {
+          "minLength": 1,
+          "title": "Assembly Id",
+          "type": "string"
+        },
+        "assembly_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assembly Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "$ref": "#/$defs/SettingsDependency"
+          },
+          "title": "Settings",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assembly_revision",
+        "request",
+        "sources",
+        "settings",
+        "dependencies"
+      ],
+      "title": "ContractContext",
+      "type": "object"
+    },
+    "EntityKey": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "site",
+            "station",
+            "action",
+            "equipment",
+            "environment",
+            "chemical",
+            "product"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target_id"
+      ],
+      "title": "EntityKey",
+      "type": "object"
+    },
+    "EntityReference": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "site",
+            "station",
+            "action",
+            "equipment",
+            "environment",
+            "chemical",
+            "product"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "kind",
+        "target_id",
+        "owner"
+      ],
+      "title": "EntityReference",
+      "type": "object"
+    },
+    "EvidenceProvider": {
+      "additionalProperties": false,
+      "properties": {
+        "provider_id": {
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Role",
+          "type": "string"
+        },
+        "organization": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organization"
+        },
+        "record": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "responsibility_scope": {
+          "$ref": "#/$defs/WorkplaceScope"
+        },
+        "authentication": {
+          "const": "not_performed",
+          "default": "not_performed",
+          "title": "Authentication",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider_id",
+        "role",
+        "record",
+        "responsibility_scope"
+      ],
+      "title": "EvidenceProvider",
+      "type": "object"
+    },
+    "FactDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "fact",
+          "default": "fact",
+          "title": "Kind",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "location",
+            "jurisdiction",
+            "industry",
+            "ventilation",
+            "combustibles",
+            "access",
+            "space",
+            "environment",
+            "chemical",
+            "exposure",
+            "operating_condition",
+            "restriction",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "property": {
+          "minLength": 1,
+          "title": "Property",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/EntityReference"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "measurement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasurementObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuantityTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "product": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EntityReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unsupported_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unsupported Reason"
+        }
+      },
+      "required": [
+        "category",
+        "property",
+        "subject"
+      ],
+      "title": "FactDetails",
+      "type": "object"
+    },
+    "GeometryDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "geometry",
+          "default": "geometry",
+          "title": "Kind",
+          "type": "string"
+        },
+        "environment": {
+          "$ref": "#/$defs/EntityReference"
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "unavailable",
+            "excluded",
+            "unsupported"
+          ],
+          "title": "Availability",
+          "type": "string"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
+        "surfaces": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Surfaces",
+          "type": "array"
+        },
+        "restrictions": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Restrictions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "environment",
+        "geometry",
+        "availability"
+      ],
+      "title": "GeometryDetails",
+      "type": "object"
+    },
+    "MeasurementAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": {
+          "minLength": 1,
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "physical_value",
+            "numerical_roundoff",
+            "manufacturing_tolerance",
+            "required_clearance",
+            "uncertainty"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "basis": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Basis",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "evidence_status": {
+          "enum": [
+            "inferred",
+            "proposed",
+            "declared",
+            "verified",
+            "conflicting",
+            "unresolved",
+            "rejected"
+          ],
+          "title": "Evidence Status",
+          "type": "string"
+        },
+        "verification_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "subject_id",
+        "role",
+        "purpose",
+        "basis",
+        "sources",
+        "evidence_status"
+      ],
+      "title": "MeasurementAttribution",
+      "type": "object"
+    },
+    "MeasurementObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-measurements/1",
+          "default": "work-instruction-measurements/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "length",
+                "area",
+                "volume",
+                "mass",
+                "force",
+                "pressure",
+                "torque",
+                "energy",
+                "duration",
+                "temperature",
+                "temperature_difference",
+                "friction",
+                "ratio",
+                "count",
+                "angle",
+                "density",
+                "speed",
+                "acceleration"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quantity Kind"
+        },
+        "representation": {
+          "default": "scalar",
+          "enum": [
+            "scalar",
+            "range",
+            "uncertainty",
+            "unsupported"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "supplied_expression": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supplied Expression"
+        },
+        "source_field": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Field"
+        },
+        "unresolved_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unresolved Reason"
+        },
+        "attribution": {
+          "$ref": "#/$defs/MeasurementAttribution"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "value",
+        "unit",
+        "quantity_kind",
+        "attribution"
+      ],
+      "title": "MeasurementObservation",
+      "type": "object"
+    },
+    "QuantityTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "quantity_kind": {
+          "enum": [
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "force",
+            "pressure",
+            "torque",
+            "energy",
+            "duration",
+            "temperature",
+            "temperature_difference",
+            "friction",
+            "ratio",
+            "count",
+            "angle",
+            "density",
+            "speed",
+            "acceleration"
+          ],
+          "title": "Quantity Kind",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "convention": {
+          "default": "explicit",
+          "enum": [
+            "explicit",
+            "assembly-mm-degree-second/1"
+          ],
+          "title": "Convention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "quantity_kind",
+        "unit"
+      ],
+      "title": "QuantityTarget",
+      "type": "object"
+    },
+    "ReadinessDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "readiness",
+          "default": "readiness",
+          "title": "Kind",
+          "type": "string"
+        },
+        "evidence_type": {
+          "enum": [
+            "training",
+            "qualification",
+            "permit",
+            "inspection",
+            "exposure",
+            "other"
+          ],
+          "title": "Evidence Type",
+          "type": "string"
+        },
+        "requirement_id": {
+          "minLength": 1,
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "unresolved"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "applicability_basis": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applicability Basis"
+        },
+        "applicability_evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Applicability Evidence",
+          "type": "array"
+        },
+        "declared_status": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Declared Status"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_type",
+        "requirement_id",
+        "applicability",
+        "applicability_basis",
+        "declared_status"
+      ],
+      "title": "ReadinessDetails",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RequiredFact": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "location",
+            "jurisdiction",
+            "industry",
+            "ventilation",
+            "combustibles",
+            "access",
+            "space",
+            "environment",
+            "chemical",
+            "exposure",
+            "operating_condition",
+            "restriction",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "property": {
+          "minLength": 1,
+          "title": "Property",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/EntityReference"
+        },
+        "condition_basis": {
+          "enum": [
+            "planned",
+            "declared",
+            "observed"
+          ],
+          "title": "Condition Basis",
+          "type": "string"
+        },
+        "condition_scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Condition Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "property",
+        "subject",
+        "condition_basis",
+        "condition_scope"
+      ],
+      "title": "RequiredFact",
+      "type": "object"
+    },
+    "ReviewTrigger": {
+      "additionalProperties": false,
+      "properties": {
+        "trigger_id": {
+          "minLength": 1,
+          "title": "Trigger Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "clear",
+            "triggered",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "checked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checked At"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "trigger_id",
+        "description",
+        "status"
+      ],
+      "title": "ReviewTrigger",
+      "type": "object"
+    },
+    "SettingsDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "work-instruction-settings/1",
+          "default": "work-instruction-settings/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subset_encoding": {
+          "const": "wi-settings-subset/1",
+          "default": "wi-settings-subset/1",
+          "title": "Subset Encoding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "snapshot_sha256",
+        "relevant_settings_sha256"
+      ],
+      "title": "SettingsDependency",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "ValidityCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "satisfied",
+            "violated",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "status"
+      ],
+      "title": "ValidityCondition",
+      "type": "object"
+    },
+    "ValidityWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "assessed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assessed At"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Basis"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ValidityCondition"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "review_triggers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ReviewTrigger"
+          },
+          "title": "Review Triggers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assessed_at",
+        "basis"
+      ],
+      "title": "ValidityWindow",
+      "type": "object"
+    },
+    "WorkplaceInput": {
+      "additionalProperties": false,
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "kind": {
+          "enum": [
+            "site_record",
+            "cad",
+            "engineering",
+            "assessment",
+            "sds",
+            "readiness_record",
+            "provider_record",
+            "canonical_actions"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "entities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EntityKey"
+          },
+          "title": "Entities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record",
+        "kind",
+        "sources"
+      ],
+      "title": "WorkplaceInput",
+      "type": "object"
+    },
+    "WorkplaceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "workplace-context/1",
+          "default": "workplace-context/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "provider_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provider Id"
+        },
+        "scope": {
+          "$ref": "#/$defs/WorkplaceScope"
+        },
+        "condition_basis": {
+          "enum": [
+            "planned",
+            "declared",
+            "observed"
+          ],
+          "title": "Condition Basis",
+          "type": "string"
+        },
+        "condition_scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Condition Scope",
+          "type": "string"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "validity": {
+          "$ref": "#/$defs/ValidityWindow"
+        },
+        "details": {
+          "discriminator": {
+            "mapping": {
+              "assessment": "#/$defs/AssessmentDetails",
+              "chemical": "#/$defs/ChemicalDetails",
+              "fact": "#/$defs/FactDetails",
+              "geometry": "#/$defs/GeometryDetails",
+              "readiness": "#/$defs/ReadinessDetails"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FactDetails"
+            },
+            {
+              "$ref": "#/$defs/ChemicalDetails"
+            },
+            {
+              "$ref": "#/$defs/GeometryDetails"
+            },
+            {
+              "$ref": "#/$defs/AssessmentDetails"
+            },
+            {
+              "$ref": "#/$defs/ReadinessDetails"
+            }
+          ],
+          "title": "Details"
+        },
+        "missing_facts": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Missing Facts",
+          "type": "array"
+        },
+        "conflicting_facts": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Conflicting Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "source",
+        "provider_id",
+        "scope",
+        "condition_basis",
+        "condition_scope",
+        "validity",
+        "details"
+      ],
+      "title": "WorkplaceRecord",
+      "type": "object"
+    },
+    "WorkplaceScope": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "site",
+            "station",
+            "task"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "site": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EntityReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "station": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EntityReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "task": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EntityReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "task_phase": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Phase"
+        }
+      },
+      "required": [
+        "level",
+        "site"
+      ],
+      "title": "WorkplaceScope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "workplace-context/1",
+      "default": "workplace-context/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/ContractContext"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/WorkplaceScope"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/WorkplaceInput"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "providers": {
+      "items": {
+        "$ref": "#/$defs/EvidenceProvider"
+      },
+      "title": "Providers",
+      "type": "array"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/WorkplaceRecord"
+      },
+      "title": "Records",
+      "type": "array"
+    },
+    "required_facts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RequiredFact"
+      },
+      "title": "Required Facts",
+      "type": "array"
+    },
+    "operation_context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "invocation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "context",
+    "as_of",
+    "scope",
+    "inputs",
+    "providers",
+    "records"
+  ],
+  "title": "WorkplaceContextRequest",
+  "type": "object"
+}

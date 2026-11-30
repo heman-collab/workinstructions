@@ -1,0 +1,43 @@
+{
+  "schema_version": "cad-metadata-pmi/1",
+  "mindmap_bubble": "cad_metadata",
+  "name": "CAD metadata and PMI",
+  "category": "CAD interpretation",
+  "implementation": "cad_metadata_pmi.py",
+  "implementation_revision": "wi-cad-metadata-pmi-1",
+  "documentation": "docs/CAD_METADATA_AND_PMI.txt",
+  "schemas": [
+    {
+      "class_name": "MetadataRequest",
+      "path": "schemas/work_instruction/cad-metadata-pmi-request.v1.schema.json"
+    },
+    {
+      "class_name": "MetadataResult",
+      "path": "schemas/work_instruction/cad-metadata-pmi-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "MetadataRequest",
+      "path": "examples/work_instruction/cad-metadata-pmi-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Unavailable source semantics; preserve unknown metadata without fabricated native-reader support"
+    }
+  ],
+  "exact_source_labels": {
+    "material": "material",
+    "material_grade": "grade",
+    "grade": "grade",
+    "tolerance": "tolerance",
+    "surface_finish": "finish",
+    "finish": "finish",
+    "thread": "thread",
+    "torque": "torque",
+    "fit": "fit",
+    "mass": "mass",
+    "density": "density",
+    "units": "units",
+    "annotation": "annotation"
+  },
+  "tests": "tests/test_wi_cad_metadata_pmi.py"
+}

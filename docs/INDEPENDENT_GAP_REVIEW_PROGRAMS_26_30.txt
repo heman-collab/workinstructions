@@ -1,0 +1,63 @@
+Programs 26-30 independent gap review - 2026-11-28 (America/New_York)
+
+A separate read-only reviewer inspected the frozen responsibilities and actual
+implementation, reproduced suspected issues, and rechecked fixes. No speculative
+finding is counted as reproduced. Historical failed/interrupted test runs are not
+reported as passing verification.
+
+26-30.1 Engineering-wording classification bypass
+Reproduction: wording changed a canonical 12 N*m instruction to 120 N*m; a
+MeaningPreservation record naming visual-layout-reviewer classified it editorial.
+Fix: ownership is restricted to the engineering action owner wi_action_plan;
+exact before/after classification remains mandatory, fact edits remain engineering.
+Regression: test_visual_owner_cannot_classify_engineering_wording_as_editorial.
+Independent runtime recheck rejected the visual actor.
+
+26-30.2 Undeclared manual asset omissions
+Reproduction: a three-step manual recipe with an empty ready illustration manifest
+could reach delivery-ready draft after supplied inspection without any explicit
+optional asset declarations. Fix: every rendered step declares required/optional
+asset scope; required missing images force diagnostic output. Both automatic and
+manual paths enforce this. Regressions: test_manual_render_cannot_silently_omit_asset_declarations,
+test_manual_required_asset_cannot_be_bypassed_with_empty_ready_manifest.
+Independent runtime recheck rejected the missing declarations.
+
+26-30.3 Tessellation omitted source bytes from its identity
+Reproduction: source CAD file content_sha256 changed with unchanged revision label
+and occurrence, but occurrence_source returned the same reference. Fix: identity
+hashes both full SourceBinding and occurrence record. Regression:
+test_source_tessellation_binds_cad_bytes_even_when_revision_label_is_reused.
+Independent runtime recheck confirmed different identities.
+
+26-30.4 Cached coverage bypassed upstream owner changes
+Reproduction: change canonical action source_engine after owner validation;
+verified_plan rejected the plan, but cached coverage and prepared content passed.
+Fix: cached coverage checks current verified canonical plan/source-engine and
+prerequisite-owner stamp; downstream owner cache checks preserve this chain.
+Regression: test_stale_upstream_engine_invalidates_cached_coverage_and_content.
+
+26-30.5 Inspected visual review could not be consumed
+Reproduction: a current screen/print-inspected manual page received a matching
+accepted visual review; renderer rebuilt unassessed integrity and rejected the
+same review snapshot as stale. Fix: carry exact current inspections through the
+renderer before matching review snapshot; page bytes remain unchanged.
+Regression: test_current_inspected_visual_review_is_consumed_without_resetting_integrity.
+
+Self-review/integration fixes
+- Immutable canonical conditions now retain exact separate planning receipts.
+- Full ActionSemantics preserves milestone/readiness/timing content.
+- Physical tool selections/devices and due requirements reach HTML/JSON.
+- Existing CAD callouts cannot be exempted as not applicable to inspection.
+- Explicit ordered owner reloads and current-stamp cache chaining are tested.
+- Actual screenshot inspection reproduced clipped long occurrence legends;
+  SVG now uses complete multiline labels, dynamic height and separate callouts.
+- Final independent presentation recheck identified missing printable per-parent
+  BOM ownership/quantity issues and recovery state effects. Both were restored
+  outside the audit-only details, with dedicated print regressions. The reviewer
+  rechecked staged fixes and reported no remaining presentation-source finding.
+- Export caught a validator method shadowing the inherited revision field;
+  exact_revision preserves the check without an invalid schema default.
+
+The reviewer's timing/tool-selection experiment failed during fixture construction
+(missing supplied clock source) and is not counted as a reproduced independent
+finding. Relevant preservation was confirmed separately by implementation tests.

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "popup while running",
+    "prepare and save answers during run",
+    "no concurrent rerun",
+    "no repeated popup for same gaps",
+    "reopen saved answers",
+    "later gaps refresh without losing edits",
+    "no browser exceptions"
+  ],
+  "scope": "Isolated local HTTP fixture; later-gap browser response fixture"
+}

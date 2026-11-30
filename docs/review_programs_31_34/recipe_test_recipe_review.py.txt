@@ -1,0 +1,55 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(r'C:\Users\himan\Downloads\Stonair\train test 4\gigafactory work instrctions 2')
+sys.path[:0] = [str(ROOT), str(ROOT / 'backend'), str(ROOT / 'tests')]
+
+import test_wi_manual_programs as fixtures
+from work_instruction import generate, cad_instruction_illustrations as illustrations
+from work_instruction.assembly_contracts import IllustrationManifest
+
+
+def render_request(result, handoff=None, declarations=None):
+    handoff = handoff or result.handoff
+    recipe = handoff.recipe
+    manifest = IllustrationManifest(record_id='manual-manifest', revision='1', context=recipe.context,
+        recipe=recipe.as_reference(), requests=(), assets=(), required_request_ids=(), status='ready')
+    return generate.RenderRequest(record_id='review-pages', revision='1', handoff=handoff,
+        declarations=result.request.graph.document.declarations if declarations is None else declarations,
+        manifest=manifest, images=(), title='Review reproduction', owner_sha256=generate.owner_stamp(),
+        asset_declarations=tuple(illustrations.AssetDeclaration(step_id=s.step_id, required=False,
+            reason='Explicit text-only authored draft') for s in recipe.steps))
+
+
+def test_changed_manual_declaration_is_accepted_as_complete():
+    result = fixtures.conversion()
+    changed = tuple(d.validated_replace(disposition='not_required', text='Fastener tool not required')
+        if d.action.record_id == 'fasten' and d.category == 'tools' else d
+        for d in result.request.graph.document.declarations)
+    control = fixtures.conversion(fixtures.edited(fixtures.snapshot(), declarations=changed))
+    assert control.status == 'blocked'
+    assert any('tools contradicts canonical content' in b for b in control.blockers)
+    rendered = generate.render_instructions(render_request(result, declarations=changed))
+    print('declaration tamper:', rendered.produced_profile, rendered.diagnostics)
+    assert rendered.produced_profile == 'authored_manual_draft'
+    assert not rendered.diagnostics
+    assert 'Fastener tool not required' in rendered.html
+    assert result.handoff.recipe.actions[1].tools
+
+
+def test_omitted_manual_action_is_accepted_as_complete():
+    result = fixtures.conversion()
+    recipe = result.handoff.recipe
+    control = fixtures.conversion(fixtures.edited(fixtures.snapshot(), steps=recipe.steps[:1]))
+    assert control.status == 'blocked'
+    altered = recipe.validated_replace(actions=recipe.actions[:1], steps=recipe.steps[:1],
+        action_to_steps=recipe.action_to_steps[:1])
+    handoff = result.handoff.validated_replace(recipe=altered)
+    declarations = tuple(d for d in result.request.graph.document.declarations if d.action.record_id == 'place')
+    rendered = generate.render_instructions(render_request(result, handoff=handoff, declarations=declarations))
+    print('omitted action:', rendered.produced_profile, rendered.diagnostics,
+        'catalogue=', [a.record_id for a in handoff.catalogue.actions],
+        'rendered=', [a.record_id for a in handoff.recipe.actions])
+    assert rendered.produced_profile == 'authored_manual_draft'
+    assert not rendered.diagnostics
+    assert len(handoff.catalogue.actions) == 2 and len(handoff.recipe.actions) == 1

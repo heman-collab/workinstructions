@@ -1,0 +1,139 @@
+Operation context normalizer
+Mindmap bubble: ops_context | Category: Operations and workplace
+Implementation: operation_context.py | Revision: wi-operation-context-2
+Schema: operation-context/1
+
+Purpose
+Normalize supplied operation declarations into immutable, source-bound facts for
+workplace, handling, safety and instruction-content owners. This program does not
+create canonical actions, select a process, reorder a plan, calculate engineering
+settings, validate physics, assess hazards or approve instructions.
+
+Inputs and identity
+OperationContextRequest binds the assembly, instruction, sources, settings and
+dependencies through the existing ContractContext. Each OperationInput names an
+exact current producer artifact and source revisions/hashes, with a typed identity
+inventory. Source owners authenticate bytes and populate these inventories; the
+normalizer checks their consistency, not the truth of source assertions.
+
+Supported source contracts cover manufacturing routes, canonical actions,
+reviewed joining declarations, manual worksheets, manual recipes and engineering
+facts. They are typed supplied declarations, not implicit parsers for arbitrary
+legacy documents. catalogue_input exposes identities from a real ActionCatalogue.
+Native source-format extraction belongs to each producing bubble and its explicit
+workflow projection. Those owners still need to be connected as they are built.
+
+EntityReference keeps part definitions, physical occurrences, canonical actions,
+joints, groups, fixtures, states, stations and presentation steps distinct. The
+normalizer rejects unknown identities, stale artifacts and mismatched sources.
+Neither display labels nor a presentation step can replace a physical action.
+Operation declaration IDs are source declaration IDs, not newly created actions.
+
+Declarations retain source, author, manual/automatic authorship, planned/declared/
+observed condition basis, explicit condition scope, phase, station, state, process,
+targets, presentation steps, dependencies, parameter observations, materials,
+coatings, consumables, sourced conditions and review evidence/scope. Orientation
+and other supplied conditions are preserved as named ConditionDeclaration facts.
+Ranges, unknowns and source-reported conflicts are retained without substitution.
+
+Normalization
+normalize_operations accepts a typed request or its JSON-compatible dictionary.
+The versioned vocabulary normalizes known task names, including supplied setup,
+positioning, transfer, reorientation, fixture changes, inspection, cure, readiness,
+rework and nonroutine work. Other process/task names remain explicitly unsupported;
+their original spelling and all supplied facts remain in the request. Generic join
+does not imply welding. CAD contact supplies no joining process.
+
+Parameters retain typed subjects and MeasurementObservation attribution. Each
+normalization target must be explicit. Conversion delegates to Measurements and
+unit conversion through work_instruction/assembly_measurements.py. No default
+engineering value, tolerance or process setting is invented. A successful unit
+conversion does not resolve conflicting/rejected/unresolved source evidence.
+
+Claims are compared only for the same explicitly bound action, condition basis,
+condition scope, phase, station and state. Parameter comparison also retains typed
+subject, role, purpose and basis, and uses the shared engine's canonical units.
+Across different units, comparison allows at most eight floating-point spacings
+at the canonical value's magnitude for conversion roundoff. There is no fixed
+absolute tolerance, engineering tolerance or rounding of source/receipt values.
+Observations with the same declared unit remain exact. All pairs are checked so a
+chain of nearby values cannot hide a disagreement between its endpoints.
+Equivalent units do not produce false discrepancies. Differing values, processes,
+material specifications or conditions become first-class unresolved conflicts;
+no winner is selected and no tolerance is invented. Different condition scopes
+are not silently merged. Source owners must choose scopes that identify the same
+condition/time being compared; this program does not infer temporal applicability.
+Dependencies and declaration order are preserved exactly; graph/sequence validity
+remains with the canonical action/manual graph/state/planning owners.
+
+Readiness and outputs
+OperationContextResult retains its complete request, normalized tasks, unit-owner
+receipts, missing facts and conflicting claims. It rederives these fields when
+loaded, rejecting tampered or mixed results. status=normalized means supplied
+facts are normalized; engineering_validation and safety_validation remain
+not_assessed. Missing actions, station, phase, targets, unsupported operations and
+unresolved supplied facts produce needs_information. The program does not invent
+all potentially relevant process facts: specialist applicability owners decide
+which additional facts are needed for their tasks and ask at readiness boundaries.
+An empty input does not establish readiness.
+
+result.assert_current(request) rejects reuse after any request-context or fact
+change. context_invalidation(previous, current, dependents) returns explicit
+invalidation of registered safety findings and content bound to the prior result.
+It is deliberately conservative: record/provenance/invocation changes also prevent
+reuse. The caller supplies its actual dependents; no filesystem scan or destructive
+deletion occurs. Downstream consumers must bind their artifacts to this result
+and enforce invalidation before reusing them. Prior evidence remains history.
+
+Workflow and reporting connections
+bind_operation_context(project, projection_revision=...) supplies the existing
+Work-instruction workflow's ops_context OwnerBinding. The explicit source-owner
+projection consumes captured source bytes/current dependency results and returns
+a typed request bound to the exact StageCall. Canonical inputs must also match
+the current catalogue actually carried by that call, directly or in a recipe
+handoff: record ID, revision, fingerprint and supplied identity inventory are
+checked. Dependency order selects the latest supplied catalogue; revision labels
+are not sorted. Earlier dependency records cannot authorize stale action facts.
+When a current catalogue is available, action/dependency references must bind it;
+a route identity inventory cannot bypass that check. Canonical input without an
+available current catalogue is rejected; early/manual declarations without a
+catalogue remain supported, with missing facts reported as before.
+Both early_context and state_context
+are supported. Early action facts may be absent; later producers request the
+existing context-needs round once their canonical identities are available.
+Cancellation/deadline outcomes remain honest, including completed partial payloads.
+No default source parser or global registration is installed. The workflow and
+main run_workflow.py are unchanged.
+
+The workflow stores the owner result/payload and its stage events. For direct
+library callers, context_diagnostics returns shared RunDiagnostic records and
+operation_context_event builds an ops_context event for the existing RunStore.
+The caller supplies current run/clock identity and appends it with the exact run
+manifest binding. Events retain source/result references, gaps and supplied
+invalidation findings; they make no safety/compliance certification claim.
+
+Connection ownership follows the frozen mindmap:
+- Manufacturing operations, reviewed joining, canonical actions, manual graph and
+  recipe owners supply versioned declarations/identities and retain their algorithms.
+- Measurements and unit conversion owns unit meanings/conversion.
+- Work-instruction workflow requests readiness and later context rounds.
+- Handling and safety owners consume normalized facts and unresolved findings.
+- Run records and diagnostic reporting owns journal persistence/publication.
+Workplace/handling/safety algorithms and their later integration are not implemented
+by this bubble. Neither upstream programs nor the frozen mindmap are changed.
+
+Verification
+tests/test_wi_operation_context.py covers supplied auxiliary tasks, preservation,
+identity/source rejection, ambiguous units, scoped discrepancies, no evidence
+promotion, reload validation, invalidation, real shared reporting, cancellation,
+and real workflow early/later context dispatch. Workflow domain fixtures are
+explicit contract doubles; these tests do not claim physical or safety acceptance.
+The schema/example index is docs/OPERATION_CONTEXT_NORMALIZER_INDEX.json.
+
+2026-11-26 correctness fixes (wi-operation-context-2)
+Only the current-catalogue guard and numerical comparison changed. Focused
+regressions are in tests/test_wi_operation_context_regressions.py. Record shapes
+remain unchanged; the result implementation revision and its exported schema
+are updated. Recompute revision-1 results rather than relabeling them: conflict
+decisions and handoff validation used the earlier rules. Original observations,
+conversion receipts, units and authoritative unit-owner code remain unchanged.

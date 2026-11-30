@@ -1,0 +1,129 @@
+4. Fastener identification
+Frozen mindmap owner: cad_task_fasteners
+Program: cad_fastener_recognition.py
+
+Purpose
+Combine source-backed catalogue/BOM metadata with measured geometry into versioned
+per-occurrence fastener candidates. Preserve confidence rationale, ambiguity and
+missing specifications. Identification does not allocate fasteners to joints,
+locate engagement, select joining processes or authorize assembly.
+
+Inputs and current handoff
+FastenerRequest contains the current FeatureResult (including its catalogue),
+same-adapter MetadataResult, owner_stamp() and versioned FastenerSettings. Optional
+occurrence_ids selects an exact subset; None means all retained occurrences and
+() selects none. identify_fasteners(request, feature_package, metadata_package)
+validates current parent snapshots and actual source/artifact/BOM bytes. Feature
+handoff replays the existing kernel evidence; this owner adds no geometric recognizer.
+Conflicting overlapping current catalogue/metadata source/evidence bindings fail.
+
+Occurrence identity and BOM
+Each selected source occurrence receives an outcome, including suppressed,
+configuration-unresolved, ambiguous, unclassified and budget-unassessed cases.
+Shared definition geometry and definition properties may be reused, but an
+occurrence's BOM descriptions never spread to another occurrence. Only existing
+shared BomRow/OccurrenceMapping associations are consumed. No name matching,
+quantity multiplication, BOM-only occurrence generation or matching repair.
+
+Evidence classes
+IdentityEvidence retains its current source result reference, source binding,
+locator, original text/typed quantity, role, representation, category cues and
+association state. CAD metadata, semantic PMI, graphical/history information,
+mapped BOM descriptions, display labels and measured geometry stay distinct.
+Generic CAD metadata or a 'purchased' flag does not establish supplier provenance.
+Automatic property association covers exact occurrence and definition subjects.
+Face/document/other entity-level PMI remains in the complete retained metadata input;
+it is not silently mapped to hardware or promoted through a property-meaning mapping.
+
+Known exact metadata keys are documented in the module's KEYS mapping. Category
+declarations use exact supported values; arbitrary descriptions use conservative
+whole-word hypotheses. Optional PropertyMeaning mappings bind a current metadata
+fact to a role/category and source-class declaration through explicit current
+evidence. They preserve the original value. Purchased-catalog provenance is labeled
+declared, not authenticated. Graphical/history data cannot be promoted to a semantic
+or purchased category through a mapping.
+
+Category scope and lexical policy
+Bolts, screws, nuts, washers and pins/dowels are supported categories. Explicit
+source declarations for rivets, studs, circlips and retaining rings remain
+other_hardware with their original subtype text; specialized geometry is unassessed.
+Whole-word hints adapt the legacy joining-proposal role checks without restoring
+its obsolete planning contracts or assigning joints. Mixed category cues remain
+alternatives. Contexts such as bolt holes/patterns, screw conveyors, nut pockets,
+washer fluid and pin holes are excluded; word presence is never proof of identity.
+Original CAD names supply weak hints only and never become planning identities.
+
+Whole-solid geometry compatibility
+Existing recognized feature/topology evidence must qualify one valid complete solid:
+- Plain cylinder: one complete external cylindrical surface and two planar caps;
+  compatible with a pin, shaft, rod or ordinary cylindrical component.
+- Annular cylinder: one complete exterior cylinder, one coaxial through bore, equal
+  axial extent and the two planar caps. Compatible with washer/spacer/bushing roles;
+  no arbitrary thickness ratio chooses a purpose.
+- Qualified hex head and shank: the existing recognized regular head and complete
+  shank cover the supported whole-solid topology. Compatible with bolt/screw and
+  other headed-component roles, without inferring threads.
+Finding a bore or cylinder somewhere in a plate, block or more complex component is
+insufficient. Unresolved and description-only features never become positive whole
+hardware recognition. MeasuredFeature retains all actual dimensions and their
+feature IDs separately from nominal specifications.
+
+Candidate and confidence policy
+Preserve all source category cues. If there are none, compatible geometry may supply
+candidate categories; an unsupported explicit source category remains unresolved
+instead of being overwritten by a geometric guess. Geometry's alternative categories
+remain visible even when source cues provide a narrower hypothesis.
+
+The deterministic confidence labels are evidence classes, not probabilities:
+- source_declared: exact semantic category declaration or evidenced interpretation.
+- geometry_corroborated_hypothesis: unambiguous scoped text and qualifying whole-form
+  geometry agree. This is not proof of hardware purpose or nominal specifications.
+- text_hypothesis: scoped source text only, without geometric corroboration.
+- weak_hint: display/annotation cues or unresolved BOM associations. Geometry cannot
+  upgrade an ambiguous/conflicting occurrence-to-row association.
+- geometry_compatible: whole-form geometry only, with ordinary-component alternatives.
+Competing source categories, unresolved associations, differing source/form hypotheses,
+supplied metadata discrepancies and distinct declared specification values remain
+visible. No authoritative source winner or engineering equivalence is selected.
+
+Specifications
+SpecificationEvidence preserves exact declared size/standard/thread/grade/material/
+length values and typed quantities only where the source supplies meaning and units.
+Graphical values remain annotation_only. Conservative M-number and standard-token
+spans in text remain mention_only: an M6 washer size is not proof of a threaded part,
+and M6 does not supply pitch. Standard mentions do not establish hardware conformance.
+No pitch, thread hand/class, nominal diameter/length, material grade, hardware
+standard or torque is derived from simplified geometry. Distinct raw supplied values
+are reported as unreconciled alternatives; conversion/equivalence is not inferred.
+
+Outputs and coverage
+OccurrenceFasteners is a versioned record bound to the full source/settings request,
+physical occurrence, definition and configuration. It carries candidates, original
+evidence, specification evidence, geometry compatibility, measured features,
+discrepancy references and reasons for uncertainty. FastenerCoverage retains selected,
+evaluated and unassessed counts, unassociated/BOM-only rows and metadata extraction
+coverage. Complete hardware identification is never claimed. The explicit occurrence
+budget retains unchecked outcomes; record limits reject rather than truncate.
+
+Snapshot and integration
+FastenerResult rederives all deterministic evidence/candidate/confidence/coverage
+outputs from its bound inputs. reload_fastener_identification also revalidates the
+current byte/kernel parent handoffs and owner code. Arbitrary edited JSON is not
+verified current evidence.
+Incoming: Universal CAD interpreter through the feature package; 1. Part list and
+descriptions; 3. Part and assembly features; CAD metadata and PMI. Outgoing records
+serve 5. Fastener locations and associations, Interpretation coverage and evidence,
+and Assembly connection query. Mating analysis is not required for identification;
+the next location/association owner combines both outputs. Diagnostic forwarding
+remains deferred as agreed.
+
+Validation limits
+Tests use real generated STEP geometry and actual shared contracts, plus explicitly
+synthetic native metadata and BOM fixtures. These establish scoped owner behavior,
+not real vendor reader acceptance, hardware standard compliance or physical approval.
+The original application environment, upstream programs, main run_workflow.py and
+frozen mindmap are unchanged.
+
+Schemas/example: docs/FASTENER_IDENTIFICATION_INDEX.json
+Tests: tests/test_wi_cad_fastener_recognition.py
+Regression tests: tests/test_wi_cad_fastener_recognition_regressions.py

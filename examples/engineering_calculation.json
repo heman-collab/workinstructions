@@ -1,0 +1,34 @@
+{
+  "description": "Synthetic calculation example only. These inputs are not material defaults or Test 2 observations.",
+  "operations": [{
+    "operation_id": "example-heating", "part_id": "example-part", "route_id": "example-route",
+    "name": "Estimate upstream feed mass and product heating energy",
+    "requirements": {"material": "Example material with explicitly supplied heat capacity"},
+    "product_state": {"current": {"parameters": {"output_mass": {"value": 8, "unit": "kg"}}}},
+    "parameters": {
+      "specific_heat": {"value": 900, "unit": "J/kg/K", "basis": "Synthetic example input, not a material lookup"},
+      "initial_temperature": {"value": 20, "unit": "degC"},
+      "final_temperature": {"value": 100, "unit": "degC"}
+    },
+    "equipment_families": [{"name": "Heating equipment", "required_capability": "Heat product without phase change", "rationale": "Illustrative thermal calculation", "assumptions": ["Heating method and machine remain unspecified"]}],
+    "conditions": {
+      "yield_includes_all_mass_exits": true,
+      "heating_without_temperature_reversal": true,
+      "constant_specific_heat_no_phase_change": true,
+      "efficiency_matches_energy_boundary": true
+    },
+    "calculation_requests": [
+      {"id": "feed", "model": "mass_upstream", "bindings": {"output_mass": "current.output_mass"}, "rationale": "Infer feed mass from declared output and explicit yield scenario"},
+      {"id": "temperature", "model": "temperature_rise", "bindings": {}},
+      {"id": "heat", "model": "sensible_heat", "bindings": {"mass": "@feed.input_mass", "temperature_difference": "@temperature.temperature_difference"}},
+      {"id": "energy", "model": "heat_input_energy", "bindings": {"useful_heat": "@heat.useful_heat"}}
+    ],
+    "scenarios": [{
+      "id": "illustrative-yield-and-efficiency",
+      "assumptions": {
+        "yield_fraction": {"range": [0.8, 1.0], "unit": "1", "rationale": "Explore sensitivity to yield", "basis": "Explicit illustrative scenario endpoints, not an empirical default", "applicability_conditions": ["Only product and rejected mass exit the control volume"]},
+        "efficiency": {"range": [0.5, 1.0], "unit": "1", "rationale": "Explore conversion losses", "basis": "Explicit illustrative scenario endpoints, not a machine performance claim", "applicability_conditions": ["Conventional heat conversion, not a heat pump; auxiliaries excluded"]}
+      }
+    }]
+  }]
+}

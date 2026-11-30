@@ -1,0 +1,29 @@
+{
+  "mindmap_bubble": "wi_illustrations",
+  "implementation": "work_instruction/cad_instruction_illustrations.py",
+  "implementation_sha256": "1136faa8223b2ced2a8e04f48fd3ba639e79e2d0d276846612ed3b3ed91fc9ec",
+  "documentation": "docs/CAD_INSTRUCTION_ILLUSTRATIONS.txt",
+  "schemas": [
+    {
+      "class_name": "IllustrationBuildRequest",
+      "path": "schemas/work_instruction/cad-instruction-illustrations-request.v1.schema.json"
+    },
+    {
+      "class_name": "IllustrationBuildResult",
+      "path": "schemas/work_instruction/cad-instruction-illustrations-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "IllustrationBuildRequest",
+      "path": "examples/work_instruction/cad-instruction-illustrations-request.v1.json",
+      "purpose": "Synthetic offline fixture; no factory qualification or approval"
+    },
+    {
+      "class_name": "IllustrationBuildResult",
+      "path": "examples/work_instruction/cad-instruction-illustrations-result.v1.json",
+      "purpose": "Synthetic offline fixture; no factory qualification or approval"
+    }
+  ],
+  "saved_result_lifecycle": "Explicit upstream owner reload in dependency order; exact current hashes; no downstream physics or sequence dispatch"
+}

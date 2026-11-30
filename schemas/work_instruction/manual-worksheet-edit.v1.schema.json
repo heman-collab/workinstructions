@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "operation": {
+      "enum": [
+        "add",
+        "replace",
+        "remove"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "path": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Path",
+      "type": "array"
+    },
+    "value_json": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Json"
+    }
+  },
+  "required": [
+    "operation",
+    "path"
+  ],
+  "title": "WorksheetEdit",
+  "type": "object"
+}

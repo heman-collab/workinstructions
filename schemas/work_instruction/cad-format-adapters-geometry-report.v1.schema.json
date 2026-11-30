@@ -1,0 +1,431 @@
+{
+  "$defs": {
+    "AdapterScope": {
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "intake": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "adapter": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "runtime": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "request",
+        "intake",
+        "adapter",
+        "runtime"
+      ],
+      "title": "AdapterScope",
+      "type": "object"
+    },
+    "ArtifactReference": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "location": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Location",
+          "type": "string"
+        },
+        "media_type": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "byte_count": {
+          "minimum": 0,
+          "title": "Byte Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "location",
+        "media_type",
+        "content_sha256",
+        "byte_count"
+      ],
+      "title": "ArtifactReference",
+      "type": "object"
+    },
+    "FieldOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "geometry",
+            "source_ids",
+            "assembly_tree",
+            "transforms",
+            "metadata",
+            "declared_mates",
+            "feature_history",
+            "semantic_pmi",
+            "graphical_annotations",
+            "material_assignments"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "recognized",
+            "partial",
+            "not_present",
+            "unsupported",
+            "not_assessed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scope",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "status",
+        "scope",
+        "detail"
+      ],
+      "title": "FieldOutcome",
+      "type": "object"
+    },
+    "GeometryAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/SourceEntity"
+        },
+        "artifact": {
+          "$ref": "#/$defs/ArtifactReference"
+        },
+        "format": {
+          "minLength": 1,
+          "title": "Format",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "brep",
+            "mesh",
+            "neutral_geometry"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "frame_id": {
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "length_unit": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Length Unit",
+          "type": "string"
+        },
+        "normalization_basis": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Normalization Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "artifact",
+        "format",
+        "representation",
+        "frame_id",
+        "normalization_basis"
+      ],
+      "title": "GeometryAsset",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "SourceEntity": {
+      "additionalProperties": false,
+      "description": "Source identity only; canonical occurrence identity belongs to structure.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceBinding"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "configuration": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Configuration"
+        },
+        "entity_id": {
+          "minLength": 1,
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "document",
+            "definition",
+            "occurrence",
+            "face",
+            "edge",
+            "feature",
+            "annotation",
+            "mate",
+            "geometry"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "identity_basis": {
+          "enum": [
+            "source_native_id",
+            "source_neutral_id"
+          ],
+          "title": "Identity Basis",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        }
+      },
+      "required": [
+        "source",
+        "document_id",
+        "configuration",
+        "entity_id",
+        "kind",
+        "identity_basis"
+      ],
+      "title": "SourceEntity",
+      "type": "object"
+    },
+    "TranslationEffect": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "source_ids",
+            "assembly_tree",
+            "transforms",
+            "metadata",
+            "declared_mates",
+            "feature_history",
+            "semantic_pmi",
+            "graphical_annotations",
+            "material_assignments"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "preserved",
+            "lost",
+            "not_assessed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "status",
+        "detail"
+      ],
+      "title": "TranslationEffect",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "cad-format-adapters/1",
+      "default": "cad-format-adapters/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/AdapterScope"
+    },
+    "semantics": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "basis": {
+      "enum": [
+        "original",
+        "translated"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "assets": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/GeometryAsset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "field": {
+      "$ref": "#/$defs/FieldOutcome"
+    },
+    "translation_effects": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TranslationEffect"
+      },
+      "title": "Translation Effects",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "scope",
+    "semantics",
+    "basis",
+    "field",
+    "limitations"
+  ],
+  "title": "GeometryReport",
+  "type": "object"
+}

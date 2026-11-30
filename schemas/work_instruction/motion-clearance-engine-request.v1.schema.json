@@ -1,0 +1,1455 @@
+{
+  "$defs": {
+    "AssessmentScope": {
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/ScopeTarget"
+          },
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        },
+        "path_segments": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Path Segments",
+          "type": "array"
+        },
+        "phases": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Phases",
+          "type": "array"
+        },
+        "geometry_basis": {
+          "enum": [
+            "not_geometric",
+            "nominal_only",
+            "tolerance_assessed",
+            "unresolved"
+          ],
+          "title": "Geometry Basis",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "targets",
+        "geometry_basis"
+      ],
+      "title": "AssessmentScope",
+      "type": "object"
+    },
+    "BoxGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "title": "Object Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "geometry": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "representation": {
+          "enum": [
+            "exact_box",
+            "conservative_box"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "lower_mm": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Lower Mm",
+          "type": "array"
+        },
+        "upper_mm": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Upper Mm",
+          "type": "array"
+        },
+        "placement": {
+          "$ref": "#/$defs/RigidPose"
+        },
+        "accuracy_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Accuracy Mm"
+        },
+        "manufacturing_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Manufacturing Mm"
+        },
+        "pose_uncertainty_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pose Uncertainty Mm"
+        },
+        "qualification": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Qualification",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "object_id",
+        "source",
+        "geometry",
+        "representation",
+        "lower_mm",
+        "upper_mm",
+        "placement",
+        "accuracy_mm",
+        "manufacturing_mm",
+        "pose_uncertainty_mm",
+        "qualification"
+      ],
+      "title": "BoxGeometry",
+      "type": "object"
+    },
+    "CategoryCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "product",
+            "workstation",
+            "fixture",
+            "tool_attachment",
+            "handling"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "owner_declared_complete",
+            "limited",
+            "unresolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "status",
+        "reason",
+        "evidence"
+      ],
+      "title": "CategoryCoverage",
+      "type": "object"
+    },
+    "ClearancePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "clearance_mm": {
+          "minimum": 0,
+          "title": "Clearance Mm",
+          "type": "number"
+        },
+        "numerical_tolerance_mm": {
+          "minimum": 0,
+          "title": "Numerical Tolerance Mm",
+          "type": "number"
+        },
+        "basis": {
+          "enum": [
+            "nominal_only",
+            "tolerance_assessed"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "clearance_mm",
+        "numerical_tolerance_mm",
+        "basis",
+        "evidence"
+      ],
+      "title": "ClearancePolicy",
+      "type": "object"
+    },
+    "ContactAllowance": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "moving_id": {
+          "minLength": 1,
+          "title": "Moving Id",
+          "type": "string"
+        },
+        "obstacle_id": {
+          "minLength": 1,
+          "title": "Obstacle Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "policy": {
+          "const": "terminal_boundary_only",
+          "default": "terminal_boundary_only",
+          "title": "Policy",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "moving_id",
+        "obstacle_id",
+        "segment_id",
+        "evidence"
+      ],
+      "title": "ContactAllowance",
+      "type": "object"
+    },
+    "ContractContext": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly_id": {
+          "minLength": 1,
+          "title": "Assembly Id",
+          "type": "string"
+        },
+        "assembly_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assembly Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "$ref": "#/$defs/SettingsDependency"
+          },
+          "title": "Settings",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assembly_revision",
+        "request",
+        "sources",
+        "settings",
+        "dependencies"
+      ],
+      "title": "ContractContext",
+      "type": "object"
+    },
+    "EnvironmentManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "action": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "before_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "proposed_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/EnvironmentObject"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "coverage": {
+          "items": {
+            "$ref": "#/$defs/CategoryCoverage"
+          },
+          "title": "Coverage",
+          "type": "array"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "action",
+        "before_state",
+        "proposed_state",
+        "path",
+        "objects",
+        "coverage"
+      ],
+      "title": "EnvironmentManifest",
+      "type": "object"
+    },
+    "EnvironmentObject": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "title": "Object Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "product",
+            "workstation",
+            "fixture",
+            "tool_attachment",
+            "handling"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "disposition": {
+          "enum": [
+            "included",
+            "moving",
+            "excluded",
+            "unavailable"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidPose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "object_id",
+        "category",
+        "source",
+        "disposition",
+        "geometry",
+        "placement",
+        "reason",
+        "evidence"
+      ],
+      "title": "EnvironmentObject",
+      "type": "object"
+    },
+    "InstallationPaths": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "before_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "proposed_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/PathCandidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "candidate_omissions": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Candidate Omissions",
+          "type": "array"
+        },
+        "generation_attempts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Generation Attempts",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "action",
+        "before_state",
+        "proposed_state",
+        "candidates"
+      ],
+      "title": "InstallationPaths",
+      "type": "object"
+    },
+    "MotionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "action_id": {
+          "minLength": 1,
+          "title": "Action Id",
+          "type": "string"
+        },
+        "catalogue": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "before_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/MotionSegment"
+          },
+          "minItems": 1,
+          "title": "Segments",
+          "type": "array"
+        },
+        "obstacles": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Obstacles",
+          "type": "array"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "fixtures": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Fixtures",
+          "type": "array"
+        },
+        "handling_equipment": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Handling Equipment",
+          "type": "array"
+        },
+        "environment_completeness": {
+          "enum": [
+            "owner_declared_complete",
+            "limited",
+            "unresolved"
+          ],
+          "title": "Environment Completeness",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "clearance_requirements": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Clearance Requirements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "action_id",
+        "catalogue",
+        "before_state",
+        "segments",
+        "obstacles",
+        "tools",
+        "fixtures",
+        "handling_equipment",
+        "environment_completeness",
+        "limitations",
+        "clearance_requirements"
+      ],
+      "title": "MotionRequest",
+      "type": "object"
+    },
+    "MotionSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "translation",
+            "rotation",
+            "combined",
+            "transfer",
+            "unsupported"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "moving_occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Moving Occurrence Ids",
+          "type": "array"
+        },
+        "frame_id": {
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "start_poses": {
+          "items": {
+            "$ref": "#/$defs/OccurrencePose"
+          },
+          "title": "Start Poses",
+          "type": "array"
+        },
+        "end_poses": {
+          "items": {
+            "$ref": "#/$defs/OccurrencePose"
+          },
+          "title": "End Poses",
+          "type": "array"
+        },
+        "trajectory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "holding_conditions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Holding Conditions",
+          "type": "array"
+        },
+        "unsupported_description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unsupported Description"
+        }
+      },
+      "required": [
+        "segment_id",
+        "kind",
+        "moving_occurrence_ids",
+        "frame_id",
+        "start_poses",
+        "end_poses"
+      ],
+      "title": "MotionSegment",
+      "type": "object"
+    },
+    "OccurrencePose": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "placement": {
+          "$ref": "#/$defs/RigidPose"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "placement"
+      ],
+      "title": "OccurrencePose",
+      "type": "object"
+    },
+    "PathCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/MotionSegment"
+          },
+          "minItems": 1,
+          "title": "Segments",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "segments",
+        "evidence",
+        "rationale"
+      ],
+      "title": "PathCandidate",
+      "type": "object"
+    },
+    "PhasePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "segment_phases": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Segment Phases",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "segment_phases",
+        "evidence"
+      ],
+      "title": "PhasePlan",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RequiredCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "minLength": 1,
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "required_basis": {
+          "enum": [
+            "native_check",
+            "declaration_review"
+          ],
+          "title": "Required Basis",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/AssessmentScope"
+        }
+      },
+      "required": [
+        "check_id",
+        "owner_id",
+        "required_basis",
+        "scope"
+      ],
+      "title": "RequiredCheck",
+      "type": "object"
+    },
+    "RigidPose": {
+      "additionalProperties": false,
+      "description": "Row-major stored 4x4 matrix acting on column vectors; translation in mm.",
+      "properties": {
+        "parent_frame_id": {
+          "minLength": 1,
+          "title": "Parent Frame Id",
+          "type": "string"
+        },
+        "child_frame_id": {
+          "minLength": 1,
+          "title": "Child Frame Id",
+          "type": "string"
+        },
+        "translation_unit": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Translation Unit",
+          "type": "string"
+        },
+        "convention": {
+          "const": "right_handed_column_vectors",
+          "default": "right_handed_column_vectors",
+          "title": "Convention",
+          "type": "string"
+        },
+        "matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Matrix",
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent_frame_id",
+        "child_frame_id",
+        "matrix"
+      ],
+      "title": "RigidPose",
+      "type": "object"
+    },
+    "ScopeTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "assembly",
+            "source",
+            "occurrence",
+            "part",
+            "feature",
+            "joint",
+            "group",
+            "action",
+            "state",
+            "requirement",
+            "path_segment",
+            "step",
+            "asset",
+            "page",
+            "tool",
+            "fixture"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target_id"
+      ],
+      "title": "ScopeTarget",
+      "type": "object"
+    },
+    "SettingsDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "work-instruction-settings/1",
+          "default": "work-instruction-settings/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subset_encoding": {
+          "const": "wi-settings-subset/1",
+          "default": "wi-settings-subset/1",
+          "title": "Subset Encoding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "snapshot_sha256",
+        "relevant_settings_sha256"
+      ],
+      "title": "SettingsDependency",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "ToolSweep": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "object_id": {
+          "minLength": 1,
+          "title": "Object Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "minLength": 1,
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "engagement",
+            "working",
+            "withdrawal"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/RigidPose"
+        },
+        "end": {
+          "$ref": "#/$defs/RigidPose"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tool",
+        "object_id",
+        "segment_id",
+        "phase",
+        "start",
+        "end",
+        "evidence"
+      ],
+      "title": "ToolSweep",
+      "type": "object"
+    },
+    "ValidationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "action": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "before_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "proposed_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tools": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "environment": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Environment",
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/RequiredCheck"
+          },
+          "minItems": 1,
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "action",
+        "before_state",
+        "proposed_state",
+        "checks"
+      ],
+      "title": "ValidationRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "motion": {
+      "$ref": "#/$defs/MotionRequest"
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationRequest"
+    },
+    "environment": {
+      "$ref": "#/$defs/EnvironmentManifest"
+    },
+    "paths": {
+      "$ref": "#/$defs/InstallationPaths"
+    },
+    "check_id": {
+      "minLength": 1,
+      "title": "Check Id",
+      "type": "string"
+    },
+    "geometry": {
+      "items": {
+        "$ref": "#/$defs/BoxGeometry"
+      },
+      "title": "Geometry",
+      "type": "array"
+    },
+    "obstacle_bindings": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Obstacle Bindings",
+      "type": "array"
+    },
+    "tool_sweeps": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ToolSweep"
+      },
+      "title": "Tool Sweeps",
+      "type": "array"
+    },
+    "contacts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ContactAllowance"
+      },
+      "title": "Contacts",
+      "type": "array"
+    },
+    "policy": {
+      "$ref": "#/$defs/ClearancePolicy"
+    },
+    "phase_plan": {
+      "$ref": "#/$defs/PhasePlan"
+    },
+    "max_pairs": {
+      "exclusiveMinimum": 0,
+      "title": "Max Pairs",
+      "type": "integer"
+    },
+    "owner_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Owner Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "motion",
+    "validation",
+    "environment",
+    "paths",
+    "check_id",
+    "geometry",
+    "obstacle_bindings",
+    "policy",
+    "phase_plan",
+    "max_pairs",
+    "owner_sha256"
+  ],
+  "title": "EngineRequest",
+  "type": "object"
+}

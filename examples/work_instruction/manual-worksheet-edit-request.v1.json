@@ -1,0 +1,78 @@
+{
+  "schema_version": "manual-worksheet-service/1",
+  "record_id": "example-edit-request",
+  "revision": "1",
+  "operation": "edit",
+  "snapshot": {
+    "schema_version": "manual-worksheet-service/1",
+    "record_id": "example-worksheet",
+    "revision": "A",
+    "assembly_id": "example-assembly",
+    "assembly_revision": "A",
+    "inputs": {
+      "schema_version": "work-instruction-contracts/1",
+      "sources": [
+        {
+          "source_id": "example-bom",
+          "revision": "A",
+          "kind": "bom",
+          "declared_format": "json",
+          "location": "C:/replace-with-real-input/bom.json",
+          "availability": "unavailable",
+          "content_sha256": null,
+          "issue": "Replace this synthetic source with declared project inputs",
+          "dependency_source_ids": [],
+          "declared_unit": null
+        }
+      ],
+      "bom_rows": [],
+      "occurrences": [],
+      "mappings": []
+    },
+    "graph_schema": "synthetic-manual-graph/1",
+    "graph_json": "{\"boxes\":[],\"links\":[],\"note\":\"Incomplete authored worksheet\"}",
+    "authored_by": "example-author",
+    "previous_snapshot": null,
+    "edit_request": null,
+    "validation_scope": "unassessed",
+    "release_authorized": false
+  },
+  "expected_snapshot": {
+    "record_id": "example-worksheet",
+    "revision": "A",
+    "record_sha256": "4e0b615bcd2c229a709a91ea68b670b5965095c683132adb85dc7fe4e3129be5",
+    "fingerprint_version": "wi-canonical-json/1"
+  },
+  "settings": {
+    "schema_version": "work-instruction-settings/1",
+    "catalog_version": "work-instruction-settings-catalog/1",
+    "project_source": null,
+    "overrides": [],
+    "consumers": [
+      {
+        "consumer_id": "wi_plan",
+        "required_settings": [],
+        "engineering_requirements": []
+      },
+      {
+        "consumer_id": "wi_run_records",
+        "required_settings": [],
+        "engineering_requirements": []
+      }
+    ],
+    "engineering_inputs": []
+  },
+  "edits": [
+    {
+      "operation": "replace",
+      "path": [
+        "note"
+      ],
+      "value_json": "\"Revised authored note\""
+    }
+  ],
+  "new_revision": "B",
+  "authored_by": "example-author",
+  "bom": null,
+  "generation": null
+}

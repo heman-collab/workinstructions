@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "Isolated checkpointed CAD fixture over real HTTP and Chromium",
+  "checks": [
+    "active program",
+    "pause holds progress",
+    "resume",
+    "stop below 100 percent",
+    "rerun creates fresh job",
+    "original stopped record retained",
+    "mobile layout",
+    "no browser errors"
+  ]
+}

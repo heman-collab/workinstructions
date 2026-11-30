@@ -1,0 +1,28 @@
+Conditional measurement fallback
+================================
+File: backend/app/services/measurement_fallback.py
+Integration: app/services/bom_parser.py calls primary normalization first.
+
+The fallback extractor runs only for primary failures, missing normalized roles,
+or unit-bearing text in columns not understood by primary extraction. A cheap
+pattern detector checks applicability; successful primary fields are skipped.
+
+Supported extra patterns: dimension vectors, explicitly labelled L x W x H/T,
+scalar ranges, symmetric tolerances, and semicolon-separated unit-bearing text.
+Uses the SAME shared Pint unit/dimension engine, not a second conversion system.
+Each candidate retains its column, original text, exact span and BOM source hash.
+Formula cells, missing units, ambiguous separators and invalid dimensions are
+left unresolved. No midpoint, axis order, density, units or operating settings
+are invented. Primary records and their gaps remain intact.
+
+Read row.measurements.fallback for invoked/status, attempted columns, candidates
+and unresolved reasons. Candidates require review before downstream calculation;
+this feature improves extraction, not automatic route/energy acceptance.
+
+It is a general-purpose pattern fallback, NOT a guarantee of understanding every
+possible measurement or document. Scanned-image OCR, drawing interpretation,
+asymmetric tolerances and arbitrary prose layouts are not implemented here.
+Raw evidence is preserved when the patterns cannot resolve an input.
+
+94 tests passed. Test 2 retained all 152 rows and its previous stated masses.
+See FALLBACK_VALIDATION.json for invocation/candidate counts.

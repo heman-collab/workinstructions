@@ -1,0 +1,27 @@
+{
+  "name": "Joining engineering calculations",
+  "mindmap_bubble": "joining_calculations",
+  "implementation": "joining_engineering_calculations.py",
+  "documentation": "docs/JOINING_ENGINEERING_CALCULATIONS.txt",
+  "schemas": [
+    {
+      "class_name": "CalculationRequest",
+      "path": "schemas/work_instruction/joining-engineering-calculations-request.v1.schema.json"
+    },
+    {
+      "class_name": "CalculationResult",
+      "path": "schemas/work_instruction/joining-engineering-calculations-result.v1.schema.json"
+    },
+    {
+      "class_name": "CalculationHandoff",
+      "path": "schemas/work_instruction/joining-engineering-calculations-handoff.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "CalculationRequest",
+      "path": "examples/work_instruction/joining-engineering-calculations-request.v1.json",
+      "purpose": "Explicit synthetic engineering inputs with stored connection evidence; no production applicability or physical acceptance claimed."
+    }
+  ]
+}

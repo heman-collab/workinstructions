@@ -1,0 +1,37 @@
+{
+  "schema_version": "joining-method-proposals/1",
+  "mindmap_bubble": "wi_proposals",
+  "name": "Joining method proposals",
+  "category": "Joining engineering",
+  "implementation": "work_instruction/assembly_joining_proposals.py",
+  "implementation_revision": "wi-joining-method-proposals-1",
+  "documentation": "docs/JOINING_METHOD_PROPOSALS.txt",
+  "schemas": [
+    {
+      "class_name": "JoiningRequest",
+      "path": "schemas/work_instruction/joining-method-proposals-request.v1.schema.json"
+    },
+    {
+      "class_name": "JoiningResult",
+      "path": "schemas/work_instruction/joining-method-proposals-result.v1.schema.json"
+    },
+    {
+      "class_name": "JoiningDraftHandoff",
+      "path": "schemas/work_instruction/joining-method-proposals-draft-handoff.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "JoiningRequest",
+      "path": "examples/work_instruction/joining-method-proposals-request.v1.json",
+      "cad_original": "examples/work_instruction/joining-method-proposals-source.v1.step",
+      "bom_original": "examples/work_instruction/joining-method-proposals-bom.v1.json",
+      "purpose": "Generated STEP interface observations plus current matched synthetic BOM text; mechanical-fastening drafts remain unconfirmed and unallocated. Offline generation needs no CAD runtime."
+    }
+  ],
+  "tests": [
+    "tests/test_wi_assembly_joining_proposals.py",
+    "tests/test_wi_assembly_joining_proposals_contracts.py",
+    "tests/test_wi_assembly_joining_proposals_review.py"
+  ]
+}

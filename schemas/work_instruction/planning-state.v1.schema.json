@@ -1,0 +1,553 @@
+{
+  "$defs": {
+    "ActionProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "minLength": 1,
+          "title": "Action Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "in_progress",
+            "completed",
+            "blocked",
+            "failed",
+            "interrupted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "completion_record": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "action_id",
+        "status"
+      ],
+      "title": "ActionProgress",
+      "type": "object"
+    },
+    "AssemblyGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "minLength": 1,
+          "title": "Group Id",
+          "type": "string"
+        },
+        "occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Occurrence Ids",
+          "type": "array"
+        },
+        "rigidity": {
+          "enum": [
+            "declared_rigid",
+            "verified_rigid",
+            "flexible",
+            "unresolved"
+          ],
+          "title": "Rigidity",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "group_id",
+        "occurrence_ids",
+        "rigidity"
+      ],
+      "title": "AssemblyGroup",
+      "type": "object"
+    },
+    "ContractContext": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly_id": {
+          "minLength": 1,
+          "title": "Assembly Id",
+          "type": "string"
+        },
+        "assembly_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assembly Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "$ref": "#/$defs/SettingsDependency"
+          },
+          "title": "Settings",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assembly_revision",
+        "request",
+        "sources",
+        "settings",
+        "dependencies"
+      ],
+      "title": "ContractContext",
+      "type": "object"
+    },
+    "JointState": {
+      "additionalProperties": false,
+      "properties": {
+        "joint_id": {
+          "minLength": 1,
+          "title": "Joint Id",
+          "type": "string"
+        },
+        "connection": {
+          "enum": [
+            "open",
+            "loose",
+            "tightened",
+            "joined"
+          ],
+          "title": "Connection",
+          "type": "string"
+        },
+        "inspection": {
+          "enum": [
+            "unassessed",
+            "passed",
+            "failed"
+          ],
+          "title": "Inspection",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "joint_id",
+        "connection",
+        "inspection"
+      ],
+      "title": "JointState",
+      "type": "object"
+    },
+    "Milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "unit_id": {
+          "minLength": 1,
+          "title": "Unit Id",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "candidate",
+            "internally_assembled",
+            "ready_for_transfer",
+            "ready_to_mount",
+            "mounted_and_joined",
+            "released"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "status": {
+          "default": "active",
+          "enum": [
+            "active",
+            "invalidated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "authority": {
+          "const": "simulated_planning_readiness_not_physical_completion",
+          "default": "simulated_planning_readiness_not_physical_completion",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit_id",
+        "stage",
+        "definition",
+        "evidence"
+      ],
+      "title": "Milestone",
+      "type": "object"
+    },
+    "OccurrenceState": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "installation": {
+          "enum": [
+            "uninstalled",
+            "positioned",
+            "installed",
+            "removed"
+          ],
+          "title": "Installation",
+          "type": "string"
+        },
+        "attachment": {
+          "enum": [
+            "unattached",
+            "resting",
+            "held",
+            "clamped",
+            "loosely_fastened",
+            "joined"
+          ],
+          "title": "Attachment",
+          "type": "string"
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidPose"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "support_evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Support Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "installation",
+        "attachment"
+      ],
+      "title": "OccurrenceState",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RigidPose": {
+      "additionalProperties": false,
+      "description": "Row-major stored 4x4 matrix acting on column vectors; translation in mm.",
+      "properties": {
+        "parent_frame_id": {
+          "minLength": 1,
+          "title": "Parent Frame Id",
+          "type": "string"
+        },
+        "child_frame_id": {
+          "minLength": 1,
+          "title": "Child Frame Id",
+          "type": "string"
+        },
+        "translation_unit": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Translation Unit",
+          "type": "string"
+        },
+        "convention": {
+          "const": "right_handed_column_vectors",
+          "default": "right_handed_column_vectors",
+          "title": "Convention",
+          "type": "string"
+        },
+        "matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Matrix",
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent_frame_id",
+        "child_frame_id",
+        "matrix"
+      ],
+      "title": "RigidPose",
+      "type": "object"
+    },
+    "SettingsDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "work-instruction-settings/1",
+          "default": "work-instruction-settings/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subset_encoding": {
+          "const": "wi-settings-subset/1",
+          "default": "wi-settings-subset/1",
+          "title": "Subset Encoding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "snapshot_sha256",
+        "relevant_settings_sha256"
+      ],
+      "title": "SettingsDependency",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/ContractContext"
+    },
+    "catalogue": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "occurrences": {
+      "items": {
+        "$ref": "#/$defs/OccurrenceState"
+      },
+      "title": "Occurrences",
+      "type": "array"
+    },
+    "joints": {
+      "items": {
+        "$ref": "#/$defs/JointState"
+      },
+      "title": "Joints",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/AssemblyGroup"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "progress": {
+      "items": {
+        "$ref": "#/$defs/ActionProgress"
+      },
+      "title": "Progress",
+      "type": "array"
+    },
+    "execution_scope": {
+      "const": "planning_simulation",
+      "default": "planning_simulation",
+      "title": "Execution Scope",
+      "type": "string"
+    },
+    "constraints": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "milestones": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Milestone"
+      },
+      "title": "Milestones",
+      "type": "array"
+    },
+    "future_obligations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Future Obligations",
+      "type": "array"
+    },
+    "invalidated_actions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Invalidated Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "context",
+    "catalogue",
+    "occurrences",
+    "joints",
+    "groups",
+    "progress",
+    "constraints"
+  ],
+  "title": "PlanningState",
+  "type": "object"
+}

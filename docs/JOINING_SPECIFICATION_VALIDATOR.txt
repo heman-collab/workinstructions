@@ -1,0 +1,90 @@
+Joining specification validator
+Frozen mindmap bubble: wi_joint_rules
+Implementation: work_instruction/assembly_joint_rules.py
+
+Scope and authority
+Validate supplied engineering declarations against current Assembly connection
+query evidence, explicit required specifications, calculation evidence and tooling
+results. Completeness means complete against the supplied requirements. It does
+not prove physical suitability, load-transfer rigidity, engineering approval or
+production readiness. CAD contact never selects the joining method. No CAD
+recognition, engineering calculation or tool-suggestion owner is dispatched here.
+
+Whole-joint scope and ownership
+Each declaration identifies the entire multi-part joint, all current query scopes,
+physical occurrences, intended fixed/moving/detachable behavior, engineering
+source bindings and evidence. Query endpoints and associated hardware must cover
+the declared scope as one connected association graph. This graph establishes
+evidence scope only, never rigidity or strength. Unknown/suppressed/unresolved
+physical members remain explicit findings. Physical hardware is allocated at most
+once across the complete request; every claim is considered before applying the
+evaluation budget. Reused bolts/washer/nut occurrences across declarations are
+conflicts, not extra inventory. Group their whole multi-part joint explicitly.
+
+Required specifications
+Requirements declare text or numeric dimensions/units and optional exact text
+criteria. Every supplied numeric field is checked, including fields beyond the
+required set. Original values, sources, representations and conversion evidence
+are retained. Missing fields/units, proposed values and unsupported quantities
+remain incomplete. Competing fields and inconsistent physical subjects are
+conflicting. Explicit nonrequirements need evidence and may not waive a required
+field without permission in its supplied requirement. Required tool settings are
+marked explicitly; the validator detects missing settings in the tooling record.
+
+Calculation and tooling evidence
+Optional calculation handoffs are consumer-bound to this validator. Referenced
+jobs must match the selected method, current query and physical hardware subject.
+Supplied-versus-calculated differences remain conflicts; values are not overwritten
+or accepted using numerical roundoff. Both original records remain in the result.
+Tooling handoffs must target the exact specification revision and whole-joint
+scope. Operating settings must retain the exact specification observations.
+Explicit requirements determine whether a reviewed tool choice and current
+access, availability and calibration evidence are needed at this declaration
+stage. Deferred checks remain in the original tooling evidence. A rank cannot
+satisfy a requirement for an explicit reviewed choice. No physical access is
+performed or inferred by this validator.
+
+Welding procedures
+Preserve source/revision, applicable joint/member IDs, applicability declarations,
+process, material/grade, thickness range, preparation, weld type/size/length/location,
+filler/consumables, position, operating limits, preheat/interpass and inspection
+criteria. Missing fields stay missing. Explicit applicable nonrequirements can be
+recorded for conditional fields, but core process/material/scope/operating fields
+cannot be waived. Required supporting qualification must be referenced. This is
+a declaration and applicability check; source authenticity, WPS qualification and
+engineering applicability are not independently certified. No welding settings
+are calculated from geometry.
+
+Integrity, limits and reuse
+Source/request/settings/engine fingerprints bind each boundary. Missing or stale
+parent/reference bindings are rejected. A new revision cannot reuse stale tool
+or calculation evidence. First owner verification checks deterministic derivation;
+tampered completeness/ownership/findings/coverage are rejected. Solver evaluation
+limits use the existing wi_joint_rules settings consumer. Unassessed declarations
+remain not_evaluated and cannot receive eligible hardware allocation.
+
+Public API: validate_joining, reload_validation.
+Public artifacts: docs/JOINING_SPECIFICATION_VALIDATOR_INDEX.json.
+Focused tests use synthetic engineering/tooling declarations over retained CAD
+evidence and do not establish real-joint acceptance.
+
+Independent review corrections (2026-11-27)
+Overlapping joint/procedure values and both sets of applicable requirements are
+reconciled. Contradictions remain conflicts with both originals retained; tooling
+does not silently prefer the procedure. A linked calculation's explicitly failed
+criterion withholds eligible hardware even if supplied/output values match.
+Bearing area and pressure outputs bind to their member occurrence; hardware
+outputs retain hardware attribution.
+Equivalent overlapping observations retain both source identities. A tooling
+setting must bind at least one exact original; separate reconciliation still
+rejects conflicting values, subjects or requirements across the originals.
+
+Verified result reuse
+The validator retains a bounded (1024-entry), locked process-local LRU of exact
+result fingerprints after successful semantic verification. The complete result
+fingerprint includes its original request and producing engine. It stores hashes,
+not result bodies. Consumers require an exact owner-known result and never fall
+back to semantic evaluation on an unknown, altered, cold or evicted artifact.
+Explicit reload_validation verifies cold saved evidence once against the current
+request/engine; subsequent consumer loads verify integrity without repeating the
+declaration rules. No embedded checksum or serialized flag grants trusted status.

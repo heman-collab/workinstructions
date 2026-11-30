@@ -1,0 +1,68 @@
+GIGA FACTORY 6 — STEP 2: AI PROCESS ENGINEERING
+
+Program: process_engineering_agent.py
+Input: Step 1 normalized_routes.json, general operations JSON, or existing Stage 2 routes.
+API: engineer_route(document, model) -> structured candidate plan.
+CLI: python process_engineering_agent.py INPUT.json --output OUTPUT.json
+Configuration: ollama_config.json uses local qwen3:4b. No API key required.
+Optional overrides: STONAIR_PROCESS_MODEL and STONAIR_OLLAMA_URL (loopback only).
+No credentials are included in outputs. Model selection is explicit in the project configuration.
+
+The model decomposes each source process into atomic actions and proposes equipment
+families by required capabilities. Families are alternatives, not specific OEM models.
+Source part IDs, route alternatives, quantities, normalized units, conditions and
+requirements are attached by code, not rewritten by the model. Requirements still
+use the existing Step 1 measurement normalizer. Each child retains its source ID,
+source order, source sequence and subsequence. Source records are retained in full.
+
+Explicit predecessor edges expand from predecessor exit operations to successor
+entry operations. Internal branches remain possible; forward references and cycles
+are rejected. Unknown source dependencies remain null. Source list order is preserved;
+it is not presented as a proven production schedule. Existing source dependency
+errors stop processing before any model request. Proposed internal ordering and
+family suitability are labeled as assumptions. Schema and quote validation provide
+structural traceability, not independent proof of engineering correctness.
+
+One bounded model request per source process; exact payloads deduplicate within the
+run. Per-process requests avoid sending the entire multi-route BOM in one prompt.
+Model failures abort the run; no fabricated rule-based substitute is returned.
+No configured model returns model_not_configured with zero proposed operations.
+CLI exits 2 for this state. This implementation does not perform machine discovery,
+web search, supplier lookup, brochure retrieval, energy estimation or simulation.
+
+Provider interface: identity dictionary and expand(payload) returning Expansion JSON.
+Schema: AtomicOperation contains name, intended_transformation, depends_on (earlier
+local indices), basis, source_quote, assumptions, equipment_families and unresolved.
+Family contains name, required_capability, rationale and assumptions. Results add
+stable derived IDs and authoritative source links. AI output is always a proposal.
+
+Validation: 24 tests passed including Step 1 regression tests and mocked Ollama
+transport checks. Live test results are recorded separately under outputs/ollama-smoke.
+
+LOCAL OLLAMA SETUP
+Installed local model: qwen3:4b (Q4_K_M).
+Endpoint: http://127.0.0.1:11434/api/chat. Remote URLs/cloud model tags are rejected.
+JSON schema output; temperature 0; thinking disabled; 8192 context; 4096 output
+limit; 300-second per-request timeout; 10-minute keep-alive. Serial execution limits
+memory pressure. Local CPU inference can take minutes for complex source steps.
+Oversized payloads and truncated outputs fail explicitly rather than losing data.
+The model and settings can be changed in ollama_config.json.
+
+To run from PowerShell (use full paths for input/output if outside this folder):
+.\run_process_engineering.ps1 -InputFile .\outputs\route-normalization\normalized_routes.json
+The launcher checks the running Ollama service and installed model, then uses the
+existing project Python environment. Set STONAIR_PYTHON to use another environment.
+Open the installed Ollama application first if the service is not available.
+To release model memory: run ollama stop qwen3:4b using the installed Ollama CLI.
+This change affects the process-engineering agent; copied historical description
+adapters remain unchanged. Test 5 is preserved.
+
+References:
+https://docs.ollama.com/capabilities/structured-outputs
+https://docs.ollama.com/api/chat
+https://ollama.com/library/qwen3:4b
+
+Live verification: qwen3:4b produced 2 operations (laser cutting, deburring),
+with valid structured output and dependencies, in 85.28 seconds including loading.
+Ollama reported size_vram=0 (CPU inference). This is a small connection/behavior
+smoke test, not validation of all manufacturing knowledge or a complete BOM run.

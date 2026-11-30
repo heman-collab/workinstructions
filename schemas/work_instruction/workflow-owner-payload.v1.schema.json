@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Lossless owner-schema data: context facts/content stay with that owner.\n\nThe coordinator verifies canonical encoding and fingerprints; the named\nproducer and consumer validate the specialist schema and engineering meaning.\nA JSON string avoids mutable dictionaries inside the frozen run snapshot.",
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-workflow/1",
+      "default": "work-instruction-workflow/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "owner_schema": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Owner Schema",
+      "type": "string"
+    },
+    "data_json": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Data Json",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "owner_schema",
+    "data_json",
+    "evidence"
+  ],
+  "title": "OwnerPayload",
+  "type": "object"
+}

@@ -1,0 +1,60 @@
+GIGA FACTORY 6 — STEP 3: MANUFACTURING ENGINEER
+
+Program: manufacturing_engineer.py
+Consumes: process_engineering_agent.py output (operations + equipment_families).
+Produces: per-operation candidate manufacturers/models and source evidence.
+No fixed machine list, manufacturer list, family mapping or supplier library.
+
+Primary search input: equipment family name.
+Assessment context: family rationale, required capability, operation, part requirements.
+Preserved: part ID/name, route ID, source operation ID, subsequence and dependencies.
+Missing families are explicitly unresolved; they are never invented by Step 3.
+
+Search uses existing brochure_discovery.py DuckDuckGo/Bing search helpers.
+Retrieval uses existing brochure_pipeline.py.fetch_brochure_text with bounded bytes,
+pages, timeout and source receipts. URL checks reuse machine_source_finder.py.
+The name brochure_pipeline does not mean Step 3 calculates energy or extracts a
+complete machine specification sheet: here it only retrieves source text/evidence.
+
+Local Ollama uses the shared structured() transport in process_engineering_agent.py
+and ollama_config.json. Step 2 expand() still uses its original schema and prompt.
+Page text is untrusted. Extracted manufacturer/model names require exact supporting
+quotes. Capability quotes must occur in the retrieved excerpt. Source claims remain
+unverified engineering candidates. Series/unclear identities remain leads; unsuitable
+machines and unsupported quotes are rejected. No fallback invents missing machines.
+Quotes establish traceability, not independent correctness of model interpretation.
+
+Discovery tries family-led queries, an industry-catalog query and operation/capability
+refinement, within explicit query/page limits. Empty or blocked search results and
+failed downloads/inference are recorded. Bounded retrieval cannot guarantee coverage
+of all suppliers. JS-only/blocked pages may be inaccessible. Unknown publisher authority
+is labeled; catalog identity is not automatically OEM confirmation. No sales-ranking
+or verified availability claim is made. No final engineering sizing is performed.
+
+Evidence: source URL, final URL, document hash, fetched timestamp, raw document and
+extracted-text files, exact manufacturer/model/capability quotes and normalized text offsets.
+Cache: same-run search/page reuse; source download cache; inference cache keyed by
+prompt/version/model settings, full input context and retrieved excerpt. No reuse
+of model judgments across changed part requirements. Checkpoints save per operation.
+
+CLI:
+python manufacturing_engineer.py STEP2.json --output OUTPUT.json
+Optional: --operation-id ID (repeatable), --max-pages 3, --max-queries 3.
+API: Discovery(folder, model=..., internet=...).run(document, operation_ids=None).
+Interfaces are injectable for tests and alternative search integrations.
+
+Output status is candidate_models or unresolved per operation/family. Read leads,
+rejected, attempts and gaps when no candidate exists. Family alternatives are kept
+separate and do not assert that every listed machine must be installed.
+
+Tests: tests/test_manufacturing_engineer.py plus Step 1/2 regressions.
+Full BOM processing previously stopped by the user remains stopped.
+Reference for local structured output: https://docs.ollama.com/capabilities/structured-outputs
+
+Regression validation: 38 tests passed. Live verification is limited to one
+representative high-shear mixing operation, not the complete BOM.
+
+Live result: one source-supported model, Admix RS-02, for the high-shear mixer
+operation. A truncated model ID was rejected by exact-token validation. Raw AI
+assessments remain unverified and separate from the source-quoted capability.
+Capacity, material suitability and production fit are not established.

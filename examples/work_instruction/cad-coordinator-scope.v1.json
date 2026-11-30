@@ -1,0 +1,23 @@
+{
+  "schema_version": "assembly-planning-coordinator/1",
+  "record_id": "example-cad-configuration",
+  "revision": "1",
+  "stages": [
+    "interpretation",
+    "scene"
+  ],
+  "policy_references": [],
+  "runtime_versions": [
+    {
+      "component": "interpreter",
+      "version": "not-configured"
+    },
+    {
+      "component": "kernel",
+      "version": "not-configured"
+    }
+  ],
+  "interpretation_schema": "unconfigured-observation-schema/1",
+  "cache_policy": "disabled",
+  "max_owner_calls": 8
+}

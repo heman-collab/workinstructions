@@ -1,0 +1,29 @@
+{
+  "schema_version": "cad-fastener-recognition/1",
+  "mindmap_bubble": "cad_task_fasteners",
+  "name": "4. Fastener identification",
+  "category": "CAD interpretation",
+  "implementation": "cad_fastener_recognition.py",
+  "implementation_revision": "wi-cad-fastener-recognition-1",
+  "documentation": "docs/FASTENER_IDENTIFICATION.txt",
+  "schemas": [
+    {
+      "class_name": "FastenerRequest",
+      "path": "schemas/work_instruction/cad-fastener-recognition-request.v1.schema.json"
+    },
+    {
+      "class_name": "FastenerResult",
+      "path": "schemas/work_instruction/cad-fastener-recognition-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "FastenerRequest",
+      "path": "examples/work_instruction/cad-fastener-recognition-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Unavailable structure/geometry/metadata remains explicit; no fabricated hardware or complete identification; refresh runtime stamps before execution"
+    }
+  ],
+  "tests": "tests/test_wi_cad_fastener_recognition.py",
+  "regression_tests": "tests/test_wi_cad_fastener_recognition_regressions.py"
+}

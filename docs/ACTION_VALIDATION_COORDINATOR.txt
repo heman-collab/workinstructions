@@ -1,0 +1,27 @@
+Program 18: Action validation coordinator
+
+Frozen owner wi_execution; work_instruction/state_execution_checks.py.
+check_state_execution binds the state-owner proposal, canonical specialist checks,
+tools, manifest, policy and evidence dependencies into one ValidationRequest.
+It dispatches each missing check once to its registered owner, or emits an explicit
+unresolved receipt. Supplied exact receipts bypass dispatch; stale/different
+requests reject. Original native receipts remain unchanged even if aggregate
+applicability/environment limitations prevent complete validation.
+
+The versioned manifest preserves included, moving, excluded and unavailable
+objects, source geometry, placements, rationale and evidence. Product, workstation,
+fixture, tool-attachment and handling categories require explicit completeness
+declarations. Every relevant current installed or moving occurrence is accounted
+for; absent/stale poses and omitted selected tool geometry limit the bundle.
+Excluded relevant product geometry never creates clearance approval. Completeness
+is owner-declared, not proof that an external survey omitted no physical object.
+
+Every canonical check requires responsible-owner phase/applicability evidence.
+Not-applicable requires matching scoped evidence in the specialist receipt;
+omission or an execution-only label cannot bypass canonical feasibility checks.
+Future execution conditions remain separate obligations. Supplied process/WPS,
+timing and condition reports remain proposal-bound; no weld/cure/torque simulation
+or approval authentication occurs. Missing specialists and partial coverage remain
+unresolved. The coordinator never commits a state transition or searches orders.
+
+Moving members follow proposed pose changes and introduction/removal roles, not group membership alone. Product geometry sources must match the current canonical scene. External placements need explicit common-world transforms. Installation and mounting owners require exact path bindings. Selected physical devices are separately bound to their canonical tooling package and original geometry; package IDs are never mistaken for physical tool geometry.

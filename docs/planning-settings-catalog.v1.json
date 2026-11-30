@@ -1,0 +1,376 @@
+{
+  "version": "work-instruction-settings-catalog/1",
+  "precedence": [
+    "defaults",
+    "project_override"
+  ],
+  "fields": {
+    "display.length_unit": {
+      "kind": "choice",
+      "purpose": "Report display preference, independent of canonical calculation units.",
+      "default": {
+        "state": "unset"
+      },
+      "unit": null,
+      "quantity_kind": null,
+      "minimum": 0,
+      "maximum_exclusive": null,
+      "choices": [
+        "mm",
+        "cm",
+        "m",
+        "in",
+        "ft"
+      ],
+      "allow_disabled": false
+    },
+    "numerical.angular_roundoff": {
+      "kind": "quantity",
+      "purpose": "Angular computation roundoff; never an allowed assembly misalignment.",
+      "default": {
+        "state": "set",
+        "value": {
+          "value": 1e-09,
+          "unit": "radian",
+          "quantity_kind": "angle"
+        }
+      },
+      "unit": "radian",
+      "quantity_kind": "angle",
+      "minimum": 0,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "numerical.length_roundoff": {
+      "kind": "quantity",
+      "purpose": "Length computation roundoff; never required fit or clearance.",
+      "default": {
+        "state": "set",
+        "value": {
+          "value": 1e-09,
+          "unit": "m",
+          "quantity_kind": "length"
+        }
+      },
+      "unit": "m",
+      "quantity_kind": "length",
+      "minimum": 0,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "numerical.relative_roundoff": {
+      "kind": "quantity",
+      "purpose": "Dimensionless numerical comparison roundoff; never acceptance criteria.",
+      "default": {
+        "state": "set",
+        "value": {
+          "value": 1e-09,
+          "unit": "dimensionless",
+          "quantity_kind": "ratio"
+        }
+      },
+      "unit": "dimensionless",
+      "quantity_kind": "ratio",
+      "minimum": 0,
+      "maximum_exclusive": 1,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "query.max_evaluations": {
+      "kind": "integer",
+      "purpose": "Maximum assembly connection query evaluations.",
+      "default": {
+        "state": "set",
+        "value": 1000
+      },
+      "unit": null,
+      "quantity_kind": null,
+      "minimum": 1,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "search.max_candidates": {
+      "kind": "integer",
+      "purpose": "Maximum retained candidates, bounded by evaluated expansions.",
+      "default": {
+        "state": "set",
+        "value": 1000
+      },
+      "unit": null,
+      "quantity_kind": null,
+      "minimum": 1,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "search.max_expansions": {
+      "kind": "integer",
+      "purpose": "Maximum search expansions; exhaustion is not proof of infeasibility.",
+      "default": {
+        "state": "set",
+        "value": 10000
+      },
+      "unit": null,
+      "quantity_kind": null,
+      "minimum": 1,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "search.max_refinements": {
+      "kind": "integer",
+      "purpose": "Maximum refinements; zero means no refinement attempts.",
+      "default": {
+        "state": "set",
+        "value": 10
+      },
+      "unit": null,
+      "quantity_kind": null,
+      "minimum": 0,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "search.objective_policy": {
+      "kind": "reference",
+      "purpose": "Explicit versioned objective policy; the search owner checks applicability and support.",
+      "default": {
+        "state": "unset"
+      },
+      "unit": null,
+      "quantity_kind": null,
+      "minimum": 0,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "search.time_budget": {
+      "kind": "quantity",
+      "purpose": "Search elapsed-time budget; zero allows no further work; disabled means no time cap.",
+      "default": {
+        "state": "unset"
+      },
+      "unit": "s",
+      "quantity_kind": "duration",
+      "minimum": 0,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": true
+    },
+    "search.travel_bound": {
+      "kind": "quantity",
+      "purpose": "Search exploration distance only; zero permits no translation; never a safe travel envelope.",
+      "default": {
+        "state": "unset"
+      },
+      "unit": "m",
+      "quantity_kind": "length",
+      "minimum": 0,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    },
+    "solver.max_evaluations": {
+      "kind": "integer",
+      "purpose": "Maximum specialist solver evaluations; consumers own enforcement.",
+      "default": {
+        "state": "set",
+        "value": 10000
+      },
+      "unit": null,
+      "quantity_kind": null,
+      "minimum": 1,
+      "maximum_exclusive": null,
+      "choices": [],
+      "allow_disabled": false
+    }
+  },
+  "consumers": {
+    "joining_calculations": [
+      "numerical.relative_roundoff",
+      "solver.max_evaluations"
+    ],
+    "wi_auto": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "query.max_evaluations",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound",
+      "solver.max_evaluations"
+    ],
+    "wi_base": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "solver.max_evaluations"
+    ],
+    "wi_cad_entry": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "query.max_evaluations",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound",
+      "solver.max_evaluations"
+    ],
+    "wi_execution": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "query.max_evaluations",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound",
+      "solver.max_evaluations"
+    ],
+    "wi_interfaces": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "query.max_evaluations"
+    ],
+    "wi_joint_rules": [
+      "numerical.relative_roundoff",
+      "solver.max_evaluations"
+    ],
+    "wi_motion": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "search.max_refinements",
+      "search.time_budget",
+      "solver.max_evaluations"
+    ],
+    "wi_plan": [
+      "display.length_unit",
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "query.max_evaluations",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound",
+      "solver.max_evaluations"
+    ],
+    "wi_run_records": [
+      "display.length_unit",
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "query.max_evaluations",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound",
+      "solver.max_evaluations"
+    ],
+    "wi_search_bridge": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "query.max_evaluations",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound",
+      "solver.max_evaluations"
+    ],
+    "wi_sequence": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound"
+    ],
+    "wi_start": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "search.max_candidates",
+      "search.max_expansions",
+      "search.max_refinements",
+      "search.objective_policy",
+      "search.time_budget",
+      "search.travel_bound"
+    ],
+    "wi_state_motion": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "search.max_refinements",
+      "search.time_budget",
+      "solver.max_evaluations"
+    ],
+    "wi_state_support": [
+      "numerical.angular_roundoff",
+      "numerical.length_roundoff",
+      "numerical.relative_roundoff",
+      "solver.max_evaluations"
+    ]
+  },
+  "required_by_consumer": {
+    "joining_calculations": [
+      "solver.max_evaluations"
+    ],
+    "wi_auto": [
+      "query.max_evaluations",
+      "search.max_expansions",
+      "solver.max_evaluations"
+    ],
+    "wi_base": [
+      "solver.max_evaluations"
+    ],
+    "wi_interfaces": [
+      "query.max_evaluations"
+    ],
+    "wi_joint_rules": [
+      "solver.max_evaluations"
+    ],
+    "wi_motion": [
+      "solver.max_evaluations"
+    ],
+    "wi_search_bridge": [
+      "query.max_evaluations",
+      "search.max_expansions",
+      "solver.max_evaluations"
+    ],
+    "wi_sequence": [
+      "search.max_expansions"
+    ],
+    "wi_start": [
+      "search.max_expansions"
+    ],
+    "wi_state_motion": [
+      "solver.max_evaluations"
+    ],
+    "wi_state_support": [
+      "solver.max_evaluations"
+    ]
+  }
+}

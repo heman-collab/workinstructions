@@ -1,0 +1,160 @@
+6. Units, dimensions and mass
+Frozen mindmap owner: cad_task_properties
+Program: cad_physical_properties.py
+
+Purpose and inputs
+Resolve attributed dimensions, valid solid volume, sourced/calculated mass, optional
+weight magnitude, and justified centre of mass/inertia. No device suitability,
+material selection, default-density lookup, safety rule or physical approval.
+
+PropertyRequest consumes the existing executed universal-interpreter geometry via
+FeatureResult and its catalogue/assembly structure, plus exact current MetadataResult.
+This reuses the established byte/kernel handoff and explicit geometry placements;
+the property owner adds no feature-recognition or mating algorithm. Both parents
+must describe the same adapter and retained metadata. PropertyEngine captures CAD
+runtime, owner code, measurement code and Pint version. Parent geometry, actual
+CAD/artifact/BOM bytes, metadata and runtime are revalidated before calculation.
+
+Supplemental PhysicalDeclaration records explicitly name a definition/occurrence,
+mass/density meaning, original scalar or unresolved expression, unit and attribution.
+Their observation references, sources and any verification report must be current
+in ContractContext. Inferred, proposed, conflicting, rejected and unresolved inputs
+are retained but cannot be upgraded to selectable source declarations.
+
+Units and source evidence
+Intake UnitEvidence and its source bindings/status are preserved. Original property
+units remain in MeasurementObservation and ConversionResult. Existing measurement
+and unit programs own conversion and dimensional arithmetic. Interpreter geometry
+is already normalized to mm/mm2/mm3 and is never scaled again from source unit text.
+Typed semantic mass/density properties are associated only to their exact occurrence
+or definition. Material/grade facts are referenced without assuming a density.
+Strings such as '2 kg', graphical annotations, wrong quantity meanings and unmapped
+subjects stay unresolved. Definition evidence applies to each actual occurrence;
+BOM quantity does not create instances or multiply source mass.
+
+Explicit metadata discrepancies remain first-class evidence on affected physical
+facts, including their original CAD/external observations and association evidence.
+Those facts cannot supply selected mass/density until their owning reconciliation
+resolves the disagreement. This program does not select a CAD/BOM source winner.
+
+Geometry and dimensions
+The current STEP materialization uses the universal interpreter's exact kernel-
+identity traversal. Each definition is checked against the current interpreted
+topology/geometry registry before integration. Shared definitions are imported and
+checked once per execution, then placed separately for their actual occurrences.
+Original STEP and current converted STEP bytes are supported. Missing capabilities,
+unsupported inputs, failed geometry, execution budgets and missing mappings stay
+explicit in the existing parent and physical result.
+
+Distinguish three geometric outputs:
+- Definition-local axis-aligned kernel bounds and sizes.
+- OrientedEnvelope: that local box positioned by the exact world geometry pose.
+- World envelope: axis-aligned bounds of the transformed box corners, or their
+  assembly union. This is conservative, not a minimum-volume oriented box or exact
+  tight world bound for an arbitrary shape. Original local dimensions are retained.
+No envelope size becomes manufacturing stock, thickness, clearance or installation fit.
+
+Volume requires valid closed solids without loose mixed geometry. For multi-solid
+definitions, actual pairwise intersection checks prevent overlapping material from
+being summed twice. Unchecked overlap scope, failed checks or overlap beyond the
+explicit numerical policy leaves volume unresolved. Invalid/open geometry may still
+have descriptive bounds; it does not become zero volume or zero derived mass.
+Component volume sums are not an assembly Boolean union or interference assessment.
+
+Mass selection and calculations
+Within the same subject scope, usable sourced mass is preferred. Compatible unit
+representations are compared under the explicit numerical roundoff policy. Distinct
+source values remain conflicting; unavailable/conflicted source mass is not silently
+replaced by a density calculation. Valid volume times declared bulk density supplies
+a calculated alternative using the existing dimensional-arithmetic owner. Both the
+calculation and sourced mass survive if they differ; the discrepancy stays visible.
+Negative mass and nonpositive density cannot supply physical calculations.
+No engineering tolerance is inferred from the numerical integration/roundoff settings.
+
+Spatial distribution and inertia
+Mass or bulk density alone does not establish spatial distribution. A current,
+evidenced UniformDistribution must explicitly justify uniform mass over the bound
+solid volume of a definition or occurrence. Competing assumptions or unknown intra-
+part multi-material distributions leave centre of mass and inertia unresolved.
+Components in an assembly can have different justified masses/densities; their
+distributions are combined without assuming a uniform assembly material.
+
+OCP supplies geometric unit-density volume integrals: volume in mm3, centroid in mm,
+and central geometric inertia in mm5. The tensor is scaled by selected mass/volume,
+then converted through the existing generic unit engine from kg*mm2 to kg*m2. A sourced
+mass is never combined with a tensor scaled to a contradictory density-derived mass.
+The output InertiaTensor explicitly names its frame and centre. Local-to-world
+rotation is R I R-transpose; assembly tensors use the parallel-axis theorem about
+the computed assembly centre. Missing poses preserve local properties but prevent
+complete world/assembly distribution claims. Zero total mass has no derived COM.
+
+Physical occurrence aggregation
+None occurrence_ids selects the preserved inventory; () is empty. Default selection
+uses terminal occurrences but retains parent-material and unresolved-parent uncertainty.
+Leaves alone do not prove that assembly parents contain no additional material.
+
+HierarchyOwnership supplies current evidence for either:
+- hierarchy_container_only: a hierarchy grouping with no additional physical material;
+- inclusive_subassembly: this occurrence's supplied physical properties cover its
+  complete descendant population, so descendants are represented rather than added.
+Inclusive scopes must contain their descendant population. Overlapping ancestor/
+descendant ownership declarations are rejected. No implicit material partition lets
+an assembly parent and its descendants become simultaneous contributors.
+
+AssemblyProperties lists population, contributors, suppressed exclusions, containers,
+descendants covered by inclusive parents, unresolved ownership/configuration and
+missing masses. Known mass/volume subtotals are distinct from complete scoped totals.
+Repeated occurrences count individually. Suppressed occurrences are excluded;
+unresolved configuration prevents a complete total. Empty/unsupported scope does
+not become an established zero-mass assembly. Per-hierarchy and requested-population
+records preserve their exact scope; a scoped total is not full source acceptance.
+
+Gravity
+Optional gravity is an attributed acceleration magnitude in the current world frame.
+It is normalized and checked before mass multiplication, including zero-mass cases.
+Negative or unresolved gravity cannot become a weight. No Earth-gravity constant or
+force direction is supplied. Original gravity and dimensional calculation are retained.
+
+Existing handling and safety integration
+physical_handoff(package, current_request, occurrence_id=... OR assembly_id=...)
+revalidates the complete current package and returns:
+- LoadProperties with supported mass, optional weight/COM, scoped dimensions and gaps;
+- WorkplaceInput for the exact physical-result artifact and source bindings;
+- SafetyInput for that artifact with the actual occurrence identities.
+Register WorkplaceInput in the handling evidence request's inputs, not merely context
+dependencies. Projected measurement subjects equal the load record ID; units and
+declared/inferred evidence are preserved. The workplace entity vocabulary has no CAD
+occurrence, so no product/occurrence alias is invented there. A COM frame must exist
+in any canonical catalogue supplied by the caller. Incomplete aggregate subtotals
+are never projected as complete handling mass; non-active occurrences supply no
+active handling mass. Aggregate mass belongs to the load, not each member occurrence.
+
+SafetyInput registration does not create a SafetyFact or make an unrelated physical
+occurrence relevant to an operation. The caller supplies the exact reviewed rule,
+fact ID, subject/task scope, provider, evidence and validity. Safety owns applicability.
+The handoff provides current measurements without inventing policy or weakening
+subject relevance checks. Load/context completeness and suitability stay with their
+existing handling, canonical-action, physical-validation and safety owners.
+
+Snapshots, budgets and connections
+PropertyResult rederives values, frames, mass selection, contributor coverage and
+calculations from its bound inputs. reload_physical_properties replays actual source/
+kernel execution, rejecting self-consistent forged physical integrals as well as
+stale settings, source bytes, assumptions and owner/runtime versions. Explicit
+definition/solid-pair budgets preserve unchecked results; record limits reject
+instead of silently truncating. No complete physical acceptance is claimed.
+
+Incoming frozen connections: Universal CAD interpreter; 1. Part list and descriptions;
+CAD metadata and PMI. Outgoing: Handling, tooling and fixture context; Safety
+applicability and controls; Interpretation coverage and evidence (upcoming owner).
+Diagnostic forwarding remains deferred. No upstream program, main run_workflow.py
+or frozen mindmap changed.
+
+Tests use actual generated STEP, kernel integrals, real multi-solid STEP and existing
+unit/handling/safety programs. Native semantic properties, scope declarations and
+reviewed safety rules are synthetic fixtures, not real vendor-reader or physical
+acceptance evidence.
+
+Schemas/example: docs/UNITS_DIMENSIONS_AND_MASS_INDEX.json
+Tests: tests/test_wi_cad_physical_properties.py
+Regressions/integration: tests/test_wi_cad_physical_properties_regressions.py

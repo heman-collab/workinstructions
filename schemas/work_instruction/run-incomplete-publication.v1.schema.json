@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-run-records/1",
+      "default": "work-instruction-run-records/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "publication_id": {
+      "minLength": 1,
+      "title": "Publication Id",
+      "type": "string"
+    },
+    "publication_status": {
+      "const": "incomplete",
+      "default": "incomplete",
+      "title": "Publication Status",
+      "type": "string"
+    },
+    "pending_location": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Pending Location",
+      "type": "string"
+    },
+    "code": {
+      "const": "publication_interrupted",
+      "default": "publication_interrupted",
+      "title": "Code",
+      "type": "string"
+    },
+    "message": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "publication_id",
+    "pending_location",
+    "message"
+  ],
+  "title": "IncompletePublication",
+  "type": "object"
+}

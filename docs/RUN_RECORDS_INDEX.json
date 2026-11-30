@@ -1,0 +1,79 @@
+{
+  "schema_version": "work-instruction-run-records/1",
+  "mindmap_bubble": "wi_run_records",
+  "name": "Run records and diagnostic reporting",
+  "implementation": "run_records.py",
+  "schemas": [
+    {
+      "class": "RunManifest",
+      "path": "schemas/work_instruction/run-manifest.v1.schema.json"
+    },
+    {
+      "class": "RunDiagnostic",
+      "path": "schemas/work_instruction/run-diagnostic.v1.schema.json"
+    },
+    {
+      "class": "ModelTelemetry",
+      "path": "schemas/work_instruction/run-model-telemetry.v1.schema.json"
+    },
+    {
+      "class": "CheckpointReference",
+      "path": "schemas/work_instruction/run-checkpoint-reference.v1.schema.json"
+    },
+    {
+      "class": "RequestLineage",
+      "path": "schemas/work_instruction/run-request-lineage.v1.schema.json"
+    },
+    {
+      "class": "RunEvent",
+      "path": "schemas/work_instruction/run-event.v1.schema.json"
+    },
+    {
+      "class": "EventEntry",
+      "path": "schemas/work_instruction/run-event-entry.v1.schema.json"
+    },
+    {
+      "class": "RunReport",
+      "path": "schemas/work_instruction/run-report.v1.schema.json"
+    },
+    {
+      "class": "ArtifactCandidate",
+      "path": "schemas/work_instruction/run-artifact-candidate.v1.schema.json"
+    },
+    {
+      "class": "PublicationRequest",
+      "path": "schemas/work_instruction/run-publication-request.v1.schema.json"
+    },
+    {
+      "class": "PublicationReceipt",
+      "path": "schemas/work_instruction/run-publication-receipt.v1.schema.json"
+    },
+    {
+      "class": "IncompletePublication",
+      "path": "schemas/work_instruction/run-incomplete-publication.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class": "RunManifest",
+      "path": "examples/work_instruction/run-manifest.json",
+      "record_sha256": "ec696293694b575735b5b5ef924cd45783bf1d2d83425a6918edb90bdbe1f7ed"
+    },
+    {
+      "class": "RunReport",
+      "path": "examples/work_instruction/run-report.json",
+      "record_sha256": "72b919e18c928fbe4e78b87d512b2535791fbdda29ee6af2dae98bfe12e29770"
+    },
+    {
+      "class": "PublicationRequest",
+      "path": "examples/work_instruction/run-publication-request.json",
+      "record_sha256": "d04cedad6a26b5e8d4db0f0c7a4c0aa7a28481148f3edc3b2bd23cc7e28fcc65"
+    },
+    {
+      "class": "PublicationReceipt",
+      "path": "examples/work_instruction/run-publication-receipt.json",
+      "record_sha256": "9d5e6ae9c4ad41ed749f57cc657f581260d0724110543e5227cf305506f0d93b"
+    }
+  ],
+  "example_note": "Illustrative caller-supplied source, code, settings and evidence references. Placeholder hashes do not authenticate engineering inputs. Committed diagnostic publication does not complete the requested planning draft."
+}

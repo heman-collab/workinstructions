@@ -1,0 +1,94 @@
+Independent gap review - Programs 31-34 - 2026-11-28 (America/New_York)
+
+User explicitly requested independent review after the original self-review.
+Three separate read-only reviewers inspected frozen responsibilities, sources and
+tests. They did not implement the programs or fixes. The coordinating agent fixed
+confirmed findings; reviewers then independently rechecked the installed changes.
+Protected root Full_Process_Mindmap.html was the architecture source; the docs/
+copy referenced in workinstruction.md remains absent. run_workflow.py unchanged.
+
+31.1 [P2] Unrelated edits erased retained deleted prerequisites - CLOSED
+Reviewer: review_worksheet (Programs 31-32).
+Reproduction: delete operation place, retaining fasten.depends_on=['place']; edit
+an unrelated inspect operation. Apply details synchronized every operation and
+erased the missing prerequisite. Runtime graph status changed invalid -> valid.
+Fix: synchronization merges resolved linked actions with existing dependencies.
+Only an explicitly deleted link can remove its corresponding dependency. Deleting
+a box retains dangling engineering references for graph-owner diagnostics.
+Regressions: test_unrelated_editor_apply_cannot_erase_deleted_prerequisite;
+test_explicit_link_removal_removes_only_that_relationship.
+
+31.2 [P2] Incomplete linked action prevented explicit deletion - CLOSED
+Follow-up independently reproduced during fix re-review: A -> B and unfinished
+C -> B; deleting A -> B kept B.depends_on=['A'] because synchronization returned
+early for the unfinished source. Completing C then retained ['A','C'].
+Fix: process resolved endpoints and explicit removals even while another linked
+operation remains incomplete. Preserve unrelated missing authored references.
+Regression: test_pending_operation_does_not_cancel_an_explicit_link_removal.
+
+32.1 [P2] Joint references escaped declared worksheet scope - CLOSED
+Reviewer: review_worksheet.
+Reproduction: bracket-only scope and action occurrences, but fastening references
+a joint containing bracket-1 and excluded bolt-1. Graph returned valid and the
+converter returned ready_for_rendering. The prior check covered only direct
+action occurrences, ignoring the referenced joint's member identities.
+Fix: validate referenced joint endpoints against the declared scope. Unused
+outside-scope registry records remain retained and do not block valid local work.
+Regression: test_joint_members_cannot_escape_authored_scope_but_unused_registry_survives
+(both referenced and unused cases).
+
+33.1 [P2] Manual rendering bypassed converter consistency - CLOSED
+Reviewer: review_recipe (Program 33 and service/renderer integration).
+Reproduction A: change fasten/tools from supplied to not_required after conversion;
+renderer produced authored_manual_draft with no diagnostics despite required tool.
+Reproduction B: remove fasten from recipe actions/steps/mapping while retaining
+the original catalogue and worksheet origin; renderer still produced a draft.
+Controls: both edits were blocked when submitted through the converter itself.
+Fix: manual_adapter.verified_handoff resolves only exact native cached handoffs,
+rechecks converter and graph owner versions, and rejects missing/altered/cold
+conversions. Renderer requires exact owner-produced manual worksheet handoff and
+original declarations. Native service handoffs still work; rendering performs no
+graph/conversion redispatch. Generic standalone manual_recipe remains separate.
+The preexisting direct-recipe asset/inspection fixture now declares manual_recipe;
+the reviewer verified this preserves its scope and does not mask worksheet tests.
+Regressions cover changed declarations, omitted actions, cold reload, unchanged
+render reuse without redispatch and stale converter/graph owners.
+
+34.1 [P2] Equal trajectory segments collapsed distinct candidates - CLOSED
+Reviewer: review_motion (Program 34 and shared owner boundaries).
+Reproduction: two path candidates have identical segments and different source
+IDs/provenance; only the second has an exact engine request. Shared installation
+passes and selects the second; StudyRequest rejected it by choosing the first
+segment match. The support branch used the same faulty lookup.
+Fix: match the full adapter-built motion against matching-segment candidates.
+No candidate identities/provenance are collapsed or synthesized.
+Regressions: test_exact_later_engine_candidate_with_identical_segments_keeps_provenance
+(also rejects a fabricated motion ID) and
+test_exact_later_support_candidate_retains_original_report_and_missing_engine.
+The support case keeps its original receipt and missing-engine unresolved result.
+
+Reproduction evidence:
+- Worksheet/graph reviewer: 2 defect reproductions passed, 14.99 s.
+- Recipe reviewer: 2 defect reproductions with converter rejection controls
+  passed, 12.89 s; baseline manual suite 27 passed, 14.10 s.
+- Motion reviewer: 5 existing tests passed and the new later-candidate regression
+  failed before the fix, combined 96.26 s.
+- The incomplete-source follow-up was reproduced with a focused Node sequence.
+Historical reproduction/fix-check scripts are preserved as .txt under
+docs/review_programs_31_34/ with their reviewed assertions. Some intentionally
+assert the old defect; installed regression tests assert corrected behavior.
+
+Independent final rechecks:
+- review_worksheet: original two findings and incomplete-source follow-up closed;
+  final source/Node recheck clean, no remaining confirmed actionable finding.
+- review_recipe: both original repros reject changed content/handoffs; native
+  service compile-to-render works with graph/converter replay prohibited.
+  Independent fix verification 2 passed, 11.49 s; targeted existing asset/inspection
+  tests 3 passed, 14.32 s. No remaining confirmed actionable finding.
+- review_motion: final 7-test suite passed in 90.85 s; includes both new regressions
+  and existing reuse/capability tests. Final source recheck clean.
+
+Regression files: tests/test_wi_manual_independent_regressions.py (10 cases) and
+tests/test_wi_motion_independent_regressions.py (2 cases).
+No new subsystem, geometry/physics kernel, state acceptance or release authority.
+All conclusions remain limited to the implemented, documented capabilities.

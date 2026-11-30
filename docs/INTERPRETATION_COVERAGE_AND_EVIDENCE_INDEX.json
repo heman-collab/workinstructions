@@ -1,0 +1,32 @@
+{
+  "schema_version": "cad-interpretation-coverage/1",
+  "mindmap_bubble": "cad_coverage",
+  "name": "Interpretation coverage and evidence",
+  "category": "CAD interpretation",
+  "implementation": "cad_interpretation_coverage.py",
+  "implementation_revision": "wi-cad-interpretation-coverage-1",
+  "documentation": "docs/INTERPRETATION_COVERAGE_AND_EVIDENCE.txt",
+  "schemas": [
+    {
+      "class_name": "CoverageRequest",
+      "path": "schemas/work_instruction/cad-interpretation-coverage-request.v1.schema.json"
+    },
+    {
+      "class_name": "CoverageResult",
+      "path": "schemas/work_instruction/cad-interpretation-coverage-result.v1.schema.json"
+    },
+    {
+      "class_name": "SceneEvidenceHandoff",
+      "path": "schemas/work_instruction/cad-interpretation-coverage-scene-handoff.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "CoverageRequest",
+      "path": "examples/work_instruction/cad-interpretation-coverage-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Intake-only evidence retains missing owners and unknown inventory; no CAD runtime required"
+    }
+  ],
+  "tests": "tests/test_wi_cad_interpretation_coverage.py"
+}

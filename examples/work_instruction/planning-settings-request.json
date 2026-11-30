@@ -1,0 +1,73 @@
+{
+  "schema_version": "work-instruction-settings/1",
+  "catalog_version": "work-instruction-settings-catalog/1",
+  "project_source": {
+    "record_id": "example-project-settings",
+    "revision": "1",
+    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "overrides": [
+    {
+      "key": "search.max_candidates",
+      "selection": {
+        "state": "set",
+        "value": 100
+      }
+    },
+    {
+      "key": "search.max_expansions",
+      "selection": {
+        "state": "set",
+        "value": 1000
+      }
+    },
+    {
+      "key": "search.max_refinements",
+      "selection": {
+        "state": "set",
+        "value": 0
+      }
+    },
+    {
+      "key": "search.time_budget",
+      "selection": {
+        "state": "set",
+        "value": {
+          "value": 30,
+          "unit": "s",
+          "quantity_kind": "duration"
+        }
+      }
+    },
+    {
+      "key": "display.length_unit",
+      "selection": {
+        "state": "set",
+        "value": "mm"
+      }
+    }
+  ],
+  "consumers": [
+    {
+      "consumer_id": "wi_sequence",
+      "required_settings": [
+        "search.max_candidates",
+        "search.max_expansions",
+        "search.time_budget"
+      ]
+    },
+    {
+      "consumer_id": "wi_motion",
+      "engineering_requirements": [
+        {
+          "requirement_id": "installation-clearance",
+          "description": "Supply the applicable sourced installation-clearance requirement; numerical roundoff cannot replace it."
+        }
+      ]
+    },
+    {
+      "consumer_id": "wi_run_records"
+    }
+  ],
+  "engineering_inputs": []
+}

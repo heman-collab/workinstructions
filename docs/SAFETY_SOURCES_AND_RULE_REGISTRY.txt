@@ -1,0 +1,165 @@
+Safety sources and rule registry
+Mindmap bubble: safety_sources | Category: Operations and workplace
+Implementation: safety_rule_registry.py | Revision: wi-safety-rule-registry-2
+Schema: safety-rule-registry/1
+
+Responsibility
+Maintain a versioned snapshot of explicitly supplied source documents, structured
+rule candidates, responsible reviewers, exact-version reviews, adopted company
+policies, lifecycle changes and unresolved conflicts. This component owns the
+registry records and their internal consistency; Safety applicability and controls
+(cad_osha) owns evaluation against actual task/site facts and control decisions.
+
+The program contains no built-in legal rules, legal thresholds, source crawler,
+model extraction service or hazard model. Supplied identity/review declarations
+are not authenticated here. It does not issue waivers, determine compliance or
+authorize execution. A finite registry or uploaded document never establishes
+exhaustive hazard coverage. The example and tests contain synthetic records only.
+
+Public API and records
+resolve_rule_registry(RegistryRequest) returns an immutable RegistrySnapshot.
+The request binds the shared source/settings ContractContext, exact captured input
+records and SourceBinding revisions/hashes, explicit timezone-aware as_of time,
+declared scope, source/rule history and review/lifecycle records. Source owners
+provide captured bytes, extraction and verified source projections; the registry
+does not infer identity from filenames or retrieve document contents.
+
+SourceDocument preserves stable document-family identity, record revision, edition,
+source class, capture reference, exact location, retrieval time/provider/method,
+declared jurisdiction/industry/site scope, effective period and supplied gaps.
+Binding requirements, guidance, manufacturer instructions, safety data sheets,
+internal documents and company policies remain distinct. Advisory sections within
+binding/manufacturer documents can retain advisory authority through explicit
+rule-level classification and review; document class never automatically promotes
+every section to a binding requirement.
+
+DeclaredScope retains jurisdiction country code, subdivision, federal/state-plan/
+mixed/other coverage, authority and basis, explicitly listed or broadly declared
+industries, optional site identifiers and source evidence. Missing scope is unresolved.
+For US declarations, a generic national label does not fill the federal/state-plan
+coverage requirement. No jurisdiction or industry default is selected. The registry
+retains the supplied candidate collection and its scopes; it does not filter out
+rules or decide legal applicability based on jurisdiction overlap. That evaluation
+belongs to cad_osha, including unresolved coverage and authority questions.
+
+RuleCandidate preserves a stable rule-family identity, structured-rule version,
+exact source-document reference, authority class, scope, statement, effective period,
+source/section/page/locator citations, extraction provenance, typed required facts,
+structured applicability predicates, controls, evidence definitions and gaps.
+The original source and structured-rule versions both participate in its fingerprint.
+Authored, parser-produced and model-assisted extraction all require review. Model-
+assisted records retain a model identifier and producer implementation version; no
+model is invoked by this registry.
+
+Predicate and PredicateGroup express typed fact comparisons and all/any/not
+combinations. Fact, control, evidence and citation references must resolve exactly.
+Numeric/boolean/text/quantity meanings cannot be interchanged. Quantity definitions
+reuse the existing shared unit validator; original values/units remain unchanged.
+The registry never evaluates these predicates against task facts or claims that
+control/evidence requirements have been satisfied. Unsupported extraction can
+retain its statement/citations with explicit gaps and missing structured applicability.
+
+Review and validity
+Reviewer records retain supplied identity, organization, role, permitted review
+purposes and exact declared responsibility scope. Review binds the fingerprint of
+the actual source/rule/lifecycle/adoption subject and reviewer version, purpose,
+scope, decision, review time, currency deadline, checked topics, evidence and rationale.
+Source reviews require identity/version/classification/scope/effective-date checks.
+Rule reviews require citations/structured-rule/scope/authority/effective-date checks.
+Lifecycle and adoption decisions have their own purpose and checked topics.
+
+A generic approval, stale reference, incomplete checks, limitations, incompatible
+reviewer role/scope, future review or review predating source capture/extraction
+cannot promote a rule. Conflicting current decisions remain conflicts. Draft
+review status is retained independently of temporal/availability status.
+An eligible rejection or changes_requested decision remains effective even with
+limitations or incomplete approval checks. Exact identity, purpose, reviewer scope
+and time requirements still apply. An opposing approval cannot hide that decision;
+the disagreement blocks readiness and routes for responsible review.
+Changing a source, citation, rule body or structured version requires a newly
+bound review; prior approvals cannot silently transfer to edited content.
+
+Effective periods are start-inclusive and end-exclusive. Missing or contradictory
+start/end metadata stays unresolved. Open-ended effective periods are retained as
+supplied, while source/rule review currency still requires its explicit deadline.
+The caller supplies as_of; no implicit host clock or indefinite review is assumed.
+Source authenticity, reviewer authentication and semantic/legal review adequacy
+remain with the responsible source/site owners.
+
+Policy adoption
+Company-policy rule review and company adoption are distinct. PolicyAdoption binds
+the exact policy-rule version, adopting authority, actual declared request scope,
+adoption/effective dates and supporting evidence. It needs its own scoped review.
+Missing, future, expired, mismatched-scope, unreviewed or withdrawn adoption cannot
+activate a company-policy candidate. A policy is never reclassified as a regulation.
+Broader or changed adoption scope must be explicitly supplied/reviewed by its owner;
+the registry does not infer corporate/site authorization from similar labels.
+
+Lifecycle and conflicts
+LifecycleChange records explicit reviewed supersession, archive or withdrawal,
+with original scope, exact subjects/replacement, effective date, evidence and rationale.
+Supersession preserves document/rule/adoption family identity and rejects cycles.
+Retired sources/rules stay in the request history, and source retirement propagates
+to its rules. A draft replacement does not cause fallback to a superseded rule.
+Retirement decisions remain historical after their original review currency window;
+expiration does not reactivate an old requirement.
+A strictly later archive may follow a consistent supersession or withdrawal.
+All lifecycle records and the original replacement reference remain in history.
+Competing replacements, simultaneous different actions or retirement after archive
+remain unresolved conflicts; input list order cannot resolve a disagreement.
+
+Overlapping reviewed effective versions without explicit supersession become
+conflicts. The program does not select a newest or weaker version automatically.
+Reported authority/applicability/source-version/rule-version conflicts preserve
+their exact subjects and evidence and route to a source reviewer, site reviewer
+or both. Generic source/rule approvals cannot clear a reported conflict or act as
+a waiver. No automated semantic conflict detector or conflict-resolution authority
+is claimed. Responsible owners must reconcile records and issue a new snapshot;
+the old snapshot preserves the unresolved history.
+
+Output and handoffs
+RegistrySnapshot retains the complete request, per-source/per-rule lifecycle and
+independent review statuses, reviewed candidate references, issues and review
+requests. Reviewed_snapshot means the supplied registry data passed these checks,
+not that rules apply or safety is established. Empty/no-match results remain
+needs_information. Applicability evaluation stays not_performed, hazard coverage
+not_established, compliance not_assessed and source authentication not_performed.
+Consumers receive the full snapshot, including its status, scope and unresolved
+issues; a candidate reference alone is not permission to apply a rule.
+
+Planning-intent/source owners supply classified records and adopted policies.
+The Assembly planning coordinator requests this snapshot for the declared scope.
+Safety applicability and controls consumes it alongside actual operation/workplace/
+handling facts and retains applicability/control ownership. registry_diagnostics
+and registry_event reuse Run records and diagnostic reporting for missing facts,
+conflicts, source/settings references and invalidation events.
+
+bind_safety_rule_registry(project, projection_revision=...) returns the existing
+workflow OwnerBinding for safety_sources early_context/state_context calls. The
+explicit captured-source projection must bind the current context and exact
+invocation. Stops before work avoid evaluation; stops after evaluation preserve
+the completed payload without context readiness. The WI caller registers the
+binding. No default source parser, live connection, upstream program or main
+run_workflow invocation is added.
+
+Changes and persistence
+RegistrySnapshot.assert_current rejects a different scope/date/source/rule/review
+request. registry_invalidation conservatively invalidates registered finding,
+control-requirement and instruction dependencies when the full snapshot changes.
+It preserves previous decisions and does not rewrite receipts or instructions.
+The caller and existing run store own durable storage/publication; this bubble
+supplies versioned serializable snapshots rather than a separate database.
+Snapshot reload rederives output fields, rejecting altered candidates/statuses.
+Revision-1 snapshots require recomputation under revision 2 before current use.
+Stored historical artifacts are preserved; the request schema is unchanged.
+
+Acceptance and remaining integration
+tests/test_wi_safety_rule_registry.py covers identity, draft/review boundaries,
+classification, explicit jurisdiction scope, dates, citations/predicates, adoption,
+supersession, conflicts, history/invalidation, reporting and current workflow calls.
+Tests use real immutable/workflow contracts with synthetic source evidence.
+tests/test_wi_safety_rule_registry_regressions.py covers adverse review decisions,
+ordered retirement/archive history, genuine conflicts and the workflow handoff.
+Production source projections, actual authenticated reviews and cad_osha consumer
+integration remain with their named owners. Safety applicability and controls is
+the next bubble in Operations and workplace.

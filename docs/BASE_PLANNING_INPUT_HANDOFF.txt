@@ -1,0 +1,76 @@
+Base planning input handoff
+Frozen mindmap bubble: wi_support_bridge
+Implementation: work_instruction/joining_support_bridge.py
+
+Boundary and authority
+BaseInputRequest consumes the current SceneResult, exact consumer-bound Joining
+specification handoff, optional existing CAD PropertyResult, explicit gravity,
+handling/fixture and workplace contexts, load-transfer declarations and resolved
+settings. No geometry import/recognition, property calculation, joining proposal
+generation, declaration-validation dispatch or stability calculation occurs here.
+The original typed owner evidence remains attached to the normalized package.
+
+Provenance and compatibility
+The scene, joining connections and physical-property catalogue/metadata must refer
+to the same source revisions and physical occurrence identities. Existing scene
+property evidence cannot be silently dropped or replaced. Geometry placements,
+source bindings, evidence references and inherited settings are checked; stale
+parents, differently scoped handoffs and unknown frames are rejected. The property
+owner's recorded world placement and centre-of-mass frame must match the current
+analysis frame. A missing or unsupported frame conversion remains explicit.
+
+Normalization and missing data
+Mass uses the shared unit owner, retaining the original physical record; canonical
+unit spelling is kilogram. Source mass may be available while spatial mass
+distribution and centre of mass remain unknown. No uniform material distribution,
+geometry-centroid substitution, material strength, friction or load case is guessed.
+Gravity requires sourced magnitude, an explicit direction vector and a current
+frame. Magnitude is normalized through the measurement owner. Unit-vector checks
+use numerical serialization precision only, never an engineering tolerance.
+
+Each occurrence retains geometry/configuration, physical properties, normalized
+mass, available centre of mass and exact missing/conflicting-input findings.
+Property-owner discrepancies/issues remain visible. Fixture/workplace originals
+and their unresolved status are retained. Missing contexts and wi_base analysis
+settings generate explicit information requests rather than defaults.
+
+Load transfer
+The whole-joint declaration and supplied review history do not establish rigidity,
+strength or force transfer. Separate source-bound load-transfer assumptions are
+preserved. Declared/flexible/unresolved assumptions remain for physical-owner
+assessment. An owner_verified_rigid label requires its original verification
+record and evidence, and still does not establish a generic capacity or safe
+assembly claim. This intake performs no independent authentication of evidence.
+
+Reuse and coverage
+prepare_base_inputs and reload_base_inputs produce exact request-bound snapshots.
+Hidden gaps, altered normalized values or stale source/state/settings/engine data
+are rejected. inputs_available describes intake only, never support/stability or
+buildability. Missing inputs remain available to downstream candidate generation
+without presenting them as physical validation.
+
+Tests include stored source scenes, original joining/tooling handoffs, explicit
+gravity conversion, source-declared masses with unavailable distribution geometry,
+stale bindings, unknown frames, load-transfer limits, replay/tamper checks and
+guards against rerunning owner entry points.
+Artifact index: docs/BASE_PLANNING_INPUT_HANDOFF_INDEX.json.
+
+Independent review corrections (2026-11-27)
+Physical-property reuse checks the owner, measurement-code bindings and Pint
+version. Recorded geometry execution remains source evidence; a live CAD runtime
+is not required for this intake.
+
+BaseWorkplaceRequirements explicitly declares the expected WorkplaceScope,
+applicability, RequiredFact descriptors, basis and evidence. Engineering callers
+select these requirements; the bridge invents no floor/load/fixture values or
+property names. The result must match the expected scope and the workplace owner
+must have checked all declared required facts. Its normalized status then covers
+those facts, rather than unrelated supplied context. Missing/empty requirement
+sets remain gaps. An evidenced not_required declaration is the explicit alternate.
+Where handling context exists, its task scope must also match.
+
+Joining result reuse uses the validator's bounded process-local verified-result
+cache through the handoff's nested verification boundary. No declaration-rule
+derivation occurs during base intake. Cold/evicted saved results require explicit
+assembly_joint_rules.reload_validation once before downstream parsing. Altered
+results fail closed even when their submitted context references are recomputed.

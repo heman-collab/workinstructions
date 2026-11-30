@@ -1,0 +1,16 @@
+{
+  "revision": "55a2fdf5110e417bb9d952843c5b1e33",
+  "same_revision_resumed": true,
+  "connection_answers": 36,
+  "source_result": "outputs\\standalone\\566bd7577ff94d399ee8805d622cc18b\\55a2fdf5110e417bb9d952843c5b1e33\\wi_interfaces.json",
+  "next_backend_blocker": {
+    "owner": "wi_auto",
+    "missing": [
+      "frame_id",
+      "envelopes",
+      "units",
+      "interfaces"
+    ]
+  },
+  "release_authorized": false
+}

@@ -1,0 +1,97 @@
+Programs 2-5: independent gap review closure
+Date: 2026-11-27 (America/New_York)
+Repository: C:\Users\himan\Downloads\Stonair\train test 4\gigafactory work instrctions 2
+
+Scope
+This closes the nine findings in INDEPENDENT_GAP_REVIEW_PROGRAMS_2_5.txt.
+That report remains the historical record of the original counterexamples.
+The implementation follows root Full_Process_Mindmap.html; the docs copy named
+in workinstruction.md is absent. Program 6 remains paused by user request.
+
+Finding disposition
+2.1 CLOSED: Operating ranges and absolute accuracy observations must have the
+required engineering role, in addition to matching units, purpose and subject.
+Each incorrect rating observation is independently covered by regression tests.
+2.2 CLOSED: Unsupported access evidence retains unknown status. Complete evidence
+and supported partial obstruction retain their intended access/ranking behavior.
+2.3 CLOSED: Ordered physical asset identities prevent aliases from becoming
+separate alternatives. Repeated physical assets within one chain are also rejected.
+Actual different adapters remain distinct, even when their geometry is shared.
+3.1 CLOSED: Joint and applicable WPS declarations and requirements are reconciled.
+Contradictions remain conflicting; matching text and equivalent quantities remain
+usable. Original records remain attached. Tool settings must exactly match at
+least one retained original, including when equivalent observations have distinct
+source IDs. A different value or unmatched setting cannot pass silently.
+3.2 CLOSED: A failed required calculation criterion produces a conflicting finding
+and withholds hardware eligibility even when the supplied numeric output agrees.
+3.3 CLOSED: Bearing area/pressure outputs bind to the loaded member. Other current
+calculation outputs retain their hardware subject requirement.
+5.1 CLOSED: Physical-property owner, measurement-code and Pint dependency stamps
+are checked. Recorded geometry execution provenance remains reusable without
+requiring the original live geometry kernel to be available in this process.
+5.2 CLOSED: Base workplace requirements explicitly declare applicable scope and
+required owner facts, or an evidenced nonrequirement. Unrelated normalization,
+missing requirements, wrong scope and unchecked required facts retain gaps.
+4/5.1 CLOSED: Declaration results are verified once by their owner and reused by
+exact fingerprint. Handoff/base consumers perform zero declaration derivations
+and fail closed for altered or unverified results. Explicit validation evaluates
+once. Warm owner reload reuses verified evidence; cold reload verifies once.
+
+Independent re-review
+Three fresh reviewers worked independently and read-only: one for Program 2,
+one for Program 3, and one for Programs 4-5. They inspected architecture, supplied
+requirements, implementation and tests, and ran focused public-API probes.
+Two additional edges found during re-review (within-chain aliases and equivalent
+source observations) were fixed and independently rechecked before closure.
+Program 2: clean; final targeted checks 9 passed, 20 deselected, warnings as errors.
+Two extra probes confirmed different physical adapters remain valid and repeated
+physical aliases fail through model validation.
+Program 3: clean; final targeted checks 10 passed, 19 deselected, warnings as errors.
+Independent quantity, attribution and either-source tooling probes passed.
+Programs 4-5: clean; final read-only script passed with warnings as errors. Four
+exported schemas and five engine identities exactly match final current models
+and transitive dependencies. Cold parse rejected with zero derivations; explicit
+owner reload derived once; subsequent base preparation and handoff reload derived
+zero times. Nested tampering failed closed. The example retained workplace gaps,
+complete joining declarations and normalized gravity of 9.81.
+
+Final verification
+119 passed in 367.31 seconds (6:07), with warnings treated as errors.
+Python 3.14; pytest invocation: -B -m pytest -q -W error -p no:cacheprovider
+  tests/test_wi_joining_tooling_requirements.py
+  tests/test_wi_joining_tooling_contracts.py
+  tests/test_wi_assembly_joint_rules.py
+  tests/test_wi_reviewed_joining_bridge.py
+  tests/test_wi_joining_specification_contracts.py
+  tests/test_wi_joining_support_bridge.py
+  tests/test_wi_base_input_contracts.py
+  tests/test_wi_independent_gap_regressions.py
+29 new parametrized regression cases cover the original nine findings and both
+follow-up edges. Existing saved base-input contract tests now exercise explicit
+owner verification before cold consumer parsing. Schemas, offline examples and
+artifact indexes for Programs 2-5 were regenerated from the final source.
+
+Reuse lifecycle and limits
+The owner verification cache is process-local and bounded to 1024 exact results.
+Cold or evicted saved validation must first be explicitly verified through
+assembly_joint_rules.reload_validation(saved_validation_json, current_request).
+Then downstream consumers can parse/reload it without semantic declaration replay.
+Neither serialized flags nor caller-supplied checksums establish verified status.
+This is completeness/provenance validation, not production engineering approval.
+The full repository suite and Program 6 are outside this review's test scope.
+
+Final source SHA256 fingerprints
+joining_tooling_requirements.py
+  BF1CCD13239418536507F109FA567E16C0A77FAAE330A90054BDB85E9A96F464
+work_instruction/assembly_joint_rules.py
+  4636552602AE0330E74E73F4F44D0664ED859192A0D9FC9DE94987F20DC581B5
+work_instruction/reviewed_joining_bridge.py
+  2CE332315F08471AD52825D6640011D4EF14C4F4FE0DEEB6D0B86B1196135BE2
+work_instruction/joining_support_bridge.py
+  B630FD4331D5ED5ED61A1059F695B39C1F9FA71A32F5EA0D61B5DD805AEE1C56
+
+Protected-file verification
+Full_Process_Mindmap.html unchanged:
+  EAF1BA69C4AFE0DCEBA6D9E61EE7CC061D9B180CB3AD34A1CC0AF1F5C37FDD9F
+run_workflow.py unchanged:
+  62E6BFFD5D2311F90C565BA9E100EBE83B63F87F7130399F4A8D610072E6D3B6

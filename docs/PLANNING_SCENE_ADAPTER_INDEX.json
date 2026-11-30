@@ -1,0 +1,36 @@
+{
+  "schema_version": "planning-scene/1",
+  "mindmap_bubble": "wi_scene",
+  "name": "Planning scene adapter",
+  "category": "Assembly scene preparation",
+  "implementation": "work_instruction/assembly_scene_adapter.py",
+  "implementation_revision": "wi-planning-scene-1",
+  "documentation": "docs/PLANNING_SCENE_ADAPTER.txt",
+  "schemas": [
+    {
+      "class_name": "SceneRequest",
+      "path": "schemas/work_instruction/planning-scene-request.v1.schema.json"
+    },
+    {
+      "class_name": "SceneResult",
+      "path": "schemas/work_instruction/planning-scene-result.v1.schema.json"
+    },
+    {
+      "class_name": "SceneHandoff",
+      "path": "schemas/work_instruction/planning-scene-handoff.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "SceneRequest",
+      "path": "examples/work_instruction/planning-scene-request.v1.json",
+      "cad_original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "bom_original": "examples/work_instruction/wi-cad-bom-matching-source.v1.csv",
+      "purpose": "Explicit unavailable source scene; no invented physical occurrences or empty assembly acceptance"
+    }
+  ],
+  "tests": [
+    "tests/test_wi_assembly_scene_adapter.py",
+    "tests/test_wi_assembly_scene_adapter_contracts.py"
+  ]
+}

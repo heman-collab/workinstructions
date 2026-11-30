@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "job_id": "35c08846344a40bca6a96e9eecc99a67",
+  "revision_id": "7beb6d724d9a4c169485c16632ac4137",
+  "instance_count": 9,
+  "import_mode": "reopened real CAD run",
+  "checks": [
+    "two tabs",
+    "new real STEP upload",
+    "native workflow launch",
+    "native source stages",
+    "missing BOM preserved",
+    "native coordinator diagnostic publication",
+    "no false instruction output",
+    "report download",
+    "reload persistence",
+    "mobile layout",
+    "no browser exceptions"
+  ],
+  "scope": "Real CAD-only diagnostic acceptance. Does not claim a successful fully engineered instruction run."
+}

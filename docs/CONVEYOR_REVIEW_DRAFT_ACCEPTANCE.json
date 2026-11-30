@@ -1,0 +1,39 @@
+{
+  "schema_version": "conveyor-review-acceptance/1",
+  "checked_at": "2026-11-29T08:19:49.814522+00:00",
+  "status": "engineering_review_draft_generated",
+  "job_id": "566bd7577ff94d399ee8805d622cc18b",
+  "revision_id": "12b962342d9a415aa857444d3792fd3b",
+  "artifact": "outputs/conveyor-review-draft/instructions.html",
+  "live_artifact": "http://127.0.0.1:8765/files/566bd7577ff94d399ee8805d622cc18b/12b962342d9a415aa857444d3792fd3b/instructions.html",
+  "native_owner": "work_instruction.cad_sequence_proposal.propose_sequence",
+  "native_result": "completed",
+  "candidate_steps": 9,
+  "unresolved_sequence_units": [],
+  "source_proposal_sha256": "f00659eb22b2927ce09e31ce48f652733293f9382e0efdbc47a82b44bf395971",
+  "release_authorized": false,
+  "scope": "Original envelope proposal owner resumed from retained native scene, physical-property, connection and settings reports. No CAD intake or completed analysis stage restarted. Envelope-only inventory preserves the unavailable solid and all nine occurrences. This is not a validated manufacturing plan.",
+  "genuine_production_blockers": [
+    "Joining method, fastener specification and tightening torque are not established.",
+    "Tools, fixtures, lifting method and stable support require engineering review.",
+    "Workplace hazards, protective equipment and safety controls are not established.",
+    "Acceptance criteria, inspection method and production approval are not supplied.",
+    "CAD/BOM associations are not all validated. CAD labels identify unmatched parts in this draft.",
+    "Saved mating-analysis limits skip part-pair or face-pair checks. Connection completeness has not been established.",
+    "Live solid geometry is not verified for FR-RAIL2. This proposal uses retained measured envelopes only; solid collision checks remain unresolved."
+  ],
+  "verification": [
+    "101 affected regression tests passed",
+    "36 focused scene, proposal-input, review-rendering and coverage-cache tests passed",
+    "Live UI open/download/print controls and 1280/390-pixel layouts passed",
+    "Saved no-documents answer does not reopen operations popup"
+  ],
+  "worker_status": "obsolete waiting worker safely stopped after draft publication; updated backend active; no new workflow started",
+  "evidence": [
+    "docs/review_draft_visual_check/browser-check.json",
+    "docs/review_draft_visual_check/answered-popup-check.json",
+    "docs/review_draft_backend_activation.json",
+    "docs/review_draft_stage_timings.json",
+    "docs/scene_registry_difference.json"
+  ]
+}

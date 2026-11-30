@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "AffectedObject": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "source",
+            "part",
+            "occurrence",
+            "joint",
+            "action",
+            "step",
+            "input_field"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_id": {
+          "minLength": 1,
+          "title": "Object Id",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        }
+      },
+      "required": [
+        "kind",
+        "object_id"
+      ],
+      "title": "AffectedObject",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "requirement_id": {
+      "minLength": 1,
+      "title": "Requirement Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "owner_id": {
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "affected": {
+      "items": {
+        "$ref": "#/$defs/AffectedObject"
+      },
+      "minItems": 1,
+      "title": "Affected",
+      "type": "array"
+    },
+    "applicability": {
+      "enum": [
+        "applicable",
+        "not_applicable",
+        "insufficient_information"
+      ],
+      "title": "Applicability",
+      "type": "string"
+    },
+    "applicability_basis": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Applicability Basis",
+      "type": "string"
+    },
+    "required_for": {
+      "enum": [
+        "planning",
+        "execution",
+        "both",
+        "unresolved"
+      ],
+      "title": "Required For",
+      "type": "string"
+    },
+    "due_stage": {
+      "minLength": 1,
+      "title": "Due Stage",
+      "type": "string"
+    },
+    "due_action_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Due Action Id"
+    },
+    "acceptance_basis": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Acceptance Basis",
+      "type": "string"
+    },
+    "evidence_state": {
+      "enum": [
+        "required",
+        "proposed",
+        "supplied",
+        "verified",
+        "failed",
+        "unresolved"
+      ],
+      "title": "Evidence State",
+      "type": "string"
+    },
+    "evidence_references": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Evidence References",
+      "type": "array"
+    },
+    "blocking_scope": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Blocking Scope",
+      "type": "string"
+    },
+    "unresolved_reason": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unresolved Reason"
+    }
+  },
+  "required": [
+    "requirement_id",
+    "revision",
+    "owner_id",
+    "affected",
+    "applicability",
+    "applicability_basis",
+    "required_for",
+    "due_stage",
+    "acceptance_basis",
+    "evidence_state",
+    "blocking_scope"
+  ],
+  "title": "RequirementRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

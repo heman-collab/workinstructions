@@ -1,0 +1,28 @@
+{
+  "schema_version": "cad-fastener-locations/1",
+  "mindmap_bubble": "cad_task_fastener_locations",
+  "name": "5. Fastener locations and associations",
+  "category": "CAD interpretation",
+  "implementation": "cad_fastener_locations.py",
+  "implementation_revision": "wi-cad-fastener-locations-1",
+  "documentation": "docs/FASTENER_LOCATIONS_AND_ASSOCIATIONS.txt",
+  "schemas": [
+    {
+      "class_name": "LocationRequest",
+      "path": "schemas/work_instruction/cad-fastener-locations-request.v1.schema.json"
+    },
+    {
+      "class_name": "LocationResult",
+      "path": "schemas/work_instruction/cad-fastener-locations-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "LocationRequest",
+      "path": "examples/work_instruction/cad-fastener-locations-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Unavailable structure/identification/mating remains explicit with no fabricated locations; refresh parent runtime and owner stamps before execution"
+    }
+  ],
+  "tests": "tests/test_wi_cad_fastener_locations.py"
+}

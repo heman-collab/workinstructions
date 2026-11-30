@@ -1,0 +1,48 @@
+STAGE 2 — MANUFACTURING PROCESS RECONSTRUCTION
+
+Stage 1 was left unchanged. Stage 2 accepts its saved parsed BOM JSON.
+
+Active flow:
+run_process_reconstruction.py
+ -> backend/domain_packs/mechanical/reconstruction.py
+ -> backend/domain_packs/mechanical/process_workflow.py
+ -> description_inference.py -> capability_planner.py
+ -> assembly_context.py -> candidate process routes
+
+Reuse from Test 4, already present in Test 5:
+description_inference.py: infer geometric requirements from descriptions.
+capability_planner.py + process_capabilities.json: sequence feasible capabilities.
+manufacturing_reference.json: reference material/process alternatives.
+reconstruction.py: group source rows and combine reference/capability candidates.
+backend/app/services/assembly_context.py: maintain assembly relationships.
+
+Small extractions to remove inappropriate dependencies:
+process_workflow.py: process planning from existing machine_workflow.py, with
+machine lookup removed. Source IDs, dimensions, masses and dependencies retained.
+process_requirements.py: NUMERIC_FIELDS and validate_constraints, extracted from
+process_machine_lookup.py without importing its machine catalogue.
+process_reference_matching.py: existing TF-IDF helpers, isolated from BOM intake.
+
+The original machine_workflow.py remains for compatibility; reconstruction no
+longer calls it. No machine, brochure, energy or government-data program was
+copied into Stage 2. The broader run_workflow.py still works: it prepares machine
+discovery requests after process reconstruction, then optionally runs discovery.
+
+Run from Test 5:
+python run_process_reconstruction.py --parsed-bom '<Stage 1 output.json>'
+Use --context battery only when battery integration references are wanted.
+Output: outputs/stage2-latest/02_manufacturing_processes.json
+
+Output includes source IDs, retained quantities/masses, candidate sequences,
+conditions, dimensions, similarity scores, unresolved inputs and assembly context.
+Scores are reference similarity, not calibrated probabilities. Machine fields
+are empty compatibility placeholders. No machine is selected or screened here.
+The retained reference JSON includes old equipment metadata, which is not used
+to pick machines. Machine fit belongs to the subsequent discovery stage.
+
+Limits: bounded descriptions/capabilities/references; not universal learned
+manufacturing reasoning. AI narrative is not yet promoted to route selection.
+Alternative routes must not be added together. No yield or count-to-mass basis
+is fabricated. Unrecognized parts remain unresolved.
+
+Test 4 paths and source checksums are recorded in STAGE2_PROVENANCE.json.

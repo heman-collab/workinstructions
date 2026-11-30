@@ -1,0 +1,35 @@
+{
+  "mindmap_bubble": "wi_manual_editor",
+  "implementation": "work_instruction/manual_assembly_worksheet.py",
+  "implementation_sha256": "def87f8241d8611d4eff6e25d744dadd4c3ef4a4881d4ddb8401e0489713fb20",
+  "sources": {
+    "work_instruction/manual_assembly_worksheet.py": "def87f8241d8611d4eff6e25d744dadd4c3ef4a4881d4ddb8401e0489713fb20",
+    "work_instruction/manual_assembly_worksheet.html": "497eed3143438229565405c41b85bf74bd979a0bc80e3de9658bbda8254ef421",
+    "work_instruction/manual_assembly_worksheet.css": "4af0440460e25646ad96fb44552d671a25bc99e61e89de7887ca68a45421e04b",
+    "work_instruction/manual_assembly_worksheet.js": "a6a1b7d75f152d3d2539bfd36528ca3caa82550e3e009c990ef21fbf564918fa"
+  },
+  "documentation": "docs/MANUAL_ASSEMBLY_WORKSHEET.txt",
+  "schemas": [
+    {
+      "class_name": "EditorDraft",
+      "path": "schemas/work_instruction/manual-worksheet-editor-request.v1.schema.json"
+    },
+    {
+      "class_name": "WorksheetSnapshot",
+      "path": "schemas/work_instruction/manual-worksheet-editor-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "EditorDraft",
+      "path": "examples/work_instruction/manual-worksheet-editor-request.v1.json",
+      "purpose": "Synthetic offline sample, not engineering qualification"
+    },
+    {
+      "class_name": "WorksheetSnapshot",
+      "path": "examples/work_instruction/manual-worksheet-editor-result.v1.json",
+      "purpose": "Synthetic offline sample, not engineering qualification"
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source/graph/converter/diagnostic owner reload; exact current inputs and source hashes; no downstream domain replay"
+}

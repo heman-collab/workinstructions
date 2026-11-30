@@ -1,0 +1,22 @@
+Program 16: Search and validation adapter
+
+Frozen owner wi_search_bridge; work_instruction/cad_sequence_bridge.py.
+SearchInput binds the verified canonical plan/state journal, exact scene and
+connection references, constraints, scoped validation dependencies and explicit
+ranking inputs. Costs must reference exact catalogue actions and actual selected
+canonical tool references. Missing costs remain missing; no zero-cost fallback.
+Ranking declares units, nonnegative weights, reorientation meaning, initial tools
+and deterministic ties. Canonical action.tools references a tooling package;
+ToolSelection binds that package to explicit inventory Device records. Package
+identity is never scored as a physical tool. Selection is supplied provenance,
+not a new tooling suitability/approval decision. Asset aliases are rejected and
+selection/inventory revisions bind validation dependencies. Tool-less actions keep
+the last physical tool set. Missing selection remains an explicit missing cost.
+
+ValidationAdapter prepares one exact-proposal coordinator request, preserves its
+packet and an audit trail, and never commits state or derives joining/geometry.
+No cross-proposal receipt cache exists. Missing preparation yields an unresolved
+state-owner evaluation. run_search returns the engine result unchanged, including
+incumbent, partial branches, limitations and quality. Scoped alternative requests
+are review suggestions, not universal prerequisite rules or automatic new actions.
+Physical evidence authenticity, whole-plan coverage and release remain downstream.

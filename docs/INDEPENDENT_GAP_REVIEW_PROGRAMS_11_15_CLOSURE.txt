@@ -1,0 +1,49 @@
+Programs 11-15 independent review closure
+Date: 2026-11-27 (America/New_York)
+
+Closed reproduced findings: 12.1, 12.2, 12.3, 13.1, 13.2, 13.3,
+14.1, 14.1a, 14.2, 14.3, 14.4, 15.1, 15.1a, 15.2, 15.3, 15.4.
+All three independent reviewers completed clean final read-only source rechecks.
+Runtime evidence is the consolidated primary suite below; canceled redundant
+reviewer runs are explicitly excluded from passing validation claims.
+
+Cold-loader startup note: interpreter-wide -W error enabled a CadQuery/pyparsing
+grammar diagnostic during dependency import. The separate cold check used normal
+Python -B dependency startup. The final pytest suite retained -W error throughout
+its tests; no implementation warning was waived or dependency source modified.
+
+Final focused suite: 57 passed in 255.33 seconds.
+Earlier compatibility suite: 247 passed in 500.42 seconds.
+Warnings treated as errors, Python -B, pytest -W error, no cache provider.
+Programs 6-15 schemas and examples regenerated and validated. All ten new saved
+examples passed a separate cold-process lifecycle check after explicit source-owner
+reloads, with downstream domain derivations monkeypatched to fail if invoked.
+
+Scope and lifecycle
+Planning acceptance is simulated, not authenticated physical execution. Unit
+criterion phases absent upstream remain unresolved. Specialist physics execution,
+receipt verification, sequence search and full-plan coverage remain downstream
+Programs 16-25. The local atomic journal is not a database or operator ingestion
+service. An orphaned file lock requires explicit review. Source/constraint changes
+require applicability/rework review and never rewrite completed history.
+
+The frozen architecture is the root Full_Process_Mindmap.html present in this
+checkout; docs/Full_Process_Mindmap.html is absent. No architecture redesign or
+run_workflow.py integration occurred. Existing owner calculations remain unchanged;
+base/unit/geometry owners gained verified artifact reuse and upstream stamp checks.
+
+Installed implementation SHA-256:
+work_instruction/assembly_loop.py: 44471d1df435c0c8e2b25b864c14a3c98fc37816a8f059d383b01196863aa62e
+work_instruction/assembly_action_plan.py: 3b083df2bffe62ff24fe83a1432d0f80f947d71c00e8b5fc8bd44642aa06ff8c
+work_instruction/support_prerequisite_bridge.py: f0a275f3b46154ca77cfe6c7b49db6643b040e4eafa474a87dff50ec8f11d084
+work_instruction/assembly_precedence.py: 9694f7e66379df470ed574f3da54f6ce289d26cf1ee63c79b7bc3e2c723581cb
+work_instruction/assembly_state.py: c27e93aeb33ebee190829fb345f6f2044b05fb546ae534eaac95d33efa27c7b8
+work_instruction/base_selection.py: 7e841b1e233476f8e9b30d924872fbb07d7a8b5db6d5d5da250fb0b804779dec
+work_instruction/subassembly_planner.py: 1170f1b15e7c0a93a9a617a091bf296476ea19d095c404c2337298c9e6e34cbd
+work_instruction/geometry_actions.py: ef100228ac0977ae34d3049fc905f37eda63c09e314e27efc9c44ac83c5be0fc
+
+Protected baseline SHA-256:
+Full_Process_Mindmap.html: eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f
+run_workflow.py: 62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6
+
+STOPPED at required five-program checkpoint. Next: 16. Search and validation adapter.

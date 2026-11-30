@@ -1,0 +1,22 @@
+Geometry-based action candidates (Program 10, wi_geometry_actions)
+
+generate_geometry_actions consumes the current Scene through ConnectionResult,
+explicit caller-selected active orientation, target scopes/query IDs and bounded
+policy. It reuses original source final geometry poses and published query axes.
+Query-local axes are transformed into source world, then oriented exactly once.
+Translations affect origins/poses, not direction vectors. Both axis signs are
+unapproved approach hypotheses; equivalent vectors merge all axis/query evidence.
+No face re-extraction, mate recognition, joining choice or group/base choice occurs.
+
+Source final pose, oriented final pose, separate-build pose and transfer pose are
+different fields. Explicit already-oriented intermediate poses are not transformed
+again. Missing placements, inactive members, missing directional evidence and
+scope/direction budget omissions remain visible. The current upstream query
+contract exposes axes but no directional face normals; scalar angles and surface
+type labels cannot supply those missing vectors. This capability is reported.
+
+Outputs request downstream starting-position, installation, support, collision
+and tool-clearance checks. No start distance, collision-free path or motion
+approval is inferred. reload_geometry_actions binds exact scene, query, policy,
+scope, orientation, intermediate poses and implementation; tampering is rejected.
+Tests use real STEP-derived axes and independently expected transform arithmetic.

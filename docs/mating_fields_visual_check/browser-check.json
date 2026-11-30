@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "Typed mating fields with queued-only native rerun fixture; values are test examples, not conveyor recommendations",
+  "checks": [
+    "automatic fields",
+    "no JSON editor",
+    "blank missing engineering values",
+    "native max_records default",
+    "required numeric values",
+    "proximity relationship",
+    "angular upper bound",
+    "saved draft",
+    "exact native settings submission",
+    "original inputs and BOM preserved",
+    "mobile layout",
+    "no browser exceptions"
+  ]
+}

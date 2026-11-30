@@ -1,0 +1,17 @@
+Structural base candidates (Program 6, wi_structural)
+
+Source: frozen root Full_Process_Mindmap.html. The docs/ path in the work
+instruction does not exist; the source file has not been moved or modified.
+
+generate_base_candidates consumes the exact versioned base-input package.
+It preserves source occurrence and subtree membership, prioritizes source scopes,
+labels explicit/connection alternatives, retains user orientations and samples
+up to 24 right-handed axis orientations using available positioned envelopes.
+Equivalent scope/matrix pairs merge provenance. No box becomes a support face.
+Missing geometry, inactive scopes and each exhausted budget are explicit.
+reload_candidates verifies exact current input/source/policy/implementation.
+
+Self review fixed: an answered query without connection evidence no longer
+creates an alternative group; package-wide input gaps accompany every candidate.
+No intake, CAD recognition, support physics or buildability dispatch occurs.
+Tests: tests/test_wi_structural_base_planner.py, 12 passing cases.

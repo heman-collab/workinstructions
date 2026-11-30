@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "identity_schema": {
+      "const": "cad-source-identity/1",
+      "default": "cad-source-identity/1",
+      "title": "Identity Schema",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceBinding"
+    },
+    "document_id": {
+      "minLength": 1,
+      "title": "Document Id",
+      "type": "string"
+    },
+    "configuration": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Configuration"
+    },
+    "entity_id": {
+      "minLength": 1,
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "definition",
+        "occurrence"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "identity_basis": {
+      "enum": [
+        "source_native_id",
+        "source_neutral_id"
+      ],
+      "title": "Identity Basis",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "document_id",
+    "configuration",
+    "entity_id",
+    "kind",
+    "identity_basis"
+  ],
+  "title": "SourceIdentity",
+  "type": "object"
+}

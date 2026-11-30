@@ -1,0 +1,104 @@
+Planning scene adapter
+Frozen mindmap owner: wi_scene
+Implementation: work_instruction/assembly_scene_adapter.py
+Category: Assembly scene preparation
+
+Purpose
+Bring the current source occurrence inventory, catalogue, CAD/BOM associations,
+quantity/property comparisons and interpretation coverage into one versioned scene.
+The scene preserves separate physical occurrences, including repeated identical
+parts, and every unresolved source record. It is not an installed assembly state,
+an accepted sequence, a manufacturing-feasibility decision or release approval.
+
+Inputs and ownership
+SceneRequest binds the current 1. Part list and descriptions, cad_bom_matcher.py
+WI result, Interpretation coverage and evidence, complete source records, the
+instruction context and explicit geometry-to-occurrence placements. Context
+dependencies retain all inherited source/evidence/quantity-basis references.
+Different owner artifact revision labels are permitted; exact source hashes,
+record fingerprints and explicit frame links determine compatibility.
+
+SceneRuntime carries actual current catalogue and matching packages. Their public
+owner validation APIs verify captured source/artifact/BOM bytes and snapshot
+derivation. They may rederive their own report as an integrity check; the scene
+introduces no matching rules, source winner, quantity expansion or reconciliation.
+Coverage is validated as an immutable derived evidence summary of its embedded
+owners. Scene preparation does not request fresh feature, mating or physical-property
+analysis. Captured native reports remain supplied evidence, not a fresh native
+reader execution or proof of complete source-assembly recovery.
+
+Coordinates and geometry
+Source local transforms and composed occurrence world transforms remain unchanged
+in SceneOccurrence.original. Explicit GeometryPlacement connects each occurrence's
+frame to the exact interpreter-local definition frame. world_geometry_pose composes
+the occurrence world transform with that mapping once. Runtime handles remain
+definition-local in millimetres; they are never pretransformed to world coordinates.
+Downstream consumers must apply world_geometry_pose once, not also the occurrence
+pose. Repeated occurrences can share a definition handle while retaining distinct
+identity, hierarchy, placement, matching and readiness records.
+
+Each GeometryRecord retains original source binding, optional converted artifact,
+actual input hash, interpreter report and part ID, local frame, millimetre output
+normalization, kernel version, current registry hash and explicit availability.
+Original-file format comes from intake's verified detection, not a caller label.
+The adapter reuses the existing STEP traversal and interpreter registry checker;
+it does not substitute name matching or geometric similarity for identity.
+
+materialize_scene_geometry imports each supported verified STEP input once and
+creates a LiveGeometryCache. The cache is process-local: its receipt and exact
+shape object identities are registered by the materializer. Reuse checks current
+source/packages, engine, frames and actual geometry registry content without any
+file import. A serialized receipt, arbitrary replacement shape or forged cache
+is not source verification. A serialized scene without live handles is restored
+by importing its verified source/artifact bytes. Unsupported formats, unavailable
+CAD runtime and failed geometry remain explicit; no dummy handle is produced.
+
+Output and consumer readiness
+SceneResult retains the complete parent artifacts, original occurrences, geometry
+records/receipt, explicit consumer availability and limitations. Matching conflicts,
+unmatched/ambiguous records, quantity populations and property discrepancies are
+preserved unchanged. A geometry-only consumer need not be blocked by an unrelated
+BOM association, while a consumer requesting mappings or quantity reconciliation
+receives the relevant missing inputs. Mapping readiness includes retained conflicts
+or unresolved linked property comparisons. Quantity readiness requires each
+selected occurrence to belong to its row's explicitly assessed population; a
+balanced subset never silently covers another occurrence or the whole assembly.
+Required source inventory, units, hierarchy and placement gaps retain the coverage
+owner's scoped availability even when a geometry shape can be loaded.
+None of these labels imply engineering
+acceptance or whole-assembly analysis.
+
+Shared AssemblyModel is emitted only when every retained occurrence can be
+represented with its actual definition, hierarchy, resolved frame mapping and live
+geometry. Otherwise the full scene report remains available and model is absent.
+The current shared Occurrence requires a definition and the existing coordinator
+requires geometry for each model occurrence; no surrogate identity, omitted
+occurrence or empty runtime handle is used to bypass those contracts.
+
+scene_handoff requires a named current SceneConsumer, revalidates scene/runtime
+bindings and returns the exact scoped occurrence/geometry evidence, availability,
+full original matching result, prepared BOM, coverage reference, current instruction
+context, model reference and limitations for connection, subassembly, motion, action or
+illustration owners. Those owners still implement their own algorithms.
+
+Coordinator integration
+bind_scene registers a CadOwnerBinding under wi_scene. Its explicit provider
+returns prepared SceneRequest/SceneRuntime packages for the current CadInvocation.
+The binding checks exact call/context, prepared BOM, instruction source records,
+captured source bytes, kernel and source-bound interpreter observations. Converted
+observations must also identify the exact input_artifact; an original-source
+observation cannot stand in for a converted input. It emits
+the complete scene payload, optional AssemblyModel and exactly corresponding
+GeometryBinding/runtime handles. prepare and restore_geometry are supported;
+restoration must reproduce the prepared model and geometry bindings exactly.
+Coordinator success requires an all-occurrence query for geometry, mappings and
+quantity reconciliation. An available geometry-only or subset consumer cannot
+authorize the complete scene for planning.
+The binding attests current interpreter code hash and kernel version. It adds no
+new coordinator stage and does not change upstream programs or main run_workflow.
+
+Validation limits
+Generated STEP tests execute the actual available CAD kernel and public owner
+contracts. Synthetic native identities, declarations and BOM parser records are
+labelled fixtures. They do not establish native vendor-reader acceptance, industrial
+physical feasibility, instruction acceptance or completion of the end-to-end system.

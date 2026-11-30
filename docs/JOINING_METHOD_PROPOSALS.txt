@@ -1,0 +1,98 @@
+Joining method proposals
+Frozen mindmap owner: wi_proposals
+Implementation: work_instruction/assembly_joining_proposals.py
+Category: Joining engineering
+
+Purpose
+Generate unconfirmed joining-method alternatives and physical hardware candidates
+from current Assembly connection query evidence and scene-matched BOM descriptions.
+Retain unresolved specifications, source conflicts, native multipart membership,
+fastener locations and the exact checked scope. No method is selected, specification
+validated, hardware allocated, process setting calculated or instruction approved.
+
+Current inputs
+JoiningRequest binds the exact ConnectionResult, its scene-matched BomPreparation,
+instruction/source context and resolved settings snapshot. There is no invented
+wi_proposals settings consumer. The request engine binds this implementation, the
+connection owner and the reused fastener-role classifier code. Changed sources,
+matching, descriptions, frames, role policy, settings or evidence invalidate reuse.
+
+Current BOM text and existing hardware roles
+The scene's matcher can contain current BOM descriptions that were not available
+when the earlier CAD catalogue/fastener report was built. For currently matched
+physical occurrences only, this program explicitly calls 4. Fastener identification's
+existing pure _text_categories service. It reuses that owner's vocabulary, misleading
+context exclusions and local-negation rules; it does not implement another classifier
+or run CAD recognition. BomRoleEvidence retains the actual occurrence mapping,
+original rows, description, parent/source references and classifier code version.
+Its categories are text_hypothesis evidence, never recognized or verified hardware.
+
+Existing fastener identification remains original evidence. A confidence label alone
+does not qualify a role: the candidate must link actual supporting IdentityEvidence.
+CAD declarations and semantic text remain separate from weak display/annotation
+hints and measured compatibility. Catalogue BOM role evidence must still match the
+current row, original source, exact description and occurrence association; stale or
+different evidence is retained unresolved. Ambiguous/unmatched BOM rows cannot create
+positive role support. Source/property conflicts and alternative specifications stay
+visible without choosing a source winner. BOM quantities never create occurrences.
+
+Bounded proposal policy
+Qualified bolt/screw/nut role evidence plus an existing relevant interface candidate
+can support mechanical_fastening as an unconfirmed hypothesis. Relevant geometry is
+an existing opposed planar/coaxial candidate or boundary-proximity observation;
+parallel/coaxial supporting geometry alone is insufficient. Washer, pin, other
+hardware, weak labels or geometry-only compatibility do not establish threading.
+
+For endpoint hardware, the supporting geometry belongs to that exact pair. A third
+hardware occurrence can support a multipart fastening hypothesis only through its
+existing candidate association and relevant geometric evidence to both requested
+members. Those existing references are retrieved, not geometrically rediscovered.
+Known endpoint locations and axes survive even when no association is known.
+
+Existing opposed_coaxial_candidate evidence can support a generic cylindrical_fit
+hypothesis. Fit class, interference, engagement, retention and assembly method remain
+unknown. Contact-only or native-mate-only evidence does not select weld, adhesive,
+fastening or another manufacturing method. No torque, tooling, thread specification,
+joint stack, clamped-member set or physical feasibility is invented.
+
+Physical scopes and unresolved work
+Duplicate/reversed queries for one unordered pair form one draft group; their original
+query IDs, requested frames, answers and order remain retained. A method's occurrence
+scope is its directly supported pair and any evidenced candidate hardware. Native
+multipart declarations remain whole original membership evidence; pair evidence is
+not spread to the entire native group. Reviewed overlays remain separate and cannot
+transfer their review to newly generated hypotheses.
+
+HardwareProposal records keep physical occurrence/definition IDs, original role and
+location evidence, current BOM role evidence and unresolved allocation. HardwareClaim
+lists distinguish a candidate in one draft scope from a candidate shared across
+different scopes. Neither grants ownership or multiplies a repeated part definition.
+Source query budget exhaustion and unchecked work remain explicit. ProposalCoverage
+describes retained records, not complete assembly joining. Specification questions
+are pending owner validation, not an exhaustive validator rule set.
+
+Handoffs and coordinator
+propose_joining builds the draft report; reload_joining verifies its exact current
+request and deterministic evidence projection. owner_payload retains the complete
+report. joining_handoff emits version-bound draft inputs for Joining specification
+validator, Joining engineering calculations, Joining tooling requirements, Base
+planning input handoff or Base-to-prerequisite handoff. These consumers still own
+their validation, calculations, tooling and support algorithms.
+Native declarations without a complete queried-pair association are retained as
+unassigned_native in both the report and every standalone consumer handoff. They
+remain original unresolved evidence even when no proposal contains their membership.
+
+bind_joining_proposals supplies the existing joining_proposals coordinator stage.
+It verifies exact scene and connection payloads, prepared BOM, settings and call
+context, and preserves the model. Completed draft generation reports succeeded even
+when every joining method remains unresolved, so the coordinator can forward the
+draft to its later optional joining dependency. This is not engineering acceptance.
+stage_scope('joining') does not automatically select joining_proposals; callers that
+want both must explicitly select both. No main run_workflow or upstream program is
+changed, and no deferred diagnostic forwarding is added.
+
+Acceptance limits
+Generated STEP tests obtain actual existing connection and fastener evidence before
+proposal generation. Native declarations and captured BOM rows are explicitly
+labelled fixtures. No-recognition tests prove this owner's boundary, not real native
+vendor acceptance, physical feasibility or completion of the whole instruction system.

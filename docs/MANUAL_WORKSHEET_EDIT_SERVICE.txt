@@ -1,0 +1,142 @@
+Manual worksheet edit service
+=============================
+Mindmap bubble: wi_manual_service
+Category: Run commands and diagnostics
+Program: work_instruction/manual_assembly_service.py
+Implementation: wi-manual-service-2
+Schema family: manual-worksheet-service/1
+
+Responsibility
+--------------
+Own the transport-neutral request boundary and an atomic in-memory edit batch.
+Manual assembly graph validator owns graph rules; Manual worksheet to recipe owns
+conversion. Missing implementations return explicit needs_information outcomes.
+There is no second graph validator, recipe format, renderer or planning pipeline.
+
+WorksheetSnapshot wraps the graph owner's declared schema and canonical JSON with
+assembly identity, the existing InputSnapshot source/occurrence/quantity registry,
+author, revision and parent/edit-request references. It accepts incomplete authored
+documents without claiming their graph or engineering validity. Schema validity,
+graph validity, compilation and reporting never establish physical approval.
+
+Requests
+--------
+handle_json(document, services=ManualServices(...)) accepts JSON. An exact
+{"operation":"schema"} request returns service boundary schemas. Other requests
+use ManualRequest and one of these operations:
+
+  validate  Submit the exact snapshot to Manual assembly graph validator.
+  edit      Check the expected identity/revision/hash, apply the whole batch to a
+            private document, then submit the candidate to that same graph owner.
+  compile   Require a current valid graph report, then request the existing
+            canonical RecipeHandoff from Manual worksheet to recipe.
+  generate  Verify the exact saved snapshot and explicit WorkflowRequest, then
+            call Work-instruction workflow once using its existing owner bindings.
+
+execute(request, services=...) is the typed library API. handle_json preserves
+malformed/unsupported JSON requests as structured invalid_input responses.
+schemas() exposes the boundary contracts, not an invented graph-owner schema.
+
+Every operation requires expected_snapshot, including the full record hash.
+Edits require new_revision and authored_by. Each edit addresses only graph_json
+using path segments: strings for object keys and nonnegative integers for list
+indices. add creates a new object member or inserts into a list; replace/remove
+require an existing member. Parent containers must exist. Add/replace value_json
+contains canonical JSON, with the string "null" representing a JSON null value.
+Metadata, source identities and physical status are outside the editable document.
+Layout coordinates have no service-defined sequencing meaning.
+
+An invalid edit rolls back the whole batch without calling graph owners. A valid
+graph accepts the candidate; an incomplete graph accepts an explicitly incomplete
+draft. An invalid graph, missing owner, failed callback or cancellation leaves the
+accepted snapshot unchanged. The proposed snapshot and owner diagnostics remain
+available where produced. Original objects are immutable. No edits write files.
+
+The result includes the full input request, proposed snapshot, edit_accepted,
+settings/context, exact owner calls/reports, issues and optional workflow result.
+result.snapshot selects the accepted snapshot; its as_reference() supplies the
+version/hash. The graph report also binds the proposed snapshot's exact reference.
+Compile results retain the canonical recipe's manual origin and physical scope.
+The service does not elevate them into instruction packages or release authority.
+
+Owner integration
+-----------------
+ManualServices accepts explicit ManualOwnerBinding(implementation_revision, invoke)
+bindings as graph and compiler. invoke(ManualOwnerCall) returns ManualOwnerReport.
+The call carries the exact snapshot, original request/context, resolved settings,
+optional shared prepared-BOM handoff and current structural report for conversion.
+Reports must bind that exact call/context/snapshot and original diagnostic owner.
+valid/incomplete/invalid are structural or conversion statuses, not physical tests.
+The implementation rejects stale/substituted reports and invented recipe origins.
+Optional BOM input reuses plan.adapt_prepared_bom and its quantity/source checks.
+
+Generate requires the saved WorksheetSnapshot as an available manual_worksheet
+source with a verified byte hash, matching assembly, source registry, occurrences,
+quantities, mappings and authored_record. The supplied generation settings must
+match the service settings. WorkflowServices belongs to the existing workflow;
+it still owns context, content, recipe, illustration, rendering and output gates.
+The service never invokes main run_workflow.py. Editing/compiling alone does not
+implicitly generate instructions. Native domain owners remain independently built.
+
+The generate binding checks the converter's manual origin and exact worksheet
+identity/revision/hash before the workflow consumes its response for illustration,
+rendering or publication. Supplied bindings are not mutated; their callbacks and
+artifacts are preserved, with the guard revision included in workflow provenance.
+Missing converter bindings remain explicit blockers. No workflow logic is copied.
+
+CLI and reporting
+-----------------
+  python -m work_instruction.manual_assembly_service --schema
+  python -m work_instruction.manual_assembly_service --request REQUEST.json --output ABSOLUTE_REPORT_ROOT --run-id SERVICE_RUN_ID
+
+Optional: --services trusted_project_module:factory
+The explicit factory takes ManualRequest and returns ManualServices. It is trusted
+executable project configuration, not an automatic plugin or model selection.
+
+CLI preflight captures the request, checks output/source separation and rejects
+existing run IDs. Settings are resolved by Planning settings resolver. The service
+records its actual outcome through Run records and diagnostic reporting and uses
+the shared atomic publisher for manual_worksheet_result.json, report/summary files
+and COMPLETE.json. Version conflicts and owner invalid/incomplete responses remain
+non-success results even if their diagnostic artifacts publish successfully.
+Malformed request/preflight failures return structured stderr before creating a run.
+Late reporting failures retain the typed library result with failed publication;
+interrupted publication is successful only when the exact commit is verified.
+Cancellation during the final request-file recheck retains the completed proposal,
+recipe and owner reports in a cancelled diagnostic result, closes the stage/run
+and attempts normal shared publication. The cancelled edit is not accepted. If
+publication is unavailable, the library still returns available records with failed
+delivery and cancellation status. Snapshot conflicts stop before that final recheck.
+Generate's instruction output root must be separate from the service report root.
+
+Exit codes: 0 success, 1 runtime/owner failure, 2 invalid input, 3 missing owner or
+information, 4 workflow budget limit, 5 publication failure, 6 snapshot conflict,
+130 cancellation. Reporting is diagnostic; no worksheet commit or release is claimed.
+Source authenticity/engineering semantics remain with source and domain owners;
+ordinary in-memory edit/compile requests do not reload CAD or authenticate sources.
+
+Persistence and remaining integration
+-------------------------------------
+This is a stateless service, not an authoritative worksheet store, HTTP endpoint,
+frontend or access-control service. Expected-version checks compare the supplied
+snapshot only. Results preserve parent/request history; the caller saves revisions.
+Identical edit requests can be replayed against identical supplied snapshots;
+callbacks may run again. A repeated CLI run ID is rejected, not silently replayed.
+
+Before collaborative deployment, assign storage/transport/access-control owners.
+That owner must compare authoritative stored revisions, atomically commit edits,
+deduplicate request retries and retain history. RunStore is not that authority.
+No durable collaborative-concurrency or exactly-once execution claim is made here.
+
+Manual assembly graph validator and Manual worksheet to recipe still require their
+own implementations. Tests use explicit owner contract doubles and the real shared
+contracts, workflow and reporting service; no physical CAD validation is claimed.
+The frozen mindmap, upstream programs and main run_workflow.py are unchanged.
+
+Exports: docs/MANUAL_WORKSHEET_EDIT_SERVICE_INDEX.json
+Tests: tests/test_wi_manual_assembly_service.py
+Focused regressions: tests/test_wi_manual_assembly_service_regressions.py
+Compatibility: wi-manual-service-2 keeps the same schema shapes and valid input
+records. Existing workflow and reporter implementations remain unchanged.
+The converter guard changes generation invocation identity; use a new explicit
+workflow run ID instead of implicitly reusing earlier generation publications.

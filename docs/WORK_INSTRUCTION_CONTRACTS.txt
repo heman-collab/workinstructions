@@ -1,0 +1,267 @@
+ASSEMBLY DATA CONTRACTS - IMPLEMENTED SHARED BOUNDARY
+=======================================================
+Program: work_instruction/assembly_contracts.py
+Neutral primitives: work_instruction/contract_core.py
+Mindmap bubble: wi_contracts / Assembly data contracts
+Category: Shared contracts and units
+Updated: 2026-11-26
+
+WHAT WE HAVE BUILT
+-----------------
+We have built the common data language used by the work-instruction programs.
+A contract specifies which fields a record carries, how identities and versions
+are connected, and which contradictory records must be rejected.
+
+For example, the same motor occurrence can appear in:
+  CAD/BOM identity -> position action -> before/after planning state ->
+  motion/support receipt -> whole-plan coverage -> instruction step -> image.
+
+These contracts keep the identity and relevant source/settings/evidence versions
+connected through that chain. A stale receipt, changed torque value, omitted
+action, incorrect image or review for an older revision must not silently enter
+a structurally valid handoff.
+
+The previously built request, source/BOM/occurrence, scalar quantity, pose,
+question/answer, requirement-phase and output-profile contracts remain supported.
+The remaining shared contract families are now implemented and tested. This
+completes the agreed data-contract implementation scope; it does not implement
+the algorithms owned by the other bubbles or complete the whole category.
+
+CONTRACT FAMILIES
+----------------
+1. Binding and identity
+   ContractContext, SettingsDependency, VersionedRecord and BoundRecord identify
+   assembly/request revisions, source byte hashes, relevant settings subsets
+   and caller-declared dependency records. SettingsDependency can consume the
+   existing settings resolver's ResultSettingsBinding through an explicit adapter.
+
+2. Assembly model and action catalogue
+   AssemblyModel carries CAD or authored occurrence identity, hierarchy, explicit
+   coordinate frames, groups and joints. AuthoredOccurrence supports manual
+   worksheets without manufacturing a CAD source or geometry. ActionCatalogue
+   checks occurrence/joint/group references and the declared dependency graph.
+   AssemblyAction preserves method, tools, sourced quantities, prerequisites,
+   completion conditions, effects, safety requirements and authorship.
+   Represented kinds include position, insert, fasten, tighten, join, inspect,
+   transfer, reorient, hold/release, fixture add/remove, cure/wait/readiness,
+   remove/loosen/replace and group build/mount/finish. This is representational
+   support, not a claim that the corresponding planning algorithms exist.
+   Unknown kinds are rejected or explicitly retained as unsupported.
+
+3. State, transitions and checkpoints
+   AssemblyState separates installation, resting/holding/clamping, loose/joined
+   attachment, inspection and action progress. Positioning does not itself set
+   joined/inspected status. Failed, interrupted and blocked progress stays explicit.
+   TransitionRequest binds the exact expected state, catalogue and idempotency
+   key. TransitionRecord records the state owner's outcome and receipt references.
+   StateCheckpoint preserves states, accepted history, pending work and the exact
+   request/outcome deduplication ledger. Broken chains, stale pending requests,
+   duplicate keys, altered payload bindings and repeated completed actions fail.
+   These are planning_simulation records; they cannot be relabeled physical
+   execution. Persistence, concurrency control and actual transition acceptance
+   remain the responsibilities of Assembly state and transitions.
+
+4. Motion request and specialist evidence
+   MotionRequest retains typed segments, occurrence-to-frame mappings, endpoint
+   poses, explicit trajectory references, obstacles, tools, fixtures, handling
+   equipment, sourced clearance and environment limitations. Rotation/combined/
+   transfer requests cannot silently become straight translation. Frame identity
+   cannot be swapped between parts or endpoints. Unknown motion stays explicit.
+   ValidationRequest declares the exact action/state/path and required check scope.
+   ValidationReceipt preserves original artifacts, owner, assessed phases/segments,
+   nominal versus tolerance-assessed geometry, evidence and limitations.
+   ValidationBundle checks matching request/owner/context and rejects incomplete
+   checks, partial paths or unresolved geometry presented as complete.
+   EvidenceRecord preserves source status. Inferred maps explicitly to proposed;
+   it never becomes verified simply by being converted or handed off.
+   Verified labels require supplied owner verification references.
+
+5. Candidate search and resume
+   CandidatePlan preserves canonical action references, declared prerequisite
+   order, continuous state history and declared goal status.
+   Catalogue validation checks that joint, occurrence, group and action goals
+   exist in that catalogue, including goals of partial candidates. Other goal
+   scopes remain with their owners; reference existence does not prove achievement.
+   SearchCheckpoint binds frontier, incumbent, engine/scoring policy and relevant
+   dependencies. SearchResult retains a best complete candidate after budget
+   termination and distinguishes it from no complete candidate and a supported
+   optimality claim. An optimal label needs an owner proof and an exhausted,
+   fully assessed declared search. These schemas do not search or score plans.
+
+6. Whole-plan coverage
+   CoverageRequest identifies the candidate, catalogue, requirements, evidence
+   bundles and expected scope. CoverageResult preserves findings for those
+   targets. CoverageAssessment rejects omitted targets in a complete-draft claim
+   and mismatched source/settings/evidence/request bindings.
+   A complete candidate is not automatically complete coverage; a complete draft
+   is not production release. The coverage owner determines applicable targets
+   and performs the actual completeness assessment.
+
+7. Canonical recipe and action-to-step mapping
+   CanonicalRecipe stores engineering action data once. Steps reference ordered
+   segments of those actions. ActionStepMapping supplies the reverse direction.
+   Grouped/split steps must preserve every action and its segment order.
+   RecipeHandoff compares canonical actions with the source catalogue and checks
+   the candidate/coverage handoff. Changed quantities, units, tools, evidence,
+   omitted actions, altered order or a dependency placed too late are rejected.
+   Instruction prose remains owner-reviewed content; the schema does not prove
+   that a natural-language sentence has the same engineering meaning.
+   Manual recipes retain authored origin and unassessed/partial physical scope.
+   Missing planning requirements cannot be disguised as future execution
+   obligations. Explicit execution-only obligations may remain unperformed.
+
+8. Illustration, page and document integrity manifests
+   IllustrationRequest binds recipe/step/actions/occurrences/state/geometry/frame
+   and static, schematic or validated-motion depiction. A validated-motion label
+   requires its original motion evidence reference.
+   IllustrationManifest binds returned assets to the exact requests and checks
+   required assets. InstructionPage links the exact recipe, steps and assets.
+   DocumentIntegrityReport carries owner results for identity, units/content,
+   asset links, screen layout, print layout and callout legibility.
+   InstructionPackage rejects stale page/asset hashes and incomplete integrity
+   evidence for delivery_ready_draft. It never authorizes production release.
+   ArtifactReference.assert_bytes checks supplied bytes against hash/size without
+   opening a file. Actual rendering, CAD image generation and screen/print
+   inspection remain with their owners; no PDF export is implemented here.
+
+9. Scoped review, changes and diagnostics
+   ReviewDecision records engineering, content or visual scope against exact
+   record revisions. It does not authenticate a reviewer or grant release.
+   RevisionChange distinguishes editorial, engineering and ambiguous edits.
+   Editorial classification cannot hide setting/tool/sequence/geometry/quantity/
+   acceptance changes. Engineering and ambiguous changes retain explicit owner
+   invalidation requests. Ambiguous changes stay pending.
+   A reviewed change means the required scoped decisions are recorded; outstanding
+   specialist revalidation is still performed and tracked by its owner.
+   DiagnosticEnvelope carries version-bound findings and artifact references.
+
+HOW TO USE THE VALIDATORS
+------------------------
+Use model_validate/model_validate_json on incoming data. Models and nested
+collections are immutable. Use validated_replace for checked replacements;
+model_construct and unchecked model_copy are trusted internal escape hatches,
+not intake APIs.
+
+A standalone record checks its local structure. Validate a complete handoff to
+check cross-record closure:
+  ActionCatalogue for model/action references;
+  StateCheckpoint for states/history/pending/deduplication;
+  ValidationBundle for request/receipt scope;
+  CoverageAssessment for coverage request/result;
+  RecipeHandoff for catalogue/candidate/coverage/recipe;
+  InstructionPackage for recipe/illustrations/pages/integrity;
+  RevisionChange for changed records and scoped decisions.
+
+Call assert_catalogue on standalone state/candidate/motion records when their
+current catalogue is available. Call assert_current on saved checkpoint,
+coverage or review records with the current owner inputs before reuse.
+IllustrationManifest.assert_recipe checks its current recipe.
+
+Schemas cannot discover omitted dependencies or engineering requirements.
+The producing owner must supply the complete relevant source, policy, state,
+environment and evidence dependencies. The consumer still verifies native
+evidence and actual source contents. Supplied reports and hashes establish
+structural linkage, not truth or approval.
+
+UNITS, FRAMES AND ENGINEERING INPUTS
+----------------------------------
+Quantity meaning stays explicit: torque/energy, ratio/count, angle, absolute/
+differential temperature and friction must not be conflated. SourcedQuantity
+validates scalar units through the unchanged shared measurement library while
+retaining original values, units and source references. No torque, friction,
+clearance, handling capacity or acceptance criterion is invented.
+
+normalize_quantity takes an explicit target unit from the adapter. The shared
+measurement defaults are m/radian/s; assembly poses use mm translations and
+right-handed column-vector transforms. Adapters needing assembly length/angle
+outputs explicitly request mm/degree. These scalar conversions do not perform
+coordinate-frame transformations. Numerical serialization roundoff is separate
+from manufacturing tolerance, uncertainty and required physical clearance.
+
+UnresolvedQuantity retains supplied range/uncertainty/unsupported expressions
+and a reason. It is not silently reduced to a scalar. Specialist owners must
+provide supported representations or resolve those inputs.
+
+VERSION, FINGERPRINT AND COMPATIBILITY RULES
+-------------------------------------------
+Schema version: work-instruction-contracts/1.
+Record encoding: wi-canonical-json/1.
+All existing foundation schemas remain unchanged; the new record types are
+additive. Existing valid request/settings records keep their encoding.
+Unknown versions are rejected; no legacy migration is inferred or hidden.
+
+Record fingerprints wrap contract type, schema version and serialized record.
+Canonical JSON sorts object keys, preserves semantic array order and Unicode,
+uses finite numeric values, distinguishes integers from floats and normalizes
+floating-point negative zero. Source content hashes identify file bytes; record
+hashes identify structured records. Neither is a signature.
+
+Set-like context dependency comparisons are insensitive to collection ordering.
+By default, a handoff requires one exact settings snapshot. Explicit
+allow_equivalent_settings reuse permits a different snapshot only when relevant
+subsets and all other declared context match. The settings resolver's result
+bindings handle broader cache lookup; any reused result retains its producing
+provenance and is explicitly rebound by the future workflow.
+
+References are directed to avoid circular hashes: a completion receipt can be
+referenced by a resulting state before that state is referenced in the transition
+record. A motion request refers to its catalogue/action ID; the catalogue does
+not embed that request's fingerprint. Composite envelopes bind both sides later.
+
+IMPLEMENTATION EVIDENCE AND EXAMPLES
+------------------------------------
+docs/ASSEMBLY_CONTRACT_INDEX.json lists 32 new exported schemas and seven
+versioned example records with expected fingerprints. Examples demonstrate:
+  - state checkpoint and deduplication;
+  - combined motion request with environment limitations;
+  - native validation bundle;
+  - validated-plan recipe handoff with split/grouped actions;
+  - manual worksheet recipe without CAD;
+  - instruction package and page/image integrity;
+  - engineering revision with three review scopes.
+
+These are illustrative fixtures with placeholder source/owner hashes, not
+actual CAD validation, rendered files or authenticated approvals. No example
+runs a model, opens CAD, invokes manufacturing programs or authorizes release.
+
+From the project directory:
+  python -m pytest tests/test_wi_assembly_contracts.py tests/test_wi_complete_contracts.py tests/test_wi_planning_settings.py -q -W error
+
+To validate an example record:
+  from pathlib import Path
+  from work_instruction.assembly_contracts import RecipeHandoff
+  record = RecipeHandoff.model_validate_json(
+      Path('examples/work_instruction/validated-recipe-handoff.json').read_text())
+  print(record.recipe.origin)
+  print([(step.step_id, [a.action_id for a in step.actions])
+         for step in record.recipe.steps])
+
+JSON Schema exports describe field structure. Python validators additionally
+check identity, graph, reference and claim consistency. JSON Schema validation
+alone is not an equivalent acceptance gate.
+
+OWNERSHIP AND WHAT COMES NEXT
+----------------------------
+This implements the shared contracts used by the existing mindmap bubbles:
+scene preparation, action catalogue, state/transition handling, motion/support/
+access, search, whole-plan coverage, recipe conversion, illustrations, rendering,
+review, diagnostics and settings. It introduces no new program bubble.
+
+Those owner programs still need their implementations and integration tests:
+CAD/source verification and adapters; real engineering and physical checks;
+state transaction/persistence machinery; sequence search; coverage calculation;
+manual graph processing and recipe conversion; CAD illustrations; page rendering;
+review execution, reporting and the work-instruction workflow.
+
+The WI boundary for Measurements and unit conversion is now implemented in
+assembly_measurements.py; see docs/ASSEMBLY_MEASUREMENTS.txt. The requirements/
+evidence reconciliation handoff is now implemented in assembly_requirements.py;
+see docs/ASSEMBLY_REQUIREMENTS.txt for supported scope and integration limits.
+Upstream modules, the original frozen architecture and main run_workflow.py
+remain unchanged.
+
+Architecture references remain in the original project:
+C:/Users/himan/Downloads/Stonair/train test 4/Gigafactory Work Instructions/docs/Full_Process_Mindmap.html
+C:/Users/himan/Downloads/Stonair/train test 4/Gigafactory Work Instructions/docs/SHARED_CONTRACTS_UNITS_RESPONSIBILITIES.json
+Related decisions were also checked in the earlier chat:
+codex://threads/01a1da94-fe01-74d2-a8e2-abd5f48509b8

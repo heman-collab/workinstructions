@@ -1,0 +1,28 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(r'C:\Users\himan\Downloads\Stonair\train test 4\gigafactory work instrctions 2')
+sys.path[:0] = [str(ROOT), str(ROOT / 'backend'), str(ROOT / 'tests')]
+import test_wi_action_motion_bridge as sample
+from work_instruction import action_motion_bridge as study
+from work_instruction import state_motion_bridge as installation
+from work_instruction import state_execution_checks as execution
+from work_instruction import assembly_motion_validator as engine
+
+
+def test_exact_later_candidate_with_identical_segments():
+    req = sample.request()
+    original = req.path.paths.candidates[0]
+    later = original.validated_replace(record_id=original.record_id + ':independent-source', rationale='Same trajectory supplied with independently identified candidate provenance')
+    paths = req.path.paths.validated_replace(candidates=(original, later))
+    exe = req.path.execution.validated_replace(environment=req.path.execution.environment.validated_replace(path=paths.as_reference()))
+    path = req.path.validated_replace(paths=paths, execution=exe)
+    later_motion = installation.build_motion(path, later)
+    engine_request = req.engine_requests[0].validated_replace(motion=later_motion, paths=paths, environment=exe.environment, validation=execution.validation_request(exe))
+    adapter = engine.EngineAdapter((engine_request,))
+    shared = installation.check_installation(path, adapter)
+    assert shared.receipt.outcome == 'passed'
+    assert shared.selected_path == later.as_reference()
+    # The standalone wrapper must accept the same exact, valid owner inputs.
+    diagnostic = req.validated_replace(path=path, engine_requests=(engine_request,))
+    assert study.study_motion(diagnostic).delegated == shared

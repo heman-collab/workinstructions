@@ -1,0 +1,55 @@
+Joining specification handoff
+Frozen mindmap bubble: wi_reviewed_joining
+Implementation: work_instruction/reviewed_joining_bridge.py
+
+Boundary
+JoiningHandoffRequest binds the target planning-request identity/revision, current
+Joining specification validator request, optional caller-supplied review metadata,
+consumer and engine fingerprints. prepare_joining_handoff dispatches the validator
+exactly once. All specification rules stay in that owner; this handoff never
+regenerates joining proposals, recognizes geometry or calculates engineering
+settings. The result supplies the joining portion of the target planning request
+as an immutable version-bound payload for downstream planning owners.
+
+Preservation
+The full validator result and original request remain attached, including all
+supplied values, WPS/calculation evidence, incomplete/conflicting/not-evaluated
+records, tooling requirements, candidates, rankings, settings, selected-tool intent
+and unresolved conditions. Exact tooling links remain distinct from review metadata.
+No top-ranked tool is promoted to a selected or approved instruction setting.
+
+Review provenance and allocation
+Reviewer identity/reference and accepted/rejected/revision/comment decisions are
+supplied provenance, not authenticated approval. Accepted metadata cannot make an
+incomplete declaration complete. Hardware allocation is eligible only for complete
+declarations, and supplied adverse/conflicting reviews withhold it pending resolution.
+Missing reviews are explicitly labeled not_supplied. Eligible declared allocation
+does not establish installed state, load transfer, rigidity or strength.
+
+Invalidation and reuse
+Reject stale target revisions, parent sources/settings, review targets, evidence
+references, tooling records or engine fingerprints. reload_joining_handoff checks
+the exact consumer and current request and verifies the saved immutable owner
+contracts; it does not dispatch declaration validation, recognition, calculation
+or tool suggestion again. Altered ownership, hidden unresolved findings, changed
+review metadata or promoted tool choices cannot survive result validation.
+
+Supported consumers
+Base planning input handoff, Independent subassembly planning, Subassembly action
+compiler and Assembly action catalogue. They receive this same provenance-bound
+joining payload; physical planning/validation remains with those owners.
+
+Public API: prepare_joining_handoff, reload_joining_handoff.
+Public artifacts: docs/JOINING_SPECIFICATION_HANDOFF_INDEX.json.
+Tests cover single dispatch, review/validation separation, ownership withholding,
+stale targets, exact consumers, original tooling retention and tamper rejection.
+
+Verified reuse correction (2026-11-27)
+The validation field requires an exact result in the validator's owner-verified
+fingerprint cache. This applies during nested parsing as well as public reload.
+Cold or evicted artifacts fail closed with an explicit owner-verification request;
+call assembly_joint_rules.reload_validation(saved_validation_json, current_request)
+once, then reload this handoff. The trusted fingerprint is obtained by successful
+owner evaluation, never from a self-supplied hash. Review/allocation packaging
+still checks its own inexpensive derivation. Consumer regression tests count the
+semantic _derive boundary, not merely the public validate_joining entry point.

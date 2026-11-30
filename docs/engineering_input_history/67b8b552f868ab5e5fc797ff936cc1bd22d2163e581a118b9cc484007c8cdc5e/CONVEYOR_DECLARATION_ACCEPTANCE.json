@@ -1,0 +1,13 @@
+{
+  "schema_version": "conveyor-declaration-acceptance/1",
+  "scope": "Source-bound requirement reconciliation only; no full CAD workflow or engineering approval claimed",
+  "output_directory": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\outputs\\integration-conveyor-materials\\7ee7bed56cda47adb49b8f4d3c7675cf",
+  "cad_sha256": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+  "input_sha256": "7c29ce8a0d20744bf75a3cc3b988e9cd236f1e1a759dd8f0251a6e537e6ff9b3",
+  "definition_count": 9,
+  "declared_materials_resolved": 9,
+  "proposed_grades_retained": 9,
+  "open_questions": 9,
+  "engineering_completeness": "not_assessed",
+  "release_authorized": false
+}

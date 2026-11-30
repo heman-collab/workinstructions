@@ -1,0 +1,15 @@
+{
+  "schema_version": "review-declarations/1",
+  "record_id": "conveyor-user-weld-2026-11-29",
+  "revision": "1",
+  "source": "User instruction in Codex, 2026-11-29",
+  "source_quote": "Joining is welding 1/4 inch fillet weld, tooling is not requried for now leave the place blank where tooling is requried. Same with support, safety.",
+  "joining_method": "welding",
+  "weld_type": "fillet",
+  "nominal_size_inch": 0.25,
+  "size_basis": "nominal_unspecified",
+  "tooling": "",
+  "support": "",
+  "safety": "",
+  "blank_fields_status": "deferred_by_user"
+}

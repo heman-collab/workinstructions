@@ -1,0 +1,97 @@
+3. Part and assembly features
+Frozen mindmap owner: cad_task_features
+Program: cad_feature_recognition.py
+
+Purpose
+Recognize supported geometric features on each mapped part definition, preserve their
+dimensions and topology references, and make bounded geometric observations about
+specified occurrences. A hole is a geometric bore, not proof of drilling; repeated
+placements are not proof of design intent; coaxiality is not an inferred mate.
+
+Execution and ownership
+build_part_features(FeatureRequest, CatalogPackage) validates the complete current
+catalogue handoff and original/converted/BOM bytes. It reopens supported STEP bytes
+through universal_cad_interpreter.interpret_cad, which calls interpret_geometry and
+the unchanged hole, surface and exterior recognizers. It selects parts only through
+the catalogue's evidenced definition/interpreter-part mappings, never labels.
+One whole STEP input is executed once for all mapped definitions using that report.
+No adapter is invented for an unsupported native/mesh/BREP input.
+
+FeatureRequest embeds the current CatalogResult, engine_stamp(), FeatureSettings,
+explicit GeometryPlacements, and ordered RelationQueries. The engine stamp includes
+CadQuery/OCP versions and hashes of the interpreter, recognizers and this owner.
+Its complete request fingerprint binds source, mappings, policy, budgets and engine.
+Runtime absence, unsupported input, budget termination and execution failure remain
+explicit, with every mapped/unmapped catalogue definition retained in output.
+
+Output
+FeatureResult retains input executions and the complete immutable raw geometry JSON.
+OwnedFeature provides definition ownership, revision-local native feature identity,
+local frame, face IDs, incident edge IDs, original observations and numeric values
+with their original mm/mm2/mm3/degree paths. No manufacturing specification is added.
+DefinitionFeatures keeps recognized features, unresolved candidates, description-only
+geometry and complete per-face accounting distinct. Original boundary labels,
+unclassified faces, issue records, dimensions and face/edge topology remain in
+geometry_json. 'Reported' means execution observations are available; it never means
+every design feature was recovered. complete_feature_recovery is always false.
+
+Supported families and limits
+Reuse straight/coaxial through/blind holes, counterbores and countersinks; supported
+rectangular pockets/channels and capsule slots; qualified cylindrical fillets and
+planar chamfers; external cylinders, qualified hex-head geometry, shoulders and
+L profiles. Intersections, unsupported boundaries, drafted/island pockets, freeform
+blends, arbitrary bosses/profiles and open/mixed geometry remain unresolved or
+unclassified according to the existing recognizers. Their actual fixed 1e-5 mm
+tolerance and embedded angular checks are recorded, not presented as adjustable.
+
+Assembly relations
+Relations are evaluated only for the explicit query list. GeometryPlacement requires
+an evidenced transform from the interpreter's local frame into each occurrence's
+local frame. The source structure's world pose is then composed exactly once. Equal
+units or a matching part ID do not authorize an implicit identity frame transform.
+Suppressed/configuration-unresolved participants and missing mappings are unassessed.
+
+coaxiality: two recognized features selected by occurrence and native feature ID;
+compare transformed analytic axes using the request's distance/direction thresholds.
+regular_translation_pattern: ordered >=3 uses of one definition; same orientation
+and equal nonzero translation steps. Orientation compares rotation-matrix components
+under relation_direction_tolerance; no circular or arbitrary pattern inference.
+world_envelope_separation: conservative separation of world AABBs enclosing the
+transformed local envelopes. Positive values are lower bounds at those poses only;
+zero means solid clearance is undetermined, not collision/contact. Exact solid,
+insertion and tooling clearance remain outside this observation's capability.
+
+Limits and handoffs
+Input-count budget limits whole-input executions, not per-definition kernel work or
+elapsed time. Relation-count budget retains every unchecked query. Record limits
+reject oversized requests/results rather than silently truncate observations.
+No claim of exhaustive assembly relation discovery or recognition completeness.
+
+reload_part_features verifies derived snapshots, exact current request/engine/source
+bindings and reexecutes current geometry. A self-consistent edited JSON snapshot does
+not establish current kernel evidence. Consumers should use FeaturePackage/current
+reload, not deserialize a FeatureResult and treat it as verified execution.
+
+Connections
+Incoming: 1. Part list and descriptions (owned inventory, mappings and source package),
+universal_cad_interpreter.py (actual geometry/topology and existing recognizers).
+Outgoing: 2. Mating surfaces and constraints, 4. Fastener identification, and
+Interpretation coverage and evidence consume owned feature records/current package
+as their owners are built. safety_geometry_input(package, current_request) verifies
+the actual current feature package and creates the existing safety owner's typed
+SafetyInput with exact source bindings, result reference and occurrence identities.
+It supplies geometry evidence registration only, creating no SafetyFact or controls.
+Rule-specific safety interpretation remains with its evidence provider/owner.
+This owner does not infer sharpness, exposure,
+safe use, manufacturing feasibility, instructions or approval. Diagnostic forwarding
+remains deferred as previously agreed.
+
+Validation
+Real generated STEP shapes exercise the existing kernel and this owner; synthetic
+native-semantic fixtures exercise the adapter/structure/catalogue boundary. They do
+not establish vendor-format reader support, design completeness or physical approval.
+The isolated CAD test environment is separate from the application's original Python
+environment. Install requirements-cad.txt to provide the project's pinned CAD stack.
+
+Schemas/example: docs/PART_AND_ASSEMBLY_FEATURES_INDEX.json
+Tests: tests/test_wi_cad_feature_recognition.py

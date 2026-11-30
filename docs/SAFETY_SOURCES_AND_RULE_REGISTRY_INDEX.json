@@ -1,0 +1,32 @@
+{
+  "schema_version": "safety-rule-registry/1",
+  "mindmap_bubble": "safety_sources",
+  "name": "Safety sources and rule registry",
+  "category": "Operations and workplace",
+  "implementation": "safety_rule_registry.py",
+  "implementation_revision": "wi-safety-rule-registry-2",
+  "schemas": [
+    {
+      "class_name": "RegistryRequest",
+      "path": "schemas/work_instruction/safety-rule-registry-request.v1.schema.json"
+    },
+    {
+      "class_name": "RegistrySnapshot",
+      "path": "schemas/work_instruction/safety-rule-registry-snapshot.v1.schema.json"
+    },
+    {
+      "class_name": "RegistryInvalidation",
+      "path": "schemas/work_instruction/safety-rule-registry-invalidation.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "RegistryRequest",
+      "path": "examples/work_instruction/safety-rule-registry-request.v1.json",
+      "purpose": "Entirely synthetic source/rule/reviewer records; not real regulations or compliance evidence"
+    }
+  ],
+  "documentation": "docs/SAFETY_SOURCES_AND_RULE_REGISTRY.txt",
+  "tests": "tests/test_wi_safety_rule_registry.py",
+  "regression_tests": "tests/test_wi_safety_rule_registry_regressions.py"
+}

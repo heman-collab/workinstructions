@@ -1,0 +1,42 @@
+{
+  "schema_version": "work-instruction-run-records/1",
+  "run": {
+    "record_id": "run-1",
+    "revision": "1",
+    "record_sha256": "ec696293694b575735b5b5ef924cd45783bf1d2d83425a6918edb90bdbe1f7ed",
+    "fingerprint_version": "wi-canonical-json/1"
+  },
+  "publication_id": "draft-1",
+  "request_sha256": "d04cedad6a26b5e8d4db0f0c7a4c0aa7a28481148f3edc3b2bd23cc7e28fcc65",
+  "files": [
+    {
+      "relative_path": "artifacts/pages/draft.txt",
+      "content_sha256": "b3b288822f43379018b3f6705a636018253f8ad905ca046b04a2ae534fa0ab0b",
+      "byte_count": 17
+    },
+    {
+      "relative_path": "publication.json",
+      "content_sha256": "2eaf32c51b6777e0d21537ff21103bf8b3767eff7f01638510b148ee022dcad7",
+      "byte_count": 2880
+    },
+    {
+      "relative_path": "report.json",
+      "content_sha256": "c8ae236d3dbb66f506d057519b2c51c4205d3b1201d8b117a6828df30f010202",
+      "byte_count": 7540
+    },
+    {
+      "relative_path": "summary.json",
+      "content_sha256": "4d7265cf5d18edf35a36df79ba6488ca4b68a437b1d7a3fc783978ff51bfe082",
+      "byte_count": 1652
+    },
+    {
+      "relative_path": "summary.txt",
+      "content_sha256": "d6ea658b8f4bc91f2337cbb9d9b7c4317b9db66e2a1e44a3856357b5e871efba",
+      "byte_count": 1266
+    }
+  ],
+  "publication_status": "committed",
+  "requested_completion": "blocked",
+  "produced_profile": "diagnostic",
+  "release_authorized": false
+}

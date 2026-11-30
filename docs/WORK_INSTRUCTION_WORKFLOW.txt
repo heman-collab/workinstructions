@@ -1,0 +1,217 @@
+Work-instruction workflow
+=========================
+Exact mindmap bubble: wi_plan
+Category: Run commands and diagnostics
+Program: work_instruction/plan.py
+Contract: work-instruction-workflow/1
+Frozen reference: original project's docs/Full_Process_Mindmap.html and
+docs/WORK_INSTRUCTION_WORKFLOW_ARCHITECTURE.json (2026-11-25 baseline).
+
+Responsibility
+--------------
+This is the single instruction-run entry point. It validates an explicit request,
+captures source bytes and hashes, resolves one effective settings snapshot, calls
+the responsible owners, applies downstream gates and records/publishes the result.
+It does not invoke main run_workflow.py. It does not execute manufacturing work.
+
+Five explicit modes share the entry:
+- cad_bom: bom_parser.py -> Assembly planning coordinator.
+- prepared_search: Search and validation adapter -> Assembly sequence search.
+- prepared_candidate: Search and validation adapter -> Action validation coordinator.
+- manual_worksheet: Manual assembly graph validator -> Manual worksheet to recipe.
+- manual_recipe: supplied canonical recipe checked by Instruction page renderer.
+
+Automatic paths require Whole-plan coverage validation before CAD instruction
+content and evidence and Validated plan to instruction recipe. Manual paths retain
+authored/unassessed physical scope. All instruction outputs converge on CAD
+instruction illustrations, Instruction page renderer, and Review decisions and
+revisions. Run records and diagnostic reporting owns the journal and atomic local
+publication; Work-instruction workflow owns the final outcome.
+
+Shared context owners can resolve source/site facts early. CAD/search/validation
+owners return ContextNeed at a canonical action/state boundary. The coordinator
+dispatches the named context owner and re-enters the requesting stage only when
+the refreshed context is ready. Dispatch, context rounds, elapsed time, search
+attempts and answer revisions are bounded. No complete plan is required merely to
+request action-dependent context.
+
+API and owner connections
+-------------------------
+Preferred API:
+  result = plan_instructions(request, services=WorkflowServices(bindings))
+
+WorkflowRequest wraps the shared InstructionRequest, settings input, versioned
+evidence, phase-classified requirements, quantity bases and optional required
+review scopes. Output directories must be absolute. Run IDs must satisfy the
+reporter's portable storage-ID contract. The source reference must match actual
+file bytes. Request/mode/schema incompatibility raises a validation error.
+
+Bindings use exact mindmap IDs; OWNER_NAMES supplies the exact display names.
+OwnerBinding contains an implementation revision and run(Invocation) callback.
+Invocation carries a frozen StageCall, verified source bytes and cooperative run
+control. StageCall carries the exact request, effective settings, upstream typed
+results, requirements, quantity bases, accepted declarations and optional approved
+checkpoint. Settings consumers must be declared before those owners run.
+
+OwnerResponse returns OwnerResult plus artifact bytes separately. Products use
+Assembly data contracts for catalogues, candidates, validation bundles, coverage,
+recipes, illustrations, packages and reviews. A result must identify the exact
+owner, operation, call fingerprint and context. One owner cannot assert another
+owner's product or gate. Catalogue sources, coverage, recipe and page/asset/review
+references are checked against the exact current dependencies.
+
+OwnerPayload carries actual owner-specific context/content as canonical JSON,
+with its schema identity and evidence references. The frozen JSON string avoids
+mutable dictionaries inside persisted snapshots. Ready context/content requires
+this payload; the specialist producer and consumer own its schema and meaning.
+The coordinator does not invent domain fields or validate specialist physics.
+
+Part requirements and evidence reconciliation is wired to the existing new
+assembly_requirements adapter when source owners supply RequirementsRequest
+observations. Its underlying upstream comparison/unit owners remain unchanged.
+
+BOM intake and compatibility
+----------------------------
+  plan_instructions(prepared_bom_mapping, workflow_request, services=...)
+
+This maps the existing parser's source_sha256/rows/evidence_reference/measurements
+shape into BomPreparation. Original JSON, source row locators and owner part IDs
+remain available. Quantity basis must be supplied with evidence: per_parent,
+per_assembly, run_total or unresolved. Quantities are never multiplied by build
+quantity here. Missing basis/value/unit or parent identity remains a blocker.
+No route, machine allocation or cost field is an unconditional requirement.
+
+For raw files, register the existing explicitly configured parser with:
+  bindings['parse'] = bind_bom_parser(parser_callable,
+      implementation_revision='actual-parser-code-and-policy-revision')
+
+The parser callable receives a temporary snapshot of the captured source bytes,
+with the original filename/extension. Its output uses the same prepared mapping.
+Parser/model policy belongs to the caller and source owner. This coordinator
+does not silently select a configured model or make network calls.
+
+The historical callable name and command flags are retained. Unknown unversioned
+planning shapes are explicitly rejected; no removed legacy planner is copied.
+The old bare transition_validator callback cannot supply the required owner
+evidence contract: register Action validation coordinator under wi_execution.
+
+CLI
+---
+  python -m work_instruction.plan --request request.json
+  python -m work_instruction.plan --processes prepared-bom.json \
+      --planning-inputs request.json --output C:\absolute\output
+
+Both request forms use WorkflowRequest JSON. --output replaces the destination
+before fingerprinting. The command uses the currently integrated owners. Missing
+owner implementations are explicit blockers, not successful stub algorithms.
+The supplied diagnostic example intentionally declares missing source files.
+
+Exit codes: 0 successful requested command/profile; 2 invalid input; 3 needs
+information; 4 runtime/storage/publication failure; 5 budget limited; 130 cancelled.
+The JSON summary reports requested profile, produced profile, engineering scope,
+search quality, coverage, review, publication and termination independently.
+
+Output gates and publication
+----------------------------
+diagnostic: records findings and retained progress without claiming instructions.
+authored_manual_draft: requires canonical authored structure, content, required
+assets and page integrity. This does not establish physical validation.
+validated_planning_draft: also requires the exact complete candidate, per-step
+validation bundles, complete coverage/requirement inventory and current context.
+
+Planning/both requirements need the original owner's current assessment. Missing,
+failed or unresolved planning evidence cannot be deferred to execution-only to
+pass a gate. Execution-only obligations remain explicitly open and unperformed.
+Unresolved required-for classification blocks validated planning. A pending review
+may remain a draft; requested review scopes require accepted decisions covering
+the exact package. None of these statuses authorizes production release.
+
+The GateReport records the exact contributing owner references and decisions.
+Search optimality claims are preserved only from owner-established search results.
+Cancellation/budget limits stop later owner dispatch and retain a valid incumbent
+or partial progress. Running synchronous callbacks must cooperate with RunControl;
+the coordinator cannot forcibly interrupt a native call or undo owner side effects.
+
+Committed files reside under:
+  <destination>/runs/<run_id>/publications/attempt-N-evaluation-M/artifacts/
+  09_assembly_planning.json
+  09_work_instructions.json
+  09_work_instructions.html
+  <owner asset/page paths>
+
+The renderer must supply the main page at 09_work_instructions.html so relative
+asset links retain their validated meaning. Paths and bytes pass the reporter's
+publication checks. Blocked instruction profiles produce explicitly labeled
+diagnostics, whose successful publication does not complete the requested draft.
+The stored result is the pre-commit decision; COMPLETE.json supplies the committed
+receipt. The API combines these into the returned result without a self-reference.
+publish=False still records the run journal but commits no output artifact set.
+
+Exact completed retries verify the reporter receipt and return the existing result
+without repeating owner calls. Changed invocations cannot reuse a run/evaluation
+identity. Historical results cannot be treated as current after source changes.
+Interrupted uncommitted runs are retained; they are not blindly redispatched.
+
+Answers, revisions, reuse and resume
+-----------------------------------
+Continuation(previous=result, answers=...) routes the answers through Engineering
+specifications and constraints, then the original question owner's validate_answer
+callback. CAD-internal questions may be returned through Assembly planning
+coordinator while retaining their original owner. Wrong IDs, stale bindings,
+conflicting answers and wrong types/units remain recorded and do not close the
+question. Correlation rejection is not fabricated as a specialist verdict.
+
+Accepted answers create a new request revision and increasing attempt, with the
+previous request reference, attributed declarations, owner decisions and explicit
+descendant invalidation. The original evidence/result remains immutable. Open old
+questions must be reissued by their owner against the current revision. A declaration
+does not become a verified engineering receipt merely because it was accepted.
+
+Explicit revisions supply revised_request, changed_owners and an editorial,
+engineering or ambiguous classification. They retain prior requirement identities
+and cannot hide changed engineering/source evidence as editorial work. Changed
+source/engineering inputs conservatively invalidate the engineering chain; scoped
+changes use the recorded dependency graph plus aggregate output dependencies.
+Changed effective settings/output profile requires a new run identity. Every run
+has one settings snapshot and requested profile.
+
+Unaffected work is reused only through the owner's approve_reuse callback returning
+a fully current-bound response. Without approval it reruns. Resume requires an
+explicit recorded CheckpointReference plus validate_resume returning the same
+checkpoint with a current owner validation. The execution result must also return
+consumed_resume equal to that call's approved checkpoint. Resume calls bypass
+approve_reuse; missing confirmation blocks downstream work without rewriting the
+owner's native outcome. Assembly planning coordinator receives resume on its plan
+call and forwards confirmation only after its original state/search owner has
+confirmed consumption. The reporter stores references; it does
+not resume search or decide compatibility. Hard-interrupted runs without a final
+WorkflowResult are preserved for inspection; create a new explicit invocation
+through the checkpoint-owning service rather than guessing missing workflow state.
+
+The output gate retains requirements from every current validated owner result,
+including needs_information outcomes. Required content conditions block a complete
+draft; future execution conditions remain visible without becoming planning gates.
+Only usable owner results contribute readiness evidence.
+
+Implementation wi-plan-2 adds the optional consumed_resume result field and changes
+the invocation identity. Persisted workflow records from the earlier implementation
+are not implicitly migrated or reused; start a fresh run when their recorded
+fingerprints no longer match. Diagnostic forwarding remains deferred.
+
+Current integration limits
+--------------------------
+This program implements coordinator behavior, not the algorithms of downstream
+bubbles. CAD planning, shared context owners, search/validation, coverage, content,
+recipe conversion, illustration/rendering and review still need their actual
+owner implementations/bindings. With those absent, the CLI publishes diagnostics.
+No complete CAD-to-instruction generation capability is claimed at this build step.
+No upstream program, main run_workflow.py or original frozen mindmap is changed.
+
+Tests and schemas
+-----------------
+tests/test_wi_workflow.py tests all five routing paths, handoff bindings and gates
+using explicit owner contract test doubles. These are not real CAD/physics/rendering
+acceptance tests. It also tests source changes, no-owner diagnostics, budgets,
+cancellation, answers, revisions, owner-approved reuse/resume and publication.
+docs/WORK_INSTRUCTION_WORKFLOW_INDEX.json lists the exported JSON schemas/examples.
+docs/WORK_INSTRUCTION_BUILD_STATUS.json records the actual executed test counts.

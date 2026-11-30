@@ -1,0 +1,31 @@
+{
+  "description": "Synthetic supplied scenarios; not a Test 2 BOM result or machine-specific defaults.",
+  "operations": [
+    {"part_id":"panel","route_id":"forming_a","operation_id":"form","name":"Form panel","dependencies":[],"requirements":{"material":"aluminium"}},
+    {"part_id":"panel","route_id":"forming_b","operation_id":"form","name":"Form panel","dependencies":[],"requirements":{"material":"aluminium"}},
+    {"part_id":"bolt","route_id":"finishing","operation_id":"finish","name":"Inspect supplied bolts","dependencies":[],"requirements":{}},
+    {"part_id":"pack","route_id":"assembly","operation_id":"assemble","name":"Assembly","dependencies":[],"requirements":{}}
+  ],
+  "bom_items": [
+    {"component_id":"panel","parent_id":"pack","description":"Panel","per_parent_quantity":{"value":0.5,"unit":"kg/piece","basis":"per_parent_output","source":"synthetic example"}},
+    {"component_id":"bolt","parent_id":"pack","description":"Bolt","per_parent_quantity":{"value":4,"unit":"piece/piece","basis":"per_parent_output","source":"synthetic example"}},
+    {"component_id":"pack","description":"Example assembly"}
+  ],
+  "states": [
+    {"state_id":"panel_feed","part_id":"panel","material":"aluminium","quantity_basis":{"unit":"kg","basis":"total_for_selection"},"external_supply":true},
+    {"state_id":"panel_ready","part_id":"panel","material":"aluminium","quantity_basis":{"unit":"kg","basis":"total_for_selection"}},
+    {"state_id":"bolt_supply","part_id":"bolt","quantity_basis":{"unit":"piece","basis":"total_for_selection"},"external_supply":true},
+    {"state_id":"bolts_ready","part_id":"bolt","quantity_basis":{"unit":"piece","basis":"total_for_selection"}},
+    {"state_id":"pack_ready","part_id":"pack","quantity_basis":{"unit":"piece","basis":"total_for_selection"}}
+  ],
+  "operation_flows": [
+    {"part_id":"panel","route_id":"forming_a","operation_id":"form","inputs":["panel_feed"],"outputs":["panel_ready"],"kind":"transform","yield_fraction":{"value":0.8,"unit":"1","source":"synthetic scenario"}},
+    {"part_id":"panel","route_id":"forming_b","operation_id":"form","inputs":["panel_feed"],"outputs":["panel_ready"],"kind":"transform","yield_fraction":{"value":0.9,"unit":"1","source":"alternative scenario"}},
+    {"part_id":"bolt","route_id":"finishing","operation_id":"finish","inputs":["bolt_supply"],"outputs":["bolts_ready"],"kind":"identity","assumptions":["No rejected bolts in this synthetic scenario."]},
+    {"part_id":"pack","route_id":"assembly","operation_id":"assemble","inputs":["panel_ready","bolts_ready"],"outputs":["pack_ready"],"kind":"assembly","assumptions":["Only two supplied child contributions; this is not a complete real battery pack."]}
+  ],
+  "selections": [
+    {"selection_id":"yield_0_8","selected_routes":{"panel":"forming_a","bolt":"finishing","pack":"assembly"},"final_demands":[{"state_id":"pack_ready","quantity":{"value":10,"unit":"piece"}}]},
+    {"selection_id":"yield_0_9","selected_routes":{"panel":"forming_b","bolt":"finishing","pack":"assembly"},"final_demands":[{"state_id":"pack_ready","quantity":{"value":10,"unit":"piece"}}]}
+  ]
+}

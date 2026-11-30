@@ -1,0 +1,82 @@
+{
+  "schema_version": "conveyor-user-declarations/1",
+  "revision": "2026-11-28-3",
+  "provider": "user in this chat",
+  "original_statement": "all materials are aluminum. all the joining are 1/4 inch fillet weld and the workplace/safety input is standard",
+  "cad_sha256": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+  "bom_sha256": "bfba89683dc18d9963542bbc4e0f2b9e40b277687fa20aa885d580ca3fe8a203",
+  "material": {
+    "scope": "all nine retained CAD definitions",
+    "value": "aluminum",
+    "status": "declared",
+    "alloy_temper": "6061 declared; T6 remains an earlier provisional temper assumption",
+    "alloy": "6061",
+    "alloy_status": "declared",
+    "thickness": {
+      "value": 0.125,
+      "unit": "inch",
+      "quantity_kind": "length",
+      "status": "declared",
+      "scope": "all nine retained CAD definitions; nominal member/material thickness"
+    }
+  },
+  "joining": {
+    "scope": "all joining; exact joint/occurrence locations not yet bound",
+    "method": "welding",
+    "weld_type": "fillet",
+    "size": {
+      "value": 0.25,
+      "unit": "inch",
+      "quantity_kind": "length"
+    },
+    "status": "declared",
+    "procedure": "not supplied",
+    "size_convention": "not supplied"
+  },
+  "workplace_safety": {
+    "original_value": "standard",
+    "status": "unresolved",
+    "reason": "No named rule set, jurisdiction, plant procedure or station facts supplied"
+  },
+  "authority": "supplied engineering declarations; not verified material certification, qualified WPS, physical feasibility or release",
+  "assumption_authorization": "User: use from your best understanding",
+  "provisional_defaults": [
+    {
+      "field": "material_temper",
+      "value": "T6",
+      "status": "proposed",
+      "reference": "https://www.hydro.com/en/global/aluminium/products/extruded-profiles/alloys-for-extruded-profiles/6061-alloy/",
+      "limitation": "6061 alloy is now user-declared. Temper remains proposed, not user-confirmed or certified."
+    },
+    {
+      "field": "welding_process",
+      "value": "GMAW",
+      "status": "proposed",
+      "reference": "https://www.millerwelds.com/en-us/resources/knowledge-hub/aluminum-welding/filler-metals/aluminum-welding-made-easier-with-the-right-system-filler-metal",
+      "limitation": "No machine parameters, weldability qualification or approved procedure inferred."
+    },
+    {
+      "field": "filler",
+      "value": "ER4043",
+      "status": "proposed",
+      "reference": "https://esab.com/us/nam_en/esab-university/blogs/how-to-choose-between-4043-and-5356-filler-alloy/",
+      "limitation": "Candidate for the declared 6061 basis only; service and qualified procedure govern."
+    },
+    {
+      "field": "welding_code",
+      "value": "AWS D1.2/D1.2M:2026",
+      "status": "proposed",
+      "reference": "https://www.aws.org/standards-and-publications/codes-and-standards/d1-2/",
+      "limitation": "Reference selection only; no full code clauses, WPS qualification or compliance result synthesized."
+    },
+    {
+      "field": "workplace_rule_basis",
+      "value": "United States general industry: 29 CFR 1910.252",
+      "status": "proposed",
+      "reference": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252",
+      "limitation": "Jurisdiction/site facts unverified. No claim that ventilation, fire prevention, PPE, permits or exposure controls are present."
+    }
+  ],
+  "latest_statement": "Use aluminum 6061 1/8th inch thick across all material",
+  "supersedes_revision": "2026-11-28-2"
+}

@@ -1,0 +1,33 @@
+BOM DESCRIPTION PARSER — version 1
+
+Flow: bom_parser.parse_bom -> bom_description.parse_description -> per-row
+description_interpretation. Existing mechanical.description_inference also uses
+the parser for description dimensions before its conditional feature planning.
+
+New program: backend/app/services/bom_description.py
+Reused program: backend/domain_packs/mechanical/description_inference.py
+Existing physics engine: backend/app/core/measurements.py
+Integration: backend/app/services/bom_parser.py
+Tests: tests/test_bom_description.py
+
+Inputs: description, stated material, specification, declared parent context,
+source reference. Outputs: original part label, source-spanned attributes,
+negation and source-tentative labels, material/grade/temper/stock/finish/state/
+geometry cues, metric-thread candidates, labelled scalar lengths normalized to
+mm, conflicts, uninterpreted fields and assessment method. No required part
+families. Unknown material names and specifications remain unchanged.
+
+The model is reusable deterministic parsing, not newly trained model weights.
+Recognition currently uses English technical vocabulary. Its rules are finite;
+status is partial or unresolved, never a claim of universal semantic coverage.
+No numeric confidence is fabricated. Stated facts may themselves be unverified.
+Material mixtures versus conflicting declarations require interpretation.
+Parent context does not prove assembly fit. Named stock/supplied states do not
+prove the manufacturing route. Existing route knowledge remains bounded.
+Compound dimensions remain in raw text and existing measurement-fallback
+candidates; this module does not choose midpoint, tolerance limit or unlabeled
+axis. Thread designation alone does not establish a manufacturing process.
+Description dimensions do not overwrite structured BOM measurement records.
+
+Validation: 107 tests passed, including existing workflow and measurement tests.
+Test 1 description extraction report is in outputs/description-parser-test1/.

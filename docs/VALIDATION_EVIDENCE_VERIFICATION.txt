@@ -1,0 +1,24 @@
+Program 24: Validation evidence verification
+
+Frozen owner wi_native; work_instruction/native_validation_evidence.py.
+OriginalPayload retains exact UTF-8 JSON text, SHA-256, unchanged receipt,
+method revision, current dependencies, segments/phases, geometry/clearance basis,
+applicability evidence and limitations. Payloads must contain their original
+receipt; original assessed scope and limitations cannot be removed by an outer
+metadata claim. No receipt is rewritten for a different proposal.
+The declared payload kind selects an authoritative receipt/envelope or typed
+motion/support/mounting report. A failed aggregate cannot supply a convenient
+passed subreceipt. Original artifact bytes, when referenced, are required for
+complete verification and checked against their actual size/hash; locations are
+never fetched implicitly. Duplicate JSON keys reject as ambiguous.
+
+verify_evidence checks canonical action/state/path/tools/environment/settings and
+method revisions through the shared ValidationRequest/ValidationBundle contracts.
+Missing original reports or metadata remain incomplete; stale scope is invalid;
+failed and partial original results remain unchanged. Not-applicable requires
+matching sourced specialist applicability. Verification proves linkage/integrity
+and declared coverage, not physical truth, survey completeness, signatures or
+reviewer authentication. Hashes are integrity checks, not authentication.
+
+reload_verification requires identical current inputs and recomputes only this
+structural verification. It never dispatches geometry, support or joining owners.

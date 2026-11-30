@@ -1,0 +1,333 @@
+{
+  "schema_version": "work-instruction-run-records/1",
+  "manifest": {
+    "schema_version": "work-instruction-run-records/1",
+    "run_id": "run-1",
+    "invocation_id": "command-1",
+    "parent_run": null,
+    "created_at": "2026-11-26T00:00:00Z",
+    "context": {
+      "assembly_id": "assembly",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "request",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "CAD",
+          "revision": "A",
+          "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "settings": [],
+      "dependencies": [
+        {
+          "record_id": "specification",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "effective_settings": {
+      "record_id": "settings",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "code_revision": "implementation-test-1",
+    "schema_versions": [
+      {
+        "component": "contracts",
+        "version": "work-instruction-contracts/1"
+      }
+    ],
+    "runtime_versions": [
+      {
+        "component": "cad_kernel",
+        "version": "not_used"
+      }
+    ],
+    "input_paths": [],
+    "requested_profile": "validated_planning_draft"
+  },
+  "events": [
+    {
+      "schema_version": "work-instruction-run-records/1",
+      "sequence": 1,
+      "previous_sha256": null,
+      "event": {
+        "schema_version": "work-instruction-run-records/1",
+        "event_id": "start",
+        "run_id": "run-1",
+        "owner_id": "wi_plan",
+        "stage_id": "scene",
+        "attempt_id": "attempt-1",
+        "timestamp": "2026-11-26T00:00:01Z",
+        "clock_session_id": "process-1",
+        "elapsed_ns": 1,
+        "elapsed_basis": "monotonic_since_clock_session_start",
+        "context": {
+          "assembly_id": "assembly",
+          "assembly_revision": "A",
+          "request": {
+            "record_id": "request",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "sources": [
+            {
+              "source_id": "CAD",
+              "revision": "A",
+              "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "settings": [],
+          "dependencies": [
+            {
+              "record_id": "specification",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        },
+        "kind": "stage_started",
+        "outcome": null,
+        "message": "Owner event",
+        "diagnostics": [],
+        "related_records": [],
+        "telemetry": null,
+        "checkpoint": null,
+        "information": null,
+        "lineage": null,
+        "output_scope": null
+      }
+    },
+    {
+      "schema_version": "work-instruction-run-records/1",
+      "sequence": 2,
+      "previous_sha256": "73601bbac197c1faaa8a5c1b180ecc80e655635d6bb478b3f29047c77a720575",
+      "event": {
+        "schema_version": "work-instruction-run-records/1",
+        "event_id": "scene-stop",
+        "run_id": "run-1",
+        "owner_id": "wi_plan",
+        "stage_id": "scene",
+        "attempt_id": "attempt-1",
+        "timestamp": "2026-11-26T00:00:01Z",
+        "clock_session_id": "process-1",
+        "elapsed_ns": 1,
+        "elapsed_basis": "monotonic_since_clock_session_start",
+        "context": {
+          "assembly_id": "assembly",
+          "assembly_revision": "A",
+          "request": {
+            "record_id": "request",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "sources": [
+            {
+              "source_id": "CAD",
+              "revision": "A",
+              "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "settings": [],
+          "dependencies": [
+            {
+              "record_id": "specification",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        },
+        "kind": "stage_finished",
+        "outcome": "needs_information",
+        "message": "Owner event",
+        "diagnostics": [
+          {
+            "code": "missing_required_geometry",
+            "severity": "blocker",
+            "message": "The scene owner reports missing geometry.",
+            "affected": [
+              {
+                "kind": "occurrence",
+                "target_id": "component-1"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "CAD",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "planning",
+            "recovery": "Supply geometry and rerun the owning scene stage."
+          }
+        ],
+        "related_records": [],
+        "telemetry": null,
+        "checkpoint": null,
+        "information": null,
+        "lineage": null,
+        "output_scope": null
+      }
+    },
+    {
+      "schema_version": "work-instruction-run-records/1",
+      "sequence": 3,
+      "previous_sha256": "a6f30ca727f70d1d38cda132f232b7e4830903608c7ce552a89eeb206513cad8",
+      "event": {
+        "schema_version": "work-instruction-run-records/1",
+        "event_id": "model-event",
+        "run_id": "run-1",
+        "owner_id": "wi_plan",
+        "stage_id": "scene",
+        "attempt_id": "attempt-1",
+        "timestamp": "2026-11-26T00:00:01Z",
+        "clock_session_id": "process-1",
+        "elapsed_ns": 1,
+        "elapsed_basis": "monotonic_since_clock_session_start",
+        "context": {
+          "assembly_id": "assembly",
+          "assembly_revision": "A",
+          "request": {
+            "record_id": "request",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "sources": [
+            {
+              "source_id": "CAD",
+              "revision": "A",
+              "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "settings": [],
+          "dependencies": [
+            {
+              "record_id": "specification",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        },
+        "kind": "model_call",
+        "outcome": null,
+        "message": "Owner event",
+        "diagnostics": [],
+        "related_records": [],
+        "telemetry": {
+          "provider": "example-provider",
+          "model_revision": "explicit-example-revision",
+          "outcome": "failed",
+          "input_tokens": null,
+          "output_tokens": null,
+          "latency_ns": null,
+          "metrics_scope": "reported_call_only_not_billing"
+        },
+        "checkpoint": null,
+        "information": null,
+        "lineage": null,
+        "output_scope": null
+      }
+    },
+    {
+      "schema_version": "work-instruction-run-records/1",
+      "sequence": 4,
+      "previous_sha256": "d660f0c69cb477369c1db93e18f1670880b75103ada6a6023f573ca6799b4b51",
+      "event": {
+        "schema_version": "work-instruction-run-records/1",
+        "event_id": "outcome-draft-1",
+        "run_id": "run-1",
+        "owner_id": "wi_plan",
+        "stage_id": "scene",
+        "attempt_id": "attempt-1",
+        "timestamp": "2026-11-26T00:00:01Z",
+        "clock_session_id": "process-1",
+        "elapsed_ns": 1,
+        "elapsed_basis": "monotonic_since_clock_session_start",
+        "context": {
+          "assembly_id": "assembly",
+          "assembly_revision": "A",
+          "request": {
+            "record_id": "request",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "sources": [
+            {
+              "source_id": "CAD",
+              "revision": "A",
+              "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "settings": [],
+          "dependencies": [
+            {
+              "record_id": "specification",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        },
+        "kind": "run_outcome",
+        "outcome": null,
+        "message": "Owner event",
+        "diagnostics": [],
+        "related_records": [
+          {
+            "record_id": "publish-decision",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "telemetry": null,
+        "checkpoint": null,
+        "information": null,
+        "lineage": null,
+        "output_scope": {
+          "schema_version": "work-instruction-contracts/1",
+          "request": {
+            "record_id": "request",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "requested_profile": "validated_planning_draft",
+          "produced_profile": "diagnostic",
+          "requested_completion": "blocked",
+          "command_outcome": "succeeded",
+          "engineering_completeness": "incomplete",
+          "validation_scope": "partial",
+          "search_quality": "no_complete_candidate",
+          "optimality_evidence": null,
+          "coverage": "blocked",
+          "document_integrity": "not_checked",
+          "review": "pending",
+          "publication": "pending",
+          "gate_report": null,
+          "open_execution_requirement_ids": [
+            "inspect-before-use"
+          ],
+          "release_authorized": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "MeasurementAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": {
+          "minLength": 1,
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "physical_value",
+            "numerical_roundoff",
+            "manufacturing_tolerance",
+            "required_clearance",
+            "uncertainty"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "basis": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Basis",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "evidence_status": {
+          "enum": [
+            "inferred",
+            "proposed",
+            "declared",
+            "verified",
+            "conflicting",
+            "unresolved",
+            "rejected"
+          ],
+          "title": "Evidence Status",
+          "type": "string"
+        },
+        "verification_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "subject_id",
+        "role",
+        "purpose",
+        "basis",
+        "sources",
+        "evidence_status"
+      ],
+      "title": "MeasurementAttribution",
+      "type": "object"
+    },
+    "MeasurementIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "missing_value",
+            "missing_unit",
+            "missing_quantity_kind",
+            "incompatible_meaning",
+            "unsupported_representation",
+            "unit_conversion_error",
+            "invalid_arithmetic",
+            "unresolved_evidence",
+            "conflicting_sources",
+            "metadata_mismatch"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Path",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "path",
+        "message"
+      ],
+      "title": "MeasurementIssue",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RigidPose": {
+      "additionalProperties": false,
+      "description": "Row-major stored 4x4 matrix acting on column vectors; translation in mm.",
+      "properties": {
+        "parent_frame_id": {
+          "minLength": 1,
+          "title": "Parent Frame Id",
+          "type": "string"
+        },
+        "child_frame_id": {
+          "minLength": 1,
+          "title": "Child Frame Id",
+          "type": "string"
+        },
+        "translation_unit": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Translation Unit",
+          "type": "string"
+        },
+        "convention": {
+          "const": "right_handed_column_vectors",
+          "default": "right_handed_column_vectors",
+          "title": "Convention",
+          "type": "string"
+        },
+        "matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Matrix",
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent_frame_id",
+        "child_frame_id",
+        "matrix"
+      ],
+      "title": "RigidPose",
+      "type": "object"
+    },
+    "SourcePose": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-measurements/1",
+          "default": "work-instruction-measurements/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "parent_frame_id": {
+          "minLength": 1,
+          "title": "Parent Frame Id",
+          "type": "string"
+        },
+        "child_frame_id": {
+          "minLength": 1,
+          "title": "Child Frame Id",
+          "type": "string"
+        },
+        "supplied_translation_unit": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supplied Translation Unit"
+        },
+        "convention": {
+          "const": "right_handed_column_vectors",
+          "default": "right_handed_column_vectors",
+          "title": "Convention",
+          "type": "string"
+        },
+        "matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Matrix",
+          "type": "array"
+        },
+        "attribution": {
+          "$ref": "#/$defs/MeasurementAttribution"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "parent_frame_id",
+        "child_frame_id",
+        "supplied_translation_unit",
+        "matrix",
+        "attribution"
+      ],
+      "title": "SourcePose",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-measurements/1",
+      "default": "work-instruction-measurements/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourcePose"
+    },
+    "status": {
+      "enum": [
+        "normalized",
+        "unresolved"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "pose": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RigidPose"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unit_engine_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Unit Engine Version"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/MeasurementIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "validation_scope": {
+      "const": "translation_units_only",
+      "default": "translation_units_only",
+      "title": "Validation Scope",
+      "type": "string"
+    },
+    "engineering_suitability": {
+      "const": "not_assessed",
+      "default": "not_assessed",
+      "title": "Engineering Suitability",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "status",
+    "pose",
+    "unit_engine_version",
+    "issues"
+  ],
+  "title": "PoseConversionResult",
+  "type": "object"
+}

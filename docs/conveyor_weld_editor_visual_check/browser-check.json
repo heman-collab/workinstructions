@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:8765/",
+  "headings": [
+    "How to read this draft",
+    "CAD layout reference",
+    "Proposed weld joint list",
+    "1. Position FR-LEG1 — Frame leg",
+    "2. Position FR-RAIL2 — Frame side rail",
+    "3. Position FR-CROSS2 — Frame crossmember",
+    "4. Position FR-CROSS3 — Frame crossmember",
+    "5. Position FR-CROSS1 — Frame crossmember",
+    "6. Position PRT0001 — Side rail (inferred)",
+    "7. Position FR-LEG3 — Frame leg",
+    "8. Position FR-LEG4 — Frame leg",
+    "9. Position FR-LEG2 — Frame leg",
+    "10. W01 · FR-LEG2 to PRT0001",
+    "11. W02 · PRT0001 to FR-CROSS1",
+    "12. W03 · PRT0001 to FR-CROSS3",
+    "13. W04 · PRT0001 to FR-LEG3",
+    "14. W05 · PRT0001 to FR-CROSS2",
+    "15. W06 · FR-LEG4 to FR-RAIL2",
+    "16. W07 · FR-CROSS1 to FR-RAIL2",
+    "17. W08 · FR-CROSS3 to FR-RAIL2",
+    "18. W09 · FR-CROSS2 to FR-RAIL2",
+    "19. W10 · FR-RAIL2 to FR-LEG1"
+  ],
+  "checks": [
+    "review status visible",
+    "no horizontal overflow at desktop/mobile",
+    "native candidate steps readable"
+  ]
+}

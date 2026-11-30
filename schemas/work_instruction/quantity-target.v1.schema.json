@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "quantity_kind": {
+      "enum": [
+        "length",
+        "area",
+        "volume",
+        "mass",
+        "force",
+        "pressure",
+        "torque",
+        "energy",
+        "duration",
+        "temperature",
+        "temperature_difference",
+        "friction",
+        "ratio",
+        "count",
+        "angle",
+        "density",
+        "speed",
+        "acceleration"
+      ],
+      "title": "Quantity Kind",
+      "type": "string"
+    },
+    "unit": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Unit",
+      "type": "string"
+    },
+    "convention": {
+      "default": "explicit",
+      "enum": [
+        "explicit",
+        "assembly-mm-degree-second/1"
+      ],
+      "title": "Convention",
+      "type": "string"
+    }
+  },
+  "required": [
+    "quantity_kind",
+    "unit"
+  ],
+  "title": "QuantityTarget",
+  "type": "object"
+}

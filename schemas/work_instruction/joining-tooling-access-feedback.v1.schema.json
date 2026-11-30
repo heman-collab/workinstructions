@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "AccessRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "joining-tooling/1",
+          "default": "joining-tooling/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "owner": {
+          "const": "state_specific_access_or_process_validation",
+          "default": "state_specific_access_or_process_validation",
+          "title": "Owner",
+          "type": "string"
+        },
+        "job": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "combination": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "connection_result": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "scope": {
+          "$ref": "#/$defs/AccessScope"
+        },
+        "geometry": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Geometry",
+          "type": "array"
+        },
+        "authority": {
+          "const": "request_only_no_access_claim",
+          "default": "request_only_no_access_claim",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "job",
+        "combination",
+        "connection_result",
+        "scope",
+        "geometry"
+      ],
+      "title": "AccessRequest",
+      "type": "object"
+    },
+    "AccessScope": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "frame_id": {
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "joint_pose": {
+          "$ref": "#/$defs/RigidPose"
+        },
+        "constraints": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Constraints",
+          "type": "array"
+        }
+      },
+      "required": [
+        "action",
+        "state",
+        "frame_id",
+        "joint_pose"
+      ],
+      "title": "AccessScope",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RigidPose": {
+      "additionalProperties": false,
+      "description": "Row-major stored 4x4 matrix acting on column vectors; translation in mm.",
+      "properties": {
+        "parent_frame_id": {
+          "minLength": 1,
+          "title": "Parent Frame Id",
+          "type": "string"
+        },
+        "child_frame_id": {
+          "minLength": 1,
+          "title": "Child Frame Id",
+          "type": "string"
+        },
+        "translation_unit": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Translation Unit",
+          "type": "string"
+        },
+        "convention": {
+          "const": "right_handed_column_vectors",
+          "default": "right_handed_column_vectors",
+          "title": "Convention",
+          "type": "string"
+        },
+        "matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Matrix",
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent_frame_id",
+        "child_frame_id",
+        "matrix"
+      ],
+      "title": "RigidPose",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "joining-tooling/1",
+      "default": "joining-tooling/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/AccessRequest"
+    },
+    "status": {
+      "enum": [
+        "clear",
+        "blocked",
+        "unknown"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "unsupported"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "reason": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "request",
+    "status",
+    "coverage",
+    "evidence",
+    "reason"
+  ],
+  "title": "AccessFeedback",
+  "type": "object"
+}

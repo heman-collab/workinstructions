@@ -1,0 +1,32 @@
+{
+  "mindmap_bubble": "wi_manual_adapter",
+  "implementation": "work_instruction/manual_assembly_adapter.py",
+  "implementation_sha256": "7890f0b23f9dff30b0193c998e07a152c361d4b3da83f9e9beedb4529ebd46b8",
+  "sources": {
+    "work_instruction/manual_assembly_adapter.py": "7890f0b23f9dff30b0193c998e07a152c361d4b3da83f9e9beedb4529ebd46b8"
+  },
+  "documentation": "docs/MANUAL_WORKSHEET_TO_RECIPE.txt",
+  "schemas": [
+    {
+      "class_name": "ManualRecipeRequest",
+      "path": "schemas/work_instruction/manual-worksheet-recipe-request.v1.schema.json"
+    },
+    {
+      "class_name": "ManualRecipeResult",
+      "path": "schemas/work_instruction/manual-worksheet-recipe-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "ManualRecipeRequest",
+      "path": "examples/work_instruction/manual-worksheet-recipe-request.v1.json",
+      "purpose": "Synthetic offline sample, not engineering qualification"
+    },
+    {
+      "class_name": "ManualRecipeResult",
+      "path": "examples/work_instruction/manual-worksheet-recipe-result.v1.json",
+      "purpose": "Synthetic offline sample, not engineering qualification"
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source/graph/converter/diagnostic owner reload; exact current inputs and source hashes; no downstream domain replay"
+}

@@ -1,0 +1,1754 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><title>Synthetic assembly &lt;example&gt;</title><style>body{font:16px/1.5 Arial,sans-serif;color:#17263c;max-width:1100px;margin:32px auto;padding:0 24px}h1,h2,h3{line-height:1.2}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{padding:8px;border:1px solid #b9c4cf;text-align:left;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 monospace;background:#f4f6f8;padding:12px}p,li{overflow-wrap:anywhere}img{width:100%;height:auto}.notice{padding:16px;background:#fff0cd}.step{margin-top:40px}.audit{margin:12px 0;color:#4c5f73}summary{cursor:pointer}@media print{body{max-width:none;margin:0;padding:0;font-size:10pt}.step{break-before:page}h2,h3{break-after:avoid}img{max-height:180mm;object-fit:contain}pre,table{font-size:8pt}tr{break-inside:avoid}.audit{display:none}}</style></head><body><h1>Synthetic assembly &lt;example&gt;</h1><div class="notice"><strong>validated_planning_draft</strong> — draft. No production release. Future execution conditions remain open. Current scoped review and screen/print inspection status are recorded in the companion instruction JSON for this artifact.</div><p>Assembly assembly · revision A</p><h2>Source and planning scope</h2><table><thead><tr><th>Source</th><th>Revision</th><th>SHA-256</th></tr></thead><tbody><tr><td>model</td><td>1</td><td>84ceba8b9339c6f8e781c76726fff0d9624d9629e88013bc1fe7f96d6566eb7f</td></tr><tr><td>bom</td><td>B</td><td>cf7a1133123d9bcc69e4dfe1afb15da0707645cd195591cb98ccaa367cc44ef4</td></tr><tr><td>engineering-source</td><td>1</td><td>82ba0a7279d0ba480a085d72ef05c45ad803b2259f3c2e28a73dad852eea0b5f</td></tr></tbody></table><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;assembly_id&quot;: &quot;assembly&quot;,
+  &quot;assembly_revision&quot;: &quot;A&quot;,
+  &quot;dependencies&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;structure:structure&quot;,
+      &quot;record_sha256&quot;: &quot;55f55f1975bb02fdcdd57fe0b566cdd90bffa445a4834d20ab2906e4f86353de&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;real-interpretation&quot;,
+      &quot;record_sha256&quot;: &quot;38017218c0801025a9b4282796e2a6b27e7f43f3f92c1ae10bdcf6779dd0466d&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;geometry-map&quot;,
+      &quot;record_sha256&quot;: &quot;442a0095ed21eac5a420090e9099671b97bad88ebb494c339bbb5cec1d1afcea&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;geometry-frame-map&quot;,
+      &quot;record_sha256&quot;: &quot;72413ed56b779ffbf065972b0a0e20787d3a379bf7e32a0653a5ab7d04f48634&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;bom-preparation:bom&quot;,
+      &quot;record_sha256&quot;: &quot;cf2b28887f92f946b68a751159208211bd206f91edfe0fe53d50c5ae1ba5ea8c&quot;,
+      &quot;revision&quot;: &quot;B&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;quantity-basis-0&quot;,
+      &quot;record_sha256&quot;: &quot;a45172041f6d1e8905ecaf16ab793342ce74d2727e4ff23e2e25a57e7a04ab46&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;identity-definition-0-part_number-P1&quot;,
+      &quot;record_sha256&quot;: &quot;f504684726bcf5233af74389b1053aa3d0e2d0d7587a1c3ffe03f6c6ae702d4e&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;identity-source-meaning&quot;,
+      &quot;record_sha256&quot;: &quot;824c973716108ad7ac966ff6df49bd0da7cb6c14d7d3e8dfd0a50668f143fd81&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;quantity-scope-0&quot;,
+      &quot;record_sha256&quot;: &quot;c983f2c2b43db40328050c163ea7e52b1b26ab45dfe8a32e9a52587b3807cbe5&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;declared-cad-count-population&quot;,
+      &quot;record_sha256&quot;: &quot;cadea9998d17a4177cee9b3632eefa2d5a43114b6495e668781f02498608f342&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;catalog:catalog&quot;,
+      &quot;record_sha256&quot;: &quot;9f2841113875aa0bcea1d87fd2d4470fe6b09bf4762068e58cf3167915ff28aa&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;scene-matching:matches&quot;,
+      &quot;record_sha256&quot;: &quot;fa225e7040a456737bb5d6c92614db2cef500b8eee1cecaacd27e8cc5793457c&quot;,
+      &quot;revision&quot;: &quot;7&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;scene-coverage:coverage&quot;,
+      &quot;record_sha256&quot;: &quot;8ea76d6ae9fee1286106682d7d256994f003f094a3efb41996720a12724044ea&quot;,
+      &quot;revision&quot;: &quot;9&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;scene-request:scene&quot;,
+      &quot;record_sha256&quot;: &quot;c67659cb592e1578f069e21977d44c5371b7ee86caa5177904b6b30e61c3cbe7&quot;,
+      &quot;revision&quot;: &quot;3&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;connection-mating-request:mating&quot;,
+      &quot;record_sha256&quot;: &quot;075d4cc5a79ce20c9282561592b889118b7e8a8ae8b711ea3a8b97a06ee93a3c&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;connection-request:connections&quot;,
+      &quot;record_sha256&quot;: &quot;7c7fde4c4ed4f59eef368b7e23ba040c130f6d369bf31ad1438748d73061154e&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;joining-request:proposals&quot;,
+      &quot;record_sha256&quot;: &quot;27478b62e4a09dea6963b82d359b65b53c82d978bafd9515a9edb8621b97c5e5&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;supplied-engineering-record&quot;,
+      &quot;record_sha256&quot;: &quot;9c7decdf8e36ee08976638ca2da1f4d84a8b9da1398b5d805007373dcf18b9eb&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;wi-request&quot;,
+      &quot;record_sha256&quot;: &quot;a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;workflow-request&quot;,
+      &quot;record_sha256&quot;: &quot;3e95dcdb355e239fa4316d1c8a769170423f16f39d917cb206037c056e6a1813&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;synthetic-reader&quot;,
+      &quot;record_sha256&quot;: &quot;90cd88e591168449e2adaf8e7abf8dd795af83dae1abbe7a33ec7e6c97863cf6&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;intake-request&quot;,
+      &quot;record_sha256&quot;: &quot;a1f738e5e47e3009822f86afeaa4dd4b96e20446f93d9cb5223d20738dedc78c&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;synthetic-verification&quot;,
+      &quot;record_sha256&quot;: &quot;96e0af571350ad03e212a34b58fab65feb2d1058d1c1c8a6f35917359b4b644b&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;synthetic-adapter&quot;,
+      &quot;record_sha256&quot;: &quot;30045940b0264915637d81e4f01a0c0bfcc4d9e909d9eaab6d7b109ba1912975&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;synthetic-runtime-check&quot;,
+      &quot;record_sha256&quot;: &quot;b8221e39f789194c92df899dbf254f6132b517a150e59f714475d5e620476915&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;step-adapter-request&quot;,
+      &quot;record_sha256&quot;: &quot;2eb26a046007a4e4862bbdea0d58ffbad1444615f227185d91aeae652da36bcc&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;intake-request:intake&quot;,
+      &quot;record_sha256&quot;: &quot;9faa9e5538a81531271eaf47f20a4a24aafdb307e440d3ffe6da4fadbd840526&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;synthetic-runtime&quot;,
+      &quot;record_sha256&quot;: &quot;7f2f851499184dfa0273b4a42e328b12b8a40ba1bdb1f4242984b9f03fe4d5c6&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;native-semantics&quot;,
+      &quot;record_sha256&quot;: &quot;b8ed3cc9ed75b990e97045ddbd20e31475f8d0bbca8bf368ffe80cf2ddd9292a&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;step-adapter-request:adapters&quot;,
+      &quot;record_sha256&quot;: &quot;4d34ae59448fe2c12dd21f25464d4074be77ba48b0adfc12f312b32b6b1e6054&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;connection-policy&quot;,
+      &quot;record_sha256&quot;: &quot;6e82f0eed4797b6dae0434657527e4470d91dac2b90cf581facaf3a4f2464d7c&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;planning-settings-catalog&quot;,
+      &quot;record_sha256&quot;: &quot;fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a&quot;,
+      &quot;revision&quot;: &quot;work-instruction-settings-catalog/1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;connection-metadata-request&quot;,
+      &quot;record_sha256&quot;: &quot;0e8a59ede10506271cfeb9c01159e333284326127105ede9afb5433361b610f2&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;connection-mating-request&quot;,
+      &quot;record_sha256&quot;: &quot;ec17fbadd0df326d856d30d879b893b2b9fa2b73168cdefef660507c577ce2da&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;connection-feature-request:features&quot;,
+      &quot;record_sha256&quot;: &quot;1b79e141399cfb86b896277dc036c4c54c51d6b68a1f436fdd80d7a76fb756e3&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;joining-specification&quot;,
+      &quot;record_sha256&quot;: &quot;cac7773550934654af6ab4c35586059f705539bcc311ed5836f1c7dbcc164cd4&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;engineering-record&quot;,
+      &quot;record_sha256&quot;: &quot;fab680447b23266af768a804215710cc35f01b0ab280938cc2cfa23b99432289&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;ports&quot;,
+      &quot;record_sha256&quot;: &quot;87afb3f7f383fcdedb67dfaf2838115c1494336dac2cda15ca84c6397aba93e2&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action&quot;,
+      &quot;record_sha256&quot;: &quot;bd938c688f49b77c7fc537c6b9222e2c97ebddd63076b87f2feaec66fb9c05d0&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;state&quot;,
+      &quot;record_sha256&quot;: &quot;4ba69735ca53765ed6a709edb56c6ea236b7193a3b29a6b390c346f0f4340e4e&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;workplace-constraints&quot;,
+      &quot;record_sha256&quot;: &quot;3d355c12298e80b3c6143d747e4b5eb6337b1236a398e9c5c6a2b07bf42b07a3&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;job&quot;,
+      &quot;record_sha256&quot;: &quot;5ff111e84235574e9920932550f6899aa422c0f1f20eae7e74aced91336d8fa0&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;ranking-policy&quot;,
+      &quot;record_sha256&quot;: &quot;7e59f14c0fc6a5f50ad8ef806147c0d5b727e4dd209650d70eb9ffdeb8cf2446&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;policy&quot;,
+      &quot;record_sha256&quot;: &quot;3c668da9f710d25c2d6fc0d21f14690f72010a2010f58d98e2ca56fb34d3b28d&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;inventory-source&quot;,
+      &quot;record_sha256&quot;: &quot;a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;combination-a:tool:geometry&quot;,
+      &quot;record_sha256&quot;: &quot;ae90cc990b9874fbcc4fc0b5f7e82d5cc2150b18ef5eed4fa5a24e7a24ab2ee7&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;combination-a:tool&quot;,
+      &quot;record_sha256&quot;: &quot;be8c5416371f92ddcaa506e5e8bb19ef41f189ba93593c83d69b4c42c59115f4&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;composite-rating&quot;,
+      &quot;record_sha256&quot;: &quot;597a6c491067c5835274a4fd230408932cc10f185b40f1bc5304f3887a20688d&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;status-record&quot;,
+      &quot;record_sha256&quot;: &quot;92273e855c404b90650cbb85ad44bf08b7141de3e53ce655a3de5c96a9991373&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification&quot;,
+      &quot;record_sha256&quot;: &quot;87feb0fe23d16d1bd21171c0a410f1f51bd7ace7b2a945add50330eaab43e64b&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;combination-a&quot;,
+      &quot;record_sha256&quot;: &quot;e9f989889751501857cd6c04248fd1060d7bb8f297cd0a24530cfbd15c82d9bb&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;tooling-request:tooling:handoff:Joining specification validator&quot;,
+      &quot;record_sha256&quot;: &quot;9e813f3c3e6c6939cc51a14e60e3f3b6e75e3d5a5b4d2b3aa9df8997da7b70fa&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;request&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;wi-request&quot;,
+    &quot;record_sha256&quot;: &quot;a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575&quot;,
+    &quot;revision&quot;: &quot;1&quot;
+  },
+  &quot;settings&quot;: [
+    {
+      &quot;consumer_id&quot;: &quot;wi_interfaces&quot;,
+      &quot;relevant_settings_sha256&quot;: &quot;bece7538fff15ab2fcf15a9638ca1136078b30cc7c722cd4416c2fb20f34fa23&quot;,
+      &quot;schema_version&quot;: &quot;work-instruction-settings/1&quot;,
+      &quot;snapshot_sha256&quot;: &quot;aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197&quot;,
+      &quot;subset_encoding&quot;: &quot;wi-settings-subset/1&quot;
+    },
+    {
+      &quot;consumer_id&quot;: &quot;joining_calculations&quot;,
+      &quot;relevant_settings_sha256&quot;: &quot;8a7ba97b15cdd91b6bc4850b240fca991ae51468814c431a03aa3db72fa98862&quot;,
+      &quot;schema_version&quot;: &quot;work-instruction-settings/1&quot;,
+      &quot;snapshot_sha256&quot;: &quot;aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197&quot;,
+      &quot;subset_encoding&quot;: &quot;wi-settings-subset/1&quot;
+    },
+    {
+      &quot;consumer_id&quot;: &quot;wi_joint_rules&quot;,
+      &quot;relevant_settings_sha256&quot;: &quot;19f0e9ae613bc45b3dff0f7d951cc815916141e8244d5fa7750c06dcb3db533c&quot;,
+      &quot;schema_version&quot;: &quot;work-instruction-settings/1&quot;,
+      &quot;snapshot_sha256&quot;: &quot;aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197&quot;,
+      &quot;subset_encoding&quot;: &quot;wi-settings-subset/1&quot;
+    }
+  ],
+  &quot;sources&quot;: [
+    {
+      &quot;content_sha256&quot;: &quot;84ceba8b9339c6f8e781c76726fff0d9624d9629e88013bc1fe7f96d6566eb7f&quot;,
+      &quot;revision&quot;: &quot;1&quot;,
+      &quot;source_id&quot;: &quot;model&quot;
+    },
+    {
+      &quot;content_sha256&quot;: &quot;cf7a1133123d9bcc69e4dfe1afb15da0707645cd195591cb98ccaa367cc44ef4&quot;,
+      &quot;revision&quot;: &quot;B&quot;,
+      &quot;source_id&quot;: &quot;bom&quot;
+    },
+    {
+      &quot;content_sha256&quot;: &quot;82ba0a7279d0ba480a085d72ef05c45ad803b2259f3c2e28a73dad852eea0b5f&quot;,
+      &quot;revision&quot;: &quot;1&quot;,
+      &quot;source_id&quot;: &quot;engineering-source&quot;
+    }
+  ]
+}</pre></details><p>Recipe origin: validated_plan; physical scope: declared_model.</p><h3>Source BOM quantities and units</h3><table><thead><tr><th>Row / part / parent</th><th>Quantity / unit / basis / issue</th><th>Source row</th></tr></thead><tbody><tr><td>bom:rows:0 / generated-0 / parent: None</td><td>2.0 / each / per_assembly / None</td><td>bom / rows:0</td></tr></tbody></table><section class="step" id="step-1"><h2>step-1 — insert</h2><p>Insert; canonical action action:aab0b96fc8cb16ac33677bf30f5cabc4.</p><p>Wording: template; content review required.</p><h3>insert · action:aab0b96fc8cb16ac33677bf30f5cabc4</h3><table><thead><tr><th>Engineering field</th><th>Supplied value</th></tr></thead><tbody><tr><td>Method</td><td>See sourced method declaration</td></tr><tr><td>Dependencies</td><td>None</td></tr><tr><td>Joints</td><td>None</td></tr><tr><td>Units/groups</td><td>None</td></tr><tr><td>Tooling packages</td><td>None supplied</td></tr><tr><td>Safety requirements</td><td>None supplied</td></tr><tr><td>Source evidence</td><td>geometry-request:geometry-actions @ 1; scene-request:model @ 3; geometry-request:geometry-actions @ 1; joining-handoff-request:joining-handoff @ 1</td></tr></tbody></table><h3>Physical parts</h3><table><thead><tr><th>Occurrence</th><th>Role</th><th>Quantity (physical occurrences)</th></tr></thead><tbody><tr><td>cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f</td><td>introduced</td><td>1</td></tr></tbody></table><h3>Prerequisites and acceptance criteria</h3><table><thead><tr><th>Criterion</th><th>Phase / recorded status</th><th>Evidence</th></tr></thead><tbody><tr><td>Supplied test acceptance criterion</td><td>planning / planning receipt passed</td><td>supplied-action-method @ 1</td></tr></tbody></table><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;authored_by&quot;: &quot;wi_action_plan&quot;,
+  &quot;completion_conditions&quot;: [
+    {
+      &quot;condition_id&quot;: &quot;position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:complete&quot;,
+      &quot;description&quot;: &quot;Supplied test acceptance criterion&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;supplied-action-method&quot;,
+          &quot;record_sha256&quot;: &quot;d96d61212210b5817cb92a13752bce2be09d7a467b5f09802317ebc4cf0127a6&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;required_for&quot;: &quot;planning&quot;,
+      &quot;status&quot;: &quot;required&quot;,
+      &quot;unresolved_reason&quot;: null
+    }
+  ],
+  &quot;depends_on&quot;: [],
+  &quot;effects&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:effects&quot;,
+      &quot;record_sha256&quot;: &quot;d8c538a23a952297c0caf03a300bee752e19991a8f3f53b3bf6917745f451288&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;geometry-request:geometry-actions&quot;,
+      &quot;record_sha256&quot;: &quot;fc0b3969d51526d248d685818044fe76f0f613c4d36c6a07f8c8407138a00cd6&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;scene-request:model&quot;,
+      &quot;record_sha256&quot;: &quot;90ce7933167a697ce13b52c768c223ee86e2794f544735e05c8c639ae789be2b&quot;,
+      &quot;revision&quot;: &quot;3&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;geometry-request:geometry-actions&quot;,
+      &quot;record_sha256&quot;: &quot;fc0b3969d51526d248d685818044fe76f0f613c4d36c6a07f8c8407138a00cd6&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;joining-handoff-request:joining-handoff&quot;,
+      &quot;record_sha256&quot;: &quot;94032d59d4d89365f18161ea9af3d753dfd68b96addef14bce7b8a1a14cae40f&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;group_ids&quot;: [],
+  &quot;joint_ids&quot;: [],
+  &quot;kind&quot;: &quot;insert&quot;,
+  &quot;method&quot;: null,
+  &quot;occurrences&quot;: [
+    {
+      &quot;occurrence_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;role&quot;: &quot;introduced&quot;
+    }
+  ],
+  &quot;original_action_kind&quot;: null,
+  &quot;parameters&quot;: [],
+  &quot;preconditions&quot;: [],
+  &quot;provenance&quot;: &quot;generated_proposal&quot;,
+  &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+  &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;,
+  &quot;safety_requirements&quot;: [],
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;tools&quot;: [],
+  &quot;unsupported_reason&quot;: null
+}</pre></details><h3>Planning evidence, timing and readiness</h3><p>Original validation: verify:full-0:intent:execution:result @ f4e82e9cb068a9338bfbae8239a1c1c66a26d784d51767f44600805329c49a36</p><h3>State effects and recovery obligations</h3><pre>{
+  &quot;invalidated_unit_ids&quot;: [],
+  &quot;invalidates_action_keys&quot;: [],
+  &quot;inventory&quot;: &quot;preserve_physical_occurrence_identities&quot;,
+  &quot;joints&quot;: [],
+  &quot;occurrences&quot;: [
+    {
+      &quot;attachment&quot;: &quot;resting&quot;,
+      &quot;installation&quot;: &quot;positioned&quot;,
+      &quot;occurrence_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f&quot;,
+      &quot;placement&quot;: {
+        &quot;child_frame_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:frame&quot;,
+        &quot;convention&quot;: &quot;right_handed_column_vectors&quot;,
+        &quot;matrix&quot;: [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          10.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        &quot;parent_frame_id&quot;: &quot;assembly&quot;,
+        &quot;translation_unit&quot;: &quot;mm&quot;
+      },
+      &quot;support_evidence&quot;: []
+    }
+  ]
+}</pre><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;before_after&quot;: {
+    &quot;action&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+      &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+      &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+    },
+    &quot;after_state&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+      &quot;record_sha256&quot;: &quot;d837684742b1c755c602c05905791a16e1edf754caca8bdef09906154fe66dc0&quot;,
+      &quot;revision&quot;: &quot;064955afc1a2227f4eb990013f8985b57fa154d7a29c13f4b518cc4036f63aff&quot;
+    },
+    &quot;before_state&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+      &quot;record_sha256&quot;: &quot;0845cda86c17ec8c1d26f8a2efe7a94d621716e238bd360d40cca6ae3085b63f&quot;,
+      &quot;revision&quot;: &quot;0&quot;
+    },
+    &quot;transition&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;full-0:outcome&quot;,
+      &quot;record_sha256&quot;: &quot;18026f2b3dcc6d43de7767c2d4d1f611d1491b1019ea4fb59e01f85dc6d98bd1&quot;,
+      &quot;revision&quot;: &quot;b3784a883c0803e10d68c151b83ecb11a3d8d06a7b53d4f8248dee4111a267c2&quot;
+    },
+    &quot;validation&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;verify:full-0:intent:execution:bundle&quot;,
+      &quot;record_sha256&quot;: &quot;7931ee854ce9f5af072559a61e2304607132f088c05afa0a99e7981d6d6f02b4&quot;,
+      &quot;revision&quot;: &quot;f4e82e9cb068a9338bfbae8239a1c1c66a26d784d51767f44600805329c49a36&quot;
+    }
+  },
+  &quot;original_receipts&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;verify:full-0:intent:execution:result&quot;,
+      &quot;record_sha256&quot;: &quot;afdb6914d86b4c7503fcff5a4758cc63eab957b230ea0d1684a38316321fed3e&quot;,
+      &quot;revision&quot;: &quot;f4e82e9cb068a9338bfbae8239a1c1c66a26d784d51767f44600805329c49a36&quot;
+    }
+  ],
+  &quot;planning_condition_receipts&quot;: [
+    {
+      &quot;action&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+        &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+        &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+      },
+      &quot;after_state&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+        &quot;record_sha256&quot;: &quot;d837684742b1c755c602c05905791a16e1edf754caca8bdef09906154fe66dc0&quot;,
+        &quot;revision&quot;: &quot;064955afc1a2227f4eb990013f8985b57fa154d7a29c13f4b518cc4036f63aff&quot;
+      },
+      &quot;before_state&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+        &quot;record_sha256&quot;: &quot;0845cda86c17ec8c1d26f8a2efe7a94d621716e238bd360d40cca6ae3085b63f&quot;,
+        &quot;revision&quot;: &quot;0&quot;
+      },
+      &quot;condition_id&quot;: &quot;position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:complete&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;condition-owner-report&quot;,
+          &quot;record_sha256&quot;: &quot;9dfc2f486476fc556050794a3f422160f71c69fef1e8b9aae3313ccfd72f324b&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;outcome&quot;: &quot;passed&quot;,
+      &quot;receipt&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;full-0:condition:position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:complete&quot;,
+        &quot;record_sha256&quot;: &quot;ad165d7276da6427de9256fcc0bc1edbb5ce4e88e32ae055079bb8ef9fb91fc1&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      },
+      &quot;requirements&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;supplied-action-method&quot;,
+          &quot;record_sha256&quot;: &quot;d96d61212210b5817cb92a13752bce2be09d7a467b5f09802317ebc4cf0127a6&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ]
+    }
+  ],
+  &quot;requirements&quot;: [],
+  &quot;selected_devices&quot;: [],
+  &quot;semantics&quot;: {
+    &quot;action&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+      &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+      &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+    },
+    &quot;checks&quot;: [
+      {
+        &quot;check_id&quot;: &quot;position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:native&quot;,
+        &quot;owner_id&quot;: &quot;wi_state_support&quot;,
+        &quot;required_basis&quot;: &quot;native_check&quot;,
+        &quot;scope&quot;: {
+          &quot;geometry_basis&quot;: &quot;nominal_only&quot;,
+          &quot;limitations&quot;: [],
+          &quot;path_segments&quot;: [],
+          &quot;phases&quot;: [
+            &quot;insert&quot;
+          ],
+          &quot;targets&quot;: [
+            {
+              &quot;kind&quot;: &quot;occurrence&quot;,
+              &quot;target_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f&quot;
+            }
+          ]
+        }
+      }
+    ],
+    &quot;clock_requirement&quot;: null,
+    &quot;definition&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:definition&quot;,
+      &quot;record_sha256&quot;: &quot;7a5c33382b88abcd11ee818ddc9ad12106be1493200a38a3a0814ff0691f54ca&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    &quot;effects&quot;: {
+      &quot;invalidated_unit_ids&quot;: [],
+      &quot;invalidates_action_keys&quot;: [],
+      &quot;inventory&quot;: &quot;preserve_physical_occurrence_identities&quot;,
+      &quot;joints&quot;: [],
+      &quot;milestones&quot;: [],
+      &quot;occurrences&quot;: [
+        {
+          &quot;attachment&quot;: &quot;resting&quot;,
+          &quot;installation&quot;: &quot;positioned&quot;,
+          &quot;occurrence_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f&quot;,
+          &quot;placement&quot;: {
+            &quot;child_frame_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:frame&quot;,
+            &quot;convention&quot;: &quot;right_handed_column_vectors&quot;,
+            &quot;matrix&quot;: [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              10.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            &quot;parent_frame_id&quot;: &quot;assembly&quot;,
+            &quot;translation_unit&quot;: &quot;mm&quot;
+          },
+          &quot;support_evidence&quot;: []
+        }
+      ],
+      &quot;record_id&quot;: &quot;position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:effects&quot;,
+      &quot;revision&quot;: &quot;1&quot;,
+      &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;
+    },
+    &quot;elapsed_seconds&quot;: null
+  },
+  &quot;tool_selections&quot;: []
+}</pre></details><h3>Method (supplied)</h3><p>Synthetic sourced method content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:method @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+    &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+    &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;method&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:method&quot;,
+      &quot;record_sha256&quot;: &quot;bbd78db6c29a75b840eeb488934f2dd27d2e52f193afb066e2a977b34ab3b212&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4:method&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced method content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Tools (supplied)</h3><p>Synthetic sourced tools content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:tools @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+    &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+    &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;tools&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:tools&quot;,
+      &quot;record_sha256&quot;: &quot;06ed1dc819c741ac3fc10ab884d326a0214e769ed24267bd06f0e5f7edb22e46&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4:tools&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced tools content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Settings (supplied)</h3><p>Synthetic sourced settings content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:settings @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+    &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+    &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;settings&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:settings&quot;,
+      &quot;record_sha256&quot;: &quot;c8ae9cc0f73fa0ca9e76e930ab437702bdca20fc7c4b212ca9fe8e5e8d1172df&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4:settings&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced settings content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Safety (supplied)</h3><p>Synthetic sourced safety content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:safety @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+    &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+    &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;safety&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:safety&quot;,
+      &quot;record_sha256&quot;: &quot;ef0cfd0e0ad79bccaba7c8138e629ef50f6c9ca2a9e28d16e6ff552583a08774&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4:safety&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced safety content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Acceptance (supplied)</h3><p>Synthetic sourced acceptance content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:acceptance @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+    &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+    &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;acceptance&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:acceptance&quot;,
+      &quot;record_sha256&quot;: &quot;4e3dae7d7578e20637f11a2bba73f4d196368f068db515a06c30192748357635&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4:acceptance&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced acceptance content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Readiness (supplied)</h3><p>Synthetic sourced readiness content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:readiness @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4&quot;,
+    &quot;record_sha256&quot;: &quot;bb8d71d50973ee26a30c9098e4fa070cd1ad665ef5291e4d4a507dd112e7a9ad&quot;,
+    &quot;revision&quot;: &quot;7c72dae5493785caeb5049e5a87d84a28df8933788373d36a1b7a36a3fde2d79&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;readiness&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:readiness&quot;,
+      &quot;record_sha256&quot;: &quot;3f22c9fa0c9d575a3458904411d97ac072c53de6ebdf4075d290ba7c14023657&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:aab0b96fc8cb16ac33677bf30f5cabc4:readiness&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced readiness content; see exact canonical engineering fields.&quot;
+}</pre></details><img alt="step-1 static CAD target view; visual review pending" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDQ3MCIgcm9sZT0iaW1nIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjxzdHlsZT50ZXh0e2ZvbnQ6MTZweCBzYW5zLXNlcmlmO2ZpbGw6IzE3MjYzY31wb2x5Z29ue3N0cm9rZTojMjQzNTRhO3N0cm9rZS13aWR0aDoxO2ZpbGwtb3BhY2l0eTouNjV9PC9zdHlsZT48dGV4dCB4PSIyMCIgeT0iMjYiPnN0ZXAtMSDigJQgaW5zZXJ0PC90ZXh0Pjx0ZXh0IHg9IjIwIiB5PSI1MiI+U3RhdGljIENBRCB0YXJnZXQgdmlld3M7IG5vIHZhbGlkYXRlZCBtb3Rpb24uIFByb2plY3Rpb24gWFk7IHNvdXJjZSB1bml0cyBtbS48L3RleHQ+PHRleHQgeD0iMjAiIHk9IjgwIj5CZWZvcmU6IHBsYW5uaW5nIHN0YXRlPC90ZXh0Pjx0ZXh0IHg9IjUyMCIgeT0iODAiPkFmdGVyOiBwbGFubmluZyBzdGF0ZTwvdGV4dD48ZyBkYXRhLW9iamVjdD0iY2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmIj48dGl0bGU+Y2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmPC90aXRsZT48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1NS4wMDAsMzUwLjAwMCA4MDUuMDAwLDM1MC4wMDAgNTU1LjAwMCwxMDAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2Y3YTQ0MCIgcG9pbnRzPSI1NTUuMDAwLDM1MC4wMDAgODA1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMzUwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iNTU1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMTAwLjAwMCA1NTUuMDAwLDM1MC4wMDAiLz48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjgwNS4wMDAsMzUwLjAwMCA1NTUuMDAwLDEwMC4wMDAgNTU1LjAwMCwzNTAuMDAwIi8+PGxpbmUgeDE9IjU1NS4wMDAiIHkxPSIzNTAuMDAwIiB4Mj0iOTUyIiB5Mj0iMTA1IiBzdHJva2U9IiMxNzI2M2MiLz48dGV4dCB4PSI5NjAiIHk9IjExMCI+MTwvdGV4dD48L2c+PHRleHQgeD0iNTIwIiB5PSI0MTAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj4xLiBjYWQtb2NjLTIyZDgwN2E2NjRmYjUzMjRjNjUyYmI4ZDFkNDEzNWNhZTIyMTQ8L3RleHQ+PHRleHQgeD0iNTIwIiB5PSI0MzAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj42MGJjNTZjYjhlMDViNGQ2Y2Y5MmNiOTUzN2YgKG9jY3VycmVuY2UpPC90ZXh0Pjwvc3ZnPg=="></section><section class="step" id="step-2"><h2>step-2 — position</h2><p>Position; canonical action action:f68f6954072ccbf0bf98d6cf5dbe293a.</p><p>Wording: template; content review required.</p><h3>position · action:f68f6954072ccbf0bf98d6cf5dbe293a</h3><table><thead><tr><th>Engineering field</th><th>Supplied value</th></tr></thead><tbody><tr><td>Method</td><td>See sourced method declaration</td></tr><tr><td>Dependencies</td><td>None</td></tr><tr><td>Joints</td><td>None</td></tr><tr><td>Units/groups</td><td>None</td></tr><tr><td>Tooling packages</td><td>None supplied</td></tr><tr><td>Safety requirements</td><td>None supplied</td></tr><tr><td>Source evidence</td><td>geometry-request:geometry-actions @ 1; scene-request:model @ 3; geometry-request:geometry-actions @ 1; joining-handoff-request:joining-handoff @ 1</td></tr></tbody></table><h3>Physical parts</h3><table><thead><tr><th>Occurrence</th><th>Role</th><th>Quantity (physical occurrences)</th></tr></thead><tbody><tr><td>cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5</td><td>introduced</td><td>1</td></tr></tbody></table><h3>Prerequisites and acceptance criteria</h3><table><thead><tr><th>Criterion</th><th>Phase / recorded status</th><th>Evidence</th></tr></thead><tbody><tr><td>Supplied test acceptance criterion</td><td>planning / planning receipt passed</td><td>supplied-action-method @ 1</td></tr></tbody></table><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;authored_by&quot;: &quot;wi_action_plan&quot;,
+  &quot;completion_conditions&quot;: [
+    {
+      &quot;condition_id&quot;: &quot;position:cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:complete&quot;,
+      &quot;description&quot;: &quot;Supplied test acceptance criterion&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;supplied-action-method&quot;,
+          &quot;record_sha256&quot;: &quot;d96d61212210b5817cb92a13752bce2be09d7a467b5f09802317ebc4cf0127a6&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;required_for&quot;: &quot;planning&quot;,
+      &quot;status&quot;: &quot;required&quot;,
+      &quot;unresolved_reason&quot;: null
+    }
+  ],
+  &quot;depends_on&quot;: [],
+  &quot;effects&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;position:cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:effects&quot;,
+      &quot;record_sha256&quot;: &quot;4202556c54d5af185189d3bcef8e78d9fdd09f50107ac97b5f6cfcc82ec7f199&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;geometry-request:geometry-actions&quot;,
+      &quot;record_sha256&quot;: &quot;fc0b3969d51526d248d685818044fe76f0f613c4d36c6a07f8c8407138a00cd6&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;scene-request:model&quot;,
+      &quot;record_sha256&quot;: &quot;90ce7933167a697ce13b52c768c223ee86e2794f544735e05c8c639ae789be2b&quot;,
+      &quot;revision&quot;: &quot;3&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;geometry-request:geometry-actions&quot;,
+      &quot;record_sha256&quot;: &quot;fc0b3969d51526d248d685818044fe76f0f613c4d36c6a07f8c8407138a00cd6&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;joining-handoff-request:joining-handoff&quot;,
+      &quot;record_sha256&quot;: &quot;94032d59d4d89365f18161ea9af3d753dfd68b96addef14bce7b8a1a14cae40f&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;group_ids&quot;: [],
+  &quot;joint_ids&quot;: [],
+  &quot;kind&quot;: &quot;position&quot;,
+  &quot;method&quot;: null,
+  &quot;occurrences&quot;: [
+    {
+      &quot;occurrence_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;role&quot;: &quot;introduced&quot;
+    }
+  ],
+  &quot;original_action_kind&quot;: null,
+  &quot;parameters&quot;: [],
+  &quot;preconditions&quot;: [],
+  &quot;provenance&quot;: &quot;generated_proposal&quot;,
+  &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+  &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;,
+  &quot;safety_requirements&quot;: [],
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;tools&quot;: [],
+  &quot;unsupported_reason&quot;: null
+}</pre></details><h3>Planning evidence, timing and readiness</h3><p>Original validation: verify:full-1:intent:execution:result @ 9b945474c15f0928291118ce986f4b94c23733873470e996c718e2bf29f1720c</p><h3>State effects and recovery obligations</h3><pre>{
+  &quot;invalidated_unit_ids&quot;: [],
+  &quot;invalidates_action_keys&quot;: [],
+  &quot;inventory&quot;: &quot;preserve_physical_occurrence_identities&quot;,
+  &quot;joints&quot;: [],
+  &quot;occurrences&quot;: [
+    {
+      &quot;attachment&quot;: &quot;resting&quot;,
+      &quot;installation&quot;: &quot;positioned&quot;,
+      &quot;occurrence_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5&quot;,
+      &quot;placement&quot;: {
+        &quot;child_frame_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:frame&quot;,
+        &quot;convention&quot;: &quot;right_handed_column_vectors&quot;,
+        &quot;matrix&quot;: [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        &quot;parent_frame_id&quot;: &quot;assembly&quot;,
+        &quot;translation_unit&quot;: &quot;mm&quot;
+      },
+      &quot;support_evidence&quot;: []
+    }
+  ]
+}</pre><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;before_after&quot;: {
+    &quot;action&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+      &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+      &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+    },
+    &quot;after_state&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+      &quot;record_sha256&quot;: &quot;ee68d8a96f21dd41a25cee1a9f16b799415d6105fdcf514097584817010552df&quot;,
+      &quot;revision&quot;: &quot;5fd3096023e9c475317eb7d2b44d7ca5ca3f030e306416138519d08a6d7cae6f&quot;
+    },
+    &quot;before_state&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+      &quot;record_sha256&quot;: &quot;d837684742b1c755c602c05905791a16e1edf754caca8bdef09906154fe66dc0&quot;,
+      &quot;revision&quot;: &quot;064955afc1a2227f4eb990013f8985b57fa154d7a29c13f4b518cc4036f63aff&quot;
+    },
+    &quot;transition&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;full-1:outcome&quot;,
+      &quot;record_sha256&quot;: &quot;5132006de177a87c4dcce712c875440514efd193fb8f9d246ed00ee253efab0b&quot;,
+      &quot;revision&quot;: &quot;b3a03cb4823c432545d78ce0fccf006291b7f01c828e154be79b6638cbfd39f1&quot;
+    },
+    &quot;validation&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;verify:full-1:intent:execution:bundle&quot;,
+      &quot;record_sha256&quot;: &quot;f989b1ed9c8fa0465f2626af3a38e19a4e79e3ebb0ae5a1b54242bb81dde458b&quot;,
+      &quot;revision&quot;: &quot;9b945474c15f0928291118ce986f4b94c23733873470e996c718e2bf29f1720c&quot;
+    }
+  },
+  &quot;original_receipts&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;verify:full-1:intent:execution:result&quot;,
+      &quot;record_sha256&quot;: &quot;02870465eb229a7c63ea73e768ebd63ced95e70d919641a565435c8276a8f5fc&quot;,
+      &quot;revision&quot;: &quot;9b945474c15f0928291118ce986f4b94c23733873470e996c718e2bf29f1720c&quot;
+    }
+  ],
+  &quot;planning_condition_receipts&quot;: [
+    {
+      &quot;action&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+        &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+        &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+      },
+      &quot;after_state&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+        &quot;record_sha256&quot;: &quot;ee68d8a96f21dd41a25cee1a9f16b799415d6105fdcf514097584817010552df&quot;,
+        &quot;revision&quot;: &quot;5fd3096023e9c475317eb7d2b44d7ca5ca3f030e306416138519d08a6d7cae6f&quot;
+      },
+      &quot;before_state&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+        &quot;record_sha256&quot;: &quot;d837684742b1c755c602c05905791a16e1edf754caca8bdef09906154fe66dc0&quot;,
+        &quot;revision&quot;: &quot;064955afc1a2227f4eb990013f8985b57fa154d7a29c13f4b518cc4036f63aff&quot;
+      },
+      &quot;condition_id&quot;: &quot;position:cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:complete&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;condition-owner-report&quot;,
+          &quot;record_sha256&quot;: &quot;9dfc2f486476fc556050794a3f422160f71c69fef1e8b9aae3313ccfd72f324b&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;outcome&quot;: &quot;passed&quot;,
+      &quot;receipt&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;full-1:condition:position:cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:complete&quot;,
+        &quot;record_sha256&quot;: &quot;e6e91255643b380e9e66f00d242262306524d6d4ccdf986df4a1949e6d5c6852&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      },
+      &quot;requirements&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;supplied-action-method&quot;,
+          &quot;record_sha256&quot;: &quot;d96d61212210b5817cb92a13752bce2be09d7a467b5f09802317ebc4cf0127a6&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ]
+    }
+  ],
+  &quot;requirements&quot;: [],
+  &quot;selected_devices&quot;: [],
+  &quot;semantics&quot;: {
+    &quot;action&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+      &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+      &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+    },
+    &quot;checks&quot;: [
+      {
+        &quot;check_id&quot;: &quot;position:cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:native&quot;,
+        &quot;owner_id&quot;: &quot;wi_state_support&quot;,
+        &quot;required_basis&quot;: &quot;native_check&quot;,
+        &quot;scope&quot;: {
+          &quot;geometry_basis&quot;: &quot;nominal_only&quot;,
+          &quot;limitations&quot;: [],
+          &quot;path_segments&quot;: [],
+          &quot;phases&quot;: [
+            &quot;position&quot;
+          ],
+          &quot;targets&quot;: [
+            {
+              &quot;kind&quot;: &quot;occurrence&quot;,
+              &quot;target_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5&quot;
+            }
+          ]
+        }
+      }
+    ],
+    &quot;clock_requirement&quot;: null,
+    &quot;definition&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;position:cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:definition&quot;,
+      &quot;record_sha256&quot;: &quot;3b46e9b7a2fccedcdab1e446ae340dfee988fb9f909d84276aa5fee753f3db5f&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    &quot;effects&quot;: {
+      &quot;invalidated_unit_ids&quot;: [],
+      &quot;invalidates_action_keys&quot;: [],
+      &quot;inventory&quot;: &quot;preserve_physical_occurrence_identities&quot;,
+      &quot;joints&quot;: [],
+      &quot;milestones&quot;: [],
+      &quot;occurrences&quot;: [
+        {
+          &quot;attachment&quot;: &quot;resting&quot;,
+          &quot;installation&quot;: &quot;positioned&quot;,
+          &quot;occurrence_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5&quot;,
+          &quot;placement&quot;: {
+            &quot;child_frame_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:frame&quot;,
+            &quot;convention&quot;: &quot;right_handed_column_vectors&quot;,
+            &quot;matrix&quot;: [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            &quot;parent_frame_id&quot;: &quot;assembly&quot;,
+            &quot;translation_unit&quot;: &quot;mm&quot;
+          },
+          &quot;support_evidence&quot;: []
+        }
+      ],
+      &quot;record_id&quot;: &quot;position:cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5:effects&quot;,
+      &quot;revision&quot;: &quot;1&quot;,
+      &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;
+    },
+    &quot;elapsed_seconds&quot;: null
+  },
+  &quot;tool_selections&quot;: []
+}</pre></details><h3>Method (supplied)</h3><p>Synthetic sourced method content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:method @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+    &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+    &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;method&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:method&quot;,
+      &quot;record_sha256&quot;: &quot;bbd78db6c29a75b840eeb488934f2dd27d2e52f193afb066e2a977b34ab3b212&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a:method&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced method content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Tools (supplied)</h3><p>Synthetic sourced tools content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:tools @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+    &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+    &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;tools&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:tools&quot;,
+      &quot;record_sha256&quot;: &quot;06ed1dc819c741ac3fc10ab884d326a0214e769ed24267bd06f0e5f7edb22e46&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a:tools&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced tools content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Settings (supplied)</h3><p>Synthetic sourced settings content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:settings @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+    &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+    &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;settings&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:settings&quot;,
+      &quot;record_sha256&quot;: &quot;c8ae9cc0f73fa0ca9e76e930ab437702bdca20fc7c4b212ca9fe8e5e8d1172df&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a:settings&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced settings content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Safety (supplied)</h3><p>Synthetic sourced safety content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:safety @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+    &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+    &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;safety&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:safety&quot;,
+      &quot;record_sha256&quot;: &quot;ef0cfd0e0ad79bccaba7c8138e629ef50f6c9ca2a9e28d16e6ff552583a08774&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a:safety&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced safety content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Acceptance (supplied)</h3><p>Synthetic sourced acceptance content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:acceptance @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+    &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+    &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;acceptance&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:acceptance&quot;,
+      &quot;record_sha256&quot;: &quot;4e3dae7d7578e20637f11a2bba73f4d196368f068db515a06c30192748357635&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a:acceptance&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced acceptance content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Readiness (supplied)</h3><p>Synthetic sourced readiness content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:readiness @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a&quot;,
+    &quot;record_sha256&quot;: &quot;a5df948bbe59db6d56fc9a2955310fce7109a86ae1275cf7d4435c8f0888de0b&quot;,
+    &quot;revision&quot;: &quot;6fd9b59a274b4671b8541fa8c0ea3aade921b94fd4ace3940381c2fea7e6ea1a&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;readiness&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:readiness&quot;,
+      &quot;record_sha256&quot;: &quot;3f22c9fa0c9d575a3458904411d97ac072c53de6ebdf4075d290ba7c14023657&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:f68f6954072ccbf0bf98d6cf5dbe293a:readiness&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced readiness content; see exact canonical engineering fields.&quot;
+}</pre></details><img alt="step-2 static CAD target view; visual review pending" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDUyMCIgcm9sZT0iaW1nIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjxzdHlsZT50ZXh0e2ZvbnQ6MTZweCBzYW5zLXNlcmlmO2ZpbGw6IzE3MjYzY31wb2x5Z29ue3N0cm9rZTojMjQzNTRhO3N0cm9rZS13aWR0aDoxO2ZpbGwtb3BhY2l0eTouNjV9PC9zdHlsZT48dGV4dCB4PSIyMCIgeT0iMjYiPnN0ZXAtMiDigJQgcG9zaXRpb248L3RleHQ+PHRleHQgeD0iMjAiIHk9IjUyIj5TdGF0aWMgQ0FEIHRhcmdldCB2aWV3czsgbm8gdmFsaWRhdGVkIG1vdGlvbi4gUHJvamVjdGlvbiBYWTsgc291cmNlIHVuaXRzIG1tLjwvdGV4dD48dGV4dCB4PSIyMCIgeT0iODAiPkJlZm9yZTogcGxhbm5pbmcgc3RhdGU8L3RleHQ+PGcgZGF0YS1vYmplY3Q9ImNhZC1vY2MtMjJkODA3YTY2NGZiNTMyNGM2NTJiYjhkMWQ0MTM1Y2FlMjIxNDYwYmM1NmNiOGUwNWI0ZDZjZjkyY2I5NTM3ZiI+PHRpdGxlPmNhZC1vY2MtMjJkODA3YTY2NGZiNTMyNGM2NTJiYjhkMWQ0MTM1Y2FlMjIxNDYwYmM1NmNiOGUwNWI0ZDZjZjkyY2I5NTM3ZjwvdGl0bGU+PHBvbHlnb24gZmlsbD0iI2E5YmVkNCIgcG9pbnRzPSI1NS4wMDAsMzUwLjAwMCAzMDUuMDAwLDM1MC4wMDAgNTUuMDAwLDEwMC4wMDAiLz48cG9seWdvbiBmaWxsPSIjYTliZWQ0IiBwb2ludHM9IjU1LjAwMCwzNTAuMDAwIDMwNS4wMDAsMzUwLjAwMCA1NS4wMDAsMzUwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNhOWJlZDQiIHBvaW50cz0iNTUuMDAwLDM1MC4wMDAgNTUuMDAwLDEwMC4wMDAgNTUuMDAwLDM1MC4wMDAiLz48cG9seWdvbiBmaWxsPSIjYTliZWQ0IiBwb2ludHM9IjMwNS4wMDAsMzUwLjAwMCA1NS4wMDAsMTAwLjAwMCA1NS4wMDAsMzUwLjAwMCIvPjxsaW5lIHgxPSI1NS4wMDAiIHkxPSIzNTAuMDAwIiB4Mj0iNDUyIiB5Mj0iMTA1IiBzdHJva2U9IiMxNzI2M2MiLz48dGV4dCB4PSI0NjAiIHk9IjExMCI+MTwvdGV4dD48L2c+PHRleHQgeD0iMjAiIHk9IjQxMCIgc3R5bGU9ImZvbnQ6MTRweCBtb25vc3BhY2UiPjEuIGNhZC1vY2MtMjJkODA3YTY2NGZiNTMyNGM2NTJiYjhkMWQ0MTM1Y2FlMjIxNDwvdGV4dD48dGV4dCB4PSIyMCIgeT0iNDMwIiBzdHlsZT0iZm9udDoxNHB4IG1vbm9zcGFjZSI+NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmIChvY2N1cnJlbmNlKTwvdGV4dD48dGV4dCB4PSI1MjAiIHk9IjgwIj5BZnRlcjogcGxhbm5pbmcgc3RhdGU8L3RleHQ+PGcgZGF0YS1vYmplY3Q9ImNhZC1vY2MtMjJkODA3YTY2NGZiNTMyNGM2NTJiYjhkMWQ0MTM1Y2FlMjIxNDYwYmM1NmNiOGUwNWI0ZDZjZjkyY2I5NTM3ZiI+PHRpdGxlPmNhZC1vY2MtMjJkODA3YTY2NGZiNTMyNGM2NTJiYjhkMWQ0MTM1Y2FlMjIxNDYwYmM1NmNiOGUwNWI0ZDZjZjkyY2I5NTM3ZjwvdGl0bGU+PHBvbHlnb24gZmlsbD0iI2E5YmVkNCIgcG9pbnRzPSI1NTUuMDAwLDM1MC4wMDAgODA1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMTAwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNhOWJlZDQiIHBvaW50cz0iNTU1LjAwMCwzNTAuMDAwIDgwNS4wMDAsMzUwLjAwMCA1NTUuMDAwLDM1MC4wMDAiLz48cG9seWdvbiBmaWxsPSIjYTliZWQ0IiBwb2ludHM9IjU1NS4wMDAsMzUwLjAwMCA1NTUuMDAwLDEwMC4wMDAgNTU1LjAwMCwzNTAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2E5YmVkNCIgcG9pbnRzPSI4MDUuMDAwLDM1MC4wMDAgNTU1LjAwMCwxMDAuMDAwIDU1NS4wMDAsMzUwLjAwMCIvPjxsaW5lIHgxPSI1NTUuMDAwIiB5MT0iMzUwLjAwMCIgeDI9Ijk1MiIgeTI9IjEwNSIgc3Ryb2tlPSIjMTcyNjNjIi8+PHRleHQgeD0iOTYwIiB5PSIxMTAiPjE8L3RleHQ+PC9nPjx0ZXh0IHg9IjUyMCIgeT0iNDEwIiBzdHlsZT0iZm9udDoxNHB4IG1vbm9zcGFjZSI+MS4gY2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0PC90ZXh0Pjx0ZXh0IHg9IjUyMCIgeT0iNDMwIiBzdHlsZT0iZm9udDoxNHB4IG1vbm9zcGFjZSI+NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmIChvY2N1cnJlbmNlKTwvdGV4dD48ZyBkYXRhLW9iamVjdD0iY2FkLW9jYy05ZGQzMjUwMmUxZjE1NmFmNjQ3ODU5YWE0NmQxNTM1MDI1YjQxYzQxOTkxYzg3OGI0Y2ZjYmNhNWUxMmVkNGQ1Ij48dGl0bGU+Y2FkLW9jYy05ZGQzMjUwMmUxZjE1NmFmNjQ3ODU5YWE0NmQxNTM1MDI1YjQxYzQxOTkxYzg3OGI0Y2ZjYmNhNWUxMmVkNGQ1PC90aXRsZT48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1NS4wMDAsMzUwLjAwMCA4MDUuMDAwLDM1MC4wMDAgNTU1LjAwMCwxMDAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2Y3YTQ0MCIgcG9pbnRzPSI1NTUuMDAwLDM1MC4wMDAgODA1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMzUwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iNTU1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMTAwLjAwMCA1NTUuMDAwLDM1MC4wMDAiLz48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjgwNS4wMDAsMzUwLjAwMCA1NTUuMDAwLDEwMC4wMDAgNTU1LjAwMCwzNTAuMDAwIi8+PGxpbmUgeDE9IjU1NS4wMDAiIHkxPSIzNTAuMDAwIiB4Mj0iOTUyIiB5Mj0iMTI5IiBzdHJva2U9IiMxNzI2M2MiLz48dGV4dCB4PSI5NjAiIHk9IjEzNCI+MjwvdGV4dD48L2c+PHRleHQgeD0iNTIwIiB5PSI0NjAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj4yLiBjYWQtb2NjLTlkZDMyNTAyZTFmMTU2YWY2NDc4NTlhYTQ2ZDE1MzUwMjViNDE8L3RleHQ+PHRleHQgeD0iNTIwIiB5PSI0ODAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj5jNDE5OTFjODc4YjRjZmNiY2E1ZTEyZWQ0ZDUgKG9jY3VycmVuY2UpPC90ZXh0Pjwvc3ZnPg=="></section><section class="step" id="step-3"><h2>step-3 — join</h2><p>Join; canonical action action:cedc4ecf6587a30d28acb6cc4c491e52.</p><p>Wording: template; content review required.</p><h3>join · action:cedc4ecf6587a30d28acb6cc4c491e52</h3><table><thead><tr><th>Engineering field</th><th>Supplied value</th></tr></thead><tbody><tr><td>Method</td><td>See sourced method declaration</td></tr><tr><td>Dependencies</td><td>None</td></tr><tr><td>Joints</td><td>joint</td></tr><tr><td>Units/groups</td><td>None</td></tr><tr><td>Tooling packages</td><td>tooling-request:tooling:handoff:Joining specification validator @ 1</td></tr><tr><td>Safety requirements</td><td>None supplied</td></tr><tr><td>Source evidence</td><td>specification @ 1; joining-handoff-request:joining-handoff @ 1; scene-request:model @ 3; geometry-request:geometry-actions @ 1; joining-handoff-request:joining-handoff @ 1</td></tr></tbody></table><h3>Physical parts</h3><table><thead><tr><th>Occurrence</th><th>Role</th><th>Quantity (physical occurrences)</th></tr></thead><tbody><tr><td>cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f</td><td>reference</td><td>1</td></tr><tr><td>cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5</td><td>reference</td><td>1</td></tr></tbody></table><h3>Prerequisites and acceptance criteria</h3><table><thead><tr><th>Criterion</th><th>Phase / recorded status</th><th>Evidence</th></tr></thead><tbody><tr><td>Supplied test acceptance criterion</td><td>planning / planning receipt passed</td><td>supplied-action-method @ 1</td></tr></tbody></table><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;authored_by&quot;: &quot;wi_action_plan&quot;,
+  &quot;completion_conditions&quot;: [
+    {
+      &quot;condition_id&quot;: &quot;join:joint:complete&quot;,
+      &quot;description&quot;: &quot;Supplied test acceptance criterion&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;supplied-action-method&quot;,
+          &quot;record_sha256&quot;: &quot;d96d61212210b5817cb92a13752bce2be09d7a467b5f09802317ebc4cf0127a6&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;required_for&quot;: &quot;planning&quot;,
+      &quot;status&quot;: &quot;required&quot;,
+      &quot;unresolved_reason&quot;: null
+    }
+  ],
+  &quot;depends_on&quot;: [],
+  &quot;effects&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;join:joint:effects&quot;,
+      &quot;record_sha256&quot;: &quot;5729acecddea0dcb4b22d9c8a113cd89ae42c14591991cda6f1e8d1a6bda3241&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification&quot;,
+      &quot;record_sha256&quot;: &quot;87feb0fe23d16d1bd21171c0a410f1f51bd7ace7b2a945add50330eaab43e64b&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;joining-handoff-request:joining-handoff&quot;,
+      &quot;record_sha256&quot;: &quot;94032d59d4d89365f18161ea9af3d753dfd68b96addef14bce7b8a1a14cae40f&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;scene-request:model&quot;,
+      &quot;record_sha256&quot;: &quot;90ce7933167a697ce13b52c768c223ee86e2794f544735e05c8c639ae789be2b&quot;,
+      &quot;revision&quot;: &quot;3&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;geometry-request:geometry-actions&quot;,
+      &quot;record_sha256&quot;: &quot;fc0b3969d51526d248d685818044fe76f0f613c4d36c6a07f8c8407138a00cd6&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;joining-handoff-request:joining-handoff&quot;,
+      &quot;record_sha256&quot;: &quot;94032d59d4d89365f18161ea9af3d753dfd68b96addef14bce7b8a1a14cae40f&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;group_ids&quot;: [],
+  &quot;joint_ids&quot;: [
+    &quot;joint&quot;
+  ],
+  &quot;kind&quot;: &quot;join&quot;,
+  &quot;method&quot;: null,
+  &quot;occurrences&quot;: [
+    {
+      &quot;occurrence_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;role&quot;: &quot;reference&quot;
+    },
+    {
+      &quot;occurrence_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5&quot;,
+      &quot;quantity&quot;: 1,
+      &quot;role&quot;: &quot;reference&quot;
+    }
+  ],
+  &quot;original_action_kind&quot;: null,
+  &quot;parameters&quot;: [],
+  &quot;preconditions&quot;: [],
+  &quot;provenance&quot;: &quot;generated_proposal&quot;,
+  &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+  &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;,
+  &quot;safety_requirements&quot;: [],
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;tools&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;tooling-request:tooling:handoff:Joining specification validator&quot;,
+      &quot;record_sha256&quot;: &quot;9e813f3c3e6c6939cc51a14e60e3f3b6e75e3d5a5b4d2b3aa9df8997da7b70fa&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;unsupported_reason&quot;: null
+}</pre></details><h3>Planning evidence, timing and readiness</h3><p>Original validation: verify:full-2:intent:execution:result @ bdcf6fc303cd318418c629c73ede228876fe03ba53c3b805bc4e077a127c1900</p><h3>State effects and recovery obligations</h3><pre>{
+  &quot;invalidated_unit_ids&quot;: [],
+  &quot;invalidates_action_keys&quot;: [],
+  &quot;inventory&quot;: &quot;preserve_physical_occurrence_identities&quot;,
+  &quot;joints&quot;: [
+    {
+      &quot;connection&quot;: &quot;joined&quot;,
+      &quot;evidence&quot;: [],
+      &quot;inspection&quot;: &quot;unassessed&quot;,
+      &quot;joint_id&quot;: &quot;joint&quot;
+    }
+  ],
+  &quot;occurrences&quot;: []
+}</pre><h3>Selected physical tools / fixtures</h3><pre>[
+  {
+    &quot;asset&quot;: {
+      &quot;kind&quot;: &quot;equipment&quot;,
+      &quot;owner&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;inventory-source&quot;,
+        &quot;record_sha256&quot;: &quot;a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      },
+      &quot;target_id&quot;: &quot;coverage-tool&quot;
+    },
+    &quot;capabilities&quot;: [],
+    &quot;capacities&quot;: [],
+    &quot;documented_uses&quot;: [],
+    &quot;gaps&quot;: [],
+    &quot;geometry&quot;: [
+      {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;coverage-tool:geometry&quot;,
+        &quot;record_sha256&quot;: &quot;0bc66ed76fa68c0f537aa3c6ab739a3a0886423e9f308caed46fc5d0294ab821&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      }
+    ],
+    &quot;kind&quot;: &quot;tool&quot;,
+    &quot;record_id&quot;: &quot;coverage-tool&quot;,
+    &quot;restrictions&quot;: [],
+    &quot;revision&quot;: &quot;1&quot;,
+    &quot;schema_version&quot;: &quot;handling-fixture-context/1&quot;,
+    &quot;sources&quot;: [
+      {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;inventory-source&quot;,
+        &quot;record_sha256&quot;: &quot;a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      }
+    ]
+  }
+]</pre><h3>Tool selection and source alternatives</h3><pre>[
+  {
+    &quot;action&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+      &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+      &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+    },
+    &quot;authority&quot;: &quot;supplied_physical_selection_not_eligibility_or_production_approval&quot;,
+    &quot;devices&quot;: [
+      {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;coverage-tool&quot;,
+        &quot;record_sha256&quot;: &quot;09880196fb501d96b060b3da7973881f575b2c16658531981839e18f1db8276f&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;selected-tool&quot;,
+        &quot;record_sha256&quot;: &quot;6c4bf057f2d971eff46919d7451f86274f3e57445eb2e1315cbfbba50e8e2f81&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      }
+    ],
+    &quot;record_id&quot;: &quot;coverage-selection&quot;,
+    &quot;revision&quot;: &quot;1&quot;,
+    &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+    &quot;source_packages&quot;: [
+      {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;tooling-request:tooling:handoff:Joining specification validator&quot;,
+        &quot;record_sha256&quot;: &quot;9e813f3c3e6c6939cc51a14e60e3f3b6e75e3d5a5b4d2b3aa9df8997da7b70fa&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      }
+    ]
+  }
+]</pre><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;before_after&quot;: {
+    &quot;action&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+      &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+      &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+    },
+    &quot;after_state&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+      &quot;record_sha256&quot;: &quot;33db1b2819d684181ebab3881e7cfeb5dadf564ecf7ec062ed24684b2d167e6a&quot;,
+      &quot;revision&quot;: &quot;81572fa00ea51f2f9b96e3f49f22f3188bdfcbc9ee0b4f4a009c1cd043d61f9e&quot;
+    },
+    &quot;before_state&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+      &quot;record_sha256&quot;: &quot;ee68d8a96f21dd41a25cee1a9f16b799415d6105fdcf514097584817010552df&quot;,
+      &quot;revision&quot;: &quot;5fd3096023e9c475317eb7d2b44d7ca5ca3f030e306416138519d08a6d7cae6f&quot;
+    },
+    &quot;transition&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;full-2:outcome&quot;,
+      &quot;record_sha256&quot;: &quot;0b58a2d6382bbf373ccceb1221d5417b15805396f602843685e6736d35ab0e27&quot;,
+      &quot;revision&quot;: &quot;9ff911d78ca471f6505b579b3eed46dd7825c98b7708f50246ca52f56d0384f9&quot;
+    },
+    &quot;validation&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;verify:full-2:intent:execution:bundle&quot;,
+      &quot;record_sha256&quot;: &quot;a9227fe1ae4646d0e509cc792cd0c10145382fefd2fe3d29107df86b22674a2b&quot;,
+      &quot;revision&quot;: &quot;bdcf6fc303cd318418c629c73ede228876fe03ba53c3b805bc4e077a127c1900&quot;
+    }
+  },
+  &quot;original_receipts&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;verify:full-2:intent:execution:result&quot;,
+      &quot;record_sha256&quot;: &quot;da395ec72e0506cae00bb88e30d68d7eed27ca279c7784cc9a8015f3525f75d4&quot;,
+      &quot;revision&quot;: &quot;bdcf6fc303cd318418c629c73ede228876fe03ba53c3b805bc4e077a127c1900&quot;
+    }
+  ],
+  &quot;planning_condition_receipts&quot;: [
+    {
+      &quot;action&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+        &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+        &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+      },
+      &quot;after_state&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+        &quot;record_sha256&quot;: &quot;33db1b2819d684181ebab3881e7cfeb5dadf564ecf7ec062ed24684b2d167e6a&quot;,
+        &quot;revision&quot;: &quot;81572fa00ea51f2f9b96e3f49f22f3188bdfcbc9ee0b4f4a009c1cd043d61f9e&quot;
+      },
+      &quot;before_state&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;assembly:catalogue:state&quot;,
+        &quot;record_sha256&quot;: &quot;ee68d8a96f21dd41a25cee1a9f16b799415d6105fdcf514097584817010552df&quot;,
+        &quot;revision&quot;: &quot;5fd3096023e9c475317eb7d2b44d7ca5ca3f030e306416138519d08a6d7cae6f&quot;
+      },
+      &quot;condition_id&quot;: &quot;join:joint:complete&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;condition-owner-report&quot;,
+          &quot;record_sha256&quot;: &quot;9dfc2f486476fc556050794a3f422160f71c69fef1e8b9aae3313ccfd72f324b&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;outcome&quot;: &quot;passed&quot;,
+      &quot;receipt&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;full-2:condition:join:joint:complete&quot;,
+        &quot;record_sha256&quot;: &quot;0279354b2f35c0e2b0287e4ca81f57ab49e6b45ed5bca5cf479b9d32e740b905&quot;,
+        &quot;revision&quot;: &quot;1&quot;
+      },
+      &quot;requirements&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;supplied-action-method&quot;,
+          &quot;record_sha256&quot;: &quot;d96d61212210b5817cb92a13752bce2be09d7a467b5f09802317ebc4cf0127a6&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ]
+    }
+  ],
+  &quot;requirements&quot;: [],
+  &quot;selected_devices&quot;: [
+    {
+      &quot;asset&quot;: {
+        &quot;kind&quot;: &quot;equipment&quot;,
+        &quot;owner&quot;: {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;inventory-source&quot;,
+          &quot;record_sha256&quot;: &quot;a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        },
+        &quot;target_id&quot;: &quot;coverage-tool&quot;
+      },
+      &quot;capabilities&quot;: [],
+      &quot;capacities&quot;: [],
+      &quot;documented_uses&quot;: [],
+      &quot;gaps&quot;: [],
+      &quot;geometry&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;coverage-tool:geometry&quot;,
+          &quot;record_sha256&quot;: &quot;0bc66ed76fa68c0f537aa3c6ab739a3a0886423e9f308caed46fc5d0294ab821&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;record_id&quot;: &quot;coverage-tool&quot;,
+      &quot;restrictions&quot;: [],
+      &quot;revision&quot;: &quot;1&quot;,
+      &quot;schema_version&quot;: &quot;handling-fixture-context/1&quot;,
+      &quot;sources&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;inventory-source&quot;,
+          &quot;record_sha256&quot;: &quot;a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ]
+    }
+  ],
+  &quot;semantics&quot;: {
+    &quot;action&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+      &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+      &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+    },
+    &quot;checks&quot;: [
+      {
+        &quot;check_id&quot;: &quot;join:joint:native&quot;,
+        &quot;owner_id&quot;: &quot;wi_state_support&quot;,
+        &quot;required_basis&quot;: &quot;native_check&quot;,
+        &quot;scope&quot;: {
+          &quot;geometry_basis&quot;: &quot;nominal_only&quot;,
+          &quot;limitations&quot;: [],
+          &quot;path_segments&quot;: [],
+          &quot;phases&quot;: [
+            &quot;join&quot;
+          ],
+          &quot;targets&quot;: [
+            {
+              &quot;kind&quot;: &quot;occurrence&quot;,
+              &quot;target_id&quot;: &quot;cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f&quot;
+            },
+            {
+              &quot;kind&quot;: &quot;occurrence&quot;,
+              &quot;target_id&quot;: &quot;cad-occ-9dd32502e1f156af647859aa46d1535025b41c41991c878b4cfcbca5e12ed4d5&quot;
+            }
+          ]
+        }
+      }
+    ],
+    &quot;clock_requirement&quot;: null,
+    &quot;definition&quot;: {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;join:joint:definition&quot;,
+      &quot;record_sha256&quot;: &quot;2bca132540e356ff2a75017bdd4c5390cf1a8b446194fd0b6348abda9909050a&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    },
+    &quot;effects&quot;: {
+      &quot;invalidated_unit_ids&quot;: [],
+      &quot;invalidates_action_keys&quot;: [],
+      &quot;inventory&quot;: &quot;preserve_physical_occurrence_identities&quot;,
+      &quot;joints&quot;: [
+        {
+          &quot;connection&quot;: &quot;joined&quot;,
+          &quot;evidence&quot;: [],
+          &quot;inspection&quot;: &quot;unassessed&quot;,
+          &quot;joint_id&quot;: &quot;joint&quot;
+        }
+      ],
+      &quot;milestones&quot;: [],
+      &quot;occurrences&quot;: [],
+      &quot;record_id&quot;: &quot;join:joint:effects&quot;,
+      &quot;revision&quot;: &quot;1&quot;,
+      &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;
+    },
+    &quot;elapsed_seconds&quot;: null
+  },
+  &quot;tool_selections&quot;: [
+    {
+      &quot;action&quot;: {
+        &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+        &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+        &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+        &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+      },
+      &quot;authority&quot;: &quot;supplied_physical_selection_not_eligibility_or_production_approval&quot;,
+      &quot;devices&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;coverage-tool&quot;,
+          &quot;record_sha256&quot;: &quot;09880196fb501d96b060b3da7973881f575b2c16658531981839e18f1db8276f&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;evidence&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;selected-tool&quot;,
+          &quot;record_sha256&quot;: &quot;6c4bf057f2d971eff46919d7451f86274f3e57445eb2e1315cbfbba50e8e2f81&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ],
+      &quot;record_id&quot;: &quot;coverage-selection&quot;,
+      &quot;revision&quot;: &quot;1&quot;,
+      &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+      &quot;source_packages&quot;: [
+        {
+          &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+          &quot;record_id&quot;: &quot;tooling-request:tooling:handoff:Joining specification validator&quot;,
+          &quot;record_sha256&quot;: &quot;9e813f3c3e6c6939cc51a14e60e3f3b6e75e3d5a5b4d2b3aa9df8997da7b70fa&quot;,
+          &quot;revision&quot;: &quot;1&quot;
+        }
+      ]
+    }
+  ]
+}</pre></details><h3>Method (supplied)</h3><p>Synthetic sourced method content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:method @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+    &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+    &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;method&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:method&quot;,
+      &quot;record_sha256&quot;: &quot;bbd78db6c29a75b840eeb488934f2dd27d2e52f193afb066e2a977b34ab3b212&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52:method&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced method content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Tools (supplied)</h3><p>Synthetic sourced tools content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:tools @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+    &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+    &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;tools&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:tools&quot;,
+      &quot;record_sha256&quot;: &quot;06ed1dc819c741ac3fc10ab884d326a0214e769ed24267bd06f0e5f7edb22e46&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52:tools&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced tools content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Settings (supplied)</h3><p>Synthetic sourced settings content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:settings @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+    &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+    &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;settings&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:settings&quot;,
+      &quot;record_sha256&quot;: &quot;c8ae9cc0f73fa0ca9e76e930ab437702bdca20fc7c4b212ca9fe8e5e8d1172df&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52:settings&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced settings content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Safety (supplied)</h3><p>Synthetic sourced safety content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:safety @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+    &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+    &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;safety&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:safety&quot;,
+      &quot;record_sha256&quot;: &quot;ef0cfd0e0ad79bccaba7c8138e629ef50f6c9ca2a9e28d16e6ff552583a08774&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52:safety&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced safety content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Acceptance (supplied)</h3><p>Synthetic sourced acceptance content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:acceptance @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+    &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+    &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;acceptance&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:acceptance&quot;,
+      &quot;record_sha256&quot;: &quot;4e3dae7d7578e20637f11a2bba73f4d196368f068db515a06c30192748357635&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52:acceptance&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced acceptance content; see exact canonical engineering fields.&quot;
+}</pre></details><h3>Readiness (supplied)</h3><p>Synthetic sourced readiness content; see exact canonical engineering fields.</p><p>Author: offline-fixture; source: specification:readiness @ 1</p><details class="audit"><summary>Exact source record (also retained in companion JSON)</summary><pre>{
+  &quot;action&quot;: {
+    &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+    &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52&quot;,
+    &quot;record_sha256&quot;: &quot;2ca5c0e048000cbf2b1f589a8f3c970aca1010ccdea0c52a57610e6cb33ba85c&quot;,
+    &quot;revision&quot;: &quot;d65a1c2713d3db7f7122fa9b73bdaf0dad4d39be09e642cb7c332db69d8c3a69&quot;
+  },
+  &quot;author&quot;: &quot;offline-fixture&quot;,
+  &quot;category&quot;: &quot;readiness&quot;,
+  &quot;disposition&quot;: &quot;supplied&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;fingerprint_version&quot;: &quot;wi-canonical-json/1&quot;,
+      &quot;record_id&quot;: &quot;specification:readiness&quot;,
+      &quot;record_sha256&quot;: &quot;3f22c9fa0c9d575a3458904411d97ac072c53de6ebdf4075d290ba7c14023657&quot;,
+      &quot;revision&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;record_id&quot;: &quot;action:cedc4ecf6587a30d28acb6cc4c491e52:readiness&quot;,
+  &quot;review_required&quot;: true,
+  &quot;revision&quot;: &quot;1&quot;,
+  &quot;schema_version&quot;: &quot;work-instruction-contracts/1&quot;,
+  &quot;text&quot;: &quot;Synthetic sourced readiness content; see exact canonical engineering fields.&quot;
+}</pre></details><img alt="step-3 static CAD target view; visual review pending" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDU1MCIgcm9sZT0iaW1nIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSIvPjxzdHlsZT50ZXh0e2ZvbnQ6MTZweCBzYW5zLXNlcmlmO2ZpbGw6IzE3MjYzY31wb2x5Z29ue3N0cm9rZTojMjQzNTRhO3N0cm9rZS13aWR0aDoxO2ZpbGwtb3BhY2l0eTouNjV9PC9zdHlsZT48dGV4dCB4PSIyMCIgeT0iMjYiPnN0ZXAtMyDigJQgam9pbjwvdGV4dD48dGV4dCB4PSIyMCIgeT0iNTIiPlN0YXRpYyBDQUQgdGFyZ2V0IHZpZXdzOyBubyB2YWxpZGF0ZWQgbW90aW9uLiBQcm9qZWN0aW9uIFhZOyBzb3VyY2UgdW5pdHMgbW0uPC90ZXh0Pjx0ZXh0IHg9IjIwIiB5PSI4MCI+QmVmb3JlOiBwbGFubmluZyBzdGF0ZTwvdGV4dD48ZyBkYXRhLW9iamVjdD0iY2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmIj48dGl0bGU+Y2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmPC90aXRsZT48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1LjAwMCwzNTAuMDAwIDMwNS4wMDAsMzUwLjAwMCA1NS4wMDAsMTAwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iNTUuMDAwLDM1MC4wMDAgMzA1LjAwMCwzNTAuMDAwIDU1LjAwMCwzNTAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2Y3YTQ0MCIgcG9pbnRzPSI1NS4wMDAsMzUwLjAwMCA1NS4wMDAsMTAwLjAwMCA1NS4wMDAsMzUwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iMzA1LjAwMCwzNTAuMDAwIDU1LjAwMCwxMDAuMDAwIDU1LjAwMCwzNTAuMDAwIi8+PGxpbmUgeDE9IjU1LjAwMCIgeTE9IjM1MC4wMDAiIHgyPSI0NTIiIHkyPSIxMDUiIHN0cm9rZT0iIzE3MjYzYyIvPjx0ZXh0IHg9IjQ2MCIgeT0iMTEwIj4xPC90ZXh0PjwvZz48dGV4dCB4PSIyMCIgeT0iNDEwIiBzdHlsZT0iZm9udDoxNHB4IG1vbm9zcGFjZSI+MS4gY2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0PC90ZXh0Pjx0ZXh0IHg9IjIwIiB5PSI0MzAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj42MGJjNTZjYjhlMDViNGQ2Y2Y5MmNiOTUzN2YgKG9jY3VycmVuY2UpPC90ZXh0PjxnIGRhdGEtb2JqZWN0PSJjYWQtb2NjLTlkZDMyNTAyZTFmMTU2YWY2NDc4NTlhYTQ2ZDE1MzUwMjViNDFjNDE5OTFjODc4YjRjZmNiY2E1ZTEyZWQ0ZDUiPjx0aXRsZT5jYWQtb2NjLTlkZDMyNTAyZTFmMTU2YWY2NDc4NTlhYTQ2ZDE1MzUwMjViNDFjNDE5OTFjODc4YjRjZmNiY2E1ZTEyZWQ0ZDU8L3RpdGxlPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iNTUuMDAwLDM1MC4wMDAgMzA1LjAwMCwzNTAuMDAwIDU1LjAwMCwxMDAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2Y3YTQ0MCIgcG9pbnRzPSI1NS4wMDAsMzUwLjAwMCAzMDUuMDAwLDM1MC4wMDAgNTUuMDAwLDM1MC4wMDAiLz48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1LjAwMCwzNTAuMDAwIDU1LjAwMCwxMDAuMDAwIDU1LjAwMCwzNTAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2Y3YTQ0MCIgcG9pbnRzPSIzMDUuMDAwLDM1MC4wMDAgNTUuMDAwLDEwMC4wMDAgNTUuMDAwLDM1MC4wMDAiLz48bGluZSB4MT0iNTUuMDAwIiB5MT0iMzUwLjAwMCIgeDI9IjQ1MiIgeTI9IjEyOSIgc3Ryb2tlPSIjMTcyNjNjIi8+PHRleHQgeD0iNDYwIiB5PSIxMzQiPjI8L3RleHQ+PC9nPjx0ZXh0IHg9IjIwIiB5PSI0NjAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj4yLiBjYWQtb2NjLTlkZDMyNTAyZTFmMTU2YWY2NDc4NTlhYTQ2ZDE1MzUwMjViNDE8L3RleHQ+PHRleHQgeD0iMjAiIHk9IjQ4MCIgc3R5bGU9ImZvbnQ6MTRweCBtb25vc3BhY2UiPmM0MTk5MWM4NzhiNGNmY2JjYTVlMTJlZDRkNSAob2NjdXJyZW5jZSk8L3RleHQ+PGcgZGF0YS1vYmplY3Q9ImNvdmVyYWdlLXRvb2wiPjx0aXRsZT5jb3ZlcmFnZS10b29sPC90aXRsZT48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1LjAwMCwzNTAuMDAwIDE4MC4wMDAsMzUwLjAwMCA1NS4wMDAsMjI1LjAwMCIvPjxsaW5lIHgxPSI1NS4wMDAiIHkxPSIzNTAuMDAwIiB4Mj0iNDUyIiB5Mj0iMTUzIiBzdHJva2U9IiMxNzI2M2MiLz48dGV4dCB4PSI0NjAiIHk9IjE1OCI+MzwvdGV4dD48L2c+PHRleHQgeD0iMjAiIHk9IjUxMCIgc3R5bGU9ImZvbnQ6MTRweCBtb25vc3BhY2UiPjMuIGNvdmVyYWdlLXRvb2wgKHRvb2wpPC90ZXh0Pjx0ZXh0IHg9IjUyMCIgeT0iODAiPkFmdGVyOiBwbGFubmluZyBzdGF0ZTwvdGV4dD48ZyBkYXRhLW9iamVjdD0iY2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmIj48dGl0bGU+Y2FkLW9jYy0yMmQ4MDdhNjY0ZmI1MzI0YzY1MmJiOGQxZDQxMzVjYWUyMjE0NjBiYzU2Y2I4ZTA1YjRkNmNmOTJjYjk1MzdmPC90aXRsZT48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1NS4wMDAsMzUwLjAwMCA4MDUuMDAwLDM1MC4wMDAgNTU1LjAwMCwxMDAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2Y3YTQ0MCIgcG9pbnRzPSI1NTUuMDAwLDM1MC4wMDAgODA1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMzUwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iNTU1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMTAwLjAwMCA1NTUuMDAwLDM1MC4wMDAiLz48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjgwNS4wMDAsMzUwLjAwMCA1NTUuMDAwLDEwMC4wMDAgNTU1LjAwMCwzNTAuMDAwIi8+PGxpbmUgeDE9IjU1NS4wMDAiIHkxPSIzNTAuMDAwIiB4Mj0iOTUyIiB5Mj0iMTA1IiBzdHJva2U9IiMxNzI2M2MiLz48dGV4dCB4PSI5NjAiIHk9IjExMCI+MTwvdGV4dD48L2c+PHRleHQgeD0iNTIwIiB5PSI0MTAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj4xLiBjYWQtb2NjLTIyZDgwN2E2NjRmYjUzMjRjNjUyYmI4ZDFkNDEzNWNhZTIyMTQ8L3RleHQ+PHRleHQgeD0iNTIwIiB5PSI0MzAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj42MGJjNTZjYjhlMDViNGQ2Y2Y5MmNiOTUzN2YgKG9jY3VycmVuY2UpPC90ZXh0PjxnIGRhdGEtb2JqZWN0PSJjYWQtb2NjLTlkZDMyNTAyZTFmMTU2YWY2NDc4NTlhYTQ2ZDE1MzUwMjViNDFjNDE5OTFjODc4YjRjZmNiY2E1ZTEyZWQ0ZDUiPjx0aXRsZT5jYWQtb2NjLTlkZDMyNTAyZTFmMTU2YWY2NDc4NTlhYTQ2ZDE1MzUwMjViNDFjNDE5OTFjODc4YjRjZmNiY2E1ZTEyZWQ0ZDU8L3RpdGxlPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iNTU1LjAwMCwzNTAuMDAwIDgwNS4wMDAsMzUwLjAwMCA1NTUuMDAwLDEwMC4wMDAiLz48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1NS4wMDAsMzUwLjAwMCA4MDUuMDAwLDM1MC4wMDAgNTU1LjAwMCwzNTAuMDAwIi8+PHBvbHlnb24gZmlsbD0iI2Y3YTQ0MCIgcG9pbnRzPSI1NTUuMDAwLDM1MC4wMDAgNTU1LjAwMCwxMDAuMDAwIDU1NS4wMDAsMzUwLjAwMCIvPjxwb2x5Z29uIGZpbGw9IiNmN2E0NDAiIHBvaW50cz0iODA1LjAwMCwzNTAuMDAwIDU1NS4wMDAsMTAwLjAwMCA1NTUuMDAwLDM1MC4wMDAiLz48bGluZSB4MT0iNTU1LjAwMCIgeTE9IjM1MC4wMDAiIHgyPSI5NTIiIHkyPSIxMjkiIHN0cm9rZT0iIzE3MjYzYyIvPjx0ZXh0IHg9Ijk2MCIgeT0iMTM0Ij4yPC90ZXh0PjwvZz48dGV4dCB4PSI1MjAiIHk9IjQ2MCIgc3R5bGU9ImZvbnQ6MTRweCBtb25vc3BhY2UiPjIuIGNhZC1vY2MtOWRkMzI1MDJlMWYxNTZhZjY0Nzg1OWFhNDZkMTUzNTAyNWI0MTwvdGV4dD48dGV4dCB4PSI1MjAiIHk9IjQ4MCIgc3R5bGU9ImZvbnQ6MTRweCBtb25vc3BhY2UiPmM0MTk5MWM4NzhiNGNmY2JjYTVlMTJlZDRkNSAob2NjdXJyZW5jZSk8L3RleHQ+PGcgZGF0YS1vYmplY3Q9ImNvdmVyYWdlLXRvb2wiPjx0aXRsZT5jb3ZlcmFnZS10b29sPC90aXRsZT48cG9seWdvbiBmaWxsPSIjZjdhNDQwIiBwb2ludHM9IjU1NS4wMDAsMzUwLjAwMCA2ODAuMDAwLDM1MC4wMDAgNTU1LjAwMCwyMjUuMDAwIi8+PGxpbmUgeDE9IjU1NS4wMDAiIHkxPSIzNTAuMDAwIiB4Mj0iOTUyIiB5Mj0iMTUzIiBzdHJva2U9IiMxNzI2M2MiLz48dGV4dCB4PSI5NjAiIHk9IjE1OCI+MzwvdGV4dD48L2c+PHRleHQgeD0iNTIwIiB5PSI1MTAiIHN0eWxlPSJmb250OjE0cHggbW9ub3NwYWNlIj4zLiBjb3ZlcmFnZS10b29sICh0b29sKTwvdGV4dD48L3N2Zz4="></section><h2>Illustration scope and omissions</h2><pre>{
+  &quot;limitations&quot;: [
+    &quot;Static orthographic CAD tessellation only; no trajectory or collision approval&quot;,
+    &quot;Source qualification is supplied; tessellation is not independently reconstructed&quot;,
+    &quot;Screen/print callout legibility and occlusion review remain pending&quot;
+  ],
+  &quot;omissions&quot;: []
+}</pre><h2>Action-to-step trace</h2><table><thead><tr><th>Canonical action</th><th>Instruction steps</th></tr></thead><tbody><tr><td>action:aab0b96fc8cb16ac33677bf30f5cabc4</td><td>step-1</td></tr><tr><td>action:f68f6954072ccbf0bf98d6cf5dbe293a</td><td>step-2</td></tr><tr><td>action:cedc4ecf6587a30d28acb6cc4c491e52</td><td>step-3</td></tr></tbody></table></body></html>

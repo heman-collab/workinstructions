@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "provider": {
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "model_revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Model Revision",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "response",
+        "cache_hit",
+        "failed",
+        "cancelled",
+        "budget_limited"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "input_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Tokens"
+    },
+    "output_tokens": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Tokens"
+    },
+    "latency_ns": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ns"
+    },
+    "metrics_scope": {
+      "const": "reported_call_only_not_billing",
+      "default": "reported_call_only_not_billing",
+      "title": "Metrics Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "model_revision",
+    "outcome"
+  ],
+  "title": "ModelTelemetry",
+  "type": "object"
+}

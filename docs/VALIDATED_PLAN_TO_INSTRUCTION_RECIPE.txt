@@ -1,0 +1,30 @@
+Program 27 - Validated plan to instruction recipe (wi_adapter)
+
+Owner: work_instruction/assembly_recipe_adapter.py; frozen node wi_adapter.
+convert_recipe accepts owner-verified Program 26 output with complete current
+planning coverage. Incomplete coverage/content yields blockers and no handoff.
+
+Default presentation is one step per selected action. Explicit adjacent grouping
+and consecutive splitting preserve the exact selected order, canonical actions,
+introduced/reference roles, quantities, units, tools/settings, safety, sources,
+prerequisites and future conditions. Bidirectional mappings cover every action.
+Interleaving, omission, reordering, unknown actions and double introduction of a
+physical occurrence are blocked. Split references do not allocate another part.
+Previously completed planning actions remain explicit context.
+
+RecipeConditionEvidence is an additive shared handoff contract: exact passed
+state-owner receipts bind action/condition, before/after states and requirements.
+Canonical acceptance criteria remain unchanged (often status=required). This
+avoids rewriting immutable engineering actions merely to reflect planning proof.
+Unsatisfied planning criteria still reject; future execution duties stay open.
+
+All supported canonical action kinds are retained, including transfer, fixtures,
+reorientation, timing, inspection, recovery and readiness. Unsupported canonical
+actions cannot silently disappear. Template wording and pending review remain
+visible. Recipe conversion never authorizes release or physical execution.
+
+verified_recipe checks exact cached result plus current content/upstream owners.
+Cold/evicted results use reload_recipe after explicit upstream owner reloads.
+No sequence selection, coverage replay or physical dispatch occurs downstream.
+
+Focused tests: instruction programs, independent regressions and shared contracts.

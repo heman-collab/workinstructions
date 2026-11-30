@@ -1,0 +1,34 @@
+Independent subassembly planning (Program 9, wi_independent)
+
+plan_subassemblies consumes preserved Scene/source tree, current connection
+query records and the exact Independent subassembly planning joining handoff.
+Source subtree membership/root IDs are retained first. Nested scopes are
+hierarchical alternatives. Selected independent builds cannot allocate one
+physical occurrence twice. Source groups exceeding budgets are omitted whole.
+Flat trees receive bounded, labeled connection-guided alternative candidates.
+Blocked modeled units can receive bounded connection-guided partial proposals;
+caller proposals also support regrouping and deferred/receiver-first hardware.
+Source membership and proposed added/removed membership remain separately visible.
+
+Each source/proposed occurrence has one explicit in-unit, loose, deferred-hardware
+or receiver-first proposal role. Internal and boundary joints reuse joining
+declarations; eligible ownership is never reassigned. Conflicts are routed back
+to Joining engineering. Candidate grouping never establishes rigidity or strength.
+
+Completion criteria retain source requirement and responsible owner references.
+Internal joining requirements are carried forward; inspection/cure/handling/
+support criteria must be supplied by their owners. No obligation or completion
+is invented. Changing these requirements changes the validation target.
+Build, transfer and mount poses and receiving state are distinct. Native owner
+receipts bind the exact versioned target, complete unit members and phase.
+Internal build, intermediate support, access and handling are required for a
+conditional build pass. Transfer/reorientation and actual receiving-state mount
+are separately requested and assessed. Missing transfer capability remains open.
+Independent build does not require a selected/completed receiving base.
+
+Receiving-operation priority requires full native failed access evidence for
+the supplied alternatives after mounting. Generic review flags never create it.
+Readiness requirements are proposals; no physical state, constraint engine,
+action compiler or final sequence search is implemented here. Shared downstream
+owners and the evidence verifier remain responsible for their native analyses.
+reload_subassemblies checks the same immutable request and derived output.

@@ -1,0 +1,64 @@
+{
+  "schema_version": "work-instruction-measurements/1",
+  "mindmap_bubble": "module_29",
+  "name": "Measurements and unit conversion",
+  "implementation": "work_instruction/assembly_measurements.py",
+  "upstream_owner": "backend/app/core/measurements.py",
+  "schemas": [
+    {
+      "class": "MeasurementObservation",
+      "path": "schemas/work_instruction/measurement-observation.v1.schema.json"
+    },
+    {
+      "class": "QuantityTarget",
+      "path": "schemas/work_instruction/quantity-target.v1.schema.json"
+    },
+    {
+      "class": "ConversionRequest",
+      "path": "schemas/work_instruction/measurement-conversion-request.v1.schema.json"
+    },
+    {
+      "class": "ConversionResult",
+      "path": "schemas/work_instruction/measurement-conversion-result.v1.schema.json"
+    },
+    {
+      "class": "ArithmeticRequest",
+      "path": "schemas/work_instruction/measurement-arithmetic-request.v1.schema.json"
+    },
+    {
+      "class": "ArithmeticResult",
+      "path": "schemas/work_instruction/measurement-arithmetic-result.v1.schema.json"
+    },
+    {
+      "class": "SourcePose",
+      "path": "schemas/work_instruction/source-pose.v1.schema.json"
+    },
+    {
+      "class": "PoseConversionResult",
+      "path": "schemas/work_instruction/pose-unit-conversion-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class": "ConversionResult",
+      "path": "examples/work_instruction/measurement-inch-to-mm.json",
+      "record_sha256": "b52516c965537f789efe8d8db4fcddba19038ff9573bfa6c3329c3a333e408ee"
+    },
+    {
+      "class": "ConversionResult",
+      "path": "examples/work_instruction/measurement-unresolved-range.json",
+      "record_sha256": "3f72bc38785729e6f43ce2fcdb10c768a2f71826ded2d219a60228f995bf5fdf"
+    },
+    {
+      "class": "ArithmeticResult",
+      "path": "examples/work_instruction/measurement-dimensional-addition.json",
+      "record_sha256": "36d5503715ef0cb24c70b9cf29754bb563b7d19a9c778c03e8828053e7f0d867"
+    },
+    {
+      "class": "PoseConversionResult",
+      "path": "examples/work_instruction/pose-inch-to-mm.json",
+      "record_sha256": "3c7d68ce68f029c4a97aaded830d4b2b1e012648ee3e76adecab0ff99b79befd"
+    }
+  ],
+  "example_note": "Illustrative supplied observations with placeholder source hashes; not verified engineering evidence."
+}

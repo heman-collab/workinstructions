@@ -1,0 +1,23 @@
+{
+  "name": "Base planning input handoff",
+  "mindmap_bubble": "wi_support_bridge",
+  "implementation": "work_instruction/joining_support_bridge.py",
+  "documentation": "docs/BASE_PLANNING_INPUT_HANDOFF.txt",
+  "schemas": [
+    {
+      "class_name": "BaseInputRequest",
+      "path": "schemas/work_instruction/base-planning-input-request.v1.schema.json"
+    },
+    {
+      "class_name": "BaseInputResult",
+      "path": "schemas/work_instruction/base-planning-input-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "BaseInputRequest",
+      "path": "examples/work_instruction/base-planning-input-request.v1.json",
+      "purpose": "Stored CAD and joining evidence with explicit gravity; missing physical/context inputs intentionally remain visible."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+"""Independent read-only review reproductions (assert observed defects)."""
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+ROOT = Path(r'C:\Users\himan\Downloads\Stonair\train test 4\gigafactory work instrctions 2')
+sys.path.insert(0, str(ROOT))
+fixture = runpy.run_path(str(ROOT / 'tests/test_wi_manual_programs.py'))
+from work_instruction import manual_assembly_graph as graph
+from work_instruction import manual_assembly_worksheet as worksheet
+
+
+def test_deleted_dependency_is_silently_removed_by_unrelated_operation_apply():
+    snap = fixture['snapshot']()
+    doc = worksheet.document(snap)
+    # Third operation exists so Apply details need not touch dependent fasten.
+    action = doc.boxes[3].action.validated_replace(record_id='inspect', kind='inspect')
+    doc = doc.validated_replace(boxes=(*doc.boxes, worksheet.WorksheetBox(
+        box_id='op-inspect', kind='operation', label='Unrelated inspection', action=action)))
+    script = r"""
+const E=require(process.argv[1]);
+let raw=''; process.stdin.on('data', x=>raw+=x); process.stdin.on('end', ()=>{
+  const before=E.removeBox(JSON.parse(raw), 'op-place');
+  const after=JSON.parse(JSON.stringify(before));
+  after.boxes.find(b=>b.box_id==='op-inspect').label='Updated unrelated label';
+  // This is applyFields' unconditional synchronization loop.
+  for(const b of after.boxes.filter(b=>b.kind==='operation')) E.syncPrerequisites(after,b.box_id);
+  console.log(JSON.stringify({before,after}));
+});
+"""
+    output = subprocess.run(['node', '-e', script, str(ROOT / 'work_instruction/manual_assembly_worksheet.js')],
+                            input=doc.model_dump_json(), text=True, capture_output=True, check=True)
+    documents = json.loads(output.stdout)
+    results = {}
+    for phase, payload in documents.items():
+        current = worksheet.WorksheetDocument.model_validate(payload)
+        changed = fixture['edited'](snap, **current.model_dump())
+        results[phase] = graph.validate_graph(fixture['request'](changed))
+    before = next(b.action for b in results['before'].document.boxes if b.box_id == 'op-fasten')
+    after = next(b.action for b in results['after'].document.boxes if b.box_id == 'op-fasten')
+    assert before.depends_on == ('place',)
+    assert results['before'].status == 'invalid'
+    assert after.depends_on == ()
+    assert results['after'].status == 'valid'
+    print('Confirmed: deleted dependency place retained until unrelated operation Apply details; then erased and invalid graph becomes valid.')
+
+
+def test_action_joint_can_escape_declared_worksheet_scope():
+    from work_instruction.assembly_contracts import AssemblyJoint
+    snap = fixture['snapshot']()
+    doc = worksheet.document(snap)
+    fasten = doc.boxes[-1].action.validated_replace(
+        occurrences=tuple(o for o in doc.boxes[-1].action.occurrences if o.occurrence_id == 'bracket-1'),
+        joint_ids=('outside-scope-joint',))
+    boxes = tuple(b.validated_replace(action=fasten) if b.box_id == 'op-fasten' else b
+                  for b in doc.boxes if b.box_id != 'bolt')
+    joint = AssemblyJoint(joint_id='outside-scope-joint', occurrence_ids=('bracket-1', 'bolt-1'),
+                          connection_evidence=(fixture['ref']('connection'),),
+                          specification=fixture['ref']('joint-specification'))
+    changed = fixture['edited'](snap, boxes=boxes,
+        links=tuple(l for l in doc.links if l.source_box != 'bolt'),
+        joints=(joint,), scope_occurrence_ids=('bracket-1',), scope_description='Bracket only',
+        declarations=tuple(d.validated_replace(action=fasten.as_reference()) if d.action.record_id == 'fasten' else d
+                           for d in doc.declarations))
+    checked = graph.validate_graph(fixture['request'](changed))
+    assert checked.status == 'valid'
+    converted = fixture['conversion'](changed)
+    assert converted.status == 'ready_for_rendering'
+    assert 'bolt-1' not in checked.document.scope_occurrence_ids
+    assert 'bolt-1' in checked.catalogue.model.joints[0].occurrence_ids
+    print('Confirmed: bracket-only scope, fastening joint includes bolt-1; graph valid and recipe ready_for_rendering.')

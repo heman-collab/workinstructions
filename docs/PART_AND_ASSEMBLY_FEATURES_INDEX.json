@@ -1,0 +1,29 @@
+{
+  "schema_version": "cad-feature-recognition/1",
+  "mindmap_bubble": "cad_task_features",
+  "name": "3. Part and assembly features",
+  "category": "CAD interpretation",
+  "implementation": "cad_feature_recognition.py",
+  "implementation_revision": "wi-cad-feature-recognition-1",
+  "documentation": "docs/PART_AND_ASSEMBLY_FEATURES.txt",
+  "schemas": [
+    {
+      "class_name": "FeatureRequest",
+      "path": "schemas/work_instruction/cad-feature-recognition-request.v1.schema.json"
+    },
+    {
+      "class_name": "FeatureResult",
+      "path": "schemas/work_instruction/cad-feature-recognition-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "FeatureRequest",
+      "path": "examples/work_instruction/cad-feature-recognition-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Missing geometry/structure remains unassessed; refresh engine_stamp for the actual runtime before execution"
+    }
+  ],
+  "tests": "tests/test_wi_cad_feature_recognition.py",
+  "regression_tests": "tests/test_wi_cad_feature_recognition_regressions.py"
+}

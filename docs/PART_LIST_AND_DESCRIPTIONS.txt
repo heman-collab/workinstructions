@@ -1,0 +1,163 @@
+1. Part list and descriptions
+Mindmap bubble: cad_task_parts | Category: CAD interpretation
+Implementation: cad_part_catalog.py | Revision: wi-cad-part-catalog-1
+Schema: cad-part-catalog/1
+
+Purpose
+Build a catalogue over the owned assembly structure: unique definitions, every
+individual occurrence, observed quantities, hierarchy and source-backed names and
+descriptions. The catalogue does not import CAD, recognize geometry, match BOM
+rows, reconcile quantities or infer a functional name such as bracket from shape.
+
+Input and runtime API
+CatalogRequest requires the exact current StructureResult. Optional inputs are a
+MetadataResult from the same adapter, BomEvidence, captured InterpreterEvidence
+and explicit DefinitionGeometryLink records. Optional external handoffs require
+a current ContractContext with exact evidence and source fingerprints.
+build_part_catalog(request, structured_assembly, metadata_package, bom_originals)
+returns CatalogPackage with its CatalogResult and preserved runtime parents.
+Metadata and BOM bytes are optional only when absent from the request.
+reload_part_catalog validates the complete current snapshot and parent bytes.
+
+Inventory, hierarchy and quantities
+Every known definition is retained, even if unused. Every occurrence is retained,
+including suppressed occurrences, unknown configuration, absent extracted instance
+records and unresolved definition links. Structure IDs are reused unchanged;
+equal names, geometry or BOM part numbers never merge or recreate identities.
+
+DefinitionEntry contains the original PartDefinition, source label, occurrence
+IDs, ObservedQuantity, exact metadata-fact links and optional geometry description.
+ObservedQuantity counts every linked source occurrence exactly once and splits it
+by effective active/suppressed/unresolved configuration state. Parent assemblies
+and children remain separate source occurrences. These counts are not a flattened
+physical-parts total, run quantity, BOM reconciliation or proof of complete import.
+Unused definitions have zero observed occurrences; unknown definition links remain
+visible on the occurrence instead of being allocated to an invented definition.
+
+OccurrenceEntry retains the full PartOccurrence with parent, direct children,
+source path, local/world poses, original/effective configuration and source issues.
+tree_role describes source_parent, source_leaf or unresolved topology only.
+Source groups, their direct memberships, root IDs and unresolved references pass
+through unchanged. A leaf is not asserted to be a manufactured part, and a parent
+is not asserted to be independently buildable.
+
+Names and descriptions
+Original SourceEntity display labels are copied exactly and tagged with unspecified
+source-label provenance; the adapter does not establish their engineering meaning.
+BOM descriptions remain separate, with source file/row locator and association
+status. An ambiguous description is never selected as a definitive CAD name.
+GeometryDescription is a separate generated observation with its report, source
+part ID, local frame, original interpreter label and naming provenance. The
+interpreter's filename-derived fallback labels are explicitly identified and do
+not replace structure-owned names.
+
+Geometry evidence and universal interpreter connection
+InterpreterEvidence captures the actual version-7 universal_cad_interpreter JSON
+shape as immutable report_json, a source binding and an optional input artifact.
+The full report is retained for later feature owners. It is supplied evidence,
+not a claim that this catalogue re-ran the CAD kernel.
+
+The supported boundary checks explicit mm length units, source hash, unique part
+and occurrence IDs, occurrence-to-part links, geometry extraction statuses and
+finite consistent definition-local bounds. Duplicate JSON keys, nonfinite numbers,
+stale hashes and incompatible schemas are rejected. Unused fields, such as source
+feature topology and summary counts, remain in the original JSON for their owners;
+this catalogue does not assert their complete semantic validation.
+
+Original STEP reports bind source.sha256 to original CAD bytes. Converted STEP
+reports bind it to the exact preserved source-linked adapter artifact, while
+retaining the original CAD SourceBinding. Actual original/artifact bytes are
+verified through the structure/adapter runtime boundary. Native CAD bytes and
+converted geometry are never silently treated as the same file revision.
+Converted-artifact ownership is checked at the target definition: a definition
+artifact can describe only that definition, an occurrence artifact resolves
+through that exact current occurrence's definition, and a document artifact is
+limited to the same source document/configuration. A face artifact or unrelated
+definition cannot silently provide a whole-definition description. A definition
+asset is not assumed to cover an entire assembly merely because it has children.
+
+DefinitionGeometryLink explicitly connects one owned definition to one report part
+and its named local frame, with current mapping evidence. Unknown, stale and
+duplicate/contradictory links are rejected. Unlinked report parts stay visible;
+no filename/name similarity creates a mapping. Source geometry is never merged by
+matching bounding boxes. Mapping evidence is a caller's sourced claim, not an
+authentication or proof of geometric equivalence.
+
+Generated text describes only the supplied local axis-aligned bounding envelope.
+It retains its units and frame and does not claim stock dimensions, thickness,
+manufacturing role, assembly feasibility or a functional name. World placements
+do not transform or multiply this local envelope. Failed geometry yields no
+generated description; partial geometry keeps an explicit review issue. Missing
+bounds remain missing. Source counters never replace structure-owned counts.
+
+BOM connection
+BomEvidence retains shared BomRow, BomQuantity and OccurrenceMapping records plus
+their exact source bindings. CAD/BOM source IDs must be distinct; unrelated BOM
+bindings in the upstream shared context are not misclassified as CAD files.
+Supplied BOM bytes must match their source hashes and exact inventory.
+
+Every mapping must bind its current CAD occurrence/BOM rows and all associated
+sources, with current matching-evidence references. Multiple associations for
+one occurrence must use one ambiguous/conflicting mapping. Unknown and stale
+references are rejected. Names and part numbers are never used as a fallback.
+Matched, cad_only, bom_only, ambiguous and conflicting mappings pass through.
+Rows without associations and occurrences without mappings remain in coverage.
+
+BOM descriptions attach only to explicitly associated occurrences. Definition
+reuse does not promote an occurrence-scoped BOM description to every identical
+copy. BOM quantities keep per_parent, per_assembly, run_total or unresolved basis;
+none creates extra CAD occurrences or multiplies a nested assembly inventory.
+bom_quantity_reconciliation is always not_assessed. The matching/reconciliation
+owners decide comparability and resolve quantity or ownership disagreements.
+
+Metadata and coverage
+Optional metadata must bind the identical adapter result used by structure.
+If the catalogue supplies overlapping current external source or record bindings,
+they must agree with the retained metadata context. Older BOM revisions, source
+hashes, observations or association references cannot remain implicitly current
+beside contradictory new catalogue evidence. This is a consistency gate, not a
+historical-evidence transformation or a second reconciliation algorithm.
+Definition/occurrence fact links use exact source entities; properties belonging
+to a face, feature or document remain in the complete metadata handoff for later
+owners. No property is silently inherited across definition/occurrence scopes.
+Original alternatives, supplied discrepancies, extraction statuses and diagnostics
+remain available in CatalogData.metadata.
+
+Coverage preserves source StructureCoverage, metadata availability, BOM association
+status, unmapped occurrences/rows, unlinked interpreter parts and definitions
+without generated geometry descriptions. Optional unsupplied BOM/metadata/geometry
+does not prevent the observed source inventory from being listed. Available means
+the supplied catalogue inventory is available, not that every optional description
+exists or that the assembly is complete. Unavailable structure stays unavailable.
+Partial structure/metadata, unresolved associations, unlinked report parts or
+geometry review issues keep overall coverage partial.
+
+Snapshot safety and diagnostics
+Derived catalogue outputs are recomputed from the immutable request on reload.
+Changes to identities, counts, hierarchy, names/descriptions, source evidence or
+coverage are rejected. Current structure, metadata, mappings and external source
+fingerprints bind reuse. Original CAD, adapter geometry and supplied BOM bytes are
+checked; the preserved BOM mapping is read-only. Existing owner diagnostics remain
+intact, with exact duplicates combined and catalogue association gaps added.
+Interpreter references are computed once per report during mapping validation.
+Adapter artifact ownership lookups use the current artifact ID index.
+
+Mindmap connections
+universal_cad_interpreter.py -> catalogue: source revision-local IDs, local bounds,
+geometry JSON and labels, through explicit current definition mappings.
+Assembly structure and part identity -> catalogue: owned definitions/occurrences,
+hierarchy, placements and unresolved references.
+Catalogue -> 3. Part and assembly features: source inventory, mappings and original
+geometry evidence for the existing recognition owners.
+Catalogue -> 4. Fastener identification: names, metadata, scoped BOM descriptions
+and source-backed geometric observations, without guessed hardware types.
+Catalogue -> 6. Units, dimensions and mass: observed inventory and source-linked
+geometry/material evidence; physical aggregation remains with that owner.
+Catalogue -> Interpretation coverage and evidence: exact denominator, configuration
+scope, known gaps, unmapped records and original evidence/coverage.
+
+Acceptance boundaries
+Tests use actual shared structure/metadata/BOM contracts and byte checks with
+explicitly synthetic CAD/interpreter-shaped reports. They do not establish native
+vendor or real CAD kernel acceptance. Upstream programs, main run_workflow.py and
+the frozen mindmap remain unchanged.

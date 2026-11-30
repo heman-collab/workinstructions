@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checks": [
+    "no-documents option",
+    "document fields optional",
+    "disposition persisted in same revision",
+    "no fabricated operation declarations",
+    "original inputs retained"
+  ]
+}

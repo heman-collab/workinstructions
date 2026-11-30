@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "url": "http://127.0.0.1:8765/files/566bd7577ff94d399ee8805d622cc18b/12b962342d9a415aa857444d3792fd3b/instructions.html",
+  "headings": [
+    "Scope and result",
+    "User-supplied joining instruction",
+    "CAD layout reference",
+    "Candidate step 1 · FR-LEG1 — Frame leg",
+    "Candidate step 2 · FR-RAIL2 — Frame side rail",
+    "Candidate step 3 · FR-CROSS2 — Frame crossmember",
+    "Candidate step 4 · FR-CROSS3 — Frame crossmember",
+    "Candidate step 5 · FR-CROSS1 — Frame crossmember",
+    "Candidate step 6 · PRT0001 — Side rail (inferred)",
+    "Candidate step 7 · FR-LEG3 — Frame leg",
+    "Candidate step 8 · FR-LEG4 — Frame leg",
+    "Candidate step 9 · FR-LEG2 — Frame leg",
+    "CAD part checklist",
+    "Information still needed for production",
+    "Analysis limitations"
+  ],
+  "checks": [
+    "review status visible",
+    "no horizontal overflow at desktop/mobile",
+    "native candidate steps readable"
+  ]
+}

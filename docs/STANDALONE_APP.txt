@@ -1,0 +1,132 @@
+STONAIR STANDALONE WORK INSTRUCTIONS
+==================================
+
+Start without Codex
+-------------------
+Double-click "Start Work Instructions.cmd" in the repository root. It uses this
+folder's .venv Python environment and opens http://127.0.0.1:8765 in your default
+browser. Keep the launcher window open. Ctrl+C stops the server; a running native
+CAD import may need to finish before shutdown completes.
+
+The current machine already has requirements-cad.txt installed. On another
+machine install a compatible Python interpreter, copy this repository, and run
+"Setup Work Instructions.cmd" once. Setup requires internet access for packages.
+Normal app usage requires no Codex, model API, account, cloud hosting or network
+service. The app listens only on this computer's loopback interface.
+
+Alternative PowerShell command (from this repository):
+  .\.venv\Scripts\python.exe -B -m work_instruction.standalone
+
+If another app occupies the default port:
+  .\.venv\Scripts\python.exe -B -m work_instruction.standalone --port 8766
+
+Only one process may open a saved-run directory at a time. To deliberately run a
+separate instance, choose both another port and --data-dir outputs/another-library.
+The operating-system lock releases when the app exits, including after a crash.
+Windows sockets use exclusive address binding so a second app cannot share a port.
+
+Two tabs
+--------
+1. CAD Import
+   Choose/drop a .step/.stp file, or enter an absolute file path. Native Creo .asm
+   and .prt readers are not installed. Export an assembly to STEP in Creo first.
+   The app copies the original bytes, then runs universal_cad_interpreter.interpret_cad
+   in a background worker. Progress and failures remain visible. Only one CAD
+   import runs at a time; uploads are limited to 512 MB.
+
+   Confirm the imported occurrence list matches the intended export. Names alone
+   are not unique identities: each physical occurrence keeps its source ID,
+   definition ID and world placement from the interpreter. A repeated component
+   stays a separate physical occurrence. The complete original hierarchy remains
+   in the downloadable CAD report; the instruction registry uses world poses.
+
+   Use Run planning workflow to connect the native CAD/engineering pipeline.
+   Optionally upload its matching BOM and prepared engineering-input JSON. The
+   Work Instructions tab shows stage results and missing inputs. New uploads are
+   supported; the conveyor model is only an acceptance-test input.
+   See NATIVE_WORKFLOW_APP.txt for the exact interfaces and remaining limitations.
+
+   For manual drafting, open Author a manual draft. Enter an instruction title,
+   author, scope and engineering source notes. Choose
+   included occurrences, then add operations in the intended order. Each operation
+   selects actual source occurrences and their introduced/reference/removed/
+   replacement roles. Reordering or removing a step clears order confirmation.
+   Every method/tools/settings/safety/acceptance/readiness category needs supplied
+   content or an explicit not-required explanation. Missing categories are not
+   silently waived. Settings remain authored text, not verified calculations.
+
+   Confirm the authored sequence and text-only scope, then Generate instructions.
+   The native owners reject missing content, invalid identities, omitted scope,
+   duplicate consumption and inconsistent recipes. Blocked attempts are retained
+   with their diagnostics. Correct the authoring fields and generate a new revision.
+
+2. Work Instructions
+   Choose the assembly/revision, view the native rendered document, download HTML
+   or companion JSON, and Print / Save PDF through the browser. PDF is a browser
+   print export, not a separate backend PDF renderer. Continue editing in CAD
+   Import. Existing generated revisions remain immutable.
+
+Authored route connection and scope
+----------------------------------
+Real STEP interpretation -> shared InputSnapshot with exact source hashes and
+occurrence poses -> WorksheetSnapshot -> manual_assembly_graph.validate_graph ->
+manual_assembly_adapter.convert_recipe -> generate.render_instructions.
+
+There are no test doubles in this application path. Existing owner verification,
+content gates, review-required declarations and source bindings are reused.
+The output is authored_manual_draft, physically unassessed, pending review and
+not released. This authored route does not claim automatic sequence, collision,
+stability, tooling, joining or whole-plan validation. The separate native workflow
+dispatches engineering owners with their required explicit inputs and reports its
+own gates. It cannot infer all required engineering facts from CAD alone.
+
+No engineering method, torque, tool, safety measure or acceptance limit is inferred
+from CAD. An author must supply those details. The generated text includes source
+part labels as a template and preserves exact canonical identities in the JSON.
+Engineering and visual review remain separate from successful generation.
+
+Storage and revision behavior
+-----------------------------
+outputs/standalone/<run-id>/
+  source.step                  Preserved source bytes
+  cad-interpretation.json       Full interpreter result
+  job.json                     Import status and revision index
+  <revision-id>/
+    authoring.json             Authored declarations and confirmations
+    worksheet.json             Exact shared worksheet snapshot
+    graph.json                 Native structural owner result
+    recipe.json                Native converter result, including blockers
+    render-result.json         Exact native renderer request/result
+    instructions.html          Printable rendered draft
+    instructions.json          Native companion instruction package
+
+Blocked attempts may stop before later files exist. Each generation gets a new
+revision directory. Saved files survive app restarts. An interrupted import is
+marked interrupted on restart and requires a new explicit import; it is not
+silently resumed. Keep the entire run folder for provenance. Do not edit source
+copies or saved result JSON. Generation verifies both the copied STEP hash and
+the exact CAD report hash recorded at import.
+
+In-progress form editing is saved in this browser's localStorage per CAD run.
+Generated authoring revisions are also saved on disk. Clearing browser storage
+loses edits not yet submitted; the latest saved authoring revision can still load.
+The working copy in CAD Import can differ from the historical revision selected
+in Work Instructions. "Edit draft" returns to that working copy.
+
+Local exports do not manufacture a RunStore engineering publication or accepted
+review receipt. Native renderer publication remains not_published and release
+authorization remains false. This app only stores the native output for viewing.
+
+Verification
+------------
+tests/test_wi_standalone.py exercises real graph/converter/renderer gates, source
+changes, scope omissions, duplicate consumption, HTML escaping, revision storage,
+restart behavior, local HTTP guards and an actual CadQuery STEP round trip.
+tests/check_standalone_browser.cjs uses real Chromium and the actual conveyor
+STEP export, in an isolated outputs/standalone-qa directory. It checks upload,
+nine source occurrences, native incomplete-content rejection, authored rendering,
+JSON download, page-reload persistence, mobile width and runtime errors.
+Its authored steps are explicitly QA-only, not instructions for production use.
+Visual evidence is saved under docs/standalone_visual_check/.
+
+No existing engineering owner, run_workflow.py or frozen mindmap is changed.

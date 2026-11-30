@@ -1,0 +1,32 @@
+{
+  "schema_version": "workplace-context/1",
+  "mindmap_bubble": "workplace_context",
+  "name": "Workplace and exposure context",
+  "category": "Operations and workplace",
+  "implementation": "workplace_context.py",
+  "implementation_revision": "wi-workplace-context-1",
+  "schemas": [
+    {
+      "class_name": "WorkplaceContextRequest",
+      "path": "schemas/work_instruction/workplace-context-request.v1.schema.json"
+    },
+    {
+      "class_name": "WorkplaceContextResult",
+      "path": "schemas/work_instruction/workplace-context-result.v1.schema.json"
+    },
+    {
+      "class_name": "ContextInvalidation",
+      "path": "schemas/work_instruction/workplace-context-invalidation.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "WorkplaceContextRequest",
+      "path": "examples/work_instruction/workplace-context-request.v1.json",
+      "purpose": "Synthetic dated site/provider declarations, not authenticated or live workplace evidence"
+    }
+  ],
+  "tests": "tests/test_wi_workplace_context.py",
+  "workflow_scope_revision": "station-scope-1",
+  "regression_tests": "tests/test_wi_workplace_context_regressions.py"
+}

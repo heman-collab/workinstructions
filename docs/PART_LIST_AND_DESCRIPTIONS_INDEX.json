@@ -1,0 +1,33 @@
+{
+  "schema_version": "cad-part-catalog/1",
+  "mindmap_bubble": "cad_task_parts",
+  "name": "1. Part list and descriptions",
+  "category": "CAD interpretation",
+  "implementation": "cad_part_catalog.py",
+  "implementation_revision": "wi-cad-part-catalog-1",
+  "documentation": "docs/PART_LIST_AND_DESCRIPTIONS.txt",
+  "schemas": [
+    {
+      "class_name": "CatalogRequest",
+      "path": "schemas/work_instruction/cad-part-catalog-request.v1.schema.json"
+    },
+    {
+      "class_name": "CatalogResult",
+      "path": "schemas/work_instruction/cad-part-catalog-result.v1.schema.json"
+    },
+    {
+      "class_name": "InterpreterEvidence",
+      "path": "schemas/work_instruction/cad-part-catalog-interpreter-evidence.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "CatalogRequest",
+      "path": "examples/work_instruction/cad-part-catalog-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Unavailable source structure; no fabricated empty complete catalogue or real native-reader claim"
+    }
+  ],
+  "tests": "tests/test_wi_cad_part_catalog.py",
+  "regression_tests": "tests/test_wi_cad_part_catalog_regressions.py"
+}

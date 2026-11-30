@@ -1,0 +1,618 @@
+{
+  "schema_version": "conveyor-factory-acceptance/1",
+  "scope": "Fresh actual STEP upload, matching BOM capture and supplied engineering inputs through standalone Store and native coordinator; no browser automation or physical factory trial.",
+  "job_id": "f9b3e92d89d74ac68646c302bb526690",
+  "revision_id": "45746a3cee50488a9f4fadcf01655364",
+  "directory": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\outputs\\conveyor-factory-acceptance\\f9b3e92d89d74ac68646c302bb526690\\45746a3cee50488a9f4fadcf01655364",
+  "sources": {
+    "assyconveyora_asm.stp": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+    "Conveyor_A_Mechanical_BOM.xlsx": "bfba89683dc18d9963542bbc4e0f2b9e40b277687fa20aa885d580ca3fe8a203",
+    "Conveyor_A_Engineering_Inputs.json": "225d98c9edeb580ea7dbb6d3021c2985a4454b02c74871e930506ff805e39459"
+  },
+  "instance_count": 9,
+  "status": "needs_information",
+  "coordinator_scope": {
+    "schema_version": "work-instruction-contracts/1",
+    "request": {
+      "record_id": "workflow:45746a3cee50488a9f4fadcf01655364",
+      "revision": "1",
+      "record_sha256": "656309c997b3165676e610dc015b8840bad5f7c0f6c262cefe67ba0dc637ec8a",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "requested_profile": "validated_planning_draft",
+    "produced_profile": "diagnostic",
+    "requested_completion": "blocked",
+    "command_outcome": "failed",
+    "engineering_completeness": "incomplete",
+    "validation_scope": "unassessed",
+    "search_quality": "not_run",
+    "optimality_evidence": null,
+    "coverage": "not_checked",
+    "document_integrity": "passed",
+    "review": "pending",
+    "publication": "complete",
+    "gate_report": {
+      "record_id": "gate:workflow:45746a3cee50488a9f4fadcf01655364",
+      "revision": "0",
+      "record_sha256": "8db5801b08ef92c524998ede07e25576a9fa446132035290578429b6022b847e",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "open_execution_requirement_ids": [],
+    "release_authorized": false
+  },
+  "artifact": null,
+  "release_authorized": false,
+  "blockers": [
+    {
+      "owner": "cad_task_mates",
+      "status": "needs_information",
+      "missing": [
+        "Supply settings"
+      ]
+    },
+    {
+      "owner": "workplace_context",
+      "status": "needs_information",
+      "issues": [
+        "Supply as_of, scope, inputs, providers, records"
+      ]
+    },
+    {
+      "owner": "handling_context",
+      "status": "needs_information",
+      "issues": [
+        "Supply task, evidence"
+      ]
+    },
+    {
+      "owner": "safety_sources",
+      "status": "needs_information",
+      "issues": [
+        "Supply as_of, declared_scope, inputs, sources, rules"
+      ]
+    },
+    {
+      "owner": "cad_osha",
+      "status": "needs_information",
+      "issues": [
+        "Supply as_of, operation, workplace, registry, output_profile"
+      ]
+    },
+    {
+      "owner": "wi_scene",
+      "status": "needs_information",
+      "native_status": "needs_information",
+      "stage": "scene",
+      "artifact": "cad-stage-scene.json",
+      "issues": [
+        "Native owner has missing or unresolved inputs; see the retained owner report."
+      ]
+    },
+    {
+      "owner": "wi_plan",
+      "status": "reported",
+      "native_status": "diagnostic",
+      "issues": [
+        "declarations: No supplied operations; operation context is not ready",
+        "MissingInput: Supply as_of, scope, inputs, providers, records",
+        "MissingInput: Supply task, evidence",
+        "MissingInput: Supply as_of, declared_scope, inputs, sources, rules",
+        "MissingInput: Supply as_of, operation, workplace, registry, output_profile",
+        "Native owner has missing or unresolved inputs; see the retained owner report.",
+        "validated_planning_draft cannot complete with current owner results; produced output is explicitly diagnostic"
+      ],
+      "artifact": "wi_plan.json"
+    }
+  ],
+  "issues": [],
+  "stages": [
+    {
+      "owner": "wi_settings",
+      "status": "reported",
+      "issues": []
+    },
+    {
+      "owner": "cad_intake_validation",
+      "status": "reported",
+      "artifact": "cad_intake_validation.json"
+    },
+    {
+      "owner": "cad_native_adapter",
+      "status": "reported",
+      "artifact": "cad_native_adapter.json"
+    },
+    {
+      "owner": "cad_structure",
+      "status": "reported",
+      "artifact": "cad_structure.json"
+    },
+    {
+      "owner": "cad_metadata",
+      "status": "reported",
+      "artifact": "cad_metadata.json"
+    },
+    {
+      "owner": "cad_task_parts",
+      "status": "reported",
+      "artifact": "cad_task_parts.json"
+    },
+    {
+      "owner": "cad_task_features",
+      "status": "reported",
+      "artifact": "cad_task_features.json"
+    },
+    {
+      "owner": "cad_coverage",
+      "status": "reported",
+      "artifact": "cad_coverage.json"
+    },
+    {
+      "owner": "parse",
+      "status": "reported",
+      "issues": []
+    },
+    {
+      "owner": "cad_task_mates",
+      "status": "needs_information",
+      "missing": [
+        "Supply settings"
+      ]
+    },
+    {
+      "owner": "cad_task_fasteners",
+      "status": "reported",
+      "native_status": null,
+      "artifact": "cad_task_fasteners.json",
+      "issues": []
+    },
+    {
+      "owner": "cad_task_properties",
+      "status": "reported",
+      "native_status": null,
+      "artifact": "cad_task_properties.json",
+      "issues": []
+    },
+    {
+      "owner": "cad_task_fastener_locations",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "cad_task_mates"
+      ]
+    },
+    {
+      "owner": "ops_context",
+      "status": "reported",
+      "native_status": "needs_information",
+      "artifact": "ops_context.json"
+    },
+    {
+      "owner": "workplace_context",
+      "status": "needs_information",
+      "issues": [
+        "Supply as_of, scope, inputs, providers, records"
+      ]
+    },
+    {
+      "owner": "handling_context",
+      "status": "needs_information",
+      "issues": [
+        "Supply task, evidence"
+      ]
+    },
+    {
+      "owner": "safety_sources",
+      "status": "needs_information",
+      "issues": [
+        "Supply as_of, declared_scope, inputs, sources, rules"
+      ]
+    },
+    {
+      "owner": "cad_osha",
+      "status": "needs_information",
+      "issues": [
+        "Supply as_of, operation, workplace, registry, output_profile"
+      ]
+    },
+    {
+      "owner": "wi_cad_entry",
+      "status": "reported",
+      "native_status": "needs_information",
+      "artifact": "wi_cad_entry.json",
+      "issues": [
+        "Native owner has missing or unresolved inputs; see the retained owner report."
+      ]
+    },
+    {
+      "owner": "module_61",
+      "status": "reported",
+      "native_status": "succeeded",
+      "stage": "interpretation",
+      "artifact": "cad-stage-interpretation.json",
+      "issues": []
+    },
+    {
+      "owner": "plan_matcher",
+      "status": "reported",
+      "native_status": null,
+      "artifact": "plan_matcher.json",
+      "issues": []
+    },
+    {
+      "owner": "wi_scene",
+      "status": "needs_information",
+      "native_status": "needs_information",
+      "stage": "scene",
+      "artifact": "cad-stage-scene.json",
+      "issues": [
+        "Native owner has missing or unresolved inputs; see the retained owner report."
+      ]
+    },
+    {
+      "owner": "wi_plan",
+      "status": "reported",
+      "native_status": "diagnostic",
+      "issues": [
+        "declarations: No supplied operations; operation context is not ready",
+        "MissingInput: Supply as_of, scope, inputs, providers, records",
+        "MissingInput: Supply task, evidence",
+        "MissingInput: Supply as_of, declared_scope, inputs, sources, rules",
+        "MissingInput: Supply as_of, operation, workplace, registry, output_profile",
+        "Native owner has missing or unresolved inputs; see the retained owner report.",
+        "validated_planning_draft cannot complete with current owner results; produced output is explicitly diagnostic"
+      ],
+      "artifact": "wi_plan.json"
+    },
+    {
+      "owner": "wi_run_records",
+      "status": "reported",
+      "native_status": "complete",
+      "artifact": "wi_plan.json",
+      "connections_artifact": "workflow-connections.json"
+    },
+    {
+      "owner": "wi_interfaces",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_proposals",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "joining_calculations",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "joining_tooling",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_joint_rules",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_reviewed_joining",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_support_bridge",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_structural",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_base",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_selection",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_independent",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_geometry_actions",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_loop",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_action_plan",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_prereq_bridge",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_precedence",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_state",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_start",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_motion",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_state_motion",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_state_support",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_attach",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_action_motion",
+      "status": "not_requested",
+      "issues": [
+        "Optional scoped diagnostic."
+      ]
+    },
+    {
+      "owner": "wi_auto",
+      "status": "not_requested",
+      "issues": [
+        "Optional scoped diagnostic."
+      ]
+    },
+    {
+      "owner": "wi_execution",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_search_bridge",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_native",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_review",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_output",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_adapter",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_illustrations",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    },
+    {
+      "owner": "wi_generate",
+      "status": "waiting_for_upstream",
+      "missing": [
+        "Coordinator prerequisite or required engineering input is unresolved"
+      ]
+    }
+  ],
+  "acceptance_verdict": "blocked_missing_engineering_inputs",
+  "integration_failures_observed": [],
+  "scene_availability": [
+    {
+      "query": {
+        "consumer_id": "planning",
+        "occurrence_ids": null,
+        "inputs": [
+          "geometry",
+          "mapping",
+          "quantity"
+        ]
+      },
+      "status": "missing_inputs",
+      "blocking_occurrence_ids": [
+        "cad-occ-079fec9f933748d7d604429732ac3b41bb70dece2666de4d1c7b8af258c05adf",
+        "cad-occ-1416bd598807b4092ab54199df0e8ba86219d2ec04e96e3e582343dfb0097ff0",
+        "cad-occ-31de8acd538ea7e3ad9135d9b73c15d4098400e4532b3b52ab69185fb96d2538",
+        "cad-occ-49256d26dd460dad4f6a8cb1c56376cb1b88c89e46a0aa677f527056d07af0af",
+        "cad-occ-ad396720b8920c4066311f9b912c9c56e90e583974d09e919746a065e2cad53f",
+        "cad-occ-b197f9446cd8b97e5c717e74c25b1701348f2fe434ad930438640fc3cdbd5837",
+        "cad-occ-d379a0afcc7ad17e752207cfdd77e416b4c46cc22c14f2f3b14f2049355d724e",
+        "cad-occ-db0f13862c7b090191adf17f9dd6022f3fad8434737a040d5697c51135033131",
+        "cad-occ-f32f3831cd9acc2091a3a6cbdb87e7cdd7c24ce5c1aa69357c6071a6c523e080"
+      ],
+      "issues": [
+        "cad-occ-079fec9f933748d7d604429732ac3b41bb70dece2666de4d1c7b8af258c05adf: CAD/BOM association is unmatched",
+        "cad-occ-1416bd598807b4092ab54199df0e8ba86219d2ec04e96e3e582343dfb0097ff0: CAD/BOM association is unmatched",
+        "cad-occ-31de8acd538ea7e3ad9135d9b73c15d4098400e4532b3b52ab69185fb96d2538: CAD/BOM association is unmatched",
+        "cad-occ-49256d26dd460dad4f6a8cb1c56376cb1b88c89e46a0aa677f527056d07af0af: CAD/BOM association is unmatched",
+        "cad-occ-ad396720b8920c4066311f9b912c9c56e90e583974d09e919746a065e2cad53f: CAD/BOM association is unmatched",
+        "cad-occ-b197f9446cd8b97e5c717e74c25b1701348f2fe434ad930438640fc3cdbd5837: CAD/BOM association is unmatched",
+        "cad-occ-d379a0afcc7ad17e752207cfdd77e416b4c46cc22c14f2f3b14f2049355d724e: CAD/BOM association is unmatched",
+        "cad-occ-db0f13862c7b090191adf17f9dd6022f3fad8434737a040d5697c51135033131: CAD/BOM association is unmatched",
+        "cad-occ-f32f3831cd9acc2091a3a6cbdb87e7cdd7c24ce5c1aa69357c6071a6c523e080: CAD/BOM association is unmatched",
+        "Supplied BOM rows have no resolved CAD association",
+        "cad-occ-49256d26dd460dad4f6a8cb1c56376cb1b88c89e46a0aa677f527056d07af0af: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-079fec9f933748d7d604429732ac3b41bb70dece2666de4d1c7b8af258c05adf: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-ad396720b8920c4066311f9b912c9c56e90e583974d09e919746a065e2cad53f: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-f32f3831cd9acc2091a3a6cbdb87e7cdd7c24ce5c1aa69357c6071a6c523e080: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-31de8acd538ea7e3ad9135d9b73c15d4098400e4532b3b52ab69185fb96d2538: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-1416bd598807b4092ab54199df0e8ba86219d2ec04e96e3e582343dfb0097ff0: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-db0f13862c7b090191adf17f9dd6022f3fad8434737a040d5697c51135033131: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-b197f9446cd8b97e5c717e74c25b1701348f2fe434ad930438640fc3cdbd5837: no resolved BOM row quantity applies to this occurrence",
+        "cad-occ-d379a0afcc7ad17e752207cfdd77e416b4c46cc22c14f2f3b14f2049355d724e: no resolved BOM row quantity applies to this occurrence",
+        "bom:sheet:Parts BOM:row:4: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:5: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:6: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:7: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:8: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:9: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:10: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:11: supplied BOM row quantity is unresolved or mismatched",
+        "bom:sheet:Parts BOM:row:12: supplied BOM row quantity is unresolved or mismatched"
+      ],
+      "authority": "consumer_input_availability_only"
+    }
+  ],
+  "unmatched_bom_row_ids": [
+    "bom:sheet:Parts BOM:row:4",
+    "bom:sheet:Parts BOM:row:5",
+    "bom:sheet:Parts BOM:row:6",
+    "bom:sheet:Parts BOM:row:7",
+    "bom:sheet:Parts BOM:row:8",
+    "bom:sheet:Parts BOM:row:9",
+    "bom:sheet:Parts BOM:row:10",
+    "bom:sheet:Parts BOM:row:11",
+    "bom:sheet:Parts BOM:row:12"
+  ],
+  "supplied_requirement_requests_retained": 9,
+  "bom_rows_prepared": 9,
+  "publication_integrity": {
+    "status": "passed",
+    "receipts": [
+      "outputs\\conveyor-factory-acceptance\\f9b3e92d89d74ac68646c302bb526690\\45746a3cee50488a9f4fadcf01655364\\publication\\runs\\45746a3cee50488a9f4fadcf01655364\\publications\\attempt-0-evaluation-0\\COMPLETE.json"
+    ]
+  },
+  "checks": {
+    "source_capture": "passed",
+    "nine_occurrences": "passed",
+    "matching_bom_prepared": "passed",
+    "nine_requirement_requests_retained": "passed",
+    "diagnostic_publication_bytes": "passed",
+    "no_current_instruction_alias": "passed",
+    "no_release_authorization": "passed"
+  },
+  "unexercised_owners": [
+    "cad_task_fastener_locations",
+    "wi_interfaces",
+    "wi_proposals",
+    "joining_calculations",
+    "joining_tooling",
+    "wi_joint_rules",
+    "wi_reviewed_joining",
+    "wi_support_bridge",
+    "wi_structural",
+    "wi_base",
+    "wi_selection",
+    "wi_independent",
+    "wi_geometry_actions",
+    "wi_loop",
+    "wi_action_plan",
+    "wi_prereq_bridge",
+    "wi_precedence",
+    "wi_state",
+    "wi_start",
+    "wi_motion",
+    "wi_state_motion",
+    "wi_state_support",
+    "wi_attach",
+    "wi_action_motion",
+    "wi_auto",
+    "wi_execution",
+    "wi_search_bridge",
+    "wi_native",
+    "wi_review",
+    "wi_output",
+    "wi_adapter",
+    "wi_illustrations",
+    "wi_generate"
+  ]
+}

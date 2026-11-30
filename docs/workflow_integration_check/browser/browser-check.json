@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "job_id": "29154efd10ff44bf8e340a8aa6eb241c",
+  "revision_id": "7935752c00494537bc68af679e5d0648",
+  "instance_count": 1,
+  "import_mode": "new file upload",
+  "checks": [
+    "two tabs",
+    "new STEP upload",
+    "native workflow launch",
+    "native source stages",
+    "missing BOM preserved",
+    "native coordinator diagnostic publication",
+    "no false instruction output",
+    "report download",
+    "86-node 537-link connection map download",
+    "native stage report download",
+    "reload persistence",
+    "mobile layout",
+    "no browser exceptions"
+  ],
+  "scope": "Real CAD-only diagnostic acceptance. Does not claim a successful fully engineered instruction run."
+}

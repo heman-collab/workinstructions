@@ -1,0 +1,3883 @@
+{
+  "$defs": {
+    "AxisAlternative": {
+      "additionalProperties": false,
+      "properties": {
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "feature_kind": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Feature Kind",
+          "type": "string"
+        },
+        "face_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Face Ids",
+          "type": "array"
+        },
+        "geometry_local": {
+          "$ref": "#/$defs/AxisCoordinates"
+        },
+        "occurrence_local": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AxisCoordinates"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "world": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AxisCoordinates"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "axis_role": {
+          "enum": [
+            "recognized_hole_axis",
+            "recognized_external_cylinder_axis"
+          ],
+          "title": "Axis Role",
+          "type": "string"
+        },
+        "interpretation": {
+          "const": "feature_axis_not_selected_fastening_or_insertion_direction",
+          "default": "feature_axis_not_selected_fastening_or_insertion_direction",
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_id",
+        "feature_kind",
+        "face_ids",
+        "geometry_local",
+        "occurrence_local",
+        "world",
+        "axis_role"
+      ],
+      "title": "AxisAlternative",
+      "type": "object"
+    },
+    "AxisCoordinates": {
+      "additionalProperties": false,
+      "properties": {
+        "frame_id": {
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "origin_mm": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Origin Mm",
+          "type": "array"
+        },
+        "direction": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Direction",
+          "type": "array"
+        }
+      },
+      "required": [
+        "frame_id",
+        "origin_mm",
+        "direction"
+      ],
+      "title": "AxisCoordinates",
+      "type": "object"
+    },
+    "BomQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "basis": {
+          "enum": [
+            "per_parent",
+            "per_assembly",
+            "run_total",
+            "unresolved"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "basis"
+      ],
+      "title": "BomQuantity",
+      "type": "object"
+    },
+    "BomRoleEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "joining-method-proposals/1",
+          "default": "joining-method-proposals/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "original_match": {
+          "$ref": "#/$defs/OccurrenceMatch"
+        },
+        "original_rows": {
+          "items": {
+            "$ref": "#/$defs/BomRow"
+          },
+          "title": "Original Rows",
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "enum": [
+              "bolt",
+              "screw",
+              "nut",
+              "washer",
+              "pin",
+              "other_hardware"
+            ],
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "text_hypothesis",
+            "no_category",
+            "no_description",
+            "association_unresolved",
+            "no_bom_association"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "classifier_owner": {
+          "const": "4. Fastener identification",
+          "default": "4. Fastener identification",
+          "title": "Classifier Owner",
+          "type": "string"
+        },
+        "classifier_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Classifier Sha256",
+          "type": "string"
+        },
+        "authority": {
+          "const": "matched_description_text_hypothesis_not_recognized_hardware",
+          "default": "matched_description_text_hypothesis_not_recognized_hardware",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "occurrence_id",
+        "original_match",
+        "original_rows",
+        "categories",
+        "status",
+        "evidence",
+        "classifier_sha256"
+      ],
+      "title": "BomRoleEvidence",
+      "type": "object"
+    },
+    "BomRow": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "minLength": 1,
+          "title": "Row Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_row_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Row Id",
+          "type": "string"
+        },
+        "part_id": {
+          "minLength": 1,
+          "title": "Part Id",
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/BomQuantity"
+        },
+        "parent_part_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Part Id"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "row_id",
+        "source_id",
+        "source_row_id",
+        "part_id",
+        "quantity"
+      ],
+      "title": "BomRow",
+      "type": "object"
+    },
+    "ConnectionAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "$ref": "#/$defs/ConnectionQuery"
+        },
+        "status": {
+          "enum": [
+            "answered",
+            "budget_exhausted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "pair_assessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PairAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometric_connections": {
+          "items": {
+            "$ref": "#/$defs/GeometricConnection"
+          },
+          "title": "Geometric Connections",
+          "type": "array"
+        },
+        "native_connections": {
+          "items": {
+            "$ref": "#/$defs/NativeMatch"
+          },
+          "title": "Native Connections",
+          "type": "array"
+        },
+        "endpoint_fasteners": {
+          "items": {
+            "$ref": "#/$defs/OccurrenceFasteners"
+          },
+          "title": "Endpoint Fasteners",
+          "type": "array"
+        },
+        "endpoint_locations": {
+          "items": {
+            "$ref": "#/$defs/FastenerLocation"
+          },
+          "title": "Endpoint Locations",
+          "type": "array"
+        },
+        "associated_fasteners": {
+          "items": {
+            "$ref": "#/$defs/FastenerLocation"
+          },
+          "title": "Associated Fasteners",
+          "type": "array"
+        },
+        "joining_overlays": {
+          "items": {
+            "$ref": "#/$defs/ReviewedJoiningOverlay"
+          },
+          "title": "Joining Overlays",
+          "type": "array"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/FrameProjection"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "axes": {
+          "items": {
+            "$ref": "#/$defs/ProjectedAxis"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/FieldAvailability"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/ConnectionFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "authority": {
+          "const": "retrieved_evidence_not_confirmed_connection_or_feasibility",
+          "default": "retrieved_evidence_not_confirmed_connection_or_feasibility",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "status",
+        "pair_assessment",
+        "geometric_connections",
+        "native_connections",
+        "endpoint_fasteners",
+        "endpoint_locations",
+        "associated_fasteners",
+        "joining_overlays",
+        "frames",
+        "axes",
+        "fields",
+        "findings",
+        "issues"
+      ],
+      "title": "ConnectionAnswer",
+      "type": "object"
+    },
+    "ConnectionFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "conflict",
+            "uncertainty",
+            "coverage"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Occurrence Ids",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        },
+        "disposition": {
+          "const": "retained_without_resolution",
+          "default": "retained_without_resolution",
+          "title": "Disposition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "occurrence_ids",
+        "evidence",
+        "detail"
+      ],
+      "title": "ConnectionFinding",
+      "type": "object"
+    },
+    "ConnectionQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "query_id": {
+          "minLength": 1,
+          "title": "Query Id",
+          "type": "string"
+        },
+        "occurrence_a": {
+          "minLength": 1,
+          "title": "Occurrence A",
+          "type": "string"
+        },
+        "occurrence_b": {
+          "minLength": 1,
+          "title": "Occurrence B",
+          "type": "string"
+        },
+        "frame_id": {
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "fields": {
+          "default": [
+            "geometry",
+            "native",
+            "fasteners",
+            "locations"
+          ],
+          "items": {
+            "enum": [
+              "geometry",
+              "native",
+              "fasteners",
+              "locations",
+              "joining"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "query_id",
+        "occurrence_a",
+        "occurrence_b",
+        "frame_id"
+      ],
+      "title": "ConnectionQuery",
+      "type": "object"
+    },
+    "ContactEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Occurrence Ids",
+          "type": "array"
+        },
+        "connections": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Connections",
+          "type": "array"
+        },
+        "basis": {
+          "const": "trimmed_boundaries_within_parent_contact_tolerance",
+          "default": "trimmed_boundaries_within_parent_contact_tolerance",
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "occurrence_ids",
+        "connections"
+      ],
+      "title": "ContactEdge",
+      "type": "object"
+    },
+    "ContactStack": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_member_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Candidate Member Ids",
+          "type": "array"
+        },
+        "contact_edges": {
+          "items": {
+            "$ref": "#/$defs/ContactEdge"
+          },
+          "title": "Contact Edges",
+          "type": "array"
+        },
+        "ordered_member_ids": {
+          "default": null,
+          "title": "Ordered Member Ids",
+          "type": "null"
+        },
+        "retained_part_ids": {
+          "default": null,
+          "title": "Retained Part Ids",
+          "type": "null"
+        },
+        "interpretation": {
+          "const": "candidate_membership_graph_not_confirmed_stack_or_joint",
+          "default": "candidate_membership_graph_not_confirmed_stack_or_joint",
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_member_ids",
+        "contact_edges"
+      ],
+      "title": "ContactStack",
+      "type": "object"
+    },
+    "ContractContext": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly_id": {
+          "minLength": 1,
+          "title": "Assembly Id",
+          "type": "string"
+        },
+        "assembly_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assembly Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "$ref": "#/$defs/SettingsDependency"
+          },
+          "title": "Settings",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assembly_revision",
+        "request",
+        "sources",
+        "settings",
+        "dependencies"
+      ],
+      "title": "ContractContext",
+      "type": "object"
+    },
+    "CounterpartAssociation": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "configuration_state": {
+          "enum": [
+            "active",
+            "suppressed",
+            "unresolved"
+          ],
+          "title": "Configuration State",
+          "type": "string"
+        },
+        "geometric_connections": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Geometric Connections",
+          "type": "array"
+        },
+        "declared_connections": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Declared Connections",
+          "type": "array"
+        },
+        "candidate_holes": {
+          "items": {
+            "$ref": "#/$defs/HoleCandidate"
+          },
+          "title": "Candidate Holes",
+          "type": "array"
+        },
+        "boundary_contact_connections": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Boundary Contact Connections",
+          "type": "array"
+        },
+        "bases": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Bases",
+          "type": "array"
+        },
+        "ownership": {
+          "const": "candidate_member_not_allocated_or_confirmed_retained_part",
+          "default": "candidate_member_not_allocated_or_confirmed_retained_part",
+          "title": "Ownership",
+          "type": "string"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "configuration_state",
+        "geometric_connections",
+        "declared_connections",
+        "candidate_holes",
+        "boundary_contact_connections",
+        "bases"
+      ],
+      "title": "CounterpartAssociation",
+      "type": "object"
+    },
+    "DeclaredConnection": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cad-mating-analysis/1",
+          "default": "cad-mating-analysis/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "basis": {
+          "const": "source_declared",
+          "default": "source_declared",
+          "title": "Basis",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "original": {
+          "$ref": "#/$defs/DeclaredMate"
+        },
+        "participants": {
+          "items": {
+            "$ref": "#/$defs/ParticipantResolution"
+          },
+          "title": "Participants",
+          "type": "array"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NativeConstraintDetails"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suppression": {
+          "enum": [
+            "active",
+            "suppressed",
+            "unknown"
+          ],
+          "title": "Suppression",
+          "type": "string"
+        },
+        "health": {
+          "enum": [
+            "constrained",
+            "underconstrained",
+            "broken",
+            "unknown"
+          ],
+          "title": "Health",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "authority": {
+          "const": "retained_source_declaration_not_physical_validation",
+          "default": "retained_source_declaration_not_physical_validation",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "request",
+        "original",
+        "participants",
+        "details",
+        "suppression",
+        "health",
+        "issues"
+      ],
+      "title": "DeclaredConnection",
+      "type": "object"
+    },
+    "DeclaredMate": {
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/SourceEntity"
+        },
+        "participants": {
+          "items": {
+            "$ref": "#/$defs/SourceEntity"
+          },
+          "minItems": 2,
+          "title": "Participants",
+          "type": "array"
+        },
+        "mate_type": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Mate Type",
+          "type": "string"
+        },
+        "source_statement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Statement",
+          "type": "string"
+        },
+        "basis": {
+          "const": "source_declared",
+          "default": "source_declared",
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "participants",
+        "mate_type",
+        "source_statement"
+      ],
+      "title": "DeclaredMate",
+      "type": "object"
+    },
+    "Dimension": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "mm2",
+            "mm3",
+            "deg"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "value",
+        "unit"
+      ],
+      "title": "Dimension",
+      "type": "object"
+    },
+    "EvidenceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "source_status": {
+          "enum": [
+            "inferred",
+            "proposed",
+            "declared",
+            "verified",
+            "conflicting",
+            "unresolved",
+            "rejected"
+          ],
+          "title": "Source Status",
+          "type": "string"
+        },
+        "handoff_status": {
+          "enum": [
+            "proposed",
+            "declared",
+            "verified",
+            "conflicting",
+            "unresolved",
+            "rejected"
+          ],
+          "title": "Handoff Status",
+          "type": "string"
+        },
+        "claim": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Claim",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/ScopeTarget"
+          },
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        },
+        "original_records": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Original Records",
+          "type": "array"
+        },
+        "verification_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "owner_id": {
+          "minLength": 1,
+          "title": "Owner Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "source_status",
+        "handoff_status",
+        "claim",
+        "targets",
+        "original_records",
+        "owner_id"
+      ],
+      "title": "EvidenceRecord",
+      "type": "object"
+    },
+    "FaceObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "face_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Face Ids",
+          "type": "array"
+        },
+        "surface_types": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Surface Types",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/Dimension"
+          },
+          "title": "Measurements",
+          "type": "array"
+        },
+        "analytic_status": {
+          "enum": [
+            "supported",
+            "unsupported"
+          ],
+          "title": "Analytic Status",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "face_ids",
+        "surface_types",
+        "relations",
+        "measurements",
+        "analytic_status",
+        "detail"
+      ],
+      "title": "FaceObservation",
+      "type": "object"
+    },
+    "FastenerCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "bolt",
+            "screw",
+            "nut",
+            "washer",
+            "pin",
+            "other_hardware"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "source_declared",
+            "geometry_corroborated_hypothesis",
+            "text_hypothesis",
+            "weak_hint",
+            "geometry_compatible"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "authority": {
+          "const": "candidate_not_engineering_approval",
+          "default": "candidate_not_engineering_approval",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "confidence",
+        "evidence_ids",
+        "rationale"
+      ],
+      "title": "FastenerCandidate",
+      "type": "object"
+    },
+    "FastenerLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cad-fastener-locations/1",
+          "default": "cad-fastener-locations/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "identification": {
+          "$ref": "#/$defs/OccurrenceFasteners"
+        },
+        "status": {
+          "enum": [
+            "associated_candidates",
+            "no_association_in_checked_scope",
+            "not_identified_as_hardware",
+            "unassessed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "placement": {
+          "$ref": "#/$defs/Placement"
+        },
+        "axes": {
+          "items": {
+            "$ref": "#/$defs/AxisAlternative"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "counterparts": {
+          "items": {
+            "$ref": "#/$defs/CounterpartAssociation"
+          },
+          "title": "Counterparts",
+          "type": "array"
+        },
+        "native_connections": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Native Connections",
+          "type": "array"
+        },
+        "contact_stack": {
+          "$ref": "#/$defs/ContactStack"
+        },
+        "coverage": {
+          "$ref": "#/$defs/OccurrenceCoverage"
+        },
+        "ambiguities": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Ambiguities",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "installed_engagement": {
+          "const": "not_established",
+          "default": "not_established",
+          "title": "Installed Engagement",
+          "type": "string"
+        },
+        "assembly_direction": {
+          "const": "not_inferred",
+          "default": "not_inferred",
+          "title": "Assembly Direction",
+          "type": "string"
+        },
+        "torque": {
+          "const": "not_inferred",
+          "default": "not_inferred",
+          "title": "Torque",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "request",
+        "occurrence_id",
+        "identification",
+        "status",
+        "placement",
+        "axes",
+        "counterparts",
+        "native_connections",
+        "contact_stack",
+        "coverage",
+        "ambiguities",
+        "issues"
+      ],
+      "title": "FastenerLocation",
+      "type": "object"
+    },
+    "FieldAvailability": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "geometry",
+            "native",
+            "fasteners",
+            "locations",
+            "joining"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "reported",
+            "partial",
+            "unavailable",
+            "not_supplied",
+            "not_requested",
+            "not_evaluated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field",
+        "status",
+        "issues"
+      ],
+      "title": "FieldAvailability",
+      "type": "object"
+    },
+    "FrameProjection": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "definition_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Definition Id"
+        },
+        "requested_frame_id": {
+          "minLength": 1,
+          "title": "Requested Frame Id",
+          "type": "string"
+        },
+        "requested_geometry_pose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidPose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_world_geometry_pose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidPose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "definition_id",
+        "requested_frame_id",
+        "requested_geometry_pose",
+        "original_world_geometry_pose",
+        "issues"
+      ],
+      "title": "FrameProjection",
+      "type": "object"
+    },
+    "GeometricConnection": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cad-mating-analysis/1",
+          "default": "cad-mating-analysis/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "basis": {
+          "const": "geometry_inferred",
+          "default": "geometry_inferred",
+          "title": "Basis",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "feature_result": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Occurrence Ids",
+          "type": "array"
+        },
+        "face_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Face Ids",
+          "type": "array"
+        },
+        "supporting_feature_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Supporting Feature Ids",
+          "type": "array"
+        },
+        "world_geometry_poses": {
+          "items": {
+            "$ref": "#/$defs/RigidPose"
+          },
+          "title": "World Geometry Poses",
+          "type": "array"
+        },
+        "observation": {
+          "$ref": "#/$defs/FaceObservation"
+        },
+        "pair_status": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Pair Status",
+          "type": "string"
+        },
+        "motion": {
+          "const": "unknown_not_inferred",
+          "default": "unknown_not_inferred",
+          "title": "Motion",
+          "type": "string"
+        },
+        "joint_type": {
+          "const": "not_established",
+          "default": "not_established",
+          "title": "Joint Type",
+          "type": "string"
+        },
+        "authority": {
+          "const": "geometric_candidate_only",
+          "default": "geometric_candidate_only",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "request",
+        "feature_result",
+        "occurrence_ids",
+        "face_ids",
+        "supporting_feature_ids",
+        "world_geometry_poses",
+        "observation",
+        "pair_status"
+      ],
+      "title": "GeometricConnection",
+      "type": "object"
+    },
+    "GeometryCompatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "definition_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Definition Id"
+        },
+        "status": {
+          "enum": [
+            "qualified_form",
+            "no_supported_whole_form",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "form": {
+          "anyOf": [
+            {
+              "enum": [
+                "plain_cylinder",
+                "annular_cylinder",
+                "hex_head_and_shank"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Form"
+        },
+        "categories": {
+          "items": {
+            "enum": [
+              "bolt",
+              "screw",
+              "nut",
+              "washer",
+              "pin",
+              "other_hardware"
+            ],
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "feature_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Feature Ids",
+          "type": "array"
+        },
+        "nonhardware_alternatives": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Nonhardware Alternatives",
+          "type": "array"
+        },
+        "measured_features": {
+          "items": {
+            "$ref": "#/$defs/MeasuredFeature"
+          },
+          "title": "Measured Features",
+          "type": "array"
+        },
+        "unresolved_feature_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unresolved Feature Ids",
+          "type": "array"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "definition_id",
+        "status",
+        "form",
+        "categories",
+        "feature_ids",
+        "nonhardware_alternatives",
+        "measured_features",
+        "unresolved_feature_ids",
+        "detail"
+      ],
+      "title": "GeometryCompatibility",
+      "type": "object"
+    },
+    "GeometryPlacement": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "occurrence_from_geometry": {
+          "$ref": "#/$defs/RigidPose"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "occurrence_from_geometry",
+        "evidence"
+      ],
+      "title": "GeometryPlacement",
+      "type": "object"
+    },
+    "HardwareClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "proposal_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Proposal Ids",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "unallocated_candidate",
+            "shared_candidate_requires_allocation"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "authority": {
+          "const": "candidate_presence_across_draft_scopes_not_exclusive_ownership",
+          "default": "candidate_presence_across_draft_scopes_not_exclusive_ownership",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "proposal_ids",
+        "status"
+      ],
+      "title": "HardwareClaim",
+      "type": "object"
+    },
+    "HardwareProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "joining-method-proposals/1",
+          "default": "joining-method-proposals/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "definition_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Definition Id"
+        },
+        "identification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OccurrenceFasteners"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/$defs/FastenerLocation"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "bom_role": {
+          "$ref": "#/$defs/BomRoleEvidence"
+        },
+        "role_evidence": {
+          "items": {
+            "$ref": "#/$defs/RoleAssessment"
+          },
+          "title": "Role Evidence",
+          "type": "array"
+        },
+        "candidate_categories": {
+          "items": {
+            "enum": [
+              "bolt",
+              "screw",
+              "nut",
+              "washer",
+              "pin",
+              "other_hardware"
+            ],
+            "type": "string"
+          },
+          "title": "Candidate Categories",
+          "type": "array"
+        },
+        "eligible_categories": {
+          "items": {
+            "enum": [
+              "bolt",
+              "screw",
+              "nut",
+              "washer",
+              "pin",
+              "other_hardware"
+            ],
+            "type": "string"
+          },
+          "title": "Eligible Categories",
+          "type": "array"
+        },
+        "configuration_state": {
+          "enum": [
+            "active",
+            "suppressed",
+            "unresolved"
+          ],
+          "title": "Configuration State",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "allocation": {
+          "const": "unresolved",
+          "default": "unresolved",
+          "title": "Allocation",
+          "type": "string"
+        },
+        "authority": {
+          "const": "physical_occurrence_candidate_not_hardware_approval",
+          "default": "physical_occurrence_candidate_not_hardware_approval",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "occurrence_id",
+        "definition_id",
+        "identification",
+        "locations",
+        "bom_role",
+        "role_evidence",
+        "candidate_categories",
+        "eligible_categories",
+        "configuration_state",
+        "issues"
+      ],
+      "title": "HardwareProposal",
+      "type": "object"
+    },
+    "HoleCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "counterpart_occurrence_id": {
+          "minLength": 1,
+          "title": "Counterpart Occurrence Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "matched_face_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Matched Face Ids",
+          "type": "array"
+        },
+        "supporting_connections": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Supporting Connections",
+          "type": "array"
+        },
+        "relation": {
+          "enum": [
+            "opposed_coaxial_candidate",
+            "coaxial_alignment_only",
+            "nearby_hole_boundary_only"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "engagement": {
+          "const": "not_established",
+          "default": "not_established",
+          "title": "Engagement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "counterpart_occurrence_id",
+        "feature_id",
+        "matched_face_ids",
+        "supporting_connections",
+        "relation"
+      ],
+      "title": "HoleCandidate",
+      "type": "object"
+    },
+    "IdentityEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_record": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locator": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Locator",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "cad_metadata",
+            "semantic_pmi",
+            "graphical_annotation",
+            "feature_history",
+            "bom_description",
+            "display_label",
+            "measured_geometry"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Role",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "categories": {
+          "items": {
+            "enum": [
+              "bolt",
+              "screw",
+              "nut",
+              "washer",
+              "pin",
+              "other_hardware"
+            ],
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "strength": {
+          "enum": [
+            "source_declared",
+            "text_hypothesis",
+            "weak_hint",
+            "annotation_only",
+            "geometry_compatible",
+            "not_identity_evidence"
+          ],
+          "title": "Strength",
+          "type": "string"
+        },
+        "association_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "matched",
+                "ambiguous",
+                "conflicting"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Association Status"
+        },
+        "source_class": {
+          "default": "not_established",
+          "enum": [
+            "cad_declared",
+            "purchased_catalog_declared",
+            "not_established"
+          ],
+          "title": "Source Class",
+          "type": "string"
+        },
+        "classification_evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Classification Evidence",
+          "type": "array"
+        },
+        "feature_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Feature Ids",
+          "type": "array"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_record",
+        "source",
+        "locator",
+        "basis",
+        "role",
+        "value",
+        "categories",
+        "strength",
+        "detail"
+      ],
+      "title": "IdentityEvidence",
+      "type": "object"
+    },
+    "JoiningProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "joining-method-proposals/1",
+          "default": "joining-method-proposals/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "pair_occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Pair Occurrence Ids",
+          "type": "array"
+        },
+        "query_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Query Ids",
+          "type": "array"
+        },
+        "original_answers": {
+          "items": {
+            "$ref": "#/$defs/ConnectionAnswer"
+          },
+          "minItems": 1,
+          "title": "Original Answers",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "draft_hypotheses",
+            "unresolved",
+            "not_evaluated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/MethodHypothesis"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "hardware": {
+          "items": {
+            "$ref": "#/$defs/HardwareProposal"
+          },
+          "title": "Hardware",
+          "type": "array"
+        },
+        "bom_roles": {
+          "items": {
+            "$ref": "#/$defs/BomRoleEvidence"
+          },
+          "title": "Bom Roles",
+          "type": "array"
+        },
+        "native_memberships": {
+          "items": {
+            "$ref": "#/$defs/NativeMatch"
+          },
+          "title": "Native Memberships",
+          "type": "array"
+        },
+        "reviewed_overlays": {
+          "items": {
+            "$ref": "#/$defs/ReviewedJoiningOverlay"
+          },
+          "title": "Reviewed Overlays",
+          "type": "array"
+        },
+        "unresolved_specifications": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Unresolved Specifications",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "selected_method": {
+          "default": null,
+          "title": "Selected Method",
+          "type": "null"
+        },
+        "engineering_validated": {
+          "const": false,
+          "default": false,
+          "title": "Engineering Validated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "pair_occurrence_ids",
+        "query_ids",
+        "original_answers",
+        "status",
+        "hypotheses",
+        "hardware",
+        "bom_roles",
+        "native_memberships",
+        "reviewed_overlays",
+        "unresolved_specifications",
+        "issues"
+      ],
+      "title": "JoiningProposal",
+      "type": "object"
+    },
+    "MeasuredFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "native_id": {
+          "minLength": 1,
+          "title": "Native Id",
+          "type": "string"
+        },
+        "kind": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Status",
+          "type": "string"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/Dimension"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "feature_id",
+        "native_id",
+        "kind",
+        "status",
+        "dimensions"
+      ],
+      "title": "MeasuredFeature",
+      "type": "object"
+    },
+    "MethodHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "joining-method-proposals/1",
+          "default": "joining-method-proposals/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "mechanical_fastening",
+            "cylindrical_fit"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Occurrence Ids",
+          "type": "array"
+        },
+        "hardware_occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Hardware Occurrence Ids",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "unresolved_specifications": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Unresolved Specifications",
+          "type": "array"
+        },
+        "status": {
+          "const": "unconfirmed",
+          "default": "unconfirmed",
+          "title": "Status",
+          "type": "string"
+        },
+        "authority": {
+          "const": "candidate_method_not_validated_specification_or_feasibility",
+          "default": "candidate_method_not_validated_specification_or_feasibility",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "method",
+        "occurrence_ids",
+        "hardware_occurrence_ids",
+        "evidence",
+        "rationale",
+        "unresolved_specifications"
+      ],
+      "title": "MethodHypothesis",
+      "type": "object"
+    },
+    "NativeConstraintDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "declaration": {
+          "$ref": "#/$defs/DeclaredMate"
+        },
+        "suppression": {
+          "default": "unknown",
+          "enum": [
+            "active",
+            "suppressed",
+            "unknown"
+          ],
+          "title": "Suppression",
+          "type": "string"
+        },
+        "health": {
+          "default": "unknown",
+          "enum": [
+            "constrained",
+            "underconstrained",
+            "broken",
+            "unknown"
+          ],
+          "title": "Health",
+          "type": "string"
+        },
+        "quantities": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/NativeQuantity"
+          },
+          "title": "Quantities",
+          "type": "array"
+        },
+        "allowed_motion": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Motion"
+        },
+        "restricted_motion": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Restricted Motion"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "statement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Statement",
+          "type": "string"
+        },
+        "basis": {
+          "const": "supplied_source_declaration",
+          "default": "supplied_source_declaration",
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "declaration",
+        "evidence",
+        "statement"
+      ],
+      "title": "NativeConstraintDetails",
+      "type": "object"
+    },
+    "NativeMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "original": {
+          "$ref": "#/$defs/DeclaredConnection"
+        },
+        "relevance": {
+          "enum": [
+            "contains_both",
+            "partially_resolved"
+          ],
+          "title": "Relevance",
+          "type": "string"
+        },
+        "authority": {
+          "const": "source_declared_membership_not_confirmed_pair_joint",
+          "default": "source_declared_membership_not_confirmed_pair_joint",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "relevance"
+      ],
+      "title": "NativeMatch",
+      "type": "object"
+    },
+    "NativeQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/Quantity"
+        }
+      },
+      "required": [
+        "name",
+        "quantity"
+      ],
+      "title": "NativeQuantity",
+      "type": "object"
+    },
+    "OccurrenceCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "total_other_occurrences": {
+          "minimum": 0,
+          "title": "Total Other Occurrences",
+          "type": "integer"
+        },
+        "geometry_in_scope": {
+          "title": "Geometry In Scope",
+          "type": "boolean"
+        },
+        "counterparts_in_mating_scope": {
+          "minimum": 0,
+          "title": "Counterparts In Mating Scope",
+          "type": "integer"
+        },
+        "counterparts_outside_mating_scope": {
+          "minimum": 0,
+          "title": "Counterparts Outside Mating Scope",
+          "type": "integer"
+        },
+        "visited_pairs": {
+          "minimum": 0,
+          "title": "Visited Pairs",
+          "type": "integer"
+        },
+        "unvisited_pairs": {
+          "minimum": 0,
+          "title": "Unvisited Pairs",
+          "type": "integer"
+        },
+        "pair_status_counts": {
+          "patternProperties": {
+            "\\S": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Pair Status Counts",
+          "type": "object"
+        },
+        "evaluated_face_pairs": {
+          "minimum": 0,
+          "title": "Evaluated Face Pairs",
+          "type": "integer"
+        },
+        "unchecked_face_pairs_in_visited_pairs": {
+          "minimum": 0,
+          "title": "Unchecked Face Pairs In Visited Pairs",
+          "type": "integer"
+        },
+        "native_declarations": {
+          "minimum": 0,
+          "title": "Native Declarations",
+          "type": "integer"
+        },
+        "association_evaluated": {
+          "title": "Association Evaluated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "total_other_occurrences",
+        "geometry_in_scope",
+        "counterparts_in_mating_scope",
+        "counterparts_outside_mating_scope",
+        "visited_pairs",
+        "unvisited_pairs",
+        "pair_status_counts",
+        "evaluated_face_pairs",
+        "unchecked_face_pairs_in_visited_pairs",
+        "native_declarations",
+        "association_evaluated"
+      ],
+      "title": "OccurrenceCoverage",
+      "type": "object"
+    },
+    "OccurrenceFasteners": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cad-fastener-recognition/1",
+          "default": "cad-fastener-recognition/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "definition_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Definition Id"
+        },
+        "configuration_state": {
+          "enum": [
+            "active",
+            "suppressed",
+            "unresolved"
+          ],
+          "title": "Configuration State",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "ambiguous",
+            "unclassified",
+            "unassessed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/FastenerCandidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/IdentityEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "specifications": {
+          "items": {
+            "$ref": "#/$defs/SpecificationEvidence"
+          },
+          "title": "Specifications",
+          "type": "array"
+        },
+        "specification_alternatives": {
+          "items": {
+            "$ref": "#/$defs/SpecificationAlternatives"
+          },
+          "title": "Specification Alternatives",
+          "type": "array"
+        },
+        "geometry": {
+          "$ref": "#/$defs/GeometryCompatibility"
+        },
+        "metadata_discrepancy_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Metadata Discrepancy Ids",
+          "type": "array"
+        },
+        "ambiguities": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Ambiguities",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "nominal_from_geometry": {
+          "const": false,
+          "default": false,
+          "title": "Nominal From Geometry",
+          "type": "boolean"
+        },
+        "engagement_or_joint": {
+          "const": "not_assessed",
+          "default": "not_assessed",
+          "title": "Engagement Or Joint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "request",
+        "occurrence_id",
+        "definition_id",
+        "configuration_state",
+        "status",
+        "candidates",
+        "evidence",
+        "specifications",
+        "specification_alternatives",
+        "geometry",
+        "metadata_discrepancy_ids",
+        "ambiguities",
+        "issues"
+      ],
+      "title": "OccurrenceFasteners",
+      "type": "object"
+    },
+    "OccurrenceMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "definition_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Definition Id"
+        },
+        "configuration_state": {
+          "enum": [
+            "active",
+            "suppressed",
+            "unresolved"
+          ],
+          "title": "Configuration State",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "matched",
+            "unmatched",
+            "ambiguous",
+            "conflict",
+            "not_assessed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "bom_row_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bom Row Id"
+        },
+        "candidate_row_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Candidate Row Ids",
+          "type": "array"
+        },
+        "declared_row_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Declared Row Ids",
+          "type": "array"
+        },
+        "basis": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Basis",
+          "type": "string"
+        },
+        "part_number_comparison": {
+          "enum": [
+            "confirmed",
+            "unverified",
+            "conflicting"
+          ],
+          "title": "Part Number Comparison",
+          "type": "string"
+        },
+        "product_revision_comparison": {
+          "enum": [
+            "confirmed",
+            "unverified",
+            "conflicting"
+          ],
+          "title": "Product Revision Comparison",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "definition_id",
+        "configuration_state",
+        "status",
+        "bom_row_id",
+        "candidate_row_ids",
+        "declared_row_ids",
+        "basis",
+        "part_number_comparison",
+        "product_revision_comparison",
+        "evidence",
+        "issues"
+      ],
+      "title": "OccurrenceMatch",
+      "type": "object"
+    },
+    "PairAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Occurrence Ids",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "assessed",
+            "partial",
+            "screened_out",
+            "unavailable",
+            "intersecting",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "total_face_pairs": {
+          "minimum": 0,
+          "title": "Total Face Pairs",
+          "type": "integer"
+        },
+        "evaluated_face_pairs": {
+          "minimum": 0,
+          "title": "Evaluated Face Pairs",
+          "type": "integer"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/FaceObservation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "intersection_volume_mm3": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intersection Volume Mm3"
+        },
+        "issues": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "occurrence_ids",
+        "status",
+        "total_face_pairs",
+        "evaluated_face_pairs",
+        "observations",
+        "intersection_volume_mm3",
+        "issues"
+      ],
+      "title": "PairAssessment",
+      "type": "object"
+    },
+    "ParticipantResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "original": {
+          "$ref": "#/$defs/SourceEntity"
+        },
+        "occurrence_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Occurrence Id"
+        },
+        "face_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Face Ids",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "basis": {
+          "enum": [
+            "exact_source_occurrence",
+            "explicit_source_mapping",
+            "unresolved"
+          ],
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "occurrence_id",
+        "face_ids",
+        "evidence",
+        "basis"
+      ],
+      "title": "ParticipantResolution",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "source_local_pose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidPose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "world_occurrence_pose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidPose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometry_mapping": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GeometryPlacement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "world_geometry_pose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RigidPose"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interpretation": {
+          "const": "source_frame_origins_and_rotations_not_hardware_centres_or_insertion_poses",
+          "default": "source_frame_origins_and_rotations_not_hardware_centres_or_insertion_poses",
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_local_pose",
+        "world_occurrence_pose",
+        "geometry_mapping",
+        "world_geometry_pose"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "ProjectedAxis": {
+      "additionalProperties": false,
+      "properties": {
+        "fastener_occurrence_id": {
+          "minLength": 1,
+          "title": "Fastener Occurrence Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "minLength": 1,
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "origin_mm": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Origin Mm",
+          "type": "array"
+        },
+        "direction": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Direction",
+          "type": "array"
+        },
+        "original": {
+          "$ref": "#/$defs/AxisAlternative"
+        },
+        "authority": {
+          "const": "coordinate_projection_not_selected_insertion_axis",
+          "default": "coordinate_projection_not_selected_insertion_axis",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fastener_occurrence_id",
+        "feature_id",
+        "frame_id",
+        "origin_mm",
+        "direction",
+        "original"
+      ],
+      "title": "ProjectedAxis",
+      "type": "object"
+    },
+    "ProposalCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "source_queries": {
+          "exclusiveMinimum": 0,
+          "title": "Source Queries",
+          "type": "integer"
+        },
+        "source_evaluated_queries": {
+          "minimum": 0,
+          "title": "Source Evaluated Queries",
+          "type": "integer"
+        },
+        "source_unvisited_query_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Source Unvisited Query Ids",
+          "type": "array"
+        },
+        "draft_groups": {
+          "minimum": 0,
+          "title": "Draft Groups",
+          "type": "integer"
+        },
+        "groups_with_hypotheses": {
+          "minimum": 0,
+          "title": "Groups With Hypotheses",
+          "type": "integer"
+        },
+        "unresolved_groups": {
+          "minimum": 0,
+          "title": "Unresolved Groups",
+          "type": "integer"
+        },
+        "not_evaluated_groups": {
+          "minimum": 0,
+          "title": "Not Evaluated Groups",
+          "type": "integer"
+        },
+        "retained_occurrences": {
+          "minimum": 0,
+          "title": "Retained Occurrences",
+          "type": "integer"
+        },
+        "candidate_hardware_occurrences": {
+          "minimum": 0,
+          "title": "Candidate Hardware Occurrences",
+          "type": "integer"
+        },
+        "unmatched_bom_row_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unmatched Bom Row Ids",
+          "type": "array"
+        },
+        "unresolved_mapping_occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unresolved Mapping Occurrence Ids",
+          "type": "array"
+        },
+        "parent_query_coverage": {
+          "$ref": "#/$defs/QueryCoverage"
+        },
+        "complete_assembly_joining": {
+          "const": false,
+          "default": false,
+          "title": "Complete Assembly Joining",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_queries",
+        "source_evaluated_queries",
+        "source_unvisited_query_ids",
+        "draft_groups",
+        "groups_with_hypotheses",
+        "unresolved_groups",
+        "not_evaluated_groups",
+        "retained_occurrences",
+        "candidate_hardware_occurrences",
+        "unmatched_bom_row_ids",
+        "unresolved_mapping_occurrence_ids",
+        "parent_query_coverage"
+      ],
+      "title": "ProposalCoverage",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "quantity_kind": {
+          "enum": [
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "force",
+            "pressure",
+            "torque",
+            "energy",
+            "duration",
+            "temperature",
+            "temperature_difference",
+            "friction",
+            "ratio",
+            "count",
+            "angle",
+            "density",
+            "speed",
+            "acceleration"
+          ],
+          "title": "Quantity Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "quantity_kind"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "QueryCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "requested_queries": {
+          "exclusiveMinimum": 0,
+          "title": "Requested Queries",
+          "type": "integer"
+        },
+        "evaluated_queries": {
+          "minimum": 0,
+          "title": "Evaluated Queries",
+          "type": "integer"
+        },
+        "unvisited_query_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unvisited Query Ids",
+          "type": "array"
+        },
+        "max_evaluations": {
+          "exclusiveMinimum": 0,
+          "title": "Max Evaluations",
+          "type": "integer"
+        },
+        "budget_exhausted": {
+          "title": "Budget Exhausted",
+          "type": "boolean"
+        },
+        "complete_connection_recovery": {
+          "const": false,
+          "default": false,
+          "title": "Complete Connection Recovery",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "requested_queries",
+        "evaluated_queries",
+        "unvisited_query_ids",
+        "max_evaluations",
+        "budget_exhausted"
+      ],
+      "title": "QueryCoverage",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "ReviewDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "reviewer_id": {
+          "minLength": 1,
+          "title": "Reviewer Id",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "engineering",
+            "content",
+            "visual"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "changes_requested",
+            "rejected"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "explanation": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Explanation",
+          "type": "string"
+        },
+        "authority": {
+          "const": "recorded_decision_only",
+          "default": "recorded_decision_only",
+          "title": "Authority",
+          "type": "string"
+        },
+        "release_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Release Authorized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "reviewer_id",
+        "scope",
+        "outcome",
+        "targets",
+        "evidence",
+        "explanation"
+      ],
+      "title": "ReviewDecision",
+      "type": "object"
+    },
+    "ReviewedJoiningOverlay": {
+      "additionalProperties": false,
+      "description": "Transport existing owner evidence and an exact-target recorded review.\n\nThis is not a new joining decision or proof of physical feasibility. Future\njoining-owner output can supply these existing shared contracts directly.",
+      "properties": {
+        "schema_version": {
+          "const": "assembly-connection-query/1",
+          "default": "assembly-connection-query/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "occurrence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Occurrence Ids",
+          "type": "array"
+        },
+        "declaration": {
+          "$ref": "#/$defs/EvidenceRecord"
+        },
+        "review": {
+          "$ref": "#/$defs/ReviewDecision"
+        },
+        "authority": {
+          "const": "separately_recorded_review_not_physical_validation",
+          "default": "separately_recorded_review_not_physical_validation",
+          "title": "Authority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "occurrence_ids",
+        "declaration",
+        "review"
+      ],
+      "title": "ReviewedJoiningOverlay",
+      "type": "object"
+    },
+    "RigidPose": {
+      "additionalProperties": false,
+      "description": "Row-major stored 4x4 matrix acting on column vectors; translation in mm.",
+      "properties": {
+        "parent_frame_id": {
+          "minLength": 1,
+          "title": "Parent Frame Id",
+          "type": "string"
+        },
+        "child_frame_id": {
+          "minLength": 1,
+          "title": "Child Frame Id",
+          "type": "string"
+        },
+        "translation_unit": {
+          "const": "mm",
+          "default": "mm",
+          "title": "Translation Unit",
+          "type": "string"
+        },
+        "convention": {
+          "const": "right_handed_column_vectors",
+          "default": "right_handed_column_vectors",
+          "title": "Convention",
+          "type": "string"
+        },
+        "matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Matrix",
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent_frame_id",
+        "child_frame_id",
+        "matrix"
+      ],
+      "title": "RigidPose",
+      "type": "object"
+    },
+    "RoleAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "original": {
+          "$ref": "#/$defs/IdentityEvidence"
+        },
+        "supported_categories": {
+          "items": {
+            "enum": [
+              "bolt",
+              "screw",
+              "nut",
+              "washer",
+              "pin",
+              "other_hardware"
+            ],
+            "type": "string"
+          },
+          "title": "Supported Categories",
+          "type": "array"
+        },
+        "disposition": {
+          "enum": [
+            "usable_hypothesis",
+            "retained_only",
+            "unresolved"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original",
+        "supported_categories",
+        "disposition",
+        "reason"
+      ],
+      "title": "RoleAssessment",
+      "type": "object"
+    },
+    "ScopeTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "assembly",
+            "source",
+            "occurrence",
+            "part",
+            "feature",
+            "joint",
+            "group",
+            "action",
+            "state",
+            "requirement",
+            "path_segment",
+            "step",
+            "asset",
+            "page",
+            "tool",
+            "fixture"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target_id"
+      ],
+      "title": "ScopeTarget",
+      "type": "object"
+    },
+    "SettingsDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "work-instruction-settings/1",
+          "default": "work-instruction-settings/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subset_encoding": {
+          "const": "wi-settings-subset/1",
+          "default": "wi-settings-subset/1",
+          "title": "Subset Encoding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "snapshot_sha256",
+        "relevant_settings_sha256"
+      ],
+      "title": "SettingsDependency",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "SourceEntity": {
+      "additionalProperties": false,
+      "description": "Source identity only; canonical occurrence identity belongs to structure.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceBinding"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "configuration": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Configuration"
+        },
+        "entity_id": {
+          "minLength": 1,
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "document",
+            "definition",
+            "occurrence",
+            "face",
+            "edge",
+            "feature",
+            "annotation",
+            "mate",
+            "geometry"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "identity_basis": {
+          "enum": [
+            "source_native_id",
+            "source_neutral_id"
+          ],
+          "title": "Identity Basis",
+          "type": "string"
+        },
+        "display_name": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Display Name"
+        }
+      },
+      "required": [
+        "source",
+        "document_id",
+        "configuration",
+        "entity_id",
+        "kind",
+        "identity_basis"
+      ],
+      "title": "SourceEntity",
+      "type": "object"
+    },
+    "SpecificationAlternatives": {
+      "additionalProperties": false,
+      "properties": {
+        "meaning": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Meaning",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "assessment": {
+          "const": "distinct_source_values_not_reconciled",
+          "default": "distinct_source_values_not_reconciled",
+          "title": "Assessment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "meaning",
+        "evidence_ids"
+      ],
+      "title": "SpecificationAlternatives",
+      "type": "object"
+    },
+    "SpecificationEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "meaning": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Meaning",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Quantity"
+            }
+          ],
+          "title": "Value"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "usability": {
+          "enum": [
+            "source_declared",
+            "mention_only",
+            "annotation_only"
+          ],
+          "title": "Usability",
+          "type": "string"
+        },
+        "interpretation": {
+          "const": "retained_source_value_not_engineering_validation",
+          "default": "retained_source_value_not_engineering_validation",
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "meaning",
+        "value",
+        "evidence_id",
+        "usability"
+      ],
+      "title": "SpecificationEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "joining-method-proposals/1",
+      "default": "joining-method-proposals/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "consumer": {
+      "enum": [
+        "Joining specification validator",
+        "Joining engineering calculations",
+        "Joining tooling requirements",
+        "Base planning input handoff",
+        "Base-to-prerequisite handoff"
+      ],
+      "title": "Consumer",
+      "type": "string"
+    },
+    "result": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "context": {
+      "$ref": "#/$defs/ContractContext"
+    },
+    "connections": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "prepared_bom": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "proposals": {
+      "items": {
+        "$ref": "#/$defs/JoiningProposal"
+      },
+      "title": "Proposals",
+      "type": "array"
+    },
+    "hardware_claims": {
+      "items": {
+        "$ref": "#/$defs/HardwareClaim"
+      },
+      "title": "Hardware Claims",
+      "type": "array"
+    },
+    "coverage": {
+      "$ref": "#/$defs/ProposalCoverage"
+    },
+    "unassigned_native": {
+      "items": {
+        "$ref": "#/$defs/DeclaredConnection"
+      },
+      "title": "Unassigned Native",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "authority": {
+      "const": "draft_input_with_unresolved_specifications_only",
+      "default": "draft_input_with_unresolved_specifications_only",
+      "title": "Authority",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "consumer",
+    "result",
+    "context",
+    "connections",
+    "prepared_bom",
+    "proposals",
+    "hardware_claims",
+    "coverage",
+    "unassigned_native",
+    "limitations"
+  ],
+  "title": "JoiningDraftHandoff",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+{
+  "current_program": "cad_feature_recognition.build_part_features",
+  "new_revision": "c22ee736c7484ed98f61186ba7bebf79",
+  "inputs_preserved": true,
+  "progress_percent": 11,
+  "status": "running",
+  "parent_revision": "28a649040fe1443bb0b39ed31281572b",
+  "old_statuses": [
+    {
+      "id": "e00b3eefa74b462085e06fbf6558e85b",
+      "status": "stopped"
+    },
+    {
+      "id": "2980de25bc774968a6cb0633956094c6",
+      "status": "stopped"
+    },
+    {
+      "id": "28a649040fe1443bb0b39ed31281572b",
+      "status": "stopped"
+    }
+  ]
+}

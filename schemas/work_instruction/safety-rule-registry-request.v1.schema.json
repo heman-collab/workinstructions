@@ -1,0 +1,1631 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "citation_id": {
+          "minLength": 1,
+          "title": "Citation Id",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "quoted_text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Text"
+        }
+      },
+      "required": [
+        "citation_id",
+        "document"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ContractContext": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly_id": {
+          "minLength": 1,
+          "title": "Assembly Id",
+          "type": "string"
+        },
+        "assembly_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assembly Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "$ref": "#/$defs/SettingsDependency"
+          },
+          "title": "Settings",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assembly_revision",
+        "request",
+        "sources",
+        "settings",
+        "dependencies"
+      ],
+      "title": "ContractContext",
+      "type": "object"
+    },
+    "ControlDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "control_id": {
+          "minLength": 1,
+          "title": "Control Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "phase": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Phase",
+          "type": "string"
+        },
+        "required_evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Required Evidence Ids",
+          "type": "array"
+        },
+        "citation_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Citation Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "control_id",
+        "description",
+        "phase",
+        "required_evidence_ids",
+        "citation_ids"
+      ],
+      "title": "ControlDefinition",
+      "type": "object"
+    },
+    "DeclaredScope": {
+      "additionalProperties": false,
+      "properties": {
+        "jurisdictions": {
+          "items": {
+            "$ref": "#/$defs/Jurisdiction"
+          },
+          "title": "Jurisdictions",
+          "type": "array"
+        },
+        "industries": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Industries",
+          "type": "array"
+        },
+        "industry_coverage": {
+          "enum": [
+            "listed",
+            "all_declared_industries",
+            "unresolved"
+          ],
+          "title": "Industry Coverage",
+          "type": "string"
+        },
+        "site_ids": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Site Ids",
+          "type": "array"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "jurisdictions",
+        "industries",
+        "industry_coverage",
+        "description",
+        "evidence"
+      ],
+      "title": "DeclaredScope",
+      "type": "object"
+    },
+    "EvidenceDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "provider_role": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Provider Role",
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Acceptance Criteria",
+          "type": "string"
+        },
+        "validity_requirement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Validity Requirement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "description",
+        "provider_role",
+        "acceptance_criteria",
+        "validity_requirement"
+      ],
+      "title": "EvidenceDefinition",
+      "type": "object"
+    },
+    "ExtractionProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "authored",
+            "parser",
+            "model_assisted"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "producer": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Producer",
+          "type": "string"
+        },
+        "implementation_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Implementation Version",
+          "type": "string"
+        },
+        "extracted_at": {
+          "format": "date-time",
+          "title": "Extracted At",
+          "type": "string"
+        },
+        "model_identifier": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Identifier"
+        }
+      },
+      "required": [
+        "method",
+        "producer",
+        "implementation_version",
+        "extracted_at"
+      ],
+      "title": "ExtractionProvenance",
+      "type": "object"
+    },
+    "FactDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "provider_role": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Provider Role",
+          "type": "string"
+        },
+        "subject_kind": {
+          "enum": [
+            "site",
+            "task",
+            "occurrence",
+            "state",
+            "device",
+            "person",
+            "material"
+          ],
+          "title": "Subject Kind",
+          "type": "string"
+        },
+        "value_kind": {
+          "enum": [
+            "boolean",
+            "text",
+            "number",
+            "quantity"
+          ],
+          "title": "Value Kind",
+          "type": "string"
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "length",
+                "area",
+                "volume",
+                "mass",
+                "force",
+                "pressure",
+                "torque",
+                "energy",
+                "duration",
+                "temperature",
+                "temperature_difference",
+                "friction",
+                "ratio",
+                "count",
+                "angle",
+                "density",
+                "speed",
+                "acceleration"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity Kind"
+        }
+      },
+      "required": [
+        "fact_id",
+        "description",
+        "provider_role",
+        "subject_kind",
+        "value_kind"
+      ],
+      "title": "FactDefinition",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Country"
+        },
+        "subdivision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subdivision"
+        },
+        "coverage": {
+          "enum": [
+            "federal",
+            "state_plan",
+            "mixed",
+            "national",
+            "local",
+            "supranational",
+            "not_applicable",
+            "unresolved"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "authority": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Authority"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Basis"
+        }
+      },
+      "required": [
+        "country",
+        "coverage",
+        "authority",
+        "basis"
+      ],
+      "title": "Jurisdiction",
+      "type": "object"
+    },
+    "LifecycleChange": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "safety-rule-registry/1",
+          "default": "safety-rule-registry/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "action": {
+          "enum": [
+            "supersede",
+            "archive",
+            "withdraw"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "replacement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "effective_at": {
+          "format": "date-time",
+          "title": "Effective At",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/DeclaredScope"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "subject",
+        "action",
+        "effective_at",
+        "scope",
+        "evidence",
+        "rationale"
+      ],
+      "title": "LifecycleChange",
+      "type": "object"
+    },
+    "PolicyAdoption": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "safety-rule-registry/1",
+          "default": "safety-rule-registry/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "scope": {
+          "$ref": "#/$defs/DeclaredScope"
+        },
+        "adopting_authority": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "adopted_at": {
+          "format": "date-time",
+          "title": "Adopted At",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date-time",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Until"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "policy",
+        "scope",
+        "adopting_authority",
+        "adopted_at",
+        "effective_from",
+        "evidence"
+      ],
+      "title": "PolicyAdoption",
+      "type": "object"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "fact",
+          "default": "fact",
+          "title": "Kind",
+          "type": "string"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "exists",
+            "equals",
+            "not_equals",
+            "greater_than",
+            "at_least",
+            "less_than",
+            "at_most"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        }
+      },
+      "required": [
+        "fact_id",
+        "operator"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    },
+    "PredicateGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "group",
+          "default": "group",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "all",
+            "any",
+            "not"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "fact": "#/$defs/Predicate",
+                "group": "#/$defs/PredicateGroup"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Predicate"
+              },
+              {
+                "$ref": "#/$defs/PredicateGroup"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "operator",
+        "children"
+      ],
+      "title": "PredicateGroup",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "quantity_kind": {
+          "enum": [
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "force",
+            "pressure",
+            "torque",
+            "energy",
+            "duration",
+            "temperature",
+            "temperature_difference",
+            "friction",
+            "ratio",
+            "count",
+            "angle",
+            "density",
+            "speed",
+            "acceleration"
+          ],
+          "title": "Quantity Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "quantity_kind"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RegistryInput": {
+      "additionalProperties": false,
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record",
+        "sources"
+      ],
+      "title": "RegistryInput",
+      "type": "object"
+    },
+    "ReportedConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "safety-rule-registry/1",
+          "default": "safety-rule-registry/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "authority",
+            "applicability",
+            "source_version",
+            "rule_version"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "subjects": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 2,
+          "title": "Subjects",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/DeclaredScope"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reported_at": {
+          "format": "date-time",
+          "title": "Reported At",
+          "type": "string"
+        },
+        "responsible_role": {
+          "enum": [
+            "source_reviewer",
+            "site_reviewer",
+            "source_and_site_reviewers"
+          ],
+          "title": "Responsible Role",
+          "type": "string"
+        },
+        "status": {
+          "const": "unresolved",
+          "default": "unresolved",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "kind",
+        "subjects",
+        "scope",
+        "description",
+        "evidence",
+        "reported_at",
+        "responsible_role"
+      ],
+      "title": "ReportedConflict",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "safety-rule-registry/1",
+          "default": "safety-rule-registry/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "purpose": {
+          "enum": [
+            "source_review",
+            "rule_review",
+            "lifecycle_review",
+            "policy_adoption_review"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "scope": {
+          "$ref": "#/$defs/DeclaredScope"
+        },
+        "outcome": {
+          "enum": [
+            "approved",
+            "rejected",
+            "changes_requested"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valid Until"
+        },
+        "checks": {
+          "items": {
+            "enum": [
+              "identity",
+              "version",
+              "classification",
+              "scope",
+              "effective_dates",
+              "citations",
+              "structured_rule",
+              "authority",
+              "supersession",
+              "adoption"
+            ],
+            "type": "string"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "waiver": {
+          "const": "not_granted",
+          "default": "not_granted",
+          "title": "Waiver",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "subject",
+        "purpose",
+        "reviewer",
+        "scope",
+        "outcome",
+        "reviewed_at",
+        "valid_until",
+        "checks",
+        "evidence",
+        "rationale"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "Reviewer": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "safety-rule-registry/1",
+          "default": "safety-rule-registry/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "identity": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Role",
+          "type": "string"
+        },
+        "organization": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Organization",
+          "type": "string"
+        },
+        "purposes": {
+          "items": {
+            "enum": [
+              "source_review",
+              "rule_review",
+              "lifecycle_review",
+              "policy_adoption_review"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Purposes",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/DeclaredScope"
+        },
+        "authentication": {
+          "const": "not_performed",
+          "default": "not_performed",
+          "title": "Authentication",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "identity",
+        "role",
+        "organization",
+        "purposes",
+        "scope"
+      ],
+      "title": "Reviewer",
+      "type": "object"
+    },
+    "RuleCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "safety-rule-registry/1",
+          "default": "safety-rule-registry/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "structured_rule_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Structured Rule Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "authority": {
+          "enum": [
+            "binding_requirement",
+            "advisory",
+            "manufacturer_instruction",
+            "product_information",
+            "internal_reference",
+            "company_policy"
+          ],
+          "title": "Authority",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/DeclaredScope"
+        },
+        "statement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Statement",
+          "type": "string"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective From"
+        },
+        "effective_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Until"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "extraction": {
+          "$ref": "#/$defs/ExtractionProvenance"
+        },
+        "required_facts": {
+          "items": {
+            "$ref": "#/$defs/FactDefinition"
+          },
+          "title": "Required Facts",
+          "type": "array"
+        },
+        "applicability": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "fact": "#/$defs/Predicate",
+                  "group": "#/$defs/PredicateGroup"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Predicate"
+                },
+                {
+                  "$ref": "#/$defs/PredicateGroup"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applicability"
+        },
+        "controls": {
+          "items": {
+            "$ref": "#/$defs/ControlDefinition"
+          },
+          "title": "Controls",
+          "type": "array"
+        },
+        "evidence_definitions": {
+          "items": {
+            "$ref": "#/$defs/EvidenceDefinition"
+          },
+          "title": "Evidence Definitions",
+          "type": "array"
+        },
+        "gaps": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Gaps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "rule_id",
+        "structured_rule_version",
+        "source",
+        "authority",
+        "scope",
+        "statement",
+        "effective_from",
+        "citations",
+        "extraction",
+        "required_facts",
+        "applicability",
+        "controls",
+        "evidence_definitions"
+      ],
+      "title": "RuleCandidate",
+      "type": "object"
+    },
+    "SettingsDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "work-instruction-settings/1",
+          "default": "work-instruction-settings/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subset_encoding": {
+          "const": "wi-settings-subset/1",
+          "default": "wi-settings-subset/1",
+          "title": "Subset Encoding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "snapshot_sha256",
+        "relevant_settings_sha256"
+      ],
+      "title": "SettingsDependency",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "SourceDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "safety-rule-registry/1",
+          "default": "safety-rule-registry/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "source_class": {
+          "enum": [
+            "binding_requirement",
+            "advisory_guidance",
+            "manufacturer_instruction",
+            "safety_data_sheet",
+            "internal_document",
+            "company_policy"
+          ],
+          "title": "Source Class",
+          "type": "string"
+        },
+        "edition": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Edition",
+          "type": "string"
+        },
+        "captured_record": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "location": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Location",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "retrieved_by": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "retrieval_method": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Retrieval Method",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/DeclaredScope"
+        },
+        "effective_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective From"
+        },
+        "effective_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Until"
+        },
+        "gaps": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Gaps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "document_id",
+        "title",
+        "source_class",
+        "edition",
+        "captured_record",
+        "location",
+        "retrieved_at",
+        "retrieved_by",
+        "retrieval_method",
+        "scope",
+        "effective_from"
+      ],
+      "title": "SourceDocument",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "safety-rule-registry/1",
+      "default": "safety-rule-registry/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/ContractContext"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "declared_scope": {
+      "$ref": "#/$defs/DeclaredScope"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/RegistryInput"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceDocument"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/RuleCandidate"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "reviewers": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Reviewer"
+      },
+      "title": "Reviewers",
+      "type": "array"
+    },
+    "reviews": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Review"
+      },
+      "title": "Reviews",
+      "type": "array"
+    },
+    "adoptions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PolicyAdoption"
+      },
+      "title": "Adoptions",
+      "type": "array"
+    },
+    "lifecycle": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LifecycleChange"
+      },
+      "title": "Lifecycle",
+      "type": "array"
+    },
+    "conflicts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ReportedConflict"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "invocation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "context",
+    "as_of",
+    "declared_scope",
+    "inputs",
+    "sources",
+    "rules"
+  ],
+  "title": "RegistryRequest",
+  "type": "object"
+}

@@ -1,0 +1,122 @@
+2. Mating surfaces and constraints
+Frozen mindmap owner: cad_task_mates
+Program: cad_mating_analysis.py
+
+Purpose and boundary
+Own one bounded mating-inference pass. Preserve native declared constraints and
+geometrically inferred relationships as separate evidence classes. Contact alone
+does not establish a fixed, sliding or rotating joint, manufacturing method, fit,
+fastener, allowed motion, engineering approval or an accepted assembly sequence.
+
+The numerical bbox/distance/intersection/plane/cylinder checks are adapted from
+the frozen baseline's work_instruction/assembly_interfaces.py. The obsolete
+AssemblyPlanningRequest builder is not restored. No parallel recognizer or new
+planning path is introduced. Upstream programs and main run_workflow.py are unchanged.
+
+Inputs
+MatingRequest requires the current FeatureResult, same-adapter MetadataResult,
+engine_stamp(), and explicit MatingSettings. Optional occurrence_ids selects an
+exact subset; None selects all known occurrences, () selects none. Declarations
+remain retained regardless of selected geometric discovery scope.
+
+build_mating_analysis(request, feature_package, metadata_package) checks both
+parents through their existing byte/current-snapshot handoffs. Native metadata may
+be partial or unavailable without blocking independent geometric observations.
+Each current input/definition mapping, source configuration, geometry placement,
+engine/code revision, policy and budget is bound through the request fingerprint.
+
+Live shape bridge
+The feature package carries verified immutable geometry JSON and source/artifact
+bytes, not live BRep handles. The mating bridge materializes the exact STEP bytes
+using the universal interpreter's kernel-identity traversal. It verifies each used
+definition's full interpret_geometry result against current feature execution,
+including face/edge registry, before attaching any live geometry to that definition.
+Names, bounds and volumes never substitute for identity. Original node placements
+are not applied again: definition-local shapes use the feature owner's evidenced
+geometry-to-occurrence transform composed with the canonical occurrence world pose.
+Registered faces are transformed individually, preserving their existing IDs.
+
+Imports and geometry validation are cached per source/definition for the mating
+pass, never repeated per occurrence pair. Repeated-definition JSON is indexed once
+per phase. KernelReport.input_imports counts this owner bridge's imports, separately
+from the prerequisite feature package's replay. It is not a whole-pipeline counter.
+
+Geometric discovery
+Only active, placed, verified closed solid geometry enters solid mating analysis.
+Suppressed/configuration-unresolved occurrences, missing frame mappings, open/mixed
+geometry, failed source materialization or registry mismatch remain explicit loads.
+The deterministic occurrence-pair pass performs proximity screening, actual solid
+intersection-volume checking, then bounded face-pair screening and actual distance.
+Intersecting solids retain the measured volume and unresolved mating intent.
+
+Supported analytic observations inside the explicit proximity window:
+- Plane/plane: acute and oriented normal angles, parallel/perpendicular supporting
+  planes, parallel-plane offset, coincident supporting planes, and opposed nearby
+  planar boundary candidates. Coincident infinite supporting planes do not imply
+  overlapping trimmed face regions; actual finite surface distance stays separate.
+- Cylinder/cylinder: axis angle, origin offset to the first axis, parallel,
+  perpendicular and coaxial axes. Opposed coaxial boundary candidates additionally
+  require opposite radial orientation, sufficient projected axial overlap and
+  radial clearance within the supplied diagnostic thresholds.
+- Plane/cylinder: axis-to-plane angle, parallel/perpendicular orientation, plane
+  distance/radius and tangent contact candidates only when the cylinder axis is
+  parallel to the plane, radius/offset agree, and actual bounded-face distance is
+  within contact tolerance.
+- Other surface pairs: actual nearby-boundary distance with unsupported analytic
+  relationship status. No arbitrary freeform/sphere/torus tangent inference.
+
+Every GeometricConnection is versioned and carries the exact request/feature-result
+references, both physical occurrences, their registered faces, supporting feature
+IDs, world geometry poses, numeric measurements with units and candidate limits.
+These records are ready for Assembly connection query without another recognition
+pass. The query owner is not implemented here.
+
+Native constraints
+Every metadata DeclaredMate remains intact, including original multi-part participant
+lists, native type/statement, extraction coverage and conversion losses. Direct
+source occurrence identities are canonicalized exactly. Definitions, native faces
+and ambiguous references do not select an occurrence automatically.
+
+NativeParticipantBinding supplies explicit current evidence for mapping a native
+participant to an occurrence and optional converted faces. It validates exact mate,
+source/document/configuration, occurrence-definition consistency and existing face
+ownership. NativeConstraintDetails supplies original source-evidenced suppression,
+health (broken/underconstrained/constrained), quantities/units and allowed/restricted
+motion statements. Missing fields remain unknown. Detail declarations must retain
+the exact original mate and participants; no state or motion is inferred from a
+mate type string, proximity or contact. A current context binds every supplement's
+evidence and the feature/metadata results. Conflicting evidence is preserved without
+selecting an authoritative winner or inventing pairwise constraints from multi-part
+declarations.
+
+Coverage, snapshots and failure
+Explicit pair/face budgets retain the exact visited prefix, per-pair checked counts,
+unvisited counts and partial failures. Screened/intersecting pairs keep their
+unvisited face counts. A partly checked pair cannot be 'assessed'. No candidates
+means none in checked scope; complete_mate_recovery is always false. Record limits
+reject oversized output rather than silently discard records. Count budgets are
+not CAD-kernel deadlines, and proximity screening is not exhaustive mate recovery.
+
+MatingResult validates its deterministic connection/declaration/coverage projection
+from the KernelReport. reload_mating_analysis revalidates current source bytes and
+parents, reruns the actual kernel, and compares the full result; a self-consistent
+edited report is not current execution evidence. Consumers should use MatingPackage
+and the current reload handoff, not treat arbitrary deserialized JSON as verified.
+
+Connections
+Incoming: Universal CAD interpreter; 3. Part and assembly features; CAD metadata and
+PMI. Outgoing versioned records: 5. Fastener locations and associations; Joining
+method proposals; Interpretation coverage and evidence; Assembly connection query.
+Those downstream algorithms remain with their upcoming owners. No diagnostic
+forwarding is added; its prior deferral remains in effect.
+
+Validation and acceptance limits
+Focused tests use real generated STEP, distance, Boolean, placement and analytic
+geometry calculations. Native declaration/state fixtures are synthetic and establish
+contract behavior only, not vendor-native-reader acceptance or physical approval.
+The project-pinned CadQuery 2.8.0 environment is isolated from the existing application
+environment. Existing upstream programs are reused without editing them.
+
+Schema/example index: docs/MATING_SURFACES_AND_CONSTRAINTS_INDEX.json
+Tests: tests/test_wi_cad_mating_analysis.py
+Regression tests: tests/test_wi_cad_mating_analysis_regressions.py

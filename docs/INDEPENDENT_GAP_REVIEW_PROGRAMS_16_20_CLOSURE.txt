@@ -1,0 +1,55 @@
+Programs 16-20 independent review closure
+Date: 2026-11-28 (America/New_York)
+
+All reproduced original findings, the missing bounded-alternative responsibility,
+and both follow-up issues are fixed. Three independent reviewers completed clean
+read-only rechecks of their assigned scopes. Tests permanently preserve the
+reproductions in test_wi_search_independent_regressions.py; additional self-review
+cases are in test_wi_search_checkpoint_regressions.py.
+
+Final relevant/compatibility suite: 106 passed in 291.22 seconds.
+Warnings treated as errors; Python -B, pytest -W error, no cache provider.
+The suite includes all new programs and the seven Programs 11-15 focused and
+independent-regression suites. Earlier focused verification: 45 passed in 92.97
+seconds; final independent/follow-up regressions: 16 passed in 75.51 seconds.
+These are separate runs, not additive unique-test counts.
+
+Portable artifacts: twelve generated schemas, ten primary request/result examples,
+two explicit source catalogue requests, and five artifact indexes. All primary
+examples round-tripped during export and passed a separate cold Python process
+following explicit joining/geometry/catalogue owner reloads. The cold check
+prohibited downstream joining/geometry derivation and catalogue regeneration.
+All five indexes match the final installed source hashes.
+
+Reproduce with the declared requirements-dev.txt dependencies:
+  python -B tools/verify_search_checkpoint.py
+  python -B tools/check_search_cold_load.py
+Verification used isolated Python 3.12.14. The cold process uses normal dependency
+startup; the test suite treats warnings as errors. No dependency code was modified.
+
+Scope and limits
+This checkpoint implements planning search, validation orchestration, installation
+adaptation and candidate start generation. Missing specialist engines remain
+explicitly unresolved; Program 23 still owns native motion/clearance physics.
+Search candidates are planning simulations and still require Program 25 whole-plan
+coverage; none is production release or authenticated execution. Tool selections
+are supplied device provenance, not new eligibility/approval decisions. Source
+artifacts, manifest completeness and evidence remain explicit owner declarations.
+Local atomic checkpoints are not a distributed scheduler. Limits are cooperative
+between native calls; one in-flight call may overshoot time/retained-record memory.
+New owner alternatives require upstream canonical revisions before adoption.
+
+The frozen architecture exists at the repository root; docs/Full_Process_Mindmap.html
+was absent on intake. Neither the frozen mindmap nor run_workflow.py was changed.
+Program 21 remains not started, honoring the five-program session checkpoint.
+
+Installed implementation SHA-256:
+work_instruction/cad_sequence_bridge.py: d2497d6ec1a95c6ba1a958a6d167d2897ac9efd4c2d8386b9ef3c12a34fa90f9
+work_instruction/assembly_sequence_planner.py: 30ddec5705c4ba56cbd1edfc763f314882aaa13268dfbb2eee9562f32485e67f
+work_instruction/state_execution_checks.py: fdcc147a9b9174c2489fcce5e4706c9ad1320072950e040fa3079b6eb4515e3c
+work_instruction/state_motion_bridge.py: 789d492c664a872cc51ea4681e53c043925795cc5c37322c4ed967f743a63f19
+work_instruction/start_position_planner.py: 10b574aff86178a9dd0f5845916f77b26e00e8dfc66e80d21ef17538234ccd7c
+
+Protected baseline SHA-256:
+Full_Process_Mindmap.html: eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f
+run_workflow.py: 62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6

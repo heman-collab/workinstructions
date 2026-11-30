@@ -1,0 +1,112 @@
+STEP 4 — LOCAL QWEN MODEL-GENERATION FALLBACK
+
+Code: provisional_engineering_models.py
+Integration: engineering_calculation_engine.py
+Tests: tests/test_provisional_engineering_models.py
+Example: examples/provisional_hydraulic_work.json (synthetic, not BOM evidence)
+
+Trigger and flow
+Normal registered-model planning and machine evidence resolution run first.
+When no selected registered calculation model applies, the engine checks the
+provisional cache, then asks the local qwen3:4b model to generate an equation model.
+No generation is triggered merely because a registered model is missing inputs.
+If a registered model remains applicable, it retains priority. Mixed plans retain
+their unsupported requests as partial; the initial fallback covers an operation
+with no applicable registered request, not arbitrary holes in a multi-model plan.
+
+The model receives operation, equipment families, required capability, rationale,
+suitability/operation assumptions, requirements/product state, known inputs and
+desired outputs. Known numerical inputs are normalized to coherent SI before
+prompting; original observations remain in the result. Shared input format adds:
+  desired_outputs: {useful_work: {unit: "J", meaning: "Useful boundary work"}}
+Without an explicit desired-output unit contract, generation returns a gap.
+
+Structured proposal
+name, description
+inputs: symbol, exact parameter binding, unit, meaning, scope, nonnegative flag
+equations: output name, unit, expression, physical basis, nonnegative flag
+conditions: condition ID, statement, rationale
+limitations
+sanity_cases: all input magnitudes and expected output magnitudes in declared units
+Physical constants/properties requiring units must be explicit inputs. The model
+cannot supply numerical defaults, infer a missing runtime or invent machine specs.
+Caller-provided scenarios may supply missing values only with the existing explicit
+value/range + unit + rationale + basis + applicability-conditions contract.
+
+Restricted solver
+Python ast.parse parses arithmetic syntax; the interpreter visits only allowlisted
+nodes. No eval, exec, compile, attribute access, indexing, comprehensions, imports,
+assignments, arbitrary functions, filesystem access or subprocess execution.
+Allowed: known input/earlier output symbols, pi, +, -, *, /, integer powers -4..4,
+sqrt and abs. Literal constants are dimensionless integers 0..12. Decimal empirical
+coefficients must be supplied as physical parameters with their origin retained.
+Limits: 12 inputs, 8 equations, 80 AST nodes per expression, nesting depth 12,
+512 characters per expression, 100 KB model response and 150 KB stored model.
+
+Validation and provenance
+Strict schema, symbol ordering, duplicate-name checks, desired-output coverage,
+unit validity and dimensional algebra are checked before storage. Sanity cases
+must reproduce the equation numerically. These AI-proposed cases demonstrate
+consistency ONLY; they do not prove that the physics is scientifically correct.
+Each execution separately checks current units, numeric finiteness, declared domain
+constraints, machine/configuration identity and denominator/root validity.
+Intervals use direct interval arithmetic (including interior extrema of square/abs),
+not the registered-model corner sampler. Correlated inputs may overestimate ranges;
+these are floating-point scenario envelopes, not certified uncertainty intervals.
+Apparent kVA inputs are held for a separately validated power-factor model.
+Known false applicability statements cannot be overridden by generated assumptions.
+Failure of the initial registered-model planner is not treated as proof that a
+registered model is absent; the operation stays partial without starting generation.
+
+Storage and reuse
+provisional_models/<scope SHA256>.json holds the JSON proposal, proposal SHA256,
+generation identity, timestamp, scope and validation results. No generated Python
+files are written; nothing is added to engineering_models.REGISTRY.
+Reuse requires the same context, declared conditions, desired outputs, input names,
+units and machine configurations. Parameter values can vary within that scope, but
+the model is revalidated on load and every current calculation is checked again.
+Changed material/family/requirements cause a cache miss. Tampered/invalid entries
+are rejected and bounded regeneration may be attempted.
+
+Budgets and failures
+Default: 2 generation attempts, 180 seconds across retries. Each local HTTP call
+uses the remaining timeout. Maximum configurable attempts: 3; time budget: 600 s.
+Validation errors are returned to Qwen for repair on the next attempt. Connection
+failures, invalid proposals, missing inputs and exhausted budgets produce partial
+results and explicit error/attempt records. The Ollama server may finish its own
+inference after a client timeout; the engine does not launch an unbounded retry.
+
+CLI (use the existing project Python environment from giga factory 6)
+  python engineering_calculation_engine.py examples/provisional_hydraulic_work.json --output outputs/provisional-validation/result.json --max-reselections 0
+  --max-generation-attempts 2
+  --generation-timeout 180
+  --provisional-store PATH
+  --offline  (no AI/network; matching cached provisional models can still be reused)
+The CLI generation client explicitly uses local qwen3:4b at 127.0.0.1:11434.
+Library callers can inject a structured-model client for testing; defaults reuse
+their configured Step 4 client. This service does not install/download a new model.
+
+Statuses
+model_generation: generated_provisional, reused_provisional, partial, not_needed.
+Calculation: provisional_estimate or partial.
+Operation: provisional_for_requested_outputs, never complete_for_requested_models
+solely because a generated equation executed. Formula, parameter records, assumptions,
+limitations, model file/hash and validation results accompany each result.
+Machine reselection still belongs to registered Step 4 model contracts; if a newly
+generated model introduces an unavailable machine parameter, it returns that missing
+requirement rather than guessing a specification or declaring a replacement suitable.
+
+Unit-layer correction
+The existing measurements.py now accepts the unity numerator in reciprocal units
+such as 1/m and 1/s; arbitrary numeric unit scale expressions remain rejected.
+
+Validation performed
+166 targeted regression tests passed, including the prior Step 1–4 checks.
+A live call to the installed qwen3:4b generated pressure-volume work from the
+synthetic example after input-unit normalization. The restricted solver calculated
+approximately 1000 J from 100 kPa and 10 litres. Offline cache reuse was tested with
+zero generation attempts. This is a useful-work example, not measured factory
+electrical consumption or a Test 2 BOM result.
+Artifacts: outputs/provisional-validation/live_qwen_si_result.json,
+offline_reuse_result.json and regression.xml. Earlier rejected live attempts remain
+in the same directory as failure-path evidence; they were never stored as models.

@@ -1,0 +1,496 @@
+{
+  "$defs": {
+    "ActionCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "condition_id": {
+          "minLength": 1,
+          "title": "Condition Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "required_for": {
+          "enum": [
+            "planning",
+            "execution",
+            "both",
+            "unresolved"
+          ],
+          "title": "Required For",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "required",
+            "proposed",
+            "supplied",
+            "verified",
+            "failed",
+            "unresolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "unresolved_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unresolved Reason"
+        }
+      },
+      "required": [
+        "condition_id",
+        "description",
+        "required_for",
+        "evidence",
+        "status"
+      ],
+      "title": "ActionCondition",
+      "type": "object"
+    },
+    "OccurrenceUse": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "minLength": 1,
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "introduced",
+            "reference",
+            "removed",
+            "replacement"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "quantity": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "role"
+      ],
+      "title": "OccurrenceUse",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "quantity_kind": {
+          "enum": [
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "force",
+            "pressure",
+            "torque",
+            "energy",
+            "duration",
+            "temperature",
+            "temperature_difference",
+            "friction",
+            "ratio",
+            "count",
+            "angle",
+            "density",
+            "speed",
+            "acceleration"
+          ],
+          "title": "Quantity Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "quantity_kind"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "SourcedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "$ref": "#/$defs/UnresolvedQuantity"
+            }
+          ],
+          "title": "Value"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "sources"
+      ],
+      "title": "SourcedQuantity",
+      "type": "object"
+    },
+    "UnresolvedQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "representation": {
+          "enum": [
+            "range",
+            "uncertainty",
+            "unsupported"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "quantity_kind": {
+          "enum": [
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "force",
+            "pressure",
+            "torque",
+            "energy",
+            "duration",
+            "temperature",
+            "temperature_difference",
+            "friction",
+            "ratio",
+            "count",
+            "angle",
+            "density",
+            "speed",
+            "acceleration"
+          ],
+          "title": "Quantity Kind",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "supplied_expression": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Supplied Expression",
+          "type": "string"
+        },
+        "unresolved_reason": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unresolved Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "const": "unresolved",
+          "default": "unresolved",
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "representation",
+        "quantity_kind",
+        "unit",
+        "supplied_expression",
+        "unresolved_reason"
+      ],
+      "title": "UnresolvedQuantity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "position",
+        "insert",
+        "fasten",
+        "tighten",
+        "join",
+        "inspect",
+        "transfer",
+        "reorient",
+        "fixture_add",
+        "fixture_remove",
+        "hold",
+        "release",
+        "cure",
+        "wait",
+        "readiness_check",
+        "remove",
+        "loosen",
+        "replace",
+        "group_build",
+        "group_mount",
+        "group_finish",
+        "unsupported"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "occurrences": {
+      "items": {
+        "$ref": "#/$defs/OccurrenceUse"
+      },
+      "title": "Occurrences",
+      "type": "array"
+    },
+    "joint_ids": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Joint Ids",
+      "type": "array"
+    },
+    "group_ids": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Group Ids",
+      "type": "array"
+    },
+    "depends_on": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Depends On",
+      "type": "array"
+    },
+    "method": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Method"
+    },
+    "tools": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "parameters": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourcedQuantity"
+      },
+      "title": "Parameters",
+      "type": "array"
+    },
+    "preconditions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ActionCondition"
+      },
+      "title": "Preconditions",
+      "type": "array"
+    },
+    "completion_conditions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ActionCondition"
+      },
+      "title": "Completion Conditions",
+      "type": "array"
+    },
+    "effects": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Effects",
+      "type": "array"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "safety_requirements": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Safety Requirements",
+      "type": "array"
+    },
+    "authored_by": {
+      "minLength": 1,
+      "title": "Authored By",
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "authored",
+        "generated_proposal",
+        "owner_defined"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "original_action_kind": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Original Action Kind"
+    },
+    "unsupported_reason": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unsupported Reason"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "kind",
+    "occurrences",
+    "authored_by",
+    "provenance"
+  ],
+  "title": "AssemblyAction",
+  "type": "object"
+}

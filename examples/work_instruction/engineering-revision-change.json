@@ -1,0 +1,284 @@
+{
+  "schema_version": "work-instruction-contracts/1",
+  "record_id": "revision-change",
+  "revision": "1",
+  "context": {
+    "assembly_id": "motor-module",
+    "assembly_revision": "A",
+    "request": {
+      "record_id": "instruction-request",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "sources": [
+      {
+        "source_id": "bom",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "source_id": "cad",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "settings": [
+      {
+        "consumer_id": "wi_execution",
+        "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "schema_version": "work-instruction-settings/1",
+        "subset_encoding": "wi-settings-subset/1"
+      }
+    ],
+    "dependencies": [
+      {
+        "record_id": "engineering-specifications",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "classification": "engineering",
+  "changed_fields": [
+    "setting"
+  ],
+  "records": [
+    {
+      "before": {
+        "record_id": "recipe",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "after": {
+        "record_id": "recipe",
+        "revision": "2",
+        "record_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    }
+  ],
+  "required_reviews": [
+    "engineering",
+    "content",
+    "visual"
+  ],
+  "invalidations": [
+    {
+      "owner_id": "wi_execution",
+      "targets": [
+        {
+          "record_id": "old-validation",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "reason": "Changed settings"
+    }
+  ],
+  "resolution": "reviewed",
+  "decisions": [
+    {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "review-engineering",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "reviewer_id": "reviewer",
+      "scope": "engineering",
+      "outcome": "accepted",
+      "targets": [
+        {
+          "record_id": "recipe",
+          "revision": "2",
+          "record_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "evidence": [
+        {
+          "record_id": "review-evidence",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "explanation": "Recorded scoped decision; no release authentication",
+      "authority": "recorded_decision_only",
+      "release_authorized": false
+    },
+    {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "review-content",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "reviewer_id": "reviewer",
+      "scope": "content",
+      "outcome": "accepted",
+      "targets": [
+        {
+          "record_id": "recipe",
+          "revision": "2",
+          "record_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "evidence": [
+        {
+          "record_id": "review-evidence",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "explanation": "Recorded scoped decision; no release authentication",
+      "authority": "recorded_decision_only",
+      "release_authorized": false
+    },
+    {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "review-visual",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "reviewer_id": "reviewer",
+      "scope": "visual",
+      "outcome": "accepted",
+      "targets": [
+        {
+          "record_id": "recipe",
+          "revision": "2",
+          "record_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "evidence": [
+        {
+          "record_id": "review-evidence",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "explanation": "Recorded scoped decision; no release authentication",
+      "authority": "recorded_decision_only",
+      "release_authorized": false
+    }
+  ]
+}

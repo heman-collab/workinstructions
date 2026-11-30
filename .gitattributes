@@ -1,0 +1,3 @@
+* -text
+tests/fixtures/cad/conveyor/*.step -text -diff
+tests/fixtures/cad/conveyor/Parts_255_Index.csv -text

@@ -1,0 +1,46 @@
+{
+  "schema_version": "work-instruction-contracts/1",
+  "request_id": "example-request",
+  "revision": "1",
+  "run_id": "example-run",
+  "attempt": 0,
+  "assembly_id": "example-assembly",
+  "assembly_revision": "A",
+  "build_quantity": 1,
+  "scope": "Declared full assembly; demonstration input only",
+  "inputs": {
+    "sources": [
+      {
+        "source_id": "bom",
+        "revision": "A",
+        "kind": "bom",
+        "declared_format": "csv",
+        "location": "replace-with-bom-file.csv",
+        "availability": "unavailable",
+        "issue": "Example only: the ingestion owner must supply the real file and content hash."
+      },
+      {
+        "source_id": "cad",
+        "revision": "A",
+        "kind": "cad",
+        "declared_format": "step",
+        "location": "replace-with-cad-file.step",
+        "availability": "unavailable",
+        "issue": "Example only: the ingestion owner must supply the real package and content hash."
+      }
+    ]
+  },
+  "mode_inputs": {
+    "mode": "cad_bom",
+    "bom_source_id": "bom",
+    "cad_source_ids": [
+      "cad"
+    ]
+  },
+  "output": {
+    "profile": "diagnostic",
+    "destination": "outputs/example-run",
+    "collision_policy": "new_run_directory"
+  },
+  "limits": {}
+}

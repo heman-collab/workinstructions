@@ -1,0 +1,4 @@
+{
+  "status": "passed",
+  "check": "Saved no-documents answer does not reopen a question while generation continues"
+}

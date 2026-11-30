@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "DependentArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "kind": {
+          "enum": [
+            "control",
+            "evidence",
+            "review",
+            "instruction",
+            "coverage",
+            "prerequisite"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "safety_result": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "record",
+        "kind",
+        "safety_result"
+      ],
+      "title": "DependentArtifact",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "previous": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "current": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "invalidated": {
+      "items": {
+        "$ref": "#/$defs/DependentArtifact"
+      },
+      "title": "Invalidated",
+      "type": "array"
+    },
+    "history": {
+      "const": "preserved",
+      "default": "preserved",
+      "title": "History",
+      "type": "string"
+    }
+  },
+  "required": [
+    "previous",
+    "current",
+    "invalidated"
+  ],
+  "title": "SafetyInvalidation",
+  "type": "object"
+}

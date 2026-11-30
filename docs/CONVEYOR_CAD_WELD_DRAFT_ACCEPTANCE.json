@@ -1,0 +1,57 @@
+{
+  "schema_version": "cad-weld-draft-pipeline/1",
+  "cad_restarted": false,
+  "retained_directory": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\outputs\\standalone\\566bd7577ff94d399ee8805d622cc18b\\12b962342d9a415aa857444d3792fd3b\\continuation-weld-final",
+  "draft_pipeline_complete": true,
+  "production_pipeline_complete": false,
+  "release_authorized": false,
+  "stages": [
+    {
+      "owner": "cad_mating_analysis",
+      "status": "completed",
+      "artifact": "weld-suggestions.json"
+    },
+    {
+      "owner": "wi_geometry_actions",
+      "status": "completed",
+      "artifact": "wi_geometry_actions.json"
+    },
+    {
+      "owner": "wi_auto",
+      "status": "completed",
+      "artifact": "wi_auto.json"
+    },
+    {
+      "owner": "cad_weld_draft",
+      "status": "completed",
+      "artifact": "instructions.json"
+    }
+  ],
+  "steps": 19,
+  "weld_candidates": 10,
+  "genuine_blockers": [
+    "Fillet welding and nominal size are user-declared. Joint locations, weld length/side, size basis, procedure and inspection requirements remain unresolved.",
+    "Tools, fixtures, lifting method and stable support require engineering review.",
+    "Workplace hazards, protective equipment and safety controls are not established.",
+    "Acceptance criteria, inspection method and production approval are not supplied.",
+    "CAD contacts are proposed weld locations, not approved weld seams. Weld sequence, side, length, size basis and procedure require review."
+  ],
+  "job_id": "566bd7577ff94d399ee8805d622cc18b",
+  "revision_id": "12b962342d9a415aa857444d3792fd3b",
+  "output_profile": "engineering_review_draft",
+  "native_validated_renderer_used": false,
+  "scope": "Retained CAD/BOM and source scene; previously disabled contact checks executed on verified solids. Native geometry action generation and sequence proposal ran. Source-bound draft action expansion and readable HTML publication completed. No production feasibility or approval receipts fabricated.",
+  "retained_original_report_hashes_verified": 17,
+  "tests": {
+    "unit_and_regression_passed": 58,
+    "editor_persistence": "docs/CONVEYOR_WELD_EDITOR_ACCEPTANCE.json",
+    "browser": "docs/conveyor_weld_editor_visual_check/browser-check.json"
+  },
+  "artifacts": {
+    "instructions.html": "28041ebf1bab4ecc5866a159128eed566238405bcf8d5be9c244c9e171fa05d4",
+    "instructions.json": "3656bfd54ddcd921769c0fc3e4e042ec99052777478bbafc9c7e27e4ea371118",
+    "weld-suggestions.json": "a04b255e9b2bf55f8d28be7f1ba4a2a7e140f07e4ef739aa4069a4094af215b0",
+    "wi_geometry_actions.json": "c48ef81a28c83cb8af1f209854f85b02ad2545fe0e79eded5214fdbf84efdbdc",
+    "wi_auto.json": "db9079c688fa963f2346045730a838e054fb7ac8e4ab25b50fcde797f4c7e075"
+  }
+}

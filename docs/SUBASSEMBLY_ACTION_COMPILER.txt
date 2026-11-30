@@ -1,0 +1,26 @@
+Program 11: Subassembly action compiler
+
+Frozen owner: wi_loop; implementation: work_instruction/assembly_loop.py.
+The root Full_Process_Mindmap.html is the frozen file present in this checkout;
+the instructions' docs/Full_Process_Mindmap.html path is absent.
+
+compile_subassemblies consumes an explicitly owner-verified independent-unit
+result. Selected branches must be disjoint or have the supplied strict nested
+hierarchy. Each occurrence has one introduction in its smallest selected unit;
+each internal joint has one build action fragment. Source membership, all roles,
+unit-level build/transfer/mount poses, completion criteria and receiving priorities
+remain in the immutable input and fragment evidence. Unit poses are not copied
+into member coordinate frames. No group discovery, hardware reassignment, base
+selection, sequence search or cycle/precedence authoring occurs here.
+
+Semantic keys are not canonical executable action IDs. The catalogue owns those.
+Position/insert, join, inspection/cure/readiness, finish, transfer and mounting
+remain distinguishable. A finish fragment never proves readiness or completion.
+Unclassified owner requirement phases remain unresolved. Missing per-member
+effects and specialist checks must be supplied to the catalogue; no physical
+approval, cure duration or inspection criterion is inferred.
+
+Owner result reuse: immutable, content-verified owner-local bounded caches avoid
+downstream semantic replays. Cold/evicted artifacts must be explicitly reloaded
+by their original owner with current source inputs before compiler deserialization.
+Altered artifacts fail closed. This extends the pre-existing joining lifecycle.

@@ -1,0 +1,795 @@
+{
+  "version": "mechanical-equipment-v3-discovery-hints",
+  "operations": {
+    "saw": "Cut bar or tube stock",
+    "turn": "Turn cylindrical features",
+    "mill": "Mill faces, pockets or channels",
+    "drill": "Drill specified holes",
+    "tap": "Tap internal threads",
+    "thread_turn": "Cut external threads",
+    "cold_form": "Cold-form fastener body",
+    "thread_roll": "Roll external threads",
+    "laser_cut": "Laser-cut sheet profile",
+    "waterjet": "Abrasive-waterjet cut profile",
+    "blank": "Blank or punch sheet",
+    "bend": "Bend sheet",
+    "deep_draw": "Deep-draw sheet",
+    "tube_bend": "Bend tube",
+    "gear_hob": "Hob external gear teeth",
+    "grind": "Cylindrical precision grinding",
+    "wire_edm": "Wire-EDM conductive profile",
+    "injection_mold": "Injection-mold thermoplastic",
+    "polymer_sls": "Powder-bed print qualified polymer",
+    "metal_lpbf": "Laser-powder-bed fuse qualified metal",
+    "die_cast": "Pressure die-cast qualified nonferrous alloy",
+    "sand_mold": "Make sand mold",
+    "melt_pour": "Melt and pour casting alloy",
+    "forge": "Closed-die forge alloy",
+    "extrude": "Extrude metal profile",
+    "spring_coil": "Coil compression spring",
+    "rubber_mold": "Mold and cure elastomer",
+    "knife_cut": "Knife-cut soft sheet",
+    "composite_mold": "Compression-mold fiber composite",
+    "heat_treat": "Apply specified alloy heat-treatment cycle",
+    "deburr": "Deburr and finish edges",
+    "weld": "Weld prepared metal joints",
+    "clinch": "Install self-clinching fasteners",
+    "coat": "Apply powder coating (when specified)",
+    "clean": "Clean component",
+    "assemble": "Assemble and fasten components",
+    "inspect": "Inspect dimensions",
+    "leak_test": "Leak-test sealed passages",
+    "laminate": "Laminate specified layers",
+    "ceramic_fire": "Fire/debind specified ceramic body",
+    "powder_press": "Compact metal powder",
+    "sinter": "Sinter metal powder",
+    "broach": "Broach specified profile",
+    "gear_grind": "Finish-grind gear teeth",
+    "bevel_cut": "Cut bevel gear teeth",
+    "ceramic_press": "Press ceramic powder"
+  },
+  "machines": [
+    {
+      "id": "HAAS-VF2",
+      "manufacturer": "Haas",
+      "model": "VF-2",
+      "equipment_kind": "model",
+      "operations": [
+        "mill",
+        "drill",
+        "tap"
+      ],
+      "material_families": [
+        "metal",
+        "thermoplastic"
+      ],
+      "source_url": "https://www.haascnc.com/machines/vertical-mills/vf-series/models/small/vf-2.html",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Three-axis machining. Tooling, setup and workholding must be checked; travels are not guaranteed part clearance.",
+      "limits": {
+        "x_travel_mm": 762,
+        "y_travel_mm": 406,
+        "z_travel_mm": 508
+      },
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "HAAS-ST20",
+      "manufacturer": "Haas",
+      "model": "ST-20 (BOT turret)",
+      "equipment_kind": "model",
+      "operations": [
+        "turn",
+        "drill",
+        "tap",
+        "thread_turn"
+      ],
+      "material_families": [
+        "metal",
+        "thermoplastic"
+      ],
+      "source_url": "https://www.haascnc.com/machines/lathes/st/models/standard/st-20.html",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Axial drilling/tapping only on standard turning configuration; off-axis features require another operation.",
+      "limits": {
+        "turning_diameter_mm": 330,
+        "turning_length_mm": 572
+      },
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "TRUMPF-3100",
+      "manufacturer": "TRUMPF",
+      "model": "TruBend 3100",
+      "equipment_kind": "model",
+      "operations": [
+        "bend"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.trumpf.com/en_US/products/machines-systems/bending-machines/trubend-serie-3000/",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Bend force, tooling clearance, thickness and material strength require sizing.",
+      "limits": {
+        "bend_length_mm": 3230
+      },
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "OMAX-1530X",
+      "manufacturer": "OMAX",
+      "model": "MAXIEM 1530X",
+      "equipment_kind": "model",
+      "operations": [
+        "waterjet"
+      ],
+      "material_families": [
+        "metal",
+        "thermoplastic",
+        "composite",
+        "ceramic",
+        "glass",
+        "elastomer"
+      ],
+      "source_url": "https://www.omax.com/en/omax/maxiem/maxiem-1530x/",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Abrasive jet; material stack, cut quality, thickness and piercing method require review.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "STUDER-S33",
+      "manufacturer": "STUDER",
+      "model": "S33",
+      "equipment_kind": "model",
+      "operations": [
+        "grind"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.studer.com/fileadmin/content_live_2019/www.studer.com/01_pdf/01_brochures/englisch/brochure-studer-product_range-en.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Cylindrical grinding; select center distance, wheel and workholding for the part.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "MITSUBISHI-MV1200R",
+      "manufacturer": "Mitsubishi Electric",
+      "model": "MV1200R",
+      "equipment_kind": "model",
+      "operations": [
+        "wire_edm"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.mitsubishielectric.com/dl/fa/document/catalog/edm/k-kl2-2-c0083/K-KL2-2-C0083-B.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Wire EDM requires electrically conductive material and through-cut access.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "EOS-M290",
+      "manufacturer": "EOS",
+      "model": "M 290",
+      "equipment_kind": "model",
+      "operations": [
+        "metal_lpbf"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.eos.info/metal-solutions/metal-printers/data-sheets/sds-eos-m-290",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Use only an EOS-qualified alloy/powder parameter set; support removal and post-processing are additional.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "FORMLABS-FUSE",
+      "manufacturer": "Formlabs",
+      "model": "Fuse 1+ 30W",
+      "equipment_kind": "model",
+      "operations": [
+        "polymer_sls"
+      ],
+      "material_families": [
+        "thermoplastic"
+      ],
+      "source_url": "https://formlabs.com/3d-printers/fuse-1/",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Qualified powder families only; arbitrary thermoplastic resin is not automatically compatible.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "AIDA-NC1",
+      "manufacturer": "AIDA",
+      "model": "NC1",
+      "equipment_kind": "series",
+      "operations": [
+        "blank",
+        "deep_draw"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.aida-global.com/mechanical-presses/single-point-gap-frame-stamping-press-nc1/specs/nc-specs-3-18-21.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Press series; die design, stroke, drawing ratio and tonnage determine configuration.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "BUHLER-CARAT",
+      "manufacturer": "BÃ¼hler",
+      "model": "Carat",
+      "equipment_kind": "series",
+      "operations": [
+        "die_cast"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.buhlergroup.com/global/en/products/carat_die-castingmachine.html",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Nonferrous die-casting system; cannot cast arbitrary steel. Alloy, shot mass, projected area and die determine size.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "FRONIUS-400I",
+      "manufacturer": "Fronius",
+      "model": "TPS 400i",
+      "equipment_kind": "model",
+      "operations": [
+        "weld"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.fronius.com/en-gb/uk/welding-technology/products/manual-welding/migmag/tpsi/tpsi/tps-400i",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Welding source; consumables, joint design, alloy, shielding and fixtures must be selected.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "KASTO-WIN",
+      "manufacturer": "KASTO",
+      "model": "KASTOwin A 3.3",
+      "equipment_kind": "model",
+      "operations": [
+        "saw"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.kasto.com/fileadmin/KASTO/Broschueren/english/B-Block-Plattensaegen-EN.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Bandsaw model; check stock section, blade and clamping.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "LIEBHERR-LC180",
+      "manufacturer": "Liebherr",
+      "model": "LC 180",
+      "equipment_kind": "model",
+      "operations": [
+        "gear_hob"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.liebherr.com/shared/media/gear-technology-and-automation/broschures/gear-cutting-machines/liebherr-waelzfraesmaschinen-lc180-280alpha-en.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "External gear hobbing; tooth form, module, diameter and tooling required.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "BLM-ETURN",
+      "manufacturer": "BLM GROUP",
+      "model": "E-TURN",
+      "equipment_kind": "series",
+      "operations": [
+        "tube_bend"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.blmgroup.com/en-us/tube-benders/e-turn",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Tube bender series; diameter, wall thickness, bend radius, mandrel and alloy determine configuration.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "ZEISS-CONTURA",
+      "manufacturer": "ZEISS",
+      "model": "CONTURA",
+      "equipment_kind": "series",
+      "operations": [
+        "inspect"
+      ],
+      "material_families": [
+        "metal",
+        "thermoplastic",
+        "composite",
+        "ceramic",
+        "glass",
+        "elastomer"
+      ],
+      "source_url": "https://www.zeiss.com/metrology/en/systems/cmms/bridge-type-cmms/contura.html",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Dimensional metrology, not leak/electrical/material qualification; soft parts require suitable probing.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "NABERTHERM-N41",
+      "manufacturer": "Nabertherm",
+      "model": "N 41/H",
+      "equipment_kind": "model",
+      "operations": [
+        "heat_treat"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://nabertherm.com/en/products/industry/thermal-process/processes-under-protective/hardening-systems/protective-gas",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Heat treatment conditional on alloy/temper specification; choose atmosphere, cycle, loading and quench.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "ARBURG-320C",
+      "manufacturer": "ARBURG",
+      "model": "ALLROUNDER 320 C GOLDEN EDITION",
+      "equipment_kind": "model",
+      "operations": [
+        "injection_mold"
+      ],
+      "material_families": [
+        "thermoplastic"
+      ],
+      "source_url": "https://www.arburg.com/en/technology-days-2026/allrounder-320-c/",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Molded geometry, resin, shot volume and clamp force needed; not all resins supported by every configuration.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "PEM-SERIES4",
+      "manufacturer": "PennEngineering",
+      "model": "PEMSERTER Series 4",
+      "equipment_kind": "model",
+      "operations": [
+        "clinch"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://catalog.pemnet.com/category/pemserter-series-4-press",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Pneumatic self-clinching insertion, not a general-purpose bolt tightening or riveting machine.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "WAFIOS-FUL36",
+      "manufacturer": "WAFIOS",
+      "model": "FUL 36+",
+      "equipment_kind": "model",
+      "operations": [
+        "spring_coil"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.wafios.com/en/machines/spring-coiling-machines/spiral-spring-machines/FUL%20Series/FUL%20166",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Compression springs; wire strength and spring index must also be checked.",
+      "limits": {
+        "wire_diameter_mm": 3
+      },
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "ROSLER-R125",
+      "manufacturer": "RÃ¶sler",
+      "model": "R 125 EC",
+      "equipment_kind": "model",
+      "operations": [
+        "deburr"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.rosler.com/fileadmin/Files/Prospekte/Gleitschleifen/EN_Rotary_vibrator_EN_145.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Mass finishing; media, edge requirements and fragility affect suitability.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "SMS-MP3150",
+      "manufacturer": "SMS group",
+      "model": "MP 3150",
+      "equipment_kind": "model",
+      "operations": [
+        "forge"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://live.cdn.cms.sms-group.com/SMS_group_website/DataStorage/08_PressReleases/2025/SMS_group_press_release__251001__Jiangsu_Pacific_Precision_Forging_-_EN.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Documented aluminum forging configuration; billet heating, dies and trimming are additional.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "SCHULER-COMPOSITES",
+      "manufacturer": "Schuler",
+      "model": "Hydraulic composite press systems",
+      "equipment_kind": "product_family",
+      "operations": [
+        "composite_mold"
+      ],
+      "material_families": [
+        "composite"
+      ],
+      "source_url": "https://www.schulergroup.com/composites_presses/",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Manufacturer product family, not a size-qualified individual model; material and thermal cycle determine setup.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "SMS-HYBREX",
+      "manufacturer": "SMS group",
+      "model": "HybrEx",
+      "equipment_kind": "series",
+      "operations": [
+        "extrude"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.sms-group.com/plants/extrusion",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Light-metal extrusion line; alloy, billet and die design required.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "ZUND-G3",
+      "manufacturer": "ZÃ¼nd",
+      "model": "G3",
+      "equipment_kind": "series",
+      "operations": [
+        "knife_cut"
+      ],
+      "material_families": [
+        "elastomer",
+        "composite",
+        "thermoplastic"
+      ],
+      "source_url": "https://www.zund.com/en/cutting-systems/digital-cutting-systems/g3-cutter",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Sheet cutting with appropriate tool; cured thick laminates and hard plastics need separate tool checks.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "DISA-D3",
+      "manufacturer": "DISA",
+      "model": "DISAMATIC D3",
+      "equipment_kind": "model",
+      "operations": [
+        "sand_mold"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://cms.disagroup.com/-/media/files/disa-pdf-downloads/equipment-downloads/disamatic-d3_brochure.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Produces sand molds; melting, pouring, shakeout and finishing require separate equipment.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "MAPLAN-ERGO",
+      "manufacturer": "MAPLAN",
+      "model": "ERGO+",
+      "equipment_kind": "series",
+      "operations": [
+        "rubber_mold"
+      ],
+      "material_families": [
+        "elastomer"
+      ],
+      "source_url": "https://www.maplan.co.uk/machines",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Rubber molding series; compound, mold, cure and shot volume require configuration.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "SACMA-SP28",
+      "manufacturer": "SACMA",
+      "model": "SP28",
+      "equipment_kind": "model",
+      "operations": [
+        "cold_form",
+        "thread_roll"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.sacmagroup.com/Sites/255/WebExplorer/Multimedia/Download/SacmaWinningTechnologies.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Combined external-fastener forming/thread rolling; not nut forming. Material forming feasibility and grade-specific thread limit need review.",
+      "limits": {
+        "thread_diameter_mm": 10
+      },
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "TRUMPF-1030",
+      "manufacturer": "TRUMPF",
+      "model": "TruLaser 1030 fiber / TruDisk 3001",
+      "equipment_kind": "model",
+      "operations": [
+        "laser_cut"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.trumpf.com/filestorage/TRUMPF_US/Product_Brochures_and_publications/TRUMPF-broschure_2d-laser-cutting_US.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Historical brochure configuration, usable across industries. Grade-specific cut parameters remain required.",
+      "limits": {
+        "sheet_long_mm": 3048,
+        "sheet_short_mm": 1524
+      },
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "GLEASON-280C",
+      "manufacturer": "Gleason",
+      "model": "Phoenix 280C",
+      "equipment_kind": "model",
+      "operations": [
+        "bevel_cut"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.gleason.com/en/products/machines/bevel/cutting/phoenix-280c-and-280cx-cutting-of-automotive-and-small-truck-sized-bevel-gears",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Bevel gear cutter; cutter system and tooth geometry must be configured.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "GLEASON-260GX",
+      "manufacturer": "Gleason",
+      "model": "Genesis 260GX",
+      "equipment_kind": "model",
+      "operations": [
+        "gear_grind"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.gleason.com/files/zP5bdw/201602_gleason_solutions_amb-2016_en.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Threaded-wheel gear grinding, not arbitrary bevel-gear grinding.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "NABERTHERM-LHT",
+      "manufacturer": "Nabertherm",
+      "model": "LHT 08/17 BO",
+      "equipment_kind": "model",
+      "operations": [
+        "ceramic_fire"
+      ],
+      "material_families": [
+        "ceramic"
+      ],
+      "source_url": "https://nabertherm.com/de/produkte/industrie/additive-fertigung/binderhaltig/kombi-hochtemperaturofen-lht-0817-bo-bis-1750",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Ceramic debinding/firing: size, binder, atmosphere and time-temperature cycle remain required.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "ATEQ-F620",
+      "manufacturer": "ATEQ",
+      "model": "F620",
+      "equipment_kind": "model",
+      "operations": [
+        "leak_test"
+      ],
+      "material_families": [
+        "metal",
+        "thermoplastic",
+        "elastomer",
+        "composite"
+      ],
+      "source_url": "https://www.ateq.ca/products/leak-tester/f620/",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Pressure-decay testing; pressure range, volume, fixture and leak criterion determine suitability.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "ECOCLEAN-ECOCCORE",
+      "manufacturer": "Ecoclean",
+      "model": "EcoCcore",
+      "equipment_kind": "model",
+      "operations": [
+        "clean"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://ecoclean-group.net/fileadmin/pdf/ECOCLEAN/EcoCcore/EN/EcoCcore_EN_2024_06.pdf",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Solvent cleaning system; contamination, solvent and material compatibility must be checked.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "GEMA-OPTIFLEX",
+      "manufacturer": "Gema",
+      "model": "OptiFlex Pro",
+      "equipment_kind": "series",
+      "operations": [
+        "coat"
+      ],
+      "material_families": [
+        "metal"
+      ],
+      "source_url": "https://www.gemapowdercoating.com/fileadmin/documents/Brochures/English/OptiFlex_Pro_single_page_format__BR_EN.pdf?hash=1722848639",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Powder application equipment only; not plating/anodizing. Pretreatment, booth and cure oven additional.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    },
+    {
+      "id": "DORST-TPA70S",
+      "manufacturer": "DORST Technologies",
+      "model": "TPA70S",
+      "equipment_kind": "model",
+      "operations": [
+        "powder_press",
+        "ceramic_press"
+      ],
+      "material_families": [
+        "metal",
+        "ceramic"
+      ],
+      "source_url": "https://www.dorst-technologies.com/en/products/axial-powder-presses/product/tpa70s",
+      "evidence_checked_on": "2026-09-27",
+      "existence_evidence": "manufacturer_documentation",
+      "supplier_confirmation_required": false,
+      "capability_note": "Axial powder compaction; feedstock, die set and compaction schedule require qualification.",
+      "limits": {},
+      "power_kw": null,
+      "energy_ready": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "DependentArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "safety_finding",
+            "content"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "record": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "operation_context": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "kind",
+        "record",
+        "operation_context"
+      ],
+      "title": "DependentArtifact",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "previous": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "current": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "invalidated": {
+      "items": {
+        "$ref": "#/$defs/DependentArtifact"
+      },
+      "title": "Invalidated",
+      "type": "array"
+    },
+    "reason": {
+      "enum": [
+        "operation_context_changed",
+        "unchanged"
+      ],
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "previous",
+    "current",
+    "invalidated",
+    "reason"
+  ],
+  "title": "ContextInvalidation",
+  "type": "object"
+}

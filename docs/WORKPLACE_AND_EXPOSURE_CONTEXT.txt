@@ -1,0 +1,179 @@
+Workplace and exposure context
+Mindmap bubble: workplace_context | Category: Operations and workplace
+Implementation: workplace_context.py | Revision: wi-workplace-context-1
+Workflow scope guard: station-scope-1
+Schema: workplace-context/1
+
+Purpose and limits
+Normalize supplied site/station/task facts, referenced assessment/readiness
+records and their stated validity. The program does not assess hazards, simulate
+exposure or ergonomics, infer safe ventilation, authenticate people, connect to
+a live factory, schedule work or authorize execution/release. The fixed output
+fields evidence_authentication, live_verification and safety_assessment all remain
+not_performed. A supplied provider name or passed label does not change them.
+
+Inputs
+WorkplaceContextRequest contains the shared ContractContext, explicit timezone-
+aware as_of time, requested site/station/task scope, current input artifact/source
+bindings, responsible providers, supplied workplace records and optional required
+facts. Operation-context and invocation references bind later workflow handoffs.
+There is no implicit wall-clock evaluation or automatic selection of a source.
+Source owners authenticate source bytes and construct the typed projection;
+this program checks consistency, date/scope applicability and stated validity.
+
+WorkplaceInput identifies an exact current artifact, source revision/hash and
+typed identity inventory. Identity kinds distinguish site, station, canonical
+action, equipment, environment, actual product and chemical. Reference checks
+reject stale/missing artifacts and unknown identities. EvidenceProvider declares
+the source record, provider identity/role/organization and responsibility scope;
+it is supplied provider information, not an authenticated identity assertion.
+
+Each WorkplaceRecord preserves its own source/provider, scope, planned/declared/
+observed condition basis, explicit operating-condition scope, observation time,
+assessment time, validity basis and original missing/conflicting facts. A record
+with observed conditions needs a coherent observation time. CAD-sourced records
+can supply planned context; they cannot establish observed/declared actual site
+conditions. Changes to these records remain visible in their fingerprints.
+
+Typed record details
+- FactDetails: location, jurisdiction, industry, ventilation, combustibles,
+  access/space/environment, chemicals, exposure, operating conditions and
+  restrictions. Values may be sourced text or an attributed scalar observation.
+  Unsupported models and absent values remain explicit. Site/station/action
+  subjects must match the record's scope, so one station cannot fill another's
+  fact. Normalization does not select a regulatory jurisdiction or interpret laws.
+- ChemicalDetails: actual product/chemical reference, supplier product identifier,
+  manufacturer, supplied chemical identity, SDS reference and operating/exposure
+  conditions. A generic chemical label is insufficient. Chemical-linked facts
+  require applicable current product/SDS context; conflicting identity claims
+  remain unresolved. SDS authenticity, adequacy and applicability are source/
+  specialist-owner responsibilities, not independently certified by this program.
+- GeometryDetails: versioned environment geometry/surface references, available/
+  unavailable/excluded/unsupported status, explanation and restrictions. Missing
+  and excluded geometry remain explicit for the execution/physical-check owners.
+  This program neither composes obstacle geometry nor runs physical checks.
+- AssessmentDetails: hazard/exposure assessment type, supplied assessment label,
+  covered/unassessed/unsupported topics, original evidence, review reference and
+  limited review scope, relevant changes, nonroutine work and operating/exposure
+  conditions. A label alone cannot establish assessed evidence. Partial scope
+  remains partial; no new hazard/control decisions or assessment are generated.
+- ReadinessDetails: training, qualification, permit, inspection or exposure
+  evidence. Preserve the requirement identity, optional subject reference,
+  declared applicability and its basis/evidence, submitted status and supporting
+  records. Only explicitly applicable evidence is usable for that context;
+  not-applicable records remain excluded. Missing/unknown applicability stays
+  unresolved. Conflicting claims for the same requirement/subject/conditions
+  remain unresolved. Personnel qualifications and submitted statuses are never
+  authenticated here. A current submitted failed status is a known fact, not
+  permission to execute; the specialist owner interprets it and enforces its gate.
+
+Validity
+as_of is required and all supplied times must include a timezone; equivalent
+instants normalize to UTC. Each record needs an assessment date and validity
+basis, plus an expiry or a supplied review trigger. No expiry/trigger does not
+mean indefinite validity. Expiry is exclusive: as_of >= expires_at is expired.
+Future starts, incoherent/future observation/assessment dates, violated or unknown
+conditions, triggered reviews and missing trigger evidence remain unresolved.
+An asserted satisfied condition needs its referenced evidence.
+
+Expiry-based records are evaluated under their supplied validity conditions and
+review-trigger findings. Trigger-only validity is deliberately a snapshot:
+every clear trigger must have referenced evidence and checked_at equal to as_of.
+It cannot be reused at a later time as indefinitely current. A source/provider
+must supply a new evaluation or an explicit validity period; this component
+does not poll the site to discover changes.
+
+Validity status current_by_supplied_record means only that the supplied date/
+condition declarations pass these checks. It does not authenticate or independently
+confirm workplace truth. Expired/out-of-scope records remain in the output's
+original request for history; they cannot fill required current facts.
+
+Units, conflicts and completeness
+MeasurementObservation and QuantityTarget reuse Measurements and unit conversion
+through work_instruction/assembly_measurements.py. Preserve source, subject,
+role, purpose, measurement basis and reference time. Do not infer quantity meaning,
+convert unsupported expressions into guessed scalars, invent limits or implement
+an exposure model. Unsupported exposure quantities/models remain unresolved.
+Conversion success does not resolve rejected/conflicting/unresolved evidence.
+
+Fact comparisons retain subject/product identity, property, condition basis/scope
+and measurement role/purpose/basis. Planned and observed facts are not merged.
+Numerical comparison permits only eight floating-point spacings for conversion
+roundoff across units, with no absolute or manufacturing tolerance. The same
+declared unit remains exact. Original observations and conversion receipts are
+never rounded or rewritten. All pairs are checked; conflicting records themselves
+become unresolved. Product and scoped readiness disagreements are also reported.
+
+RequiredFact identifies the exact property, typed subject, condition basis and
+operating-condition scope required by a caller. Only usable current applicable
+facts satisfy it. Specialist consumers define the facts they need; the normalizer
+does not invent a universal workplace/safety checklist. normalized/context_ready
+means normalized supplied context for this request, not complete safety coverage,
+passed readiness checks or an approved workplace. No records or no applicable
+usable records returns needs_information.
+
+Outputs, reuse and invalidation
+WorkplaceContextResult contains the complete original request, per-record scope/
+validity/usability outcomes, unit receipts, assessment-scope labels and explicit
+issues/conflicts. Reloading rederives all outputs and rejects tampered results.
+assert_current compares the full request, including as_of and operation context;
+changed facts, sources, settings, scope or time require a new result.
+
+context_invalidation compares previous/current results and returns invalidation
+of caller-registered dependent safety, handling, physical-check or content records.
+Consumers must bind their artifacts to the exact workplace result and enforce
+invalidation before reuse. Invalidation is conservative; records are not deleted,
+and no downstream computation or ownership is taken over here.
+
+Connections and workflow
+bind_workplace_context(project, projection_revision=...) returns the existing
+workflow's workplace_context OwnerBinding for early_context and state_context.
+The explicit projection consumes captured sources/current owner results and must
+bind the exact StageCall and ContractContext. It must retain the current real
+Operation context normalizer result when supplied. Task/station/phase identities
+must agree with it; a supplied canonical catalogue is also checked so an old task
+revision cannot pass because the raw CAD/BOM files are unchanged. There is no
+silent reuse and no default site/parser connection. Cancellation/deadline results
+retain completed diagnostic payloads without claiming context readiness.
+
+Station-level requests also check the exact station reference against the current
+operation declarations, even when no task ID is supplied. Any supplied phase must
+match an operation at that same station; a phase from another station is not a
+match. Omitting the optional station-level phase does not invent or require one.
+Site-wide context remains supported. Early station facts can be supplied before
+operation stations/phases are known; already-known contradictions are rejected.
+When an operation context is supplied, later state_context rounds cannot claim a
+match to an unknown station or requested phase. The workflow binding identity
+includes station-scope-1, so prior workflow
+outputs are rechecked under the corrected guard. Normalization record/schema
+versions and valid stored supplied-fact results remain unchanged.
+
+The workflow already records the owner payload and stage events. Library callers
+can use context_diagnostics and workplace_context_event with the existing RunStore,
+supplying actual run/clock identities and manifest bindings. Reporting preserves
+scope, dates, missing facts and invalidation evidence without certifying compliance.
+
+Frozen mindmap responsibilities remain separate:
+- Planning intent supplies site/assessment/provider declarations.
+- Work-instruction workflow requests context at readiness boundaries.
+- Measurements and unit conversion owns unit definitions/conversion.
+- Safety consumes facts/assessment scope and owns applicability/control decisions.
+- Handling, tooling and fixture context consumes site/device-relevant facts.
+- Assembly execution/physical-check coordination consumes geometry/restrictions.
+- Run records and diagnostic reporting owns journal/publication storage.
+Real provider/source and downstream consumer implementations still need explicit
+connections. This program does not create a live site connection or modify main
+run_workflow.py, upstream programs, other bubble implementations or the mindmap.
+
+Verification and example
+tests/test_wi_workplace_context.py checks dates, scopes, provider/CAD boundaries,
+units, chemicals/SDS, partial assessments, readiness applicability/conflicts,
+tamper rejection, invalidation, current operation/catalogue handoffs, cancellation,
+and real workflow/reporting contracts with explicit source/domain fixtures.
+docs/WORKPLACE_AND_EXPOSURE_CONTEXT_INDEX.json lists three exported schemas and
+a synthetic dated example. Replace its identities, sources, values, provider
+declarations and as_of time before real use. Tests do not claim site, personnel,
+exposure, physical or safety acceptance.
+
+Station-level scope regression tests:
+tests/test_wi_workplace_context_regressions.py

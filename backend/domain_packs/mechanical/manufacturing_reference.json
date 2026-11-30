@@ -1,0 +1,5345 @@
+{
+  "version": "manufacturing-reference-1",
+  "provenance": {
+    "source_sha256": "31b8758eb71a205a41d230b0685c35e044889548986dd7bf4ea390398f067149",
+    "basis": "Authored Test 1 engineering scenarios, not observed factory routes",
+    "manifest_sha256": "7477b2e4f2c0786019e76a865340a4d3390a7cc126418faa4c7bbe9a1e36d915"
+  },
+  "templates": [
+    {
+      "id": "reference-a65c56e01315",
+      "description": "Cathode active material",
+      "material_keys": [
+        "LFP"
+      ],
+      "boundary": "Purchased qualified LFP, PVDF, carbon black and aluminum foil. Powder synthesis and foil rolling excluded. Slurry solvent is a missing process consumable; not silently added to BOM mass.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive, identify, sieve/dry qualified solids as required; verify moisture",
+          "material_keys": [
+            "LFP"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0616bc32cf1fc4fe"
+        },
+        {
+          "sequence": 2,
+          "operation": "Prepare binder and disperse LFP / conductive additive into cathode slurry",
+          "material_keys": [
+            "LFP"
+          ],
+          "equipment_ids": [
+            "SLURRY"
+          ],
+          "condition": "PVDF route assumes suitable solvent system and qualified solids loading; solvent absent from BOM.",
+          "shared_process_key": "df46c53874bcee40"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat slurry onto collector; dry and recover solvent",
+          "material_keys": [
+            "LFP"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e4d3f69b21a5d1c8"
+        },
+        {
+          "sequence": 5,
+          "operation": "Calender to specified density; slit / notch; inspect loading and edge quality",
+          "material_keys": [
+            "LFP"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f5542a914c629a1a"
+        },
+        {
+          "sequence": 6,
+          "operation": "Final electrode drying and protected transfer to cell assembly",
+          "material_keys": [
+            "LFP"
+          ],
+          "equipment_ids": [
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "eddc9e15caeddd11"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-f55e334e0340",
+      "description": "Anode natural graphite",
+      "material_keys": [
+        "GRAPHITE_NAT"
+      ],
+      "boundary": "Purchased qualified natural/synthetic graphite, CMC, SBR and copper foil; graphite purification/synthesis excluded.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive and qualify graphite/binders; prepare aqueous binder dispersion",
+          "material_keys": [
+            "GRAPHITE_NAT"
+          ],
+          "equipment_ids": [
+            "QA",
+            "SLURRY"
+          ],
+          "condition": "Assumed aqueous CMC/SBR recipe; water process consumable is not included in retained BOM mass.",
+          "shared_process_key": "536e90449c8a0e57"
+        },
+        {
+          "sequence": 2,
+          "operation": "Disperse graphite with CMC; add SBR under qualified mixing sequence",
+          "material_keys": [
+            "GRAPHITE_NAT"
+          ],
+          "equipment_ids": [
+            "SLURRY"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2fe494792a7756b9"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat, dry, calender and slit anode electrode",
+          "material_keys": [
+            "GRAPHITE_NAT"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f64c7b22f976d8ce"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect coating and edges; final drying and protected transfer",
+          "material_keys": [
+            "GRAPHITE_NAT"
+          ],
+          "equipment_ids": [
+            "CELL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "8cface78887efa8d"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-384cecd1a5f0",
+      "description": "Anode synthetic graphite",
+      "material_keys": [
+        "GRAPHITE_SYN"
+      ],
+      "boundary": "Purchased qualified natural/synthetic graphite, CMC, SBR and copper foil; graphite purification/synthesis excluded.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive and qualify graphite/binders; prepare aqueous binder dispersion",
+          "material_keys": [
+            "GRAPHITE_SYN"
+          ],
+          "equipment_ids": [
+            "QA",
+            "SLURRY"
+          ],
+          "condition": "Assumed aqueous CMC/SBR recipe; water process consumable is not included in retained BOM mass.",
+          "shared_process_key": "536e90449c8a0e57"
+        },
+        {
+          "sequence": 2,
+          "operation": "Disperse graphite with CMC; add SBR under qualified mixing sequence",
+          "material_keys": [
+            "GRAPHITE_SYN"
+          ],
+          "equipment_ids": [
+            "SLURRY"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2fe494792a7756b9"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat, dry, calender and slit anode electrode",
+          "material_keys": [
+            "GRAPHITE_SYN"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f64c7b22f976d8ce"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect coating and edges; final drying and protected transfer",
+          "material_keys": [
+            "GRAPHITE_SYN"
+          ],
+          "equipment_ids": [
+            "CELL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "8cface78887efa8d"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-90a222e49502",
+      "description": "Cathode binder",
+      "material_keys": [
+        "PVDF"
+      ],
+      "boundary": "Purchased qualified LFP, PVDF, carbon black and aluminum foil. Powder synthesis and foil rolling excluded. Slurry solvent is a missing process consumable; not silently added to BOM mass.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive, identify, sieve/dry qualified solids as required; verify moisture",
+          "material_keys": [
+            "PVDF"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0616bc32cf1fc4fe"
+        },
+        {
+          "sequence": 2,
+          "operation": "Prepare binder and disperse LFP / conductive additive into cathode slurry",
+          "material_keys": [
+            "PVDF"
+          ],
+          "equipment_ids": [
+            "SLURRY"
+          ],
+          "condition": "PVDF route assumes suitable solvent system and qualified solids loading; solvent absent from BOM.",
+          "shared_process_key": "df46c53874bcee40"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat slurry onto collector; dry and recover solvent",
+          "material_keys": [
+            "PVDF"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e4d3f69b21a5d1c8"
+        },
+        {
+          "sequence": 5,
+          "operation": "Calender to specified density; slit / notch; inspect loading and edge quality",
+          "material_keys": [
+            "PVDF"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f5542a914c629a1a"
+        },
+        {
+          "sequence": 6,
+          "operation": "Final electrode drying and protected transfer to cell assembly",
+          "material_keys": [
+            "PVDF"
+          ],
+          "equipment_ids": [
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "eddc9e15caeddd11"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-d4f2678f068c",
+      "description": "Conductive additive",
+      "material_keys": [
+        "CARBON_BLACK"
+      ],
+      "boundary": "Purchased qualified LFP, PVDF, carbon black and aluminum foil. Powder synthesis and foil rolling excluded. Slurry solvent is a missing process consumable; not silently added to BOM mass.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive, identify, sieve/dry qualified solids as required; verify moisture",
+          "material_keys": [
+            "CARBON_BLACK"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0616bc32cf1fc4fe"
+        },
+        {
+          "sequence": 2,
+          "operation": "Prepare binder and disperse LFP / conductive additive into cathode slurry",
+          "material_keys": [
+            "CARBON_BLACK"
+          ],
+          "equipment_ids": [
+            "SLURRY"
+          ],
+          "condition": "PVDF route assumes suitable solvent system and qualified solids loading; solvent absent from BOM.",
+          "shared_process_key": "df46c53874bcee40"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat slurry onto collector; dry and recover solvent",
+          "material_keys": [
+            "CARBON_BLACK"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e4d3f69b21a5d1c8"
+        },
+        {
+          "sequence": 5,
+          "operation": "Calender to specified density; slit / notch; inspect loading and edge quality",
+          "material_keys": [
+            "CARBON_BLACK"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f5542a914c629a1a"
+        },
+        {
+          "sequence": 6,
+          "operation": "Final electrode drying and protected transfer to cell assembly",
+          "material_keys": [
+            "CARBON_BLACK"
+          ],
+          "equipment_ids": [
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "eddc9e15caeddd11"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-1ee17c6c9441",
+      "description": "Anode binder CMC",
+      "material_keys": [
+        "CMC"
+      ],
+      "boundary": "Purchased qualified natural/synthetic graphite, CMC, SBR and copper foil; graphite purification/synthesis excluded.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive and qualify graphite/binders; prepare aqueous binder dispersion",
+          "material_keys": [
+            "CMC"
+          ],
+          "equipment_ids": [
+            "QA",
+            "SLURRY"
+          ],
+          "condition": "Assumed aqueous CMC/SBR recipe; water process consumable is not included in retained BOM mass.",
+          "shared_process_key": "536e90449c8a0e57"
+        },
+        {
+          "sequence": 2,
+          "operation": "Disperse graphite with CMC; add SBR under qualified mixing sequence",
+          "material_keys": [
+            "CMC"
+          ],
+          "equipment_ids": [
+            "SLURRY"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2fe494792a7756b9"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat, dry, calender and slit anode electrode",
+          "material_keys": [
+            "CMC"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f64c7b22f976d8ce"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect coating and edges; final drying and protected transfer",
+          "material_keys": [
+            "CMC"
+          ],
+          "equipment_ids": [
+            "CELL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "8cface78887efa8d"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-74f7a8e900a3",
+      "description": "Anode binder SBR",
+      "material_keys": [
+        "SBR"
+      ],
+      "boundary": "Purchased qualified natural/synthetic graphite, CMC, SBR and copper foil; graphite purification/synthesis excluded.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive and qualify graphite/binders; prepare aqueous binder dispersion",
+          "material_keys": [
+            "SBR"
+          ],
+          "equipment_ids": [
+            "QA",
+            "SLURRY"
+          ],
+          "condition": "Assumed aqueous CMC/SBR recipe; water process consumable is not included in retained BOM mass.",
+          "shared_process_key": "536e90449c8a0e57"
+        },
+        {
+          "sequence": 2,
+          "operation": "Disperse graphite with CMC; add SBR under qualified mixing sequence",
+          "material_keys": [
+            "SBR"
+          ],
+          "equipment_ids": [
+            "SLURRY"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2fe494792a7756b9"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat, dry, calender and slit anode electrode",
+          "material_keys": [
+            "SBR"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f64c7b22f976d8ce"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect coating and edges; final drying and protected transfer",
+          "material_keys": [
+            "SBR"
+          ],
+          "equipment_ids": [
+            "CELL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "8cface78887efa8d"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-6d566ea4faa0",
+      "description": "Negative collector foil",
+      "material_keys": [
+        "CU_FOIL"
+      ],
+      "boundary": "Purchased qualified natural/synthetic graphite, CMC, SBR and copper foil; graphite purification/synthesis excluded.",
+      "steps": [
+        {
+          "sequence": 3,
+          "operation": "Inspect and unwind copper foil",
+          "material_keys": [
+            "CU_FOIL"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "98326d5bdffedfa4"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat, dry, calender and slit anode electrode",
+          "material_keys": [
+            "CU_FOIL"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f64c7b22f976d8ce"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect coating and edges; final drying and protected transfer",
+          "material_keys": [
+            "CU_FOIL"
+          ],
+          "equipment_ids": [
+            "CELL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "8cface78887efa8d"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-2b2ade7149a8",
+      "description": "Positive collector foil",
+      "material_keys": [
+        "AL_FOIL"
+      ],
+      "boundary": "Purchased qualified LFP, PVDF, carbon black and aluminum foil. Powder synthesis and foil rolling excluded. Slurry solvent is a missing process consumable; not silently added to BOM mass.",
+      "steps": [
+        {
+          "sequence": 3,
+          "operation": "Inspect and unwind aluminum collector foil",
+          "material_keys": [
+            "AL_FOIL"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b341c0bfd163dabd"
+        },
+        {
+          "sequence": 4,
+          "operation": "Coat slurry onto collector; dry and recover solvent",
+          "material_keys": [
+            "AL_FOIL"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e4d3f69b21a5d1c8"
+        },
+        {
+          "sequence": 5,
+          "operation": "Calender to specified density; slit / notch; inspect loading and edge quality",
+          "material_keys": [
+            "AL_FOIL"
+          ],
+          "equipment_ids": [
+            "COATER"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f5542a914c629a1a"
+        },
+        {
+          "sequence": 6,
+          "operation": "Final electrode drying and protected transfer to cell assembly",
+          "material_keys": [
+            "AL_FOIL"
+          ],
+          "equipment_ids": [
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "eddc9e15caeddd11"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-690d2a4084d7",
+      "description": "Electrolyte salt",
+      "material_keys": [
+        "LIPF6"
+      ],
+      "boundary": "Purchased battery-grade LiPF6, EC and EMC. No salt synthesis. Moisture-controlled compatible equipment mandatory.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Verify purity and moisture of received salt and solvents",
+          "material_keys": [
+            "LIPF6"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "fdcf3789382c5ca5"
+        },
+        {
+          "sequence": 2,
+          "operation": "Meter solvent blend and dissolve salt in a compatible closed dry system",
+          "material_keys": [
+            "LIPF6"
+          ],
+          "equipment_ids": [
+            "BLEND"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "87939e7b8caee5e8"
+        },
+        {
+          "sequence": 3,
+          "operation": "Filter and verify concentration, water and contamination; sealed transfer",
+          "material_keys": [
+            "LIPF6"
+          ],
+          "equipment_ids": [
+            "BLEND",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e1ab8f2aa89978f1"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-270bd16f277d",
+      "description": "Electrolyte EC solvent",
+      "material_keys": [
+        "EC"
+      ],
+      "boundary": "Purchased battery-grade LiPF6, EC and EMC. No salt synthesis. Moisture-controlled compatible equipment mandatory.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Verify purity and moisture of received salt and solvents",
+          "material_keys": [
+            "EC"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "fdcf3789382c5ca5"
+        },
+        {
+          "sequence": 2,
+          "operation": "Meter solvent blend and dissolve salt in a compatible closed dry system",
+          "material_keys": [
+            "EC"
+          ],
+          "equipment_ids": [
+            "BLEND"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "87939e7b8caee5e8"
+        },
+        {
+          "sequence": 3,
+          "operation": "Filter and verify concentration, water and contamination; sealed transfer",
+          "material_keys": [
+            "EC"
+          ],
+          "equipment_ids": [
+            "BLEND",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e1ab8f2aa89978f1"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-050004a89f10",
+      "description": "Electrolyte EMC solvent",
+      "material_keys": [
+        "EMC"
+      ],
+      "boundary": "Purchased battery-grade LiPF6, EC and EMC. No salt synthesis. Moisture-controlled compatible equipment mandatory.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Verify purity and moisture of received salt and solvents",
+          "material_keys": [
+            "EMC"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "fdcf3789382c5ca5"
+        },
+        {
+          "sequence": 2,
+          "operation": "Meter solvent blend and dissolve salt in a compatible closed dry system",
+          "material_keys": [
+            "EMC"
+          ],
+          "equipment_ids": [
+            "BLEND"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "87939e7b8caee5e8"
+        },
+        {
+          "sequence": 3,
+          "operation": "Filter and verify concentration, water and contamination; sealed transfer",
+          "material_keys": [
+            "EMC"
+          ],
+          "equipment_ids": [
+            "BLEND",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e1ab8f2aa89978f1"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-c52f22f9a080",
+      "description": "Separator PP layers",
+      "material_keys": [
+        "PP"
+      ],
+      "boundary": "Assume PP/PE feedstock converted to multilayer microporous film; actual dry/wet process, layer joining and coating binder are absent. Purchased qualified film is an alternative.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Form PP/PE precursor films; orient / create microporosity; join specified layers",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "FILM"
+          ],
+          "condition": "Selected multilayer-film scenario; porosity-generation and lamination recipe unconfirmed.",
+          "shared_process_key": "2fc2c6e684024784"
+        },
+        {
+          "sequence": 3,
+          "operation": "Apply ceramic coating, dry, slit and inspect permeability, integrity and thickness",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "ROLL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "6cbeebceffc4825b"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-4a01c81705b1",
+      "description": "Separator PE layer",
+      "material_keys": [
+        "PE"
+      ],
+      "boundary": "Assume PP/PE feedstock converted to multilayer microporous film; actual dry/wet process, layer joining and coating binder are absent. Purchased qualified film is an alternative.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Form PP/PE precursor films; orient / create microporosity; join specified layers",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "FILM"
+          ],
+          "condition": "Selected multilayer-film scenario; porosity-generation and lamination recipe unconfirmed.",
+          "shared_process_key": "2fc2c6e684024784"
+        },
+        {
+          "sequence": 3,
+          "operation": "Apply ceramic coating, dry, slit and inspect permeability, integrity and thickness",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "ROLL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "6cbeebceffc4825b"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-a76821b0cb8d",
+      "description": "Separator ceramic coating",
+      "material_keys": [
+        "ALUMINA"
+      ],
+      "boundary": "Assume PP/PE feedstock converted to multilayer microporous film; actual dry/wet process, layer joining and coating binder are absent. Purchased qualified film is an alternative.",
+      "steps": [
+        {
+          "sequence": 2,
+          "operation": "Disperse purchased alumina into qualified coating suspension",
+          "material_keys": [
+            "ALUMINA"
+          ],
+          "equipment_ids": [
+            "MIX"
+          ],
+          "condition": "Coating binder and carrier are missing; do not infer exact recipe.",
+          "shared_process_key": "2400238d34bfc7ae"
+        },
+        {
+          "sequence": 3,
+          "operation": "Apply ceramic coating, dry, slit and inspect permeability, integrity and thickness",
+          "material_keys": [
+            "ALUMINA"
+          ],
+          "equipment_ids": [
+            "ROLL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "6cbeebceffc4825b"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-8aa88749fe8d",
+      "description": "Cell can",
+      "material_keys": [
+        "AL_CASE"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "36e6956c6c1b5121"
+        },
+        {
+          "sequence": 2,
+          "operation": "Multi-stage deep draw / redraw can body; trim rim",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "CANS"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ed154fef2b6e4980"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean, inspect wall thickness / cracks and leak integrity",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ATEQ-F620",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "242c0c9c08485361"
+        },
+        {
+          "sequence": 4,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "8d1fe58494ff0116"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "887550cd0b653bf8"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-fc174ebb53e8",
+      "description": "Cell lid/cap",
+      "material_keys": [
+        "AL_CASE"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "02385eb9e94799b0"
+        },
+        {
+          "sequence": 2,
+          "operation": "Stamp lid features; assemble qualified vent / terminal interfaces",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "41a1948b8a65193b"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect sealing and vent interfaces; leak-test subassembly",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2456ebd3f0405b8f"
+        },
+        {
+          "sequence": 4,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "a0d0d2f433be2e1a"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "da622271d991555b"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-124adab8ab0a",
+      "description": "Cell terminal metal",
+      "material_keys": [
+        "CU"
+      ],
+      "boundary": "Assume copper terminal stock; billet/bar versus stamping route depends on drawing.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Cut copper stock; form or turn terminal body",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "KASTO-WIN",
+            "HAAS-ST20"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "5395e136372a776d"
+        },
+        {
+          "sequence": 2,
+          "operation": "Machine contact / fastening features; deburr and clean",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "HAAS-VF2",
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "4b6ee4bac23385dd"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect dimensions and interface resistance",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "dadce393632ac5cf"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-41438c8b3b19",
+      "description": "Terminal nickel finish",
+      "material_keys": [
+        "NI"
+      ],
+      "boundary": "Finish material is deposited onto a substrate, not manufactured as a separate freestanding part. Substrate linkage, deposit thickness and chemistry require drawing.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive formed substrate; clean, activate and mask functional areas",
+          "material_keys": [
+            "NI"
+          ],
+          "equipment_ids": [
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b7ba05c5d65172bf"
+        },
+        {
+          "sequence": 2,
+          "operation": "Deposit specified metal; rinse / dry and verify thickness and adhesion",
+          "material_keys": [
+            "NI"
+          ],
+          "equipment_ids": [
+            "PLATE",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ba0c73230ff2aaab"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-7dcd34ca11ef",
+      "description": "Terminal seals/insulators",
+      "material_keys": [
+        "PP"
+      ],
+      "boundary": "Assume purchased resin/compound or qualified semifinished stock. Resin grade, fillers, shrinkage and mold geometry need confirmation.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Dry / compound resin as required; use premixed compound if supplied",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "COMPOUND"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "be95d1aaf394fbe1"
+        },
+        {
+          "sequence": 2,
+          "operation": "Injection mold specified geometry; cool and trim gates",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "857a96b9abb04d96"
+        },
+        {
+          "sequence": 3,
+          "operation": "Condition / finish edges and inspect part",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "7b25b076a73dcaec"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-a39d66878db4",
+      "description": "Cell outer insulating sleeve",
+      "material_keys": [
+        "PET"
+      ],
+      "boundary": "Assume purchased qualified film/sheet; upstream polymerization and bulk film manufacture excluded.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Nest and knife/die cut sheet or film to drawing (omit if supplied cut)",
+          "material_keys": [
+            "PET"
+          ],
+          "equipment_ids": [
+            "ZUND-G3"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "871912eb2e0177c0"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form / laminate or seam only if required by geometry",
+          "material_keys": [
+            "PET"
+          ],
+          "equipment_ids": [
+            "ROLL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f7526c88e9e2e62d"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect edges, dimensions and dielectric integrity",
+          "material_keys": [
+            "PET"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "736536088f9f2a79"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-ab6d5c4946c2",
+      "description": "Cell adhesive/sealant",
+      "material_keys": [
+        "EPOXY"
+      ],
+      "boundary": "Use qualified adhesive system; BOM resin allocation is not a complete hardener/additive recipe.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive / qualify adhesive system; mix and degas as specified",
+          "material_keys": [
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "MIX",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0969d2de33ed9cbb"
+        },
+        {
+          "sequence": 2,
+          "operation": "Meter and dispense onto prepared mating surfaces",
+          "material_keys": [
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "DISPENSE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0bf87da240b13e22"
+        },
+        {
+          "sequence": 3,
+          "operation": "Fixture, cure and inspect bond / seal",
+          "material_keys": [
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "CURE",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e160ff1721730772"
+        }
+      ],
+      "integration_start": "CELL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-8e25f49264fe",
+      "description": "Internal frame/end plates",
+      "material_keys": [
+        "AL_6061"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1d91c97dd4de1134"
+        },
+        {
+          "sequence": 2,
+          "operation": "Bend / machine end-plate and frame features",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "bfee11d3e2a9003b"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "eee754a923696de2"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "9845648075ad24a2"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-47ec0f0552e0",
+      "description": "Internal steel restraints",
+      "material_keys": [
+        "STEEL"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "51d5a367b04dda3c"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form restraint profile",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "faa8a9508e863950"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "5b2bb331aea5f618"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "885a83b60c68b167"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-fc02e0446961",
+      "description": "Internal copper links",
+      "material_keys": [
+        "CU"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f53169beab47d191"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form conductor / bend and machine connection features if required",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "fa50f5abe22beeaa"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "be9622ac1ca7b956"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c6dc35d60888f12d"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-b3b517fbcdc9",
+      "description": "Interconnect insulators",
+      "material_keys": [
+        "PP"
+      ],
+      "boundary": "Assume purchased resin/compound or qualified semifinished stock. Resin grade, fillers, shrinkage and mold geometry need confirmation.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Dry / compound resin as required; use premixed compound if supplied",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "COMPOUND"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2711ace9a40f1501"
+        },
+        {
+          "sequence": 2,
+          "operation": "Injection mold specified geometry; cool and trim gates",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d100e8fd04e90a03"
+        },
+        {
+          "sequence": 3,
+          "operation": "Condition / finish edges and inspect part",
+          "material_keys": [
+            "PP"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f66e825cc766f785"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-7ab774080b37",
+      "description": "Cell spacers/liners",
+      "material_keys": [
+        "PET"
+      ],
+      "boundary": "Assume purchased qualified film/sheet; upstream polymerization and bulk film manufacture excluded.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Nest and knife/die cut sheet or film to drawing (omit if supplied cut)",
+          "material_keys": [
+            "PET"
+          ],
+          "equipment_ids": [
+            "ZUND-G3"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ed568633c796ab91"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form / laminate or seam only if required by geometry",
+          "material_keys": [
+            "PET"
+          ],
+          "equipment_ids": [
+            "ROLL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "089454b75f74c4e1"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect edges, dimensions and dielectric integrity",
+          "material_keys": [
+            "PET"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "8265a61e41d7dd82"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-cd73eba8e09b",
+      "description": "Internal elastomer pads",
+      "material_keys": [
+        "PDMS"
+      ],
+      "boundary": "Assume purchased polymer with qualified filler / cure package; missing recipe ingredients are not inferred from constituent masses.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Meter polymer and stated fillers; mix / degas compound",
+          "material_keys": [
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "MIX"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c5b98d0f3511a698"
+        },
+        {
+          "sequence": 2,
+          "operation": "Mold / form required geometry and vulcanize or cure",
+          "material_keys": [
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "3628192365d42573"
+        },
+        {
+          "sequence": 3,
+          "operation": "Trim and inspect dimensions, compression and sealing performance",
+          "material_keys": [
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "339079c9f04fe983"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-3673ce30586d",
+      "description": "Internal adhesive",
+      "material_keys": [
+        "EPOXY"
+      ],
+      "boundary": "Use qualified adhesive system; BOM resin allocation is not a complete hardener/additive recipe.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive / qualify adhesive system; mix and degas as specified",
+          "material_keys": [
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "MIX",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2a6fbec70426b922"
+        },
+        {
+          "sequence": 2,
+          "operation": "Meter and dispense onto prepared mating surfaces",
+          "material_keys": [
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "DISPENSE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "402324322372a7b8"
+        },
+        {
+          "sequence": 3,
+          "operation": "Fixture, cure and inspect bond / seal",
+          "material_keys": [
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "CURE",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "27fc5c11ed57a1d6"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-9fc0d27bcabc",
+      "description": "Internal metal finish",
+      "material_keys": [
+        "NI"
+      ],
+      "boundary": "Finish material is deposited onto a substrate, not manufactured as a separate freestanding part. Substrate linkage, deposit thickness and chemistry require drawing.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive formed substrate; clean, activate and mask functional areas",
+          "material_keys": [
+            "NI"
+          ],
+          "equipment_ids": [
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "bc80da7721c269e4"
+        },
+        {
+          "sequence": 2,
+          "operation": "Deposit specified metal; rinse / dry and verify thickness and adhesion",
+          "material_keys": [
+            "NI"
+          ],
+          "equipment_ids": [
+            "PLATE",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "7a38c8938f2e6337"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-1e65a947cde8",
+      "description": "Base blank",
+      "material_keys": [
+        "AL_6061"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c44885e853e7b6fe"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form base flanges; machine interfaces; join ribs only if specified",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100",
+            "HAAS-VF2",
+            "WELD"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "32c51084abc22e80"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1817d61cbd038fbf"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "134f133a1a18b50d"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-98b1ba651ed2",
+      "description": "Wall shell",
+      "material_keys": [
+        "AL_6061"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b3af388a26fa54c4"
+        },
+        {
+          "sequence": 2,
+          "operation": "Bend walls / corners; join seams and inspect joints",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100",
+            "WELD"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "caebeaf798849cff"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "dc20b8dbde92e7f4"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d5e65bd4c7734f7e"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-2794928bb448",
+      "description": "Lid blank",
+      "material_keys": [
+        "AL_6061"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "4ee0e822c2c32025"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form lid flanges and sealing features",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "40f58623d45d03ac"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2e813f62a1b8aeed"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d2402c933226891a"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-7e8ee12c6f15",
+      "description": "Perimeter gasket",
+      "material_keys": [
+        "PDMS",
+        "SILICA"
+      ],
+      "boundary": "Assume purchased polymer with qualified filler / cure package; missing recipe ingredients are not inferred from constituent masses.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Meter polymer and stated fillers; mix / degas compound",
+          "material_keys": [
+            "PDMS",
+            "SILICA"
+          ],
+          "equipment_ids": [
+            "MIX"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1db146f7698a4f96"
+        },
+        {
+          "sequence": 2,
+          "operation": "Mold / form required geometry and vulcanize or cure",
+          "material_keys": [
+            "PDMS",
+            "SILICA"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "60611fa487f3a907"
+        },
+        {
+          "sequence": 3,
+          "operation": "Trim and inspect dimensions, compression and sealing performance",
+          "material_keys": [
+            "PDMS",
+            "SILICA"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2cd87b9f420a4ee2"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-b4c8a6905f41",
+      "description": "Two support rails per column",
+      "material_keys": [
+        "AL_6061"
+      ],
+      "boundary": "Assume structural aluminum extrusion purchased to profile. Extrusion die and alloy/temper are not confirmed.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Extrude rail profile only if raw billet boundary is selected",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "SMS-HYBREX"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1cf1c5ee8eeda561"
+        },
+        {
+          "sequence": 2,
+          "operation": "Cut rail lengths; machine mounting holes and end features",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "KASTO-WIN",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "a31adb471e7fc9a2"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "51dc20962d368c60"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "991da2a0a7082fb0"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-6d618d3888e3",
+      "description": "Two retaining straps per module",
+      "material_keys": [
+        "STEEL",
+        "ZN"
+      ],
+      "boundary": "Assume steel sheet/strip plus zinc finish. Cut/form before plating; coating and any embrittlement relief must follow qualified specification.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / pierce steel; bend to required profile",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030",
+            "TRUMPF-3100"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d9a0622f1676fd11"
+        },
+        {
+          "sequence": 2,
+          "operation": "Clean substrate and zinc plate; rinse / dry / specified post-treatment",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ad38fa865bc769a1"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect dimensions, coating thickness and adhesion",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e99558352de4a365"
+        }
+      ],
+      "integration_start": "MODULE",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-d203d094ed2d",
+      "description": "Eight mounting brackets",
+      "material_keys": [
+        "STEEL",
+        "ZN"
+      ],
+      "boundary": "Assume steel sheet/strip plus zinc finish. Cut/form before plating; coating and any embrittlement relief must follow qualified specification.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / pierce steel; bend to required profile",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030",
+            "TRUMPF-3100"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0a79d6ae67dfca78"
+        },
+        {
+          "sequence": 2,
+          "operation": "Clean substrate and zinc plate; rinse / dry / specified post-treatment",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c5e1dd655f28126c"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect dimensions, coating thickness and adhesion",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "bbbfff97e637fa7a"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-b1f27a10d2a8",
+      "description": "Lid M6 bolt/washer kits",
+      "material_keys": [
+        "STEEL",
+        "ZN"
+      ],
+      "boundary": "Kit contains bolts AND washers. Counts, bolt property class, washer geometry and steel grade missing; separate production branches are not alternative machines for one part.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Bolt branch: prepare purchased wire; cold head bolt body and roll thread",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "SACMA-SP28"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "a4a158cfabb1edf0"
+        },
+        {
+          "sequence": 2,
+          "operation": "Washer branch: blank / punch washer from strip; deburr",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "ROSLER-R125"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0429638e9733df91"
+        },
+        {
+          "sequence": 3,
+          "operation": "Heat treat bolts / washers only when required by property specification",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "NABERTHERM-N41"
+          ],
+          "condition": "Conditional, not justified solely by material name; qualify thread rolling / heat-treatment order.",
+          "shared_process_key": "6ca5c4124f060a3d"
+        },
+        {
+          "sequence": 4,
+          "operation": "Clean; zinc plate each part; qualified post-treatment if required",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c5ee0b5c4917d45e"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect thread gauges, hardness, coating and dimensions; count / kit",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "31dba3cd83b608da"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-63bc2245ecbf",
+      "description": "Module and mount M8 kits",
+      "material_keys": [
+        "STEEL",
+        "ZN"
+      ],
+      "boundary": "Kit contains bolts AND washers. Counts, bolt property class, washer geometry and steel grade missing; separate production branches are not alternative machines for one part.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Bolt branch: prepare purchased wire; cold head bolt body and roll thread",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "SACMA-SP28"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e91a8dd9718e6e21"
+        },
+        {
+          "sequence": 2,
+          "operation": "Washer branch: blank / punch washer from strip; deburr",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "ROSLER-R125"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "7d6173ca2cc259a2"
+        },
+        {
+          "sequence": 3,
+          "operation": "Heat treat bolts / washers only when required by property specification",
+          "material_keys": [
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "NABERTHERM-N41"
+          ],
+          "condition": "Conditional, not justified solely by material name; qualify thread rolling / heat-treatment order.",
+          "shared_process_key": "56bf7f92a1684021"
+        },
+        {
+          "sequence": 4,
+          "operation": "Clean; zinc plate each part; qualified post-treatment if required",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "92ed8b3e45047b72"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect thread gauges, hardness, coating and dimensions; count / kit",
+          "material_keys": [
+            "STEEL",
+            "ZN"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d7ac87a532b74839"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-27db783b86fe",
+      "description": "One cold plate per module",
+      "material_keys": [
+        "AL_CASE"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated. Selected welded two-piece cold-plate scenario; extruded / brazed alternative unresolved.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ffbe6ce937318599"
+        },
+        {
+          "sequence": 2,
+          "operation": "Machine / stamp coolant channels and mating cover geometry",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "HAAS-VF2",
+            "AIDA-NC1"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "9ae9293e1e9ce290"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean interfaces; laser weld configured cover and ports",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "WELD"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "84efb5a8c58c6a90"
+        },
+        {
+          "sequence": 4,
+          "operation": "Pressure / leak test channels; inspect flatness and flow",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ATEQ-F620",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "df2df90b1bd3348e"
+        },
+        {
+          "sequence": 5,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "50d5043a83deac3c"
+        },
+        {
+          "sequence": 6,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "cec907eac5b2b909"
+        }
+      ],
+      "integration_start": "COOL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-93cf9debd5c1",
+      "description": "Two manifold tubes",
+      "material_keys": [
+        "AL_CASE"
+      ],
+      "boundary": "STOCK CONFLICT: component says tube; material says cell-casing sheet. Selected purchased tube assumption must be resolved. If sheet is literal, roll-form and longitudinally seam-weld before equivalent downstream steps.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Cut assumed tube stock; deburr",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "KASTO-WIN"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c78bac85931c2b7f"
+        },
+        {
+          "sequence": 2,
+          "operation": "Bend only if drawing requires; machine / join branch ports",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "BLM-ETURN",
+            "HAAS-VF2",
+            "WELD"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "460bfde64d81311a"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean, pressure/leak-test and inspect tube assembly",
+          "material_keys": [
+            "AL_CASE"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "3b2ca418d68eb828"
+        }
+      ],
+      "integration_start": "COOL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-d5dbc87f60c0",
+      "description": "Plate/manifold fittings",
+      "material_keys": [
+        "BRASS",
+        "EPDM",
+        "SS304"
+      ],
+      "boundary": "Assume brass / stainless fitting bodies and EPDM seals. No dimensions or seal formulation.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Turn and drill fitting bodies; cut thread / sealing features; clean",
+          "material_keys": [
+            "BRASS",
+            "SS304"
+          ],
+          "equipment_ids": [
+            "HAAS-ST20",
+            "HAAS-VF2",
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e1d157a3788e42c8"
+        },
+        {
+          "sequence": 2,
+          "operation": "Mold / cure EPDM seals and trim",
+          "material_keys": [
+            "EPDM"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "7f5612773186cd74"
+        },
+        {
+          "sequence": 3,
+          "operation": "Assemble seal to fitting; gauge and leak-test",
+          "material_keys": [
+            "BRASS",
+            "EPDM",
+            "SS304"
+          ],
+          "equipment_ids": [
+            "QA",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b958a924c2c9ece3"
+        }
+      ],
+      "integration_start": "COOL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-1b052d4d5056",
+      "description": "Module TIM sheets",
+      "material_keys": [
+        "ALUMINA",
+        "PDMS"
+      ],
+      "boundary": "Assume alumina-filled silicone TIM. Loading basis retained, but conductivity, cure system and target thickness absent.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Mix alumina and silicone with qualified cure system; degas",
+          "material_keys": [
+            "ALUMINA",
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "MIX"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "198b50b7cd87dfd6"
+        },
+        {
+          "sequence": 2,
+          "operation": "Cast / calender sheet, cure and cut pads",
+          "material_keys": [
+            "ALUMINA",
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "ROLL",
+            "CURE",
+            "ZUND-G3"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "a22d4ba756816a15"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect thickness, thermal properties and dielectric isolation",
+          "material_keys": [
+            "ALUMINA",
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ab71cb7a744d9232"
+        }
+      ],
+      "integration_start": "COOL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-deba1e1d23c9",
+      "description": "Coolant fill",
+      "material_keys": [
+        "EG",
+        "WATER"
+      ],
+      "boundary": "Purchased EG and deionized water. Inhibitor package and approved coolant grade not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Meter and blend coolant constituents; filter",
+          "material_keys": [
+            "EG",
+            "WATER"
+          ],
+          "equipment_ids": [
+            "BLEND"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d8b298c1c864af81"
+        },
+        {
+          "sequence": 2,
+          "operation": "Verify mixture concentration and compatibility; sealed hold for filling",
+          "material_keys": [
+            "EG",
+            "WATER"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "31ca1f285238305c"
+        }
+      ],
+      "integration_start": "COOL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-c38f65de443d",
+      "description": "Three metres coolant hose",
+      "material_keys": [
+        "CARBON_BLACK",
+        "EPDM",
+        "SILICA"
+      ],
+      "boundary": "Assume filled EPDM hose. Reinforcement, cure package, inner/outer diameter and pressure rating missing.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Mix EPDM, carbon black and silica with qualified cure package",
+          "material_keys": [
+            "CARBON_BLACK",
+            "EPDM",
+            "SILICA"
+          ],
+          "equipment_ids": [
+            "MIX"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1a5361aac64bd81e"
+        },
+        {
+          "sequence": 2,
+          "operation": "Extrude hose; add reinforcement only if design requires",
+          "material_keys": [
+            "CARBON_BLACK",
+            "EPDM",
+            "SILICA"
+          ],
+          "equipment_ids": [
+            "HOSE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f88d9325c63eddc9"
+        },
+        {
+          "sequence": 3,
+          "operation": "Vulcanize; cool, cut lengths and finish ends",
+          "material_keys": [
+            "CARBON_BLACK",
+            "EPDM",
+            "SILICA"
+          ],
+          "equipment_ids": [
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "5e8d09615e78c84f"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect bore, pressure/leak performance and cleanliness",
+          "material_keys": [
+            "CARBON_BLACK",
+            "EPDM",
+            "SILICA"
+          ],
+          "equipment_ids": [
+            "QA",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0362f37ab80140dc"
+        }
+      ],
+      "integration_start": "COOL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-6d3e570f3ce3",
+      "description": "Hose couplers and clamps",
+      "material_keys": [
+        "EPDM",
+        "GLASS",
+        "PA66",
+        "SS304"
+      ],
+      "boundary": "Assume glass-filled PA66 coupler, stainless clamp and EPDM seal; reinforcement ratio is allocation, not a validated compound specification.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Compound / dry PA66 and glass; injection mold coupler",
+          "material_keys": [
+            "GLASS",
+            "PA66"
+          ],
+          "equipment_ids": [
+            "COMPOUND",
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1a1cc2bf512f985d"
+        },
+        {
+          "sequence": 2,
+          "operation": "Blank, form and finish stainless clamp; install purchased screw if needed",
+          "material_keys": [
+            "SS304"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "TRUMPF-3100"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c90562a68814651d"
+        },
+        {
+          "sequence": 3,
+          "operation": "Mold and cure EPDM seal",
+          "material_keys": [
+            "EPDM"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2abebf4fb49f4eab"
+        },
+        {
+          "sequence": 4,
+          "operation": "Assemble coupler, seal and clamp; inspect / leak-test",
+          "material_keys": [
+            "EPDM",
+            "GLASS",
+            "PA66",
+            "SS304"
+          ],
+          "equipment_ids": [
+            "QA",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b664c4f6683b6c0b"
+        }
+      ],
+      "integration_start": "COOL",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-d5f60aa2ac00",
+      "description": "Series copper links",
+      "material_keys": [
+        "CU"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "073117d10d525864"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form conductor / bend and machine connection features if required",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e1915cdcc3522b2f"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e7f118fc5ca1bf63"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "71c45e164d34486c"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-27adcef95afb",
+      "description": "Series link insulating covers",
+      "material_keys": [
+        "PE"
+      ],
+      "boundary": "Assume purchased qualified film/sheet; upstream polymerization and bulk film manufacture excluded.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Nest and knife/die cut sheet or film to drawing (omit if supplied cut)",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "ZUND-G3"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "bda4ebdd3f1ca1d4"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form / laminate or seam only if required by geometry",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "ROLL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "78449a30855a3772"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect edges, dimensions and dielectric integrity",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1a3dffcd7a29b964"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-70fd59fb3fa5",
+      "description": "Positive/negative output conductors",
+      "material_keys": [
+        "CU"
+      ],
+      "boundary": "Conductor architecture unresolved: selected flexible purchased copper wire/cable; rigid busbar would require cut/form route instead.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Strand drawn copper wires or accept qualified prestranded cable",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "BRAID"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "34aa99d834f366e7"
+        },
+        {
+          "sequence": 2,
+          "operation": "Cut / terminate conductor; inspect crimp or weld and resistance",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "QA",
+            "ULTRA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "3e792782606055ef"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-64689d44d59e",
+      "description": "Output conductor insulation",
+      "material_keys": [
+        "PE"
+      ],
+      "boundary": "Assume PE insulation extruded onto conductor R063; cross-section, wall and crosslinking requirement not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Extrude PE insulation over conductor; cool / inspect wall",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "CABLE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e8e87069385d0826"
+        },
+        {
+          "sequence": 2,
+          "operation": "Cut / strip end lengths and verify dielectric integrity",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c5dc20a22fadf696"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-5c953f3c4495",
+      "description": "Two main contactors",
+      "material_keys": [
+        "AG",
+        "ALUMINA",
+        "CU",
+        "EPOXY",
+        "GLASS",
+        "NI",
+        "PBT",
+        "STEEL"
+      ],
+      "boundary": "Proposed component manufacturing scenario. Metal/polymer allocations do not identify every internal part. Purchased qualified contactor is the default alternative until a detailed drawing and sub-BOM exist.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Form copper current paths / terminals; stamp magnetic steel parts",
+          "material_keys": [
+            "CU",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "dd5275deb886933f"
+        },
+        {
+          "sequence": 2,
+          "operation": "Compound glass-filled PBT; injection mold housing",
+          "material_keys": [
+            "GLASS",
+            "PBT"
+          ],
+          "equipment_ids": [
+            "COMPOUND",
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "17b648cca024db0b"
+        },
+        {
+          "sequence": 3,
+          "operation": "Accept qualified alumina insulator; inspect before assembly",
+          "material_keys": [
+            "ALUMINA"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "3f4da1b3ee6c0dd4"
+        },
+        {
+          "sequence": 4,
+          "operation": "Prepare silver / nickel contact surfaces per specified contact architecture",
+          "material_keys": [
+            "AG",
+            "NI"
+          ],
+          "equipment_ids": [
+            "PLATE",
+            "QA"
+          ],
+          "condition": "Ag/Ni may be a contact alloy rather than separate plated layers. Use qualified purchased contact buttons until resolved.",
+          "shared_process_key": "bbd194168cfdf441"
+        },
+        {
+          "sequence": 5,
+          "operation": "Wind insulated copper coil and assemble magnetic actuator, contacts and insulators",
+          "material_keys": [
+            "AG",
+            "ALUMINA",
+            "CU",
+            "NI",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "COIL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "3bf7da25a1ad6161"
+        },
+        {
+          "sequence": 6,
+          "operation": "Dispense epoxy for specified encapsulation / bonding and cure",
+          "material_keys": [
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "DISPENSE",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1c03e0e5671e399b"
+        },
+        {
+          "sequence": 7,
+          "operation": "Assemble housing and mechanism; test coil, contact resistance, isolation and switching",
+          "material_keys": [
+            "AG",
+            "ALUMINA",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "c24108c97d0b2474"
+        }
+      ],
+      "integration_start": "BDU",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-8c14055d2105",
+      "description": "HV fuse",
+      "material_keys": [
+        "AG",
+        "ALUMINA",
+        "CU",
+        "PA66",
+        "SILICA",
+        "SN"
+      ],
+      "boundary": "Proposed component manufacturing scenario. Metal/polymer allocations do not identify every internal part. Purchased qualified HV fuse is the default alternative until a detailed drawing and sub-BOM exist.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Form copper terminal / fuse conductor geometry",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e1e4c1abe0446451"
+        },
+        {
+          "sequence": 2,
+          "operation": "Receive qualified alumina tube and inspect",
+          "material_keys": [
+            "ALUMINA"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0a2b8ac08df74b61"
+        },
+        {
+          "sequence": 3,
+          "operation": "Form / fit silver fuse element and tin finish or joint as specified",
+          "material_keys": [
+            "AG",
+            "SN"
+          ],
+          "equipment_ids": [
+            "FUSE",
+            "PLATE"
+          ],
+          "condition": "Fuse element topology, rating and tin role cannot be established from mass allocation.",
+          "shared_process_key": "8730113f44404068"
+        },
+        {
+          "sequence": 4,
+          "operation": "Mold PA66 housing / insulating features",
+          "material_keys": [
+            "PA66"
+          ],
+          "equipment_ids": [
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2706b8dfe22e21ff"
+        },
+        {
+          "sequence": 5,
+          "operation": "Join element and terminals in tube; dose dry silica arc-quench filler; seal",
+          "material_keys": [
+            "AG",
+            "ALUMINA",
+            "CU",
+            "PA66",
+            "SILICA",
+            "SN"
+          ],
+          "equipment_ids": [
+            "FUSE"
+          ],
+          "condition": "Dedicated fuse assembly / filler dosing stations required; exact machine model unresolved.",
+          "shared_process_key": "a7c7e056f748dab9"
+        },
+        {
+          "sequence": 6,
+          "operation": "Inspect resistance, dielectric integrity and qualified fuse performance sampling",
+          "material_keys": [
+            "AG",
+            "ALUMINA",
+            "CU",
+            "PA66",
+            "SILICA",
+            "SN"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "a19637ac3e037007"
+        }
+      ],
+      "integration_start": "BDU",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-9f31ad5df25d",
+      "description": "Service disconnect",
+      "material_keys": [
+        "CU",
+        "GLASS",
+        "PBT",
+        "PDMS",
+        "STEEL"
+      ],
+      "boundary": "Proposed component manufacturing scenario. Metal/polymer allocations do not identify every internal part. Purchased qualified service disconnect is the default alternative until a detailed drawing and sub-BOM exist.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Stamp / machine copper contacts and steel mechanism",
+          "material_keys": [
+            "CU",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "a43098bc10a896b0"
+        },
+        {
+          "sequence": 2,
+          "operation": "Compound glass-filled PBT and mold housing",
+          "material_keys": [
+            "GLASS",
+            "PBT"
+          ],
+          "equipment_ids": [
+            "COMPOUND",
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "7cb4622f3d365a41"
+        },
+        {
+          "sequence": 3,
+          "operation": "Mold / cure silicone seals",
+          "material_keys": [
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "5b81f154aae2a027"
+        },
+        {
+          "sequence": 4,
+          "operation": "Assemble contacts, interlock and seals; test resistance, dielectric and mechanical function",
+          "material_keys": [
+            "CU",
+            "GLASS",
+            "PBT",
+            "PDMS",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "f108d5becb03892e"
+        }
+      ],
+      "integration_start": "BDU",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-0b59245ff33a",
+      "description": "Precharge relay and resistor",
+      "material_keys": [
+        "ALUMINA",
+        "CU",
+        "EPOXY",
+        "NI",
+        "PBT",
+        "STEEL"
+      ],
+      "boundary": "Proposed component manufacturing scenario. Metal/polymer allocations do not identify every internal part. Purchased qualified precharge relay and resistor is the default alternative until a detailed drawing and sub-BOM exist.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive ceramic former; prepare specified resistive element",
+          "material_keys": [
+            "ALUMINA",
+            "NI"
+          ],
+          "equipment_ids": [
+            "RESIST",
+            "QA"
+          ],
+          "condition": "Nickel allocation does not specify resistor alloy, film composition or resistance. No pure-nickel resistor recipe asserted.",
+          "shared_process_key": "0e5dfce00ca01e59"
+        },
+        {
+          "sequence": 2,
+          "operation": "Form terminals and magnetic parts; wind qualified coil / assemble relay",
+          "material_keys": [
+            "CU",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "COIL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "145dfc61029456b0"
+        },
+        {
+          "sequence": 3,
+          "operation": "Mold PBT housing; dispense epoxy insulation / encapsulation and cure",
+          "material_keys": [
+            "EPOXY",
+            "PBT"
+          ],
+          "equipment_ids": [
+            "ARBURG-320C",
+            "DISPENSE",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b80b66483e13147a"
+        },
+        {
+          "sequence": 4,
+          "operation": "Integrate relay and resistor; verify resistance, isolation, switching and heat rise",
+          "material_keys": [
+            "ALUMINA",
+            "CU",
+            "EPOXY",
+            "NI",
+            "PBT",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "439dd55f5f4817d2"
+        }
+      ],
+      "integration_start": "BDU",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-a496b62beee4",
+      "description": "HV connector pair",
+      "material_keys": [
+        "CU",
+        "GLASS",
+        "NI",
+        "PBT",
+        "PDMS",
+        "SN"
+      ],
+      "boundary": "Proposed component manufacturing scenario. Metal/polymer allocations do not identify every internal part. Purchased qualified HV connector is the default alternative until a detailed drawing and sub-BOM exist.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Stamp / machine copper contacts",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d1274f0c52ca658b"
+        },
+        {
+          "sequence": 2,
+          "operation": "Deposit specified nickel underlayer / tin finish; inspect coating",
+          "material_keys": [
+            "CU",
+            "NI",
+            "SN"
+          ],
+          "equipment_ids": [
+            "PLATE",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e511a604483c575e"
+        },
+        {
+          "sequence": 3,
+          "operation": "Compound glass-filled PBT and mold housing",
+          "material_keys": [
+            "GLASS",
+            "PBT"
+          ],
+          "equipment_ids": [
+            "COMPOUND",
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "88f549847d580d44"
+        },
+        {
+          "sequence": 4,
+          "operation": "Mold silicone seals",
+          "material_keys": [
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e648ddefa55f1ea2"
+        },
+        {
+          "sequence": 5,
+          "operation": "Insert contacts and seals; test retention, resistance, isolation and ingress",
+          "material_keys": [
+            "CU",
+            "GLASS",
+            "NI",
+            "PBT",
+            "PDMS",
+            "SN"
+          ],
+          "equipment_ids": [
+            "ELECTEST",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ba68c200addd6e05"
+        }
+      ],
+      "integration_start": "BDU",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-abdaf5365706",
+      "description": "BDU enclosure and internal mounting",
+      "material_keys": [
+        "AL_6061",
+        "PDMS",
+        "STEEL"
+      ],
+      "boundary": "Assume sheet-metal BDU enclosure, steel mounts and silicone sealing. Drawings and enclosure joint design absent.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Cut, bend and machine aluminum enclosure and steel mounts; clean",
+          "material_keys": [
+            "AL_6061",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030",
+            "TRUMPF-3100",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "34cfc03134fe6fc1"
+        },
+        {
+          "sequence": 2,
+          "operation": "Mold / cure silicone seal",
+          "material_keys": [
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "6418c5e57babf744"
+        },
+        {
+          "sequence": 3,
+          "operation": "Assemble enclosure and seal; inspect mounting and ingress interfaces",
+          "material_keys": [
+            "AL_6061",
+            "PDMS",
+            "STEEL"
+          ],
+          "equipment_ids": [
+            "QA",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "737cd2b00196a7c5"
+        }
+      ],
+      "integration_start": "BDU",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-2e293ef7bc7c",
+      "description": "Internal BDU conductors/insulation",
+      "material_keys": [
+        "CU",
+        "PA66"
+      ],
+      "boundary": "Assume formed copper BDU conductors with molded PA66 insulation; wire architecture remains an alternative.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Cut, form and machine copper connections; deburr / clean",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030",
+            "TRUMPF-3100",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1fa0506eb5121066"
+        },
+        {
+          "sequence": 2,
+          "operation": "Dry and mold PA66 insulator / overmold",
+          "material_keys": [
+            "PA66"
+          ],
+          "equipment_ids": [
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "aee263b3818cf6c8"
+        },
+        {
+          "sequence": 3,
+          "operation": "Assemble conductors and insulation; inspect dielectric and resistance",
+          "material_keys": [
+            "CU",
+            "PA66"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "14786b3f1f91c8e0"
+        }
+      ],
+      "integration_start": "BDU",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-74b0b87672a4",
+      "description": "Master BMS controller",
+      "material_keys": [
+        "ALUMINA",
+        "AU",
+        "CU",
+        "EPOXY",
+        "GLASS",
+        "NI",
+        "PBT",
+        "SI",
+        "SN",
+        "SOLDER"
+      ],
+      "boundary": "Constituent mass allocation, not an electronic component/netlist BOM. Assume purchased qualified copper-clad glass/epoxy laminate and packaged ICs/passives/connectors. Silicon wafer fabrication and precious-metal refining are outside this scenario.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive copper-clad glass/epoxy laminate; cut / drill / image board",
+          "material_keys": [
+            "CU",
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "PCB"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "5fab2696ef3f12c0"
+        },
+        {
+          "sequence": 2,
+          "operation": "Pattern copper; plate vias; clean and finish PCB",
+          "material_keys": [
+            "CU",
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "PCBETCH",
+            "PCBPLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "bd8db422a7e7b716"
+        },
+        {
+          "sequence": 3,
+          "operation": "Receive / inspect PBT connectors, ceramic passives and silicon ICs with specified finishes",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "NI",
+            "PBT",
+            "SI",
+            "SN"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Gold/nickel/tin may belong to board finish or component lead finishes; allocation does not identify placement. No wafer process is inferred.",
+          "shared_process_key": "b77d64701ef68743"
+        },
+        {
+          "sequence": 4,
+          "operation": "Stencil print SAC solder paste; place components and reflow",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "SMT",
+            "REFLOW"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "75135a60adb03974"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect joints; program firmware; ICT / functional / isolation tests",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "27098ee200a65fb0"
+        },
+        {
+          "sequence": 6,
+          "operation": "Apply encapsulation only if specified; final electrical test and traceability",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "DISPENSE",
+            "CURE",
+            "ELECTEST"
+          ],
+          "condition": "Conditional potting must not double-count epoxy already allocated to laminate.",
+          "shared_process_key": "73a10d6a30647f8f"
+        }
+      ],
+      "integration_start": "CONTROLS",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-8ad53ad6fd4c",
+      "description": "Eight-channel module monitors",
+      "material_keys": [
+        "ALUMINA",
+        "AU",
+        "CU",
+        "EPOXY",
+        "GLASS",
+        "NI",
+        "PBT",
+        "SI",
+        "SN",
+        "SOLDER"
+      ],
+      "boundary": "Constituent mass allocation, not an electronic component/netlist BOM. Assume purchased qualified copper-clad glass/epoxy laminate and packaged ICs/passives/connectors. Silicon wafer fabrication and precious-metal refining are outside this scenario.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive copper-clad glass/epoxy laminate; cut / drill / image board",
+          "material_keys": [
+            "CU",
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "PCB"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "12729fafa6b58cde"
+        },
+        {
+          "sequence": 2,
+          "operation": "Pattern copper; plate vias; clean and finish PCB",
+          "material_keys": [
+            "CU",
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "PCBETCH",
+            "PCBPLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "4c35618079bca44c"
+        },
+        {
+          "sequence": 3,
+          "operation": "Receive / inspect PBT connectors, ceramic passives and silicon ICs with specified finishes",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "NI",
+            "PBT",
+            "SI",
+            "SN"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Gold/nickel/tin may belong to board finish or component lead finishes; allocation does not identify placement. No wafer process is inferred.",
+          "shared_process_key": "3cf1e002bb2c646e"
+        },
+        {
+          "sequence": 4,
+          "operation": "Stencil print SAC solder paste; place components and reflow",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "SMT",
+            "REFLOW"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ff419ba462b49b1e"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect joints; program firmware; ICT / functional / isolation tests",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "fc9d927851aa9f9d"
+        },
+        {
+          "sequence": 6,
+          "operation": "Apply encapsulation only if specified; final electrical test and traceability",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "DISPENSE",
+            "CURE",
+            "ELECTEST"
+          ],
+          "condition": "Conditional potting must not double-count epoxy already allocated to laminate.",
+          "shared_process_key": "bbe936ee72def933"
+        }
+      ],
+      "integration_start": "CONTROLS",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-8a4bc5c360a3",
+      "description": "Sense harness copper",
+      "material_keys": [
+        "CU"
+      ],
+      "boundary": "Assume purchased drawn/stranded copper sense wire; gauge and terminal BOM missing.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Strand wire if necessary; cut, strip and crimp with qualified terminals",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "BRAID",
+            "CRIMP"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "03c1b1044dabc9ed"
+        },
+        {
+          "sequence": 2,
+          "operation": "Inspect crimp pull force and continuity; label harness",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1942d907c1473a4e"
+        }
+      ],
+      "integration_start": "CONTROLS",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-61adf02a833a",
+      "description": "Sense harness insulation",
+      "material_keys": [
+        "PE"
+      ],
+      "boundary": "PE insulation allocated to sense harness R121. Crosslinking not established.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Extrude PE over sense conductor; cool and inspect insulation wall",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "CABLE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d9493205e4c33cd2"
+        },
+        {
+          "sequence": 2,
+          "operation": "Spark / dielectric test; strip at termination locations",
+          "material_keys": [
+            "PE"
+          ],
+          "equipment_ids": [
+            "ELECTEST",
+            "CRIMP"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "4919c7cc65fad083"
+        }
+      ],
+      "integration_start": "CONTROLS",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-e3c3bfa8d0b5",
+      "description": "Connectors and temperature sensors",
+      "material_keys": [
+        "ALUMINA",
+        "CU",
+        "EPOXY",
+        "GLASS",
+        "PBT",
+        "SN"
+      ],
+      "boundary": "Assume connector plus purchased qualified temperature sensor. Alumina alone does not specify sensing chemistry or sensor technology.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Stamp copper terminals; apply tin finish and inspect",
+          "material_keys": [
+            "CU",
+            "SN"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "93abb2765c6e9014"
+        },
+        {
+          "sequence": 2,
+          "operation": "Compound glass-filled PBT; mold connector housing",
+          "material_keys": [
+            "GLASS",
+            "PBT"
+          ],
+          "equipment_ids": [
+            "COMPOUND",
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b6707fbb33f4c472"
+        },
+        {
+          "sequence": 3,
+          "operation": "Receive ceramic-based temperature sensor; dispense epoxy encapsulation / cure",
+          "material_keys": [
+            "ALUMINA",
+            "EPOXY"
+          ],
+          "equipment_ids": [
+            "QA",
+            "DISPENSE",
+            "CURE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "ce84f3c5cb59fe56"
+        },
+        {
+          "sequence": 4,
+          "operation": "Assemble contacts / sensor and harness interface; electrical and calibration checks",
+          "material_keys": [
+            "ALUMINA",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "PBT",
+            "SN"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1989a0f78051436b"
+        }
+      ],
+      "integration_start": "CONTROLS",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-b8e55f521468",
+      "description": "Isolation monitor/current sensor/HVIL",
+      "material_keys": [
+        "ALUMINA",
+        "AU",
+        "CU",
+        "EPOXY",
+        "GLASS",
+        "NI",
+        "PBT",
+        "SI",
+        "SN",
+        "SOLDER"
+      ],
+      "boundary": "Constituent mass allocation, not an electronic component/netlist BOM. Assume purchased qualified copper-clad glass/epoxy laminate and packaged ICs/passives/connectors. Silicon wafer fabrication and precious-metal refining are outside this scenario.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Receive copper-clad glass/epoxy laminate; cut / drill / image board",
+          "material_keys": [
+            "CU",
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "PCB"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "29ffb88795ca9538"
+        },
+        {
+          "sequence": 2,
+          "operation": "Pattern copper; plate vias; clean and finish PCB",
+          "material_keys": [
+            "CU",
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "PCBETCH",
+            "PCBPLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "b9e119af9f25c19c"
+        },
+        {
+          "sequence": 3,
+          "operation": "Receive / inspect PBT connectors, ceramic passives and silicon ICs with specified finishes",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "NI",
+            "PBT",
+            "SI",
+            "SN"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Gold/nickel/tin may belong to board finish or component lead finishes; allocation does not identify placement. No wafer process is inferred.",
+          "shared_process_key": "742253630766ec9d"
+        },
+        {
+          "sequence": 4,
+          "operation": "Stencil print SAC solder paste; place components and reflow",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "SMT",
+            "REFLOW"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0f604678b12dd9f6"
+        },
+        {
+          "sequence": 5,
+          "operation": "Inspect joints; program firmware; ICT / functional / isolation tests",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "9759e9cc7fa106dd"
+        },
+        {
+          "sequence": 6,
+          "operation": "Apply encapsulation only if specified; final electrical test and traceability",
+          "material_keys": [
+            "ALUMINA",
+            "AU",
+            "CU",
+            "EPOXY",
+            "GLASS",
+            "NI",
+            "PBT",
+            "SI",
+            "SN",
+            "SOLDER"
+          ],
+          "equipment_ids": [
+            "DISPENSE",
+            "CURE",
+            "ELECTEST"
+          ],
+          "condition": "Conditional potting must not double-count epoxy already allocated to laminate.",
+          "shared_process_key": "31199250729b9d20"
+        }
+      ],
+      "integration_start": "CONTROLS",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-148a239ea23a",
+      "description": "Base insulation sheet",
+      "material_keys": [
+        "EPOXY",
+        "GLASS"
+      ],
+      "boundary": "Assume glass/epoxy insulating laminate. Purchased cured laminate is the alternative to prepreg lay-up / cure.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Impregnate glass with qualified epoxy or receive purchased prepreg",
+          "material_keys": [
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "ROLL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "cf82313074b2306c"
+        },
+        {
+          "sequence": 2,
+          "operation": "Lay up and press-cure laminate; trim / machine cured sheet with suitable dust control",
+          "material_keys": [
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "SCHULER-COMPOSITES",
+            "CURE",
+            "HAAS-VF2"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "5ee94287eee43d33"
+        },
+        {
+          "sequence": 3,
+          "operation": "Inspect thickness, voids and dielectric properties",
+          "material_keys": [
+            "EPOXY",
+            "GLASS"
+          ],
+          "equipment_ids": [
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "4c28a61f60cf8ec7"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-9051e9e61f08",
+      "description": "Module boundary barriers",
+      "material_keys": [
+        "MICA",
+        "PDMS"
+      ],
+      "boundary": "Assume mica/silicone thermal barrier laminate. Binder system, thickness and required fire rating absent.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Apply silicone binder to mica sheet / paper and consolidate layers",
+          "material_keys": [
+            "MICA",
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "MIX",
+            "ROLL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1d59411d103c79a6"
+        },
+        {
+          "sequence": 2,
+          "operation": "Cure; cut barriers and inspect dimensions / thermal barrier specification",
+          "material_keys": [
+            "MICA",
+            "PDMS"
+          ],
+          "equipment_ids": [
+            "CURE",
+            "ZUND-G3",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "d73e4738fc3d7e6e"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-0048805749cb",
+      "description": "Two pressure vents",
+      "material_keys": [
+        "PBT",
+        "PDMS",
+        "PTFE",
+        "SS304"
+      ],
+      "boundary": "Assume pressure vent with PBT housing, purchased expanded-PTFE membrane, silicone seal and stainless retention. Raw PTFE does not establish membrane porosity.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Mold PBT vent housing",
+          "material_keys": [
+            "PBT"
+          ],
+          "equipment_ids": [
+            "ARBURG-320C"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "155f241d1953dcd8"
+        },
+        {
+          "sequence": 2,
+          "operation": "Cut qualified ePTFE membrane without damaging pores",
+          "material_keys": [
+            "PTFE"
+          ],
+          "equipment_ids": [
+            "ZUND-G3"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "2d9bf33e8d3aa0c2"
+        },
+        {
+          "sequence": 3,
+          "operation": "Mold silicone gasket; form stainless retainer",
+          "material_keys": [
+            "PDMS",
+            "SS304"
+          ],
+          "equipment_ids": [
+            "MAPLAN-ERGO",
+            "AIDA-NC1"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "9da7f50eb3088c92"
+        },
+        {
+          "sequence": 4,
+          "operation": "Join membrane, retainer and seal to housing; verify opening / flow / ingress performance",
+          "material_keys": [
+            "PBT",
+            "PDMS",
+            "PTFE",
+            "SS304"
+          ],
+          "equipment_ids": [
+            "QA",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "954a29d18481f2d6"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-e8cd6849bbeb",
+      "description": "Vent routing duct",
+      "material_keys": [
+        "AL_6061"
+      ],
+      "boundary": "Assume qualified sheet stock. Initial blanking is conditional: omit if correctly shaped blanks are supplied. Thickness, temper, dimensions and joining design not stated.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Blank / cut profile and pierce specified openings (conditional)",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-1030"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1ac02bc92113d121"
+        },
+        {
+          "sequence": 2,
+          "operation": "Bend duct and join seams / mounts; inspect joints",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "TRUMPF-3100",
+            "WELD"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "1aa356a88a57a82f"
+        },
+        {
+          "sequence": 3,
+          "operation": "Clean and remove burrs; protect functional surfaces",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ECOCLEAN-ECOCCORE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "183cbecaaaa1f23e"
+        },
+        {
+          "sequence": 4,
+          "operation": "Inspect dimensions, features and cleanliness",
+          "material_keys": [
+            "AL_6061"
+          ],
+          "equipment_ids": [
+            "ZEISS-CONTURA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "48a9651d4545f0de"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-8b04591ef865",
+      "description": "Ground straps",
+      "material_keys": [
+        "CU"
+      ],
+      "boundary": "Assume flexible copper braid ground strap; sheet strap is an alternative requiring drawing.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Braid purchased drawn copper wire; cut strap lengths",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "BRAID"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "445e5b366a712f48"
+        },
+        {
+          "sequence": 2,
+          "operation": "Attach lugs by qualified crimp or weld; inspect bond resistance / pull strength",
+          "material_keys": [
+            "CU"
+          ],
+          "equipment_ids": [
+            "ULTRA",
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "0184e80fbf3b8411"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    },
+    {
+      "id": "reference-523e118fee22",
+      "description": "Ground lugs and labels",
+      "material_keys": [
+        "CU",
+        "EPOXY",
+        "PET",
+        "SN"
+      ],
+      "boundary": "Component combines two branches: copper/tin lug and PET/epoxy label. Label ink and adhesive chemistry are not fully specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Form / machine copper lug; tin finish and inspect",
+          "material_keys": [
+            "CU",
+            "SN"
+          ],
+          "equipment_ids": [
+            "AIDA-NC1",
+            "HAAS-VF2",
+            "PLATE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "01f0def6b96f7d20"
+        },
+        {
+          "sequence": 2,
+          "operation": "Print PET label; laminate qualified epoxy-based adhesive and cut",
+          "material_keys": [
+            "EPOXY",
+            "PET"
+          ],
+          "equipment_ids": [
+            "LABEL",
+            "ROLL",
+            "ZUND-G3"
+          ],
+          "condition": "Epoxy allocation assumed to label adhesive; confirm against source drawing.",
+          "shared_process_key": "714d44c74a80a539"
+        },
+        {
+          "sequence": 3,
+          "operation": "Fit lugs to ground strap; attach label; inspect resistance and legibility",
+          "material_keys": [
+            "CU",
+            "EPOXY",
+            "PET",
+            "SN"
+          ],
+          "equipment_ids": [
+            "ELECTEST",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification",
+          "shared_process_key": "e177e0c533a561c1"
+        }
+      ],
+      "integration_start": "PACK",
+      "domain": "battery",
+      "status": "authored_unvalidated_scenario"
+    }
+  ],
+  "materials": {
+    "LFP": {
+      "name": "Lithium iron phosphate active material",
+      "specification_example": "LiFePO4; battery grade"
+    },
+    "GRAPHITE_NAT": {
+      "name": "Natural graphite anode material",
+      "specification_example": "Battery-grade coated natural graphite, assumed"
+    },
+    "GRAPHITE_SYN": {
+      "name": "Synthetic graphite anode material",
+      "specification_example": "Battery-grade synthetic graphite, assumed"
+    },
+    "PVDF": {
+      "name": "Polyvinylidene fluoride",
+      "specification_example": "PVDF electrode binder"
+    },
+    "CARBON_BLACK": {
+      "name": "Conductive carbon black",
+      "specification_example": "Battery-grade carbon black, assumed"
+    },
+    "CMC": {
+      "name": "Carboxymethyl cellulose",
+      "specification_example": "Sodium CMC anode binder, assumed"
+    },
+    "SBR": {
+      "name": "Styrene-butadiene rubber",
+      "specification_example": "SBR anode binder, assumed"
+    },
+    "CU_FOIL": {
+      "name": "Copper current collector foil",
+      "specification_example": "Battery-grade copper foil, assumed"
+    },
+    "AL_FOIL": {
+      "name": "Aluminum current collector foil",
+      "specification_example": "Battery-grade aluminum foil, assumed"
+    },
+    "LIPF6": {
+      "name": "Lithium hexafluorophosphate",
+      "specification_example": "LiPF6 electrolyte salt, assumed"
+    },
+    "EC": {
+      "name": "Ethylene carbonate",
+      "specification_example": "EC electrolyte solvent, assumed"
+    },
+    "EMC": {
+      "name": "Ethyl methyl carbonate",
+      "specification_example": "EMC electrolyte solvent, assumed"
+    },
+    "PP": {
+      "name": "Polypropylene",
+      "specification_example": "PP resin, grade unverified"
+    },
+    "PE": {
+      "name": "Polyethylene",
+      "specification_example": "PE resin, grade unverified"
+    },
+    "ALUMINA": {
+      "name": "Aluminum oxide",
+      "specification_example": "Al2O3 ceramic/filler, assumed"
+    },
+    "AL_CASE": {
+      "name": "Aluminum cell casing sheet",
+      "specification_example": "3003 aluminum candidate, unverified"
+    },
+    "CU": {
+      "name": "Copper conductor",
+      "specification_example": "C11000 candidate, unverified"
+    },
+    "NI": {
+      "name": "Nickel coating",
+      "specification_example": "Nickel metal plating, assumed"
+    },
+    "PET": {
+      "name": "Polyethylene terephthalate",
+      "specification_example": "PET film, assumed"
+    },
+    "EPOXY": {
+      "name": "Epoxy resin",
+      "specification_example": "Cured epoxy system surrogate"
+    },
+    "AL_6061": {
+      "name": "Aluminum structural alloy",
+      "specification_example": "6061 candidate, temper unverified"
+    },
+    "STEEL": {
+      "name": "Carbon/alloy steel",
+      "specification_example": "Carbon-steel proxy; exact alloy unverified"
+    },
+    "PDMS": {
+      "name": "Silicone polymer",
+      "specification_example": "PDMS silicone elastomer base, assumed"
+    },
+    "SILICA": {
+      "name": "Silicon dioxide",
+      "specification_example": "Silica filler/ceramic, assumed"
+    },
+    "ZN": {
+      "name": "Zinc coating",
+      "specification_example": "Zinc coating candidate, unverified"
+    },
+    "BRASS": {
+      "name": "Brass alloy",
+      "specification_example": "CuZn brass candidate, unverified"
+    },
+    "SS304": {
+      "name": "Stainless steel",
+      "specification_example": "304 candidate, unverified"
+    },
+    "EPDM": {
+      "name": "Ethylene propylene diene rubber",
+      "specification_example": "EPDM polymer candidate, unverified"
+    },
+    "EG": {
+      "name": "Ethylene glycol",
+      "specification_example": "Ethylene glycol coolant constituent, assumed"
+    },
+    "WATER": {
+      "name": "Deionized water",
+      "specification_example": "Coolant water, assumed"
+    },
+    "PA66": {
+      "name": "Polyamide 66",
+      "specification_example": "PA66 resin candidate, unverified"
+    },
+    "GLASS": {
+      "name": "Glass fiber",
+      "specification_example": "E-glass fiber candidate, unverified"
+    },
+    "PBT": {
+      "name": "Polybutylene terephthalate",
+      "specification_example": "PBT resin candidate, unverified"
+    },
+    "AG": {
+      "name": "Silver contact material",
+      "specification_example": "Silver metal candidate, unverified"
+    },
+    "SN": {
+      "name": "Tin finish",
+      "specification_example": "Tin plating candidate, unverified"
+    },
+    "SOLDER": {
+      "name": "Tin-silver-copper solder",
+      "specification_example": "SAC305 candidate: Sn96.5Ag3Cu0.5"
+    },
+    "SI": {
+      "name": "Semiconductor silicon",
+      "specification_example": "Electronic-grade silicon candidate"
+    },
+    "AU": {
+      "name": "Gold contact finish",
+      "specification_example": "Gold metal candidate, unverified"
+    },
+    "MICA": {
+      "name": "Mica mineral",
+      "specification_example": "Mica barrier filler, assumed"
+    },
+    "PTFE": {
+      "name": "Polytetrafluoroethylene",
+      "specification_example": "PTFE membrane candidate, unverified"
+    }
+  },
+  "integration": {
+    "CELL": {
+      "name": "Prismatic LFP cell assembly",
+      "next": "MODULE",
+      "boundary": "Shared integration stage: counted once per assembly batch. Assembly quantities and production lot size not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Prepare electrode notches / tabs; stack or wind cathode, separator and anode",
+          "equipment_ids": [
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 2,
+          "operation": "Join collector tabs to terminals; place insulation / internal stack into clean can",
+          "equipment_ids": [
+            "CELL",
+            "ULTRA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 3,
+          "operation": "Assemble terminal seals, lid and vent; weld lid-to-can with fill access retained",
+          "equipment_ids": [
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 4,
+          "operation": "Vacuum dry and leak-test cell; fill qualified electrolyte and wet under controlled conditions",
+          "equipment_ids": [
+            "CELL",
+            "VACUUM",
+            "ATEQ-F620"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 5,
+          "operation": "Formation cycling; degas / refill / final seal where cell architecture requires",
+          "equipment_ids": [
+            "CELL"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 6,
+          "operation": "Age; grade capacity, resistance, self-discharge and leak integrity; apply sleeve and traceability",
+          "equipment_ids": [
+            "CELL",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        }
+      ]
+    },
+    "MODULE": {
+      "name": "Battery module assembly",
+      "next": "PACK",
+      "boundary": "Shared integration stage: counted once per assembly batch. Assembly quantities and production lot size not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Match / orient graded cells; place liners, pads, barriers and specified adhesive",
+          "equipment_ids": [
+            "PACK",
+            "DISPENSE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 2,
+          "operation": "Stack cells; fit end plates / restraints and tighten to specified compression",
+          "equipment_ids": [
+            "PACK",
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 3,
+          "operation": "Fit insulated copper interconnects; weld or torque specified electrical joints",
+          "equipment_ids": [
+            "PACK",
+            "ULTRA",
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 4,
+          "operation": "Connect sense interfaces; test module polarity, resistance, isolation and function",
+          "equipment_ids": [
+            "PACK",
+            "EOL",
+            "TEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        }
+      ]
+    },
+    "COOL": {
+      "name": "Cooling system preparation",
+      "next": "PACK",
+      "boundary": "Shared integration stage: counted once per assembly batch. Assembly quantities and production lot size not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Install cold plates, TIM, manifolds, fittings, hoses and couplers; tighten specified connections",
+          "equipment_ids": [
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 2,
+          "operation": "Pressure / leak-test circuit; verify cleanliness, flow and restrictions",
+          "equipment_ids": [
+            "ATEQ-F620",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 3,
+          "operation": "At pack integration: evacuate / fill with qualified coolant, bleed and verify fill",
+          "equipment_ids": [
+            "VACUUM",
+            "QA"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        }
+      ]
+    },
+    "BDU": {
+      "name": "Battery disconnect unit assembly",
+      "next": "PACK",
+      "boundary": "Shared integration stage: counted once per assembly batch. Assembly quantities and production lot size not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Mount fuse, contactors, disconnect, precharge assembly and connectors in insulated enclosure",
+          "equipment_ids": [
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 2,
+          "operation": "Join internal conductors and controls; verify torque, clearance, polarity and HVIL",
+          "equipment_ids": [
+            "TORQUE",
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 3,
+          "operation": "Test isolation, contact resistance, precharge and switching with protected test fixture",
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        }
+      ]
+    },
+    "CONTROLS": {
+      "name": "BMS / sensing system assembly",
+      "next": "PACK",
+      "boundary": "Shared integration stage: counted once per assembly batch. Assembly quantities and production lot size not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Install controllers, module monitors and sensors; route and secure sense harness",
+          "equipment_ids": [
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 2,
+          "operation": "Program / configure firmware; verify channel mapping, continuity and sensor calibration",
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 3,
+          "operation": "Verify communications, current measurement, isolation monitor and HVIL operation",
+          "equipment_ids": [
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        }
+      ]
+    },
+    "PACK": {
+      "name": "Final battery pack assembly",
+      "next": "END",
+      "boundary": "Shared integration stage: counted once per assembly batch. Assembly quantities and production lot size not specified.",
+      "steps": [
+        {
+          "sequence": 1,
+          "operation": "Prepare base / wall shell; inspect joints and install base insulation, barriers and cooling circuit",
+          "equipment_ids": [
+            "PACK",
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 2,
+          "operation": "Install modules with TIM / mounts; tighten restraints and record traceability",
+          "equipment_ids": [
+            "PACK",
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 3,
+          "operation": "Install BDU, HV links, insulated output conductors, BMS / sense harness and grounding",
+          "equipment_ids": [
+            "PACK",
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 4,
+          "operation": "Install ducts / vents; verify clearances, polarity, HVIL and ground continuity before energization",
+          "equipment_ids": [
+            "EOL",
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 5,
+          "operation": "Fill / bleed cooling circuit via COOL route; install gasket and lid with controlled tightening",
+          "equipment_ids": [
+            "PACK",
+            "TORQUE"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 6,
+          "operation": "Final coolant / enclosure leak checks; dielectric, isolation, continuity and functional tests",
+          "equipment_ids": [
+            "ATEQ-F620",
+            "EOL",
+            "ELECTEST"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        },
+        {
+          "sequence": 7,
+          "operation": "Controlled charge/discharge acceptance test; software verification, labels and release record",
+          "equipment_ids": [
+            "TEST",
+            "PACK"
+          ],
+          "condition": "Proposed sequence; geometry, tooling and process window require qualification"
+        }
+      ]
+    }
+  },
+  "equipment": [
+    {
+      "id": "AIDA-NC1",
+      "name": "AIDA NC1",
+      "cap": "blank, deep_draw",
+      "url": "https://www.aida-global.com/mechanical-presses/single-point-gap-frame-stamping-press-nc1/specs/nc-specs-3-18-21.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "AIDA",
+      "model": "NC1"
+    },
+    {
+      "id": "ARBURG-320C",
+      "name": "ARBURG ALLROUNDER 320 C GOLDEN EDITION",
+      "cap": "injection_mold",
+      "url": "https://www.arburg.com/en/technology-days-2026/allrounder-320-c/",
+      "status": "Manufacturer documents equipment; BOM fit unverified"
+    },
+    {
+      "id": "ATEQ-F620",
+      "name": "ATEQ F620",
+      "cap": "leak_test",
+      "url": "https://www.ateq.ca/products/leak-tester/f620/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "ATEQ",
+      "model": "F620"
+    },
+    {
+      "id": "BLEND",
+      "name": "Dry inert-compatible liquid blending / filtration skid",
+      "cap": "Electrolyte or coolant preparation on separate compatible systems; exact vendor/model unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "IKA CMX mixing system",
+        "url": "https://www.ika.com/ika/pdf/flyer-catalog/IKA_Battery%20Flyer_IWS_EN.pdf",
+        "candidate_scope": "Powder/liquid mixing only; electrolyte compatibility, inerting and filtration unresolved.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "BLM-ETURN",
+      "name": "BLM GROUP E-TURN",
+      "cap": "tube_bend",
+      "url": "https://www.blmgroup.com/en-us/tube-benders/e-turn",
+      "status": "Manufacturer documents equipment; BOM fit unverified"
+    },
+    {
+      "id": "BRAID",
+      "name": "Wire stranding / braiding line",
+      "cap": "Form flexible conductor from purchased drawn wire; model unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "Wardwell Rapid braider",
+        "url": "https://www.wardwell.com/support/faq/",
+        "candidate_scope": "Wire braiding 32-38 AWG per OEM; BOM wire gauge and braid geometry unresolved; not a stranding line.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "CABLE",
+      "name": "TROESTER cable extrusion line",
+      "cap": "Apply extruded polymer insulation to conductor",
+      "url": "https://www.troester.de/products/cable/extrusion-equipment/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "TROESTER",
+        "model": "Cable extrusion",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "CANS",
+      "name": "Schuler battery-can forming press line",
+      "cap": "Blank, deep draw and trim prismatic cell cans",
+      "url": "https://www.schulergroup.com/unternehmen/presse/pressemeldungen/tab/archiv/2020/2020_07_10_battery/index.html?sLang=en",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Schuler",
+        "model": "Battery can forming",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "CELL",
+      "name": "LEAD prismatic cell turnkey line",
+      "cap": "Electrode preparation, cell assembly, filling, formation and aging stations",
+      "url": "https://www.leadintelligent.com/en/lps/the-intelligent-manufacturing-integrated-solution/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "LEAD",
+        "model": "Prismatic battery turnkey solutions",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "COATER",
+      "name": "DÃ¼rr electrode coating / drying / calendering line",
+      "cap": "Coat collector foil, dry, calender and slit electrode",
+      "url": "https://www.durr.com/en/industry-solutions/li-ion-battery-electrode-manufacturing",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Durr",
+        "model": "Li-ion battery electrode manufacturing",
+        "scope": "model_or_product_line_not_configuration_approval"
+      },
+      "manufacturer": "Durr",
+      "model": "Li-ion battery electrode manufacturing"
+    },
+    {
+      "id": "COIL",
+      "name": "Coil winding and contact-device assembly station",
+      "cap": "Wind magnet wire, assemble magnetic circuit and contacts; product tooling unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "Marsilli coil winding and assembly systems",
+        "url": "https://marsilli.com/coil-solutions/",
+        "candidate_scope": "OEM lists contactor coil production; custom tooling and configuration unresolved.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "COMPOUND",
+      "name": "Coperion ZSK twin-screw compounder",
+      "cap": "Compound engineered thermoplastics with reinforcement",
+      "url": "https://www.coperion.com/en/industries/plastics/engineering-plastics",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Coperion",
+        "model": "ZSK",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "CRIMP",
+      "name": "Schleuniger CrimpCenter 36 S",
+      "cap": "Cut, strip and crimp small wires; documented 0.13â€“6 mmÂ² range, check actual conductor",
+      "url": "https://www.schleuniger.com/de/produkte/cut-strip-terminate/crimpcenter/crimpcenter-36-s/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Schleuniger",
+        "model": "CrimpCenter 36 S",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "CURE",
+      "name": "Controlled curing / vulcanization oven or press",
+      "cap": "Cure polymer formulation using a validated cycle; exact equipment unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "Despatch composite curing ovens",
+        "url": "https://www.despatch.com/pdfs/Composite_Curing_Brochure.pdf",
+        "candidate_scope": "Thermal curing candidate only; not proof of suitability for all elastomer vulcanization recipes.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "DISPENSE",
+      "name": "DOPAG vectomix / vectomix TC configured system",
+      "cap": "Meter, mix and dispense; TC for abrasive thermally conductive fillers",
+      "url": "https://www.dopag.com/en-gb/markets/battery-systems/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "DOPAG",
+        "model": "vectomix TC",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "ECOCLEAN-ECOCCORE",
+      "name": "Ecoclean EcoCcore",
+      "cap": "clean",
+      "url": "https://ecoclean-group.net/fileadmin/pdf/ECOCLEAN/EcoCcore/EN/EcoCcore_EN_2024_06.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "Ecoclean",
+      "model": "EcoCcore"
+    },
+    {
+      "id": "ELECTEST",
+      "name": "AOI / ICT / functional / dielectric test station",
+      "cap": "Product-specific inspection and electrical test fixtures; model unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "Seica Pilot V8",
+        "url": "https://www.seica.com/flying-probe-testers/pilot-v8/",
+        "candidate_scope": "PCB flying-probe testing only; AOI, dielectric and component-specific tests need additional stations.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "EOL",
+      "name": "Seica Pilot BT",
+      "cap": "Battery electrical interconnect test; product fixture required",
+      "url": "https://www.seica-na.com/products/flying-probe-testers/pilot-bt-for-ev-battery-test/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Seica",
+        "model": "Pilot BT",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "FILM",
+      "name": "BrÃ¼ckner battery separator film line",
+      "cap": "Microporous separator film production; recipe and multilayer architecture required",
+      "url": "https://www.brueckner-maschinenbau.com/media/bms/pages/media-dam/6b7a37ba92-1756979023/battery-separator-film.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Bruckner",
+        "model": "Battery separator film production lines",
+        "scope": "model_or_product_line_not_configuration_approval"
+      },
+      "manufacturer": "Bruckner",
+      "model": "Battery separator film production lines"
+    },
+    {
+      "id": "FUSE",
+      "name": "Fuse element joining / silica dosing / sealing station",
+      "cap": "Join fuse element, dose arc-quench filler and close fuse; product tooling and machine model unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "ETI Proplast fuse assembly automation",
+        "url": "https://www.etigroup.eu/media-center/production-innovations/automation-at-eti-proplast",
+        "candidate_scope": "Custom winding/welding, tube flanging and sand filling equipment exists; sale availability and EV fuse fit unverified.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "HAAS-ST20",
+      "name": "Haas ST-20 (BOT turret)",
+      "cap": "turn, drill, tap, thread_turn",
+      "url": "https://www.haascnc.com/machines/lathes/st/models/standard/st-20.html",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "Haas",
+      "model": "ST-20 (BOT turret)"
+    },
+    {
+      "id": "HAAS-VF2",
+      "name": "Haas VF-2",
+      "cap": "mill, drill, tap",
+      "url": "https://www.haascnc.com/machines/vertical-mills/vf-series/models/small/vf-2.html",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "Haas",
+      "model": "VF-2"
+    },
+    {
+      "id": "HOSE",
+      "name": "TROESTER hose extrusion equipment",
+      "cap": "Extrude rubber hose through configured die",
+      "url": "https://www.troester.de/products/rubber/hoses/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "TROESTER",
+        "model": "Hose extrusion",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "KASTO-WIN",
+      "name": "KASTO KASTOwin A 3.3",
+      "cap": "saw",
+      "url": "https://www.kasto.com/fileadmin/KASTO/Broschueren/english/B-Block-Plattensaegen-EN.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified"
+    },
+    {
+      "id": "LABEL",
+      "name": "Industrial label printer / laminator",
+      "cap": "Print and laminate insulation-compatible labels; model unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "cab SQUIX label printer",
+        "url": "https://www.cab.de/en/marking/label-printer/SQUIX/",
+        "candidate_scope": "Printing only; lamination requires separate equipment.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "MAPLAN-ERGO",
+      "name": "MAPLAN ERGO+",
+      "cap": "rubber_mold",
+      "url": "https://www.maplan.co.uk/machines",
+      "status": "Manufacturer documents equipment; BOM fit unverified"
+    },
+    {
+      "id": "MIX",
+      "name": "ROSS double planetary mixer",
+      "cap": "Mix high-viscosity filled polymers and adhesives",
+      "url": "https://www.mixers.com/products/planetary-mixers/double-planetary-mixer/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "ROSS",
+        "model": "Double planetary mixer",
+        "scope": "model_or_product_line_not_configuration_approval"
+      },
+      "manufacturer": "ROSS",
+      "model": "Double planetary mixer"
+    },
+    {
+      "id": "NABERTHERM-N41",
+      "name": "Nabertherm N 41/H",
+      "cap": "heat_treat",
+      "url": "https://nabertherm.com/en/products/industry/thermal-process/processes-under-protective/hardening-systems/protective-gas",
+      "status": "Manufacturer documents equipment; BOM fit unverified"
+    },
+    {
+      "id": "PACK",
+      "name": "LEAD module and pack assembly line",
+      "cap": "Stack, dispense, join, connect and test module/pack",
+      "url": "https://www.leadintelligent.com/en/lps/automotive-intelligent-production-line-module-pack-ctp/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "LEAD",
+        "model": "Module PACK CTP automotive production line",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "PCB",
+      "name": "Schmoll PCB drilling / routing / imaging systems",
+      "cap": "Drill, image and route PCB panels with separate configured stations",
+      "url": "https://www.schmoll-maschinen.de/fileadmin/Content/Datasheets/Schmoll_Brochure_2024.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Schmoll",
+        "model": "PCB drilling routing imaging systems",
+        "scope": "model_or_product_line_not_configuration_approval"
+      },
+      "manufacturer": "Schmoll",
+      "model": "PCB drilling routing imaging systems"
+    },
+    {
+      "id": "PCBETCH",
+      "name": "PCB wet etch / resist strip / cleaning line",
+      "cap": "Pattern copper and finish board; model unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "SCHMID InfinityLine DES",
+        "url": "https://schmid-group.com/app/uploads/2023/11/DES-Flyer_10.2023.pdf",
+        "candidate_scope": "Developing, etching and stripping; selected chemistry, panel size and configuration unresolved.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "PCBPLATE",
+      "name": "Atotech Uniplate IP3",
+      "cap": "PCB copper deposition process equipment",
+      "url": "https://www.atotech.com/products/electronics/electronics-equipment/uniplate-ip3/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Atotech",
+        "model": "Uniplate IP3",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "PLATE",
+      "name": "Atotech DynaPlus configured plating line",
+      "cap": "Metal finishing line; chemistry and substrate compatibility must be selected",
+      "url": "https://www.atotech.com/products/general-metal-finishing/equipment-technology/plating-lines/dynaplus/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Atotech",
+        "model": "DynaPlus",
+        "scope": "model_or_product_line_not_configuration_approval"
+      },
+      "manufacturer": "Atotech",
+      "model": "DynaPlus"
+    },
+    {
+      "id": "QA",
+      "name": "Material-specific incoming / process laboratory",
+      "cap": "Identity, moisture, dimensions, cleanliness or electrical checks with approved acceptance method",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "Mettler Toledo laboratory weighing and moisture instruments",
+        "url": "https://www.mt.com/ca/en/home/library/applications/laboratory-weighing/laboratory-weighing-applications-in-the-lithium-ion-battery-industry.html",
+        "candidate_scope": "Weighing/moisture only; identity, dimensions, sieving and production drying require other instruments/machines.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "REFLOW",
+      "name": "Rehm VisionXP+",
+      "cap": "Controlled convection reflow soldering",
+      "url": "https://www.rehm-group.com/en/processes/convection-soldering/visionxp.html",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Rehm",
+        "model": "VisionXP",
+        "scope": "model_or_product_line_not_configuration_approval"
+      },
+      "manufacturer": "Rehm",
+      "model": "VisionXP"
+    },
+    {
+      "id": "RESIST",
+      "name": "Resistive element deposition / winding / trimming line",
+      "cap": "Manufacture approved resistor element; alloy and resistor topology unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "PPI RapiTrim chip resistor trimmer",
+        "url": "https://www.ppisystems.com/systems/rapitrim-laser-resistor-trimming/rapitrim-chip-resistor-trimming-systems/",
+        "candidate_scope": "Chip-resistor trimming only; resistor topology unresolved; does not provide deposition or wire winding.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "ROLL",
+      "name": "Film / sheet casting, calendering and lamination line",
+      "cap": "Convert polymer films, elastomer sheets or composites; product-specific configuration unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "KraussMaffei film and sheet extrusion lines",
+        "url": "https://www.kraussmaffei.com/media/download/cms/media/ext/folien-extrusionsanlagen/ext-br-folien-und-plattenextrusionanlagen-en-view.pdf",
+        "candidate_scope": "Film/sheet production family; formulation and lamination configuration unresolved.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "ROSLER-R125",
+      "name": "RÃ¶sler R 125 EC",
+      "cap": "deburr",
+      "url": "https://www.rosler.com/fileadmin/Files/Prospekte/Gleitschleifen/EN_Rotary_vibrator_EN_145.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified"
+    },
+    {
+      "id": "SACMA-SP28",
+      "name": "SACMA SP28",
+      "cap": "cold_form, thread_roll",
+      "url": "https://www.sacmagroup.com/Sites/255/WebExplorer/Multimedia/Download/SacmaWinningTechnologies.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "SACMA",
+      "model": "SP28"
+    },
+    {
+      "id": "SCHULER-COMPOSITES",
+      "name": "Schuler Hydraulic composite press systems",
+      "cap": "composite_mold",
+      "url": "https://www.schulergroup.com/composites_presses/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "Schuler",
+      "model": "Hydraulic composite press systems"
+    },
+    {
+      "id": "SLURRY",
+      "name": "BÃ¼hler continuous electrode-slurry line",
+      "cap": "Dose, mix, disperse and degas electrode slurry",
+      "url": "https://www.buhlergroup.com/global/en/industries/batteries/Continuous-electrode-slurry-production.html",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Buhler",
+        "model": "Continuous electrode slurry production",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "SMS-HYBREX",
+      "name": "SMS group HybrEx",
+      "cap": "extrude",
+      "url": "https://www.sms-group.com/plants/extrusion",
+      "status": "Manufacturer documents equipment; BOM fit unverified"
+    },
+    {
+      "id": "SMT",
+      "name": "ASMPT DEK TQ + SIPLACE TX",
+      "cap": "Stencil print solder paste and place surface-mount electronic components",
+      "url": "https://www.asmpt.com/en/news-center/press-releases/component-flexibility-from-the-technology-leader/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "ASMPT",
+        "model": "DEK TQ SIPLACE TX",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "TEST",
+      "name": "Chroma 17040 regenerative battery test system",
+      "cap": "Configured module/pack charge-discharge tests; voltage/current envelope required",
+      "url": "https://www.chromaate.com/en/product/regenerative_battery_pack_test_system_17040_220",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Chroma",
+        "model": "17040",
+        "scope": "model_or_product_line_not_configuration_approval"
+      },
+      "manufacturer": "Chroma",
+      "model": "17040"
+    },
+    {
+      "id": "TORQUE",
+      "name": "Atlas Copco Power Focus 6000 + Tensor STR",
+      "cap": "Traceable controlled tightening of module/pack fasteners",
+      "url": "https://www.atlascopco.com/en-uk/itba/expert-hub/articles/ev-battery-assembly-module-mounting",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Atlas Copco",
+        "model": "Power Focus 6000 Tensor STR",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "TRUMPF-1030",
+      "name": "TRUMPF TruLaser 1030 fiber / TruDisk 3001",
+      "cap": "laser_cut",
+      "url": "https://www.trumpf.com/filestorage/TRUMPF_US/Product_Brochures_and_publications/TRUMPF-broschure_2d-laser-cutting_US.pdf",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "TRUMPF",
+      "model": "TruLaser 1030 fiber / TruDisk 3001"
+    },
+    {
+      "id": "TRUMPF-3100",
+      "name": "TRUMPF TruBend 3100",
+      "cap": "bend",
+      "url": "https://www.trumpf.com/en_US/products/machines-systems/bending-machines/trubend-serie-3000/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "TRUMPF",
+      "model": "TruBend 3100"
+    },
+    {
+      "id": "ULTRA",
+      "name": "Branson GMX-HP ultrasonic metal welder",
+      "cap": "Join conductive foils / metal joints with qualified tooling",
+      "url": "https://www.branson.emerson.com/en/products/branson-gmx-hp",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "Branson",
+        "model": "GMX HP",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "VACUUM",
+      "name": "Vacuum drying / evacuation / filling station",
+      "cap": "Remove moisture and fill under qualified environmental conditions; model sizing unresolved",
+      "url": "No named-model source yet",
+      "status": "Machine class only: named model not yet verified",
+      "provisional_candidate": {
+        "name": "Weiss Technik vacuum drying ovens",
+        "url": "https://weiss-na.com/product/vacuum-drying-ovens/",
+        "candidate_scope": "Drying only; electrolyte filling needs another station.",
+        "researched_on": "2026-09-29",
+        "status": "public_source_candidate_fit_unverified"
+      }
+    },
+    {
+      "id": "WELD",
+      "name": "TRUMPF TruLaser Cell 7040 / configured laser cell",
+      "cap": "Laser joining of cooling plates / metal assemblies; optics and alloy-specific qualification required",
+      "url": "https://www.trumpf.com/en_GB/solutions/industries/automotive/e-mobility/battery-packs-laser-welding-and-laser-cleaning/",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "identity": {
+        "manufacturer": "TRUMPF",
+        "model": "TruLaser Cell 7040",
+        "scope": "model_or_product_line_not_configuration_approval"
+      }
+    },
+    {
+      "id": "ZEISS-CONTURA",
+      "name": "ZEISS CONTURA",
+      "cap": "inspect",
+      "url": "https://www.zeiss.com/metrology/en/systems/cmms/bridge-type-cmms/contura.html",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "ZEISS",
+      "model": "CONTURA"
+    },
+    {
+      "id": "ZUND-G3",
+      "name": "ZÃ¼nd G3",
+      "cap": "knife_cut",
+      "url": "https://www.zund.com/en/cutting-systems/digital-cutting-systems/g3-cutter",
+      "status": "Manufacturer documents equipment; BOM fit unverified",
+      "manufacturer": "Zünd",
+      "model": "G3"
+    }
+  ]
+}

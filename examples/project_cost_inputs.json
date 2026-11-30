@@ -1,0 +1,23 @@
+{
+  "currency": "USD",
+  "parts": {
+    "P": {
+      "quantity": 10,
+      "total_material_kg": {"value": 10.667, "reference": "Illustrative test material quantity, replace with gross stock", "basis": "assumed"},
+      "material_rate_per_kg": {"value": 3, "reference": "Illustrative test rate, not a supplier price", "basis": "assumed"},
+      "operations": [{
+        "operation_id": "turn1",
+        "batch_size": 10,
+        "machine_rate_per_hour": {"value": 60, "reference": "Illustrative inclusive shop rate", "basis": "assumed"},
+        "machine_hours_per_piece": {"value": 0.1, "reference": "Illustrative processing budget, not CAD-derived", "basis": "assumed"},
+        "setup_hours_per_batch": {"value": 0.5, "reference": "Illustrative setup budget", "basis": "assumed"},
+        "machine_rate_includes": ["labor", "energy", "tooling"],
+        "consumables_cost_per_piece": {"value": 0, "reference": "Explicit test exclusion", "basis": "assumed"},
+        "subcontract_cost_per_piece": {"value": 0, "reference": "No outsourced work in this test", "basis": "assumed"}
+      }]
+    }
+  },
+  "project_fixed_cost": {"value": 10, "reference": "Illustrative project preparation cost", "basis": "assumed"},
+  "overhead_percent": {"value": 10, "reference": "Illustrative overhead policy", "basis": "assumed"},
+  "contingency_percent": {"value": 5, "reference": "Illustrative contingency policy", "basis": "assumed"}
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "cad-format-adapters/1",
+  "mindmap_bubble": "cad_native_adapter",
+  "name": "Native CAD format adapters",
+  "category": "CAD interpretation",
+  "implementation": "cad_format_adapters.py",
+  "implementation_revision": "wi-cad-format-adapters-2",
+  "documentation": "docs/NATIVE_CAD_FORMAT_ADAPTERS.txt",
+  "schemas": [
+    {
+      "class_name": "AdapterRegistry",
+      "path": "schemas/work_instruction/cad-format-adapters-registry.v1.schema.json"
+    },
+    {
+      "class_name": "AdapterRequest",
+      "path": "schemas/work_instruction/cad-format-adapters-request.v1.schema.json"
+    },
+    {
+      "class_name": "AdapterResult",
+      "path": "schemas/work_instruction/cad-format-adapters-result.v1.schema.json"
+    },
+    {
+      "class_name": "SemanticReport",
+      "path": "schemas/work_instruction/cad-format-adapters-semantic-report.v1.schema.json"
+    },
+    {
+      "class_name": "GeometryReport",
+      "path": "schemas/work_instruction/cad-format-adapters-geometry-report.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "AdapterRequest",
+      "path": "examples/work_instruction/cad-format-adapters-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Actual synthetic tetrahedron intake with an empty registry; correctly unavailable, no vendor support implied"
+    }
+  ],
+  "tests": "tests/test_wi_cad_format_adapters.py",
+  "native_vendor_acceptance": "No real vendor reader integrated or verified; tests use explicitly synthetic providers",
+  "regression_tests": "tests/test_wi_cad_format_adapters_regressions.py"
+}

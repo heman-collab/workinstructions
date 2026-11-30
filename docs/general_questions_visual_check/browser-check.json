@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": [
+    "non-mating clear question",
+    "date input and timezone",
+    "no JSON editor",
+    "submission enabled without mating",
+    "exact workplace owner binding",
+    "boolean enum numeric array forms",
+    "invalid range rejection",
+    "unknown omitted",
+    "original inputs and BOM preserved"
+  ],
+  "scope": "Isolated queued-only HTTP fixture and generic form controls"
+}

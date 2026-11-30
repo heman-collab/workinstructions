@@ -1,0 +1,30 @@
+{
+  "name": "Base-to-prerequisite handoff",
+  "mindmap_bubble": "wi_prereq_bridge",
+  "implementation": "work_instruction/support_prerequisite_bridge.py",
+  "implementation_sha256": "f0a275f3b46154ca77cfe6c7b49db6643b040e4eafa474a87dff50ec8f11d084",
+  "documentation": "docs/BASE_TO_PREREQUISITE_HANDOFF.txt",
+  "schemas": [
+    {
+      "class_name": "HandoffRequest",
+      "path": "schemas/work_instruction/base-prerequisite-handoff-request.v1.schema.json"
+    },
+    {
+      "class_name": "HandoffResult",
+      "path": "schemas/work_instruction/base-prerequisite-handoff-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "HandoffRequest",
+      "path": "examples/work_instruction/base-prerequisite-handoff-request.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    },
+    {
+      "class_name": "HandoffResult",
+      "path": "examples/work_instruction/base-prerequisite-handoff-result.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source-owner reload then catalogue-owner reload; downstream consumers never rerun physical owners."
+}

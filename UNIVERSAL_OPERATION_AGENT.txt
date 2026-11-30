@@ -1,0 +1,179 @@
+UNIVERSAL VIRTUAL MACHINE OPERATOR — GIGA FACTORY 6
+
+Program: universal_operation_agent.py
+API: UniversalOperationAgent(output_folder, engine=optional_step4_engine).simulate(document)
+CLI (offline default):
+  python universal_operation_agent.py examples/universal_operation.json --output outputs/universal-operation-validation/example_result.json
+Optional --online delegates to the existing local model, source retrieval and bounded
+machine reselection in Step 4. No new model, machine database or discovery pipeline
+is introduced. Default offline execution does not load Ollama or make web requests.
+
+Scope
+Simulate ONE existing operation using explicit states, physical model requests and
+machine/tool context. Return an extensible result contract for
+manufacturing_systems_engineer.py, which now owns the flowline and feedback loop.
+There is NO direct call, import or write to route_state_planner.py. That connection
+is made through that intermediary. No route choice, decomposition,
+schedule, whole-route energy aggregation or automatic retry of upstream AI occurs.
+
+Existing programs reused
+- engineering_calculation_engine.py: CalculationEngine owns model selection,
+  evidence resolution, conditional assumptions, simulation-candidate reselection,
+  execution and provisional-model fallback. FlowQuantityCalculator converts result
+  units; resolve_value validates physical domains; validate_quantity_target checks
+  the declared outgoing target. The operation agent contains no physical formulas.
+- engineering_evidence.py: state/parameter adapter, exact machine identity and
+  existing specification evidence handling.
+- engineering_models.py: existing geometry, time, power/energy and mass primitives,
+  plus four general material/quality models added for this contract.
+- provisional_engineering_models.py: existing restricted equation fallback.
+- backend/app/core/measurements.py: reused through Step 4 for dimensional checks.
+
+New Step 4 models
+operation_forward_material:
+  available = input + additions
+  formed = available - scrap - reusable remnants - losses - accumulation
+  accepted = formed * MASS acceptance yield
+  rejected = formed - accepted
+  material retention = formed / available
+  All removed streams, accumulation and acceptance must be provided or calculated
+  upstream in the request list. Zero is an explicit input, never a default.
+
+operation_material_ledger:
+  Checks an explicitly supplied mass ledger and derives separate material retention
+  and MASS acceptance ratios. Formed mass includes both accepted and rejected parts.
+  Rejected material cannot also be included in scrap/loss/remnant masses. An
+  inconsistent ledger is validation_failed and is not published as usable output.
+  Available and formed masses must be positive to derive both ratios.
+
+operation_backward_mass_demand:
+  formed demand = accepted mass demand / MASS acceptance yield
+  total material needed = formed demand / material retention
+  Returns rejected and unretained quantities separately. Required material includes
+  additions; its allocation among feed materials remains an explicit model/contract.
+  Unretained mass is NOT automatically scrap: its disposition is unresolved.
+
+acceptance_count_balance:
+  COUNT acceptance = accepted count / processed count.
+  Count acceptance must not replace mass acceptance. A further equal-mass basis
+  would have to be established before using counts to infer mass quantities.
+
+The original mass_forward/mass_upstream models remain available but their combined
+yield_fraction is not automatically labelled as either of these distinct ratios.
+
+Input document
+operation_context: the existing Step 2/Step 4 operation record, requiring
+  operation_id, part_id, route_id and name. It can carry equipment_families,
+  rationale, requirements, suitability_assumptions, parameters, calculation_requests,
+  conditions, scenarios, candidate_machines and desired_outputs.
+incoming_material_states: a list of {state_id, material_id, parameters, ...}.
+  Each state's numeric parameters become incoming.<state_id>.<parameter>.
+  IDs must be unique. Dots are retained; colliding flattened parameter paths are rejected. Original attributes and provenance stay
+  in the snapshot/context; no material or geometric property is silently changed.
+target_output: {state_id, parameters, ...}. Numeric requirements become target.<name>.
+  A target is a requirement, not a simulated result. Every numeric target needs an
+  outgoing contract with target_parameter for numerical completion. Other target
+  geometry/material/condition descriptions are not automatically proved achieved.
+machine_configuration: the existing exact manufacturer/model/configuration record,
+  optionally with technical_sources/evidence accepted by Step 4.
+tool_configuration: {tool_id, configuration, parameters, ...}. Numerical values
+  become tool.<parameter> and are pinned to the supplied machine identity and tool
+  snapshot. They cannot follow a replacement machine automatically. A replacement
+  requires tool compatibility/rebinding review and leaves the result partial.
+
+State/tool namespaces cannot be overridden through operation_context.parameters.
+Declared observations and sourced values outrank numerical scenarios in Step 4.
+Unknown machine/material/tool suitability is preserved separately from numerical
+completion. Model identity is not a claim of actual factory suitability.
+
+Result contract
+result_contract is a list of at most 64 entries, each with a unique id, category
+and meaning. Additional category strings support extensions without new families.
+For a required result specify:
+  id, category, meaning, unit, quantity_basis, binding: "@request_id.output_name"
+  plus optional stream_id/material_id and other descriptive provenance.
+For acceptance_yield also specify yield_basis: "mass" or "count".
+For outgoing_state measurements use target_parameter and optionally
+  target_comparison:"at_least" (default) or "equal".
+Comparisons use Step 4 unit conversion and conservative interval checks. Equality
+requires scalar values and numerical tolerance; tolerance bands require an explicit
+validated model, not an invented default. A shortfall remains visible.
+
+Categories always present in returned scenarios:
+  outgoing_state, required_inputs, additions, scrap, reusable_remnants, losses,
+  rejected_outputs, material_retention, acceptance_yield, processing_time, energy,
+  consumables.
+Where not applicable, an entry must explicitly state applicability:"not_applicable"
+and rationale. It returns null, not zero. Missing contracts and applicability:"unknown"
+remain unknown. A single physical output cannot be mapped into two disjoint exit
+streams. A rejected_mass output is not silently mapped to scrap.
+
+Binding example:
+  {"id":"retention","category":"material_retention","meaning":"Formed mass / available mass",
+   "unit":"1","quantity_basis":"same material and operation run",
+   "binding":"@material.material_retention"}
+
+No arbitrary expression evaluation or copying a target directly into outgoing
+state is allowed. Expressions and models remain Step 4's responsibility. The
+caller explicitly identifies the semantic role of a calculation output; units
+alone cannot establish what a generic or provisional output means.
+
+Assumptions and missing physics
+Use existing operation_context.scenarios with separate IDs. Numerical assumptions
+need value/range, unit, rationale, explicit basis and applicability_conditions.
+Machine assumptions additionally need the exact selected identity. All are passed
+to Step 4; the operator does not generate default yields or machine factors.
+For missing physics, pass desired_outputs and let the injected/online Step 4 engine
+select/generate models. Generated outputs use @provisional_fallback.<output> and
+remain provisional, including when their mathematics validates. Missing numbers
+for an existing model do not trigger equation generation or manufacture evidence.
+
+Output and handoff
+schema_version: giga-universal-operation-1
+Each scenario has typed categories, calculated outgoing properties, target checks,
+material_balance_status, explicit unknowns, assumptions and provenance. Every used
+result carries the Step 4 request, model/equation, input parameters, assumptions,
+machine identity, validation and unit conversion trace. The full Step 4 result,
+source snapshot and source hash are retained. Scenarios are never summed.
+
+Completion states: calculated_for_declared_contract, conditional, provisional or
+partial. Completion is scoped to the declared numerical contract, never physical
+factory verification. Unknown categories, unmet targets, failed calculations or
+missing/failed mass closure keep a result partial. The machine compatibility checks
+remain exposed even when all requested arithmetic succeeds. A useful-work-only
+provisional result remains usable and labelled provisional while the larger
+operation stays partial. Its energy must not be relabelled electrical consumption.
+
+The handoff object names the Manufacturing Systems Engineer and eventual
+route_state_planner.py destination. It preserves operation/part/route/scenario IDs
+and says connection_status:available_via_coordinator when run standalone. The
+intermediary records the active connection when it dispatches the operator. It selects a scenario,
+check quantity bases and waste/reject dispositions, and explicitly derive any
+combined route transfer. It must not set route yield_fraction to retention alone
+or to a count acceptance rate.
+
+Limits
+This is a universal contract and engine adapter, not a complete simulator of every
+manufacturing technology. Detailed nesting, tool wear, scrap geometry, chemical
+reactions, reject probability and consumable use still need applicable Step 4 models
+and inputs/evidence. The wrapper does not infer them from machine names. No CAD
+kernel or machine controller is created. General mass models assume a conserved,
+explicit, disjoint material boundary; complex reactions/multiple materials require
+their own validated contracts. Rejected-product disposition/rework and recovery
+are not automatically converted into scrap or scheduled loops.
+
+Low-load validation
+examples/universal_operation.json is synthetic, not the prior busbar BOM result.
+Its 1 kg input yields 0.8 kg formed material, of which 0.72 kg is accepted and 0.08 kg
+rejected. Material retention is 80%; mass acceptance is 90%. Scrap is 0.10 kg,
+reusable remnants 0.06 kg, and other losses 0.04 kg. All were explicitly supplied
+or calculated by Step 4; none is a production default. Its machine is a named
+synthetic fixture, not a claimed manufacturer product. Tests use mock model responses
+for fallback coverage and do not load Qwen or make internet searches.
+
+Validation completed: 229 targeted tests passed in one process, including the new
+operation contracts and existing route planner, Step 4, provisional fallback,
+route reader, process engineering, machine discovery and unit tests. Evidence:
+outputs/universal-operation-validation/regression.xml and example_result.json.
+The example returns conditional because machine/tool compatibility remains
+unverified. It meets its declared numeric target; it does not prove real-machine fit.

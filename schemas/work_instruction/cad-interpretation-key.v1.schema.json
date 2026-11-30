@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "VersionBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "minLength": 1,
+          "title": "Component",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "version"
+      ],
+      "title": "VersionBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceBinding"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "source_formats": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Source Formats",
+      "type": "array"
+    },
+    "interpreter_implementation": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Interpreter Implementation",
+      "type": "string"
+    },
+    "runtime_versions": {
+      "items": {
+        "$ref": "#/$defs/VersionBinding"
+      },
+      "title": "Runtime Versions",
+      "type": "array"
+    },
+    "configuration": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "policy_references": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Policy References",
+      "type": "array"
+    },
+    "relevant_settings_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Relevant Settings Sha256",
+      "type": "string"
+    },
+    "interpretation_schema": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Interpretation Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sources",
+    "source_formats",
+    "interpreter_implementation",
+    "runtime_versions",
+    "configuration",
+    "policy_references",
+    "relevant_settings_sha256",
+    "interpretation_schema"
+  ],
+  "title": "InterpretationKey",
+  "type": "object"
+}

@@ -1,0 +1,44 @@
+Programs 31-34 self-gap review - 2026-11-28 (America/New_York)
+
+Review scope: final four-program remainder against the frozen root mindmap,
+existing shared contracts, manual service, renderer and motion owner interfaces.
+Review type: self-gap review. No independent-review claim is made for this session.
+
+Observed and reproduced defects fixed:
+1. Edited snapshots initially appended their revision alongside the old snapshot
+   dependency, conflicting with canonical dependency identity. The graph owner
+   now replaces that dependency while retaining the original service context.
+   Regression: test_incomplete_graph_preserved_and_service_reuses_real_owner.
+2. Browser inspection showed CSS overriding a hidden editor control. Added the
+   explicit hidden rule; actual browser interaction/screenshot recheck passed.
+3. Optional prepared BOM input could contradict the worksheet registry while
+   compilation reported success. A focused pre-fix test reproduced succeeded
+   instead of invalid_input. The graph binding now rejects changed source/rows
+   before conversion; both conflicting and matching BOM cases pass regressions.
+4. Editor export schema names collided with the existing manual-service family.
+   Compatibility testing reproduced the wrong EditorDraft/WorksheetSnapshot
+   schemas at the ManualRequest/ManualResult paths. Editor artifacts now use
+   manual-worksheet-editor names, the service schemas are regenerated, and the
+   exporter explicitly rejects reserved service paths. The artifact test passed
+   after correction. Original incomplete edit-request example retained.
+
+Additional source-inspection improvements checked by regressions:
+- Direct source import preserves supplied occurrences; BOM counts do not invent
+  geometry or identity. Blank scope/operations stay incomplete.
+- Prerequisite port edits update canonical dependencies and revise the action.
+  Stale sourced content remains blocked until reconciled.
+- Authored scope, conditions and known source/mapping/joint/worksheet gaps travel
+  as recipe findings and remain visible in shared screen/print HTML.
+- Explicit method/hardware fields complement the advanced sourced details.
+
+Boundary review: duplicate physical allocations, nested/multiple ownership,
+cycles, malformed references, stale owner caches, incomplete content, omitted and
+reordered actions, invalid split mapping, required assets, exact diagnostic scope,
+original native evidence and missing motion/support capability have coverage.
+No geometry recognition, sequence search, physics kernel, state acceptance,
+collaborative worksheet store or release mechanism was added.
+
+No remaining confirmed actionable issue in the implemented bounded scope.
+CAD viewer integration, general motion representations, continuous moving support,
+authenticated execution/release and collaborative persistence remain explicit
+missing capabilities owned by their existing architecture boundaries.

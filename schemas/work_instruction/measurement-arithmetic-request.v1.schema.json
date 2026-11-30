@@ -1,0 +1,384 @@
+{
+  "$defs": {
+    "MeasurementAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": {
+          "minLength": 1,
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "physical_value",
+            "numerical_roundoff",
+            "manufacturing_tolerance",
+            "required_clearance",
+            "uncertainty"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "basis": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Basis",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "evidence_status": {
+          "enum": [
+            "inferred",
+            "proposed",
+            "declared",
+            "verified",
+            "conflicting",
+            "unresolved",
+            "rejected"
+          ],
+          "title": "Evidence Status",
+          "type": "string"
+        },
+        "verification_report": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "subject_id",
+        "role",
+        "purpose",
+        "basis",
+        "sources",
+        "evidence_status"
+      ],
+      "title": "MeasurementAttribution",
+      "type": "object"
+    },
+    "MeasurementObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-measurements/1",
+          "default": "work-instruction-measurements/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "length",
+                "area",
+                "volume",
+                "mass",
+                "force",
+                "pressure",
+                "torque",
+                "energy",
+                "duration",
+                "temperature",
+                "temperature_difference",
+                "friction",
+                "ratio",
+                "count",
+                "angle",
+                "density",
+                "speed",
+                "acceleration"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quantity Kind"
+        },
+        "representation": {
+          "default": "scalar",
+          "enum": [
+            "scalar",
+            "range",
+            "uncertainty",
+            "unsupported"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "supplied_expression": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supplied Expression"
+        },
+        "source_field": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Field"
+        },
+        "unresolved_reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unresolved Reason"
+        },
+        "attribution": {
+          "$ref": "#/$defs/MeasurementAttribution"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "value",
+        "unit",
+        "quantity_kind",
+        "attribution"
+      ],
+      "title": "MeasurementObservation",
+      "type": "object"
+    },
+    "QuantityTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "quantity_kind": {
+          "enum": [
+            "length",
+            "area",
+            "volume",
+            "mass",
+            "force",
+            "pressure",
+            "torque",
+            "energy",
+            "duration",
+            "temperature",
+            "temperature_difference",
+            "friction",
+            "ratio",
+            "count",
+            "angle",
+            "density",
+            "speed",
+            "acceleration"
+          ],
+          "title": "Quantity Kind",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "convention": {
+          "default": "explicit",
+          "enum": [
+            "explicit",
+            "assembly-mm-degree-second/1"
+          ],
+          "title": "Convention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "quantity_kind",
+        "unit"
+      ],
+      "title": "QuantityTarget",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-measurements/1",
+      "default": "work-instruction-measurements/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "left": {
+      "$ref": "#/$defs/MeasurementObservation"
+    },
+    "right": {
+      "$ref": "#/$defs/MeasurementObservation"
+    },
+    "operation": {
+      "enum": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/QuantityTarget"
+    },
+    "result_subject_id": {
+      "minLength": 1,
+      "title": "Result Subject Id",
+      "type": "string"
+    },
+    "result_role": {
+      "minLength": 1,
+      "title": "Result Role",
+      "type": "string"
+    },
+    "result_purpose": {
+      "enum": [
+        "physical_value",
+        "numerical_roundoff",
+        "manufacturing_tolerance",
+        "required_clearance",
+        "uncertainty"
+      ],
+      "title": "Result Purpose",
+      "type": "string"
+    },
+    "result_basis": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Result Basis",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "left",
+    "right",
+    "operation",
+    "target",
+    "result_subject_id",
+    "result_role",
+    "result_purpose",
+    "result_basis"
+  ],
+  "title": "ArithmeticRequest",
+  "type": "object"
+}

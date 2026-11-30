@@ -1,0 +1,137 @@
+NATIVE WORK-INSTRUCTION WORKFLOW CONNECTIONS — 2026-11-28
+=======================================================
+
+Run without Codex
+-----------------
+Double-click Start Work Instructions.cmd in the repository. Keep the launcher
+open. Use CAD Import to upload a new STEP/STP assembly, its matching BOM and the
+engineering-input JSON package. Use Work Instructions to see progress, required
+inputs, saved drafts and native reports. There are still only two screens.
+
+Native Creo ASM/PRT must first be exported to STEP. This workflow does not recover
+native Creo mates, material assignments or feature history from the STEP export.
+The existing local Python environment is used; no model API is required.
+
+Coordinator ownership
+---------------------
+work_instruction.plan.plan_instructions is the instruction coordinator.
+work_instruction.cad_entry.AssemblyPlanningCoordinator is its CAD delegate.
+work_instruction.workflow_bindings supplies concrete native-owner bindings.
+work_instruction.workflow_runtime supplies captured inputs, live native products,
+exact-state callbacks and report transport. It no longer runs the entire planner
+as a flat list before submitting a prepared candidate to the coordinator.
+
+Source preparation retains the original CAD/report/BOM bytes and source hashes.
+With a BOM the instruction mode is cad_bom. Missing BOM or quantity basis remains
+a diagnostic input gap; neither is inferred from the CAD tree.
+
+Connected primary route
+-----------------------
+STEP interpretation and intake -> adapter -> structure/metadata -> part catalogue,
+features and coverage -> mates/fasteners/locations/properties -> BOM preparation
+and matching -> source-bound scene.
+
+Operations/workplace/handling/safety owners -> CAD coordinator preparation gates.
+Connections -> joining proposals -> calculations/tooling -> joining validation ->
+consumer-specific reviewed joining -> support inputs -> structural candidates ->
+support evaluation -> base selection -> subassembly candidates/selected compiler
+groups -> geometry hypotheses -> canonical actions -> base/unit prerequisites ->
+normalized precedence -> initial state -> exact-state execution/search -> original
+specialist evidence -> whole-plan coverage -> sourced content -> canonical recipe
+-> CAD illustrations -> rendered pages -> supplied reviews -> publication gate.
+
+The native renderer uses 09_work_instructions.html for the coordinator route.
+The legacy instructions.html default remains available to scoped/manual callers.
+The app retains a convenient instructions.html copy for its instruction viewer.
+
+Evidence and readiness
+----------------------
+Coordinator envelopes retain the fixed run context. Derived native products may
+add upstream evidence references, but must preserve every coordinator dependency,
+the exact source set, settings and instruction revision. Owner-to-owner reuse and
+native currentness checks remain exact. Native products are not rewritten to fit
+the coordinator's earlier dependency set.
+
+Only original-owner model enrichment can add declared joints, attach their actual
+validated specifications and add selected subassembly groups. Source occurrences,
+placements, BOM quantities and existing memberships are preserved. The catalogue
+must retain the coordinator's exact current enriched model.
+
+Support intake, base selection, joining and catalogue readiness use their native
+outcomes. A returned report is not automatically an engineering pass. Missing
+original evidence, unsupported motion, unassessed document integrity and explicit
+review revision requests cannot be upgraded to a completed instruction.
+
+Input package extensions
+------------------------
+The /api/workflow/schemas download provides native owner request schemas.
+owners.<mindmap-id>.request and .arguments supply data to allowlisted native APIs.
+Defaults connect the actual upstream products. $ref selects a public data field;
+$record selects the fingerprint of a native VersionedRecord. These references
+cannot import modules, call Python or traverse private attributes.
+
+evidence is an optional list of explicit source/engineering RecordReferences.
+Conflicting record identities are rejected. BOM quantity_bases require each
+source row locator, basis, evidence and explanation; an unspecified basis remains
+unresolved. All input bytes are captured in the immutable run directory.
+
+search.execution is a template resolved against runtime.journal, runtime.intent
+and runtime.proposed. search.starts optionally invokes the native start-position
+owner per exact proposed state; its native paths are available as runtime.paths
+to the subsequent specialists. Alternative candidates remain hypotheses.
+
+specialists.<check-owner>.owner selects wi_motion, wi_state_motion, wi_state_support
+or wi_attach; inputs supplies its native request. For installation and mounting,
+motion_engine supplies a native wi_motion request template. It can reference
+runtime.motion, runtime.validation, runtime.check and runtime.specialist_request.
+Mounting may also supply a native support template. These callbacks return only
+actual native assessments/receipts. Original bytes, exact paths and assessed scope
+are retained for the evidence verifier; incomplete coverage stays incomplete.
+
+search.alternatives may provide scoped native templates for tooling, approach,
+orientation or grouping owners. It contains inputs and candidate_path for the
+responsible owner's actual versioned candidates. The search records responses;
+it does not silently change the canonical model or apply an unvalidated proposal.
+
+review.decisions records explicitly supplied decisions against the exact rendered
+package. review.edit uses the existing before/after EditRequest contract and must
+target the current review snapshot. Native edit classification records affected
+steps, invalidated owners and review scopes. An unresolved revision request blocks
+publication, even when required_reviews is empty. No acceptance is synthesized.
+Use Revise these inputs on a native result to restore its input JSON and captured
+BOM in the existing CAD Import screen. The input editor saves browser drafts per
+assembly; Download editable inputs omits internal source paths. Submitting edits
+creates a new immutable revision with parent_revision_id and revalidates the
+pipeline; this host does not silently reuse old state/checkpoint approvals.
+
+Optional and shared mindmap nodes
+--------------------------------
+The view contains 86 nodes and 537 relationships, including inputs, output records,
+libraries, contracts, scoped helpers, optional diagnostics and feedback paths.
+They are not 537 sequential function calls. WORKFLOW_CONNECTIONS.json records each
+node's binding and every original relationship. The per-run copy adds observed
+node statuses; it does not claim each conditional path executed or passed.
+
+Shared units/BOM-description helpers remain inside their existing owners. Optional
+description-model and metering helpers remain disabled during offline BOM parsing.
+The worksheet editor/graph/adapter/service form the separate authored path, never
+an automatic fallback. Standalone motion studies and CAD proposals are explicit
+optional scopes. The old independent-subassembly dependency/gap labels map to the
+implemented subassembly requirements, compiler mappings, precedence, canonical
+actions and shared search; they are not extra fabricated executable programs.
+
+Verification limits
+-------------------
+Real STEP/BOM tests exercise the actual source and coordinator path. Native-owner
+fixtures exercise later engineering handoffs, real qualified translation checks,
+evidence integrity, coverage, rendering and exact-package review transport.
+The browser test exercises a new STEP upload, both screens, native diagnostics,
+connection/stage downloads, persistence and mobile layout.
+
+A fully engineered new-CAD-to-published-instructions acceptance run is still not
+established. The repository supports qualified box translation checks, not general
+solid/rotational/flexible assembly motion. Engineering input collection still uses
+JSON rather than dedicated forms. CAD alone does not supply joining methods,
+material density, fixture/tool ratings, safety applicability or acceptance facts.
+Native rendered drafts retain pending visual/review checks and never authorize
+production release. See BUILD_STATUS.md for the measured verification results.

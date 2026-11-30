@@ -1,0 +1,106 @@
+{
+  "schema_version": "conveyor-bom-integration-acceptance/1",
+  "run_directory": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\outputs\\integration-conveyor-bom\\9e55219b57a54e37a3d6a6619364353f",
+  "scope": "Actual captured STEP plus supplied workbook; run predates the later aluminum/weld declaration",
+  "source_sha256": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+  "bom_sha256": "bfba89683dc18d9963542bbc4e0f2b9e40b277687fa20aa885d580ca3fe8a203",
+  "bom_rows": 9,
+  "quantity_basis": "explicit per_assembly source column",
+  "bom_component_count": 9,
+  "cad_occurrences": 9,
+  "matched_occurrences": 0,
+  "unresolved_quantity_rows": [
+    "bom:sheet:Parts BOM:row:4",
+    "bom:sheet:Parts BOM:row:5",
+    "bom:sheet:Parts BOM:row:6",
+    "bom:sheet:Parts BOM:row:7",
+    "bom:sheet:Parts BOM:row:8",
+    "bom:sheet:Parts BOM:row:9",
+    "bom:sheet:Parts BOM:row:10",
+    "bom:sheet:Parts BOM:row:11",
+    "bom:sheet:Parts BOM:row:12"
+  ],
+  "coordinator_scope": {
+    "schema_version": "work-instruction-contracts/1",
+    "request": {
+      "record_id": "workflow:9e55219b57a54e37a3d6a6619364353f",
+      "revision": "1",
+      "record_sha256": "445418eafa3653b3834201240469702f56ee6e5d85df4578379b5f2465dc6738",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "requested_profile": "validated_planning_draft",
+    "produced_profile": "diagnostic",
+    "requested_completion": "blocked",
+    "command_outcome": "needs_information",
+    "engineering_completeness": "incomplete",
+    "validation_scope": "unassessed",
+    "search_quality": "not_run",
+    "optimality_evidence": null,
+    "coverage": "not_checked",
+    "document_integrity": "passed",
+    "review": "pending",
+    "publication": "complete",
+    "gate_report": {
+      "record_id": "gate:workflow:9e55219b57a54e37a3d6a6619364353f",
+      "revision": "0",
+      "record_sha256": "e16e4ec4ffa1f3c74e250c90db6b1f966615b9530f79663b502bfe7f6b95031b",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "open_execution_requirement_ids": [],
+    "release_authorized": false
+  },
+  "missing": [
+    {
+      "owner": "cad_task_mates",
+      "status": "needs_information",
+      "missing": [
+        "Supply settings"
+      ]
+    },
+    {
+      "owner": "ops_context",
+      "status": "needs_information",
+      "missing": [
+        "Supply inputs, declarations"
+      ]
+    },
+    {
+      "owner": "workplace_context",
+      "status": "needs_information",
+      "missing": [
+        "Supply as_of, scope, inputs, providers, records"
+      ]
+    },
+    {
+      "owner": "safety_sources",
+      "status": "needs_information",
+      "missing": [
+        "Supply as_of, declared_scope, inputs, sources, rules"
+      ]
+    },
+    {
+      "owner": "wi_scene",
+      "status": "needs_information",
+      "native_status": "needs_information",
+      "stage": "scene",
+      "artifact": "cad-stage-scene.json",
+      "issues": [
+        "Native owner has missing or unresolved inputs; see the retained owner report."
+      ]
+    },
+    {
+      "owner": "wi_plan",
+      "status": "reported",
+      "native_status": "diagnostic",
+      "issues": [
+        "Native owner has missing or unresolved inputs; see the retained owner report.",
+        "validated_planning_draft cannot complete with current owner results; produced output is explicitly diagnostic"
+      ],
+      "artifact": "wi_plan.json"
+    }
+  ],
+  "artifact": null,
+  "later_user_declarations": "Conveyor_A_Engineering_Declarations.json",
+  "material_input_package": "Conveyor_A_Engineering_Inputs.json",
+  "remaining_binding_work": "Dedicated CAD part ID and Assembly structure source declarations require explicit matcher association/population bindings; generic display names have not been upgraded to product numbers."
+}

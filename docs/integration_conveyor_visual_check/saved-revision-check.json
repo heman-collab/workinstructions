@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "job_id": "dbd681c7f5174befb4e9024bd7afabd3",
+  "parent_revision_id": "b95ca5ee5b6c40938daf08defdffd402",
+  "revised_revision_id": "a962c1b24604456387d5107b9f9689d3",
+  "instance_count": 9,
+  "checks": [
+    "completed native rerun",
+    "parent lineage",
+    "unchanged original input bytes",
+    "diagnostic publication",
+    "no false instruction output",
+    "reopened revised engineering inputs",
+    "mobile layout",
+    "no browser exceptions"
+  ],
+  "scope": "Completion verification of a saved browser-submitted revision; no engineering approval."
+}

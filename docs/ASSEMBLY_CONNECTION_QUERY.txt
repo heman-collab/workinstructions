@@ -1,0 +1,108 @@
+Assembly connection query
+Frozen mindmap owner: wi_interfaces
+Implementation: work_instruction/assembly_interfaces.py
+Category: Interfaces and joining
+
+Purpose
+Answer exact physical-occurrence A/B queries by retrieving existing CAD mating,
+fastener identification and fastener location evidence. Preserve requested endpoint
+order, original evidence order, units, frames, source bindings and checked scope.
+An absent matching record does not establish that no connection exists. The program does not repeat CAD
+recognition, infer joining methods, allocate hardware, select torque or establish
+manufacturing feasibility.
+
+Request and provenance
+ConnectionRequest carries a current Planning scene adapter SceneResult, resolved
+settings and instruction context, explicit ConnectionQuery records, and optional
+MatingResult, FastenerResult and LocationResult artifacts. A LocationResult embeds
+its exact mating and identification parents; explicitly supplied parents must agree.
+Feature/catalogue identity and every supplied geometry placement must match the
+scene, including frame mapping evidence. Source and overlapping evidence/settings
+bindings cannot contradict current inputs. Unknown occurrences, self-pairs, duplicate
+query IDs and unknown/ambiguous requested frames are rejected.
+The stored feature/kernel/recognizer engine must match the scene's stored geometry
+engine because topology and feature IDs are engine-local. This compares artifact
+provenance; it does not require or interrogate a live CAD runtime during retrieval.
+
+Input reports are immutable evidence artifacts, not requests to execute their
+owners again. Typed report validation checks derivation and references without
+calling geometry import, recognition, physical analysis or scene reload APIs.
+No live CAD runtime or shape handle is needed for retrieval of a valid report.
+This does not reauthenticate captured native reports or claim a fresh vendor-reader
+or kernel execution. Original engine/source provenance stays in the parent records.
+
+Each query selects geometry, native, fasteners, locations and/or joining fields.
+The resolved wi_interfaces query.max_evaluations budget bounds query evaluations.
+Every requested query remains in order, including explicit budget_exhausted answers
+with not_evaluated fields. Record limits fail explicitly rather than silently
+dropping evidence. Numerical settings remain interpretation provenance, not fit,
+clearance or manufacturing requirements.
+
+Geometric and native evidence
+The answer retains the exact original PairAssessment as well as original
+GeometricConnection records. Screened-out, intersecting, unavailable, failed,
+partially evaluated and unvisited pairs remain different. Source pair/face work
+budgets remain separate from this retrieval budget.
+
+Native declarations are independent of geometric query scope. A declaration with
+both endpoints is retained without inventing an exclusive binary joint; multipart
+membership survives. A declaration with one endpoint and unresolved participants
+is retained as partially_resolved. Unmapped native declarations remain first-class
+unassigned_native evidence, without arbitrarily assigning their unknown participants
+to the requested pair. Suppression, broken/unknown health and missing motion details
+remain original owner statuses. Native, inferred and reviewed evidence never merge
+into a confirmed interface type.
+
+Fastener evidence and frame projection
+Endpoint fastener records preserve candidate categories, source declarations, text
+hypotheses, geometry compatibility, specifications and alternatives. A third
+fastener is returned as pair-associated only when its existing counterpart evidence
+includes both endpoints. Hardware associated with just one endpoint does not become
+pair hardware. Endpoint hardware needs the other endpoint in its counterpart list.
+Known endpoint locations and axes are also retained separately in endpoint_locations,
+including no-association and unassessed records. A missing pair association therefore
+does not hide a known endpoint pose/axis or imply hardware ownership.
+Original candidate holes, contact edges, unordered membership graphs, axis
+alternatives and owner coverage are retained; no installed engagement, stack order,
+retained-part ownership or fastening direction is inferred.
+
+Original evidence keeps its original coordinate frames. FrameProjection records
+identify each requested occurrence and definition and express its explicit geometry
+pose in the requested world/occurrence frame. ProjectedAxis records preserve the
+original axis alternative and separately provide requested-frame coordinates in mm.
+The query performs only rigid coordinate composition; it does not rediscover geometry
+or apply an occurrence transform twice. Frame origins are not hardware centres.
+
+Optional reviewed joining overlay
+ReviewedJoiningOverlay transports existing joining-owner EvidenceRecord and
+ReviewDecision contracts. The declaration must identify its exact occurrence scope,
+the accepted engineering review must target that exact declaration, and source,
+context and evidence references must be current. The original declaration and review
+stay separate from CAD evidence. Recorded review grants no physical-validation,
+instruction or release authority. The query never invokes joining generation;
+absent reviewed input is explicitly not_supplied. Production construction of joining
+specifications and their review/validation handoff remain with their frozen owners.
+
+Outputs and integration
+ConnectionResult contains request-correlated answers, per-field availability,
+first-class conflict/uncertainty/coverage findings, original owner coverage and
+limitations, unmapped native declarations and original metadata discrepancies.
+Reported fields mean evidence was retrieved in its stated scope, not complete
+connection recovery. Missing source capabilities and partial coverage stay explicit.
+reload_connections rederives only this retrieval against the current immutable
+request. owner_payload serializes the complete result, including uncertainty.
+
+bind_connection_query registers the existing connections/wi_interfaces coordinator
+stage. It verifies the exact current scene-owner payload/model and effective
+settings/context and emits evidence payloads without modifying the planning model
+or inventing canonical joints. Successful execution means the query ran; downstream
+owners must assess their required inputs. Exhausted query work returns budget_limited.
+The existing diagnostic proposal binding preserves this original connection payload
+verbatim, so interface uncertainty reaches diagnostic reporting without promotion.
+
+Acceptance limits
+Generated STEP tests use actual existing feature/mating/fastener/location owners
+before retrieval. Native semantics and captured BOM declarations are labelled
+fixtures. Tests that forbid imports/recognition during querying demonstrate the
+retrieval boundary; they do not establish real native-reader acceptance, physical
+feasibility, instruction approval or completion of the end-to-end system.

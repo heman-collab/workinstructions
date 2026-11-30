@@ -1,0 +1,42 @@
+Program 17: Assembly sequence search
+
+Frozen owner wi_sequence; work_instruction/assembly_sequence_planner.py.
+search performs uniform-cost expansion of supplied canonical alternatives, with
+lexicographic canonical history ties. Costs are nonnegative and sourced. Score
+components are handling * weight, reorientation count * weight, and physical
+tool-set change count * weight. An empty tool set keeps the previous tools;
+the first nonempty set is compared with the explicitly supplied initial set.
+Sets use original physical inventory asset identities, not tooling-package IDs.
+Package-to-device selection is explicit and evidence-bound.
+
+The state owner creates proposals and commits only exact accepted transition
+packets. Failed/unresolved/cost-missing branches retain diagnostics. No score can
+override feasibility. No state merging or history-insensitive pruning occurs.
+Goals reference action completion, exact active unit stages, joint connection or
+inspection. A search candidate is planning simulation; whole-plan coverage and
+production release are separate. A partial branch never becomes an incumbent.
+
+Attempts, depth, retained frontier count, retained serialized record bytes,
+solutions and monotonic wall time have explicit ceilings. Limits are cooperative
+between synchronous owner calls; one call may overshoot time/retained-byte limits.
+This is not hard process-RSS accounting or interruption of a native CAD call.
+An accepted complete incumbent is retained even when a limit is crossed.
+
+Atomic checksum-protected checkpoints retain every pending branch and expansion
+cursor, accepted journals/evidence, complete candidates and attempts. Resume can
+change resource ceilings only. State journals replay through their owner; scoring,
+model, source, validation policy, engine or initial-history changes reject resume.
+No silently reset corrupt checkpoint. Local atomic replace is not distributed
+concurrent search ownership. A resumed caller-supplied frontier is never used as
+an exhaustive-search optimality proof. Fresh fully exhausted search with no gaps
+can report optimal only within the declared supplied action model. Otherwise an
+incumbent is best-found/unproven. No A*, action generation or worker scheduling.
+
+Configured owner-directed tools/approach/orientation/group requests have an explicit
+total budget and persisted state/action/policy fingerprints. Exact retries are not
+dispatched again on resume. Original candidate/evidence responses remain in
+AlternativeExchange records. Missing handlers return unresolved. New alternatives
+require upstream canonical revision before a new search; they are never silently
+inserted into the frozen catalogue. Direct validator callbacks must bind shared
+policy and dependencies. Existing complete initial states retain zero-step
+incumbents even at cancellation. Attempt IDs exclude initial journal reservations.

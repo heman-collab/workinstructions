@@ -1,0 +1,163 @@
+ROUTE AND STATE PLANNER — GIGA FACTORY 6
+
+Entry point: route_state_planner.py
+Python API: RouteStatePlanner().plan(document)
+CLI: python route_state_planner.py examples/route_state_plan.json --output outputs/route-state-validation/example_plan.json
+Tests: tests/test_route_state_planner.py
+
+Purpose
+Connect existing, selected process-engineering operations to explicit material states,
+calculate backward material demand, and produce a structured contract for
+manufacturing_systems_engineer.py. That separate consumer now connects operation
+simulation and scenario-scoped demand feedback. This planner
+does not decompose processes, discover machines, schedule operations, execute a
+factory, aggregate energy or call Ollama. It runs offline.
+
+Existing programs reused
+1. route_reader.py: input validation, conservative process synonyms, unit-aware
+   requirements and dependency handling. Part + route scope prevents ID collisions.
+2. process_engineering_agent.py: its existing operations output is consumed as data;
+   equipment families, rationale, dependencies and assumptions remain in the source
+   record. The agent is never rerun by the planner.
+3. backend/app/services/assembly_context.py: understand_assembly supplies ancestry,
+   parent proposals and gaps. BOM membership alone does not prove attachment.
+4. engineering_evidence.py: observation unwraps structured part quantities.
+5. engineering_calculation_engine.py: FlowQuantityCalculator is a small new Step 4
+   entry point for unit-aware quantity arithmetic. All arithmetic stays in Step 4.
+6. backend/app/core/measurements.py: existing normalize_measurement and
+   calculate_measurements implement conversions, dimensional checks and arithmetic.
+
+Input contract
+Supply either operations:[...] or process_engineering:{operations:[...]} using the
+existing Step 2 output. Each operation requires part_id, route_id, operation_id;
+name/process_name, requirements, dependencies and other source fields are preserved.
+Dependency strings refer to operation IDs within the SAME part and route. Cross-part
+material connections are expressed using shared state IDs, not dependency strings.
+requirements may contain the route reader's already normalized observation wrappers.
+
+Optional bom:{components:[...], hierarchy:[...], source_rows:[...], product_name:...}
+uses the existing reconstruction/assembly-context contract. For simpler inputs,
+bom_items:[{component_id,parent_id,description,...}] is accepted instead.
+
+states:[
+  {state_id:"panel_ready", part_id:"panel", material:"aluminium",
+   material_condition:null, geometry:null, dimensions:null, tolerances:null,
+   quantity_basis:{unit:"kg",basis:"total_for_selection"},
+   external_supply:false, provenance:{...}, assumptions:[...]}
+]
+Every state ID is globally unique in the input. Unknown physical properties remain
+null. normalized_properties and unresolved_properties reuse the route unit reader.
+external_supply:true is explicit purchased/stock supply at this planning boundary;
+it is not an assertion that upstream manufacturing energy is zero.
+
+operation_flows:[
+  {part_id:"panel",route_id:"forming",operation_id:"form",
+   inputs:["panel_raw"],outputs:["panel_ready"],kind:"transform",
+   yield_fraction:{value:0.8,unit:"1"},
+   provenance:{source:"provided scenario"}, assumptions:[...]}
+]
+Alternatively, place the same port/transfer object in an operation's material_flow.
+An explicit operation_flows record takes precedence over its embedded material_flow.
+boundary can provide an explicit scope object. Otherwise a structural boundary is
+generated from operation ports and labelled inferred; this does not establish
+energy, auxiliary, waste-treatment or life-cycle boundaries.
+
+Supported transfer contracts (all arithmetic delegated to Step 4)
+- identity: one input, one output; explicitly supplied lossless quantity transfer.
+- transform: one input, one output; explicit dimensionless yield_fraction in (0,1].
+  Input and output quantities must have compatible dimensions. Different physical
+  quantity bases require an explicit conversion/transfer contract; mass per item
+  is not inferred from bare BOM mass. Missing yield remains unknown.
+- assembly: multiple inputs, one output. coefficients maps input state IDs to
+  observations with basis:"per_parent_output" and dimensional coefficient units,
+  e.g. kg/piece or piece/piece. It expresses consumed input per one output unit.
+  If absent, a coefficient may be mapped from a child's BOM per_parent_quantity
+  with that exact basis and unit format when the direct parent is unambiguous.
+  Such mapping is labelled inferred. A bare BOM quantity or total is NEVER used.
+  No assembly completeness, chemical balance or physical fit is claimed.
+- split: one input and multiple co-products. fractions maps EVERY output state to
+  a positive scalar dimensionless allocation. Fractions must sum to <= 1. If less
+  than 1, remainder:"loss" must be explicit. Demand uses the maximum input needed
+  to satisfy the co-products simultaneously, not the sum of those inputs. The
+  plan records produced amounts and scalar surpluses. These are fixed co-product
+  fractions, not optional exclusive routes. Variable allocations remain unresolved.
+- unknown/unsupported: retain the graph, return partial results and missing needs.
+
+selections:[
+  {selection_id:"scenario_a",
+   selected_routes:{panel:"forming", bolt:"finishing", pack:"assembly"},
+   final_demands:[{state_id:"pack_ready",quantity:{value:10,unit:"piece"}}]}
+]
+Convenience: selected_routes and final_demands may instead appear at document root.
+Route selection is explicit. All alternatives and source operations are preserved
+in route_alternatives and operation_catalog. Each selection has its own graph,
+calculations and demand ledger. NEVER add quantities across selections.
+
+Inference and missing information
+When no flow contract is supplied, the planner creates unresolved input/output
+ports for the existing operation. It may use a stated part quantity UNIT as a
+proposed state unit; it never uses that BOM quantity as final demand. The planning
+total basis is labelled inferred. State condition, dimensions and transformations
+are not inferred from the finished part.
+infer_linear_flows (default true): propose material continuity only for one
+same-route predecessor with one successor and one output, into a generated port.
+It does not supply a yield or turn an execution edge into a verified flow.
+infer_assembly_flows (default true): for a single operation explicitly marked
+assembly_join:true, or exactly named assembly/assembling/final assembly, propose
+unique child route exits from direct BOM ancestry. Multiple joins/exits or absent
+selected child routes remain unresolved. Other process names need explicit ports
+or assembly_join:true. Arbitrary name inference is not attempted.
+Set both flags false for strictly provided material connections. All provided
+contracts remain intact; no heuristic replaces explicit ports.
+
+Output: giga-route-state-plan-1
+- source_document and source_sha256 preserve full input provenance.
+- operation_catalog, route_alternatives and assembly_context preserve context.
+- selections contain operations, states, execution_dependencies,
+  material_connections, topological_order, state_demands, operation_demands,
+  external_requirements, calculation_boundary, calculations, assumptions, unresolved.
+- Each calculation records its Step 4 program, operands, model, unit checks,
+  context and calculation_id. Downstream state contributions reference calculations
+  and originating operations/final demand records.
+- Consumer contract identifies manufacturing_systems_engineer.py. Feed it one
+  selected plan and its source catalog/assembly context.
+
+Meaning of statuses and limitations
+planned means demand was propagated under the supplied/inferred relationships; it
+does NOT mean relationships, equipment or manufacturing parameters are verified.
+relationship_review exposes inference explicitly. physical state properties can
+remain unknown independently of a resolved quantity ledger.
+partial means one or more selected-flow requirements remain unresolved. A quantity
+on a partial demand is a KNOWN SUBTOTAL, never a complete demand. Unresolved
+contributions propagate upstream alongside known quantities. A not_required state
+has no demand in this scenario; that is not proof of zero manufacturing energy.
+
+Ranges use independent interval bounds, not probability/confidence intervals.
+Correlated split surplus ranges are left unresolved. Piece quantities may be
+continuous planning requirements; integer procurement/batch rounding is deliberately
+left to later policies and scheduling. No stock subtraction/recycle-loop convergence
+or nonlinear chemical transfer is implemented. Cyclic material flow needs explicit
+iterations/time-slice boundaries; the current planner rejects cycles.
+Yield losses and split loss remainder have no automatically invented material
+destination; callers must supply expanded state/operation contracts for recovery
+or waste treatment. Topological order is precedence only, not resource scheduling.
+Malformed graph references, duplicate producers, self-loops and cycles raise
+ValueError. Missing physical parameters return partial plans instead.
+
+Validation example
+examples/route_state_plan.json is SYNTHETIC. Ten assemblies require 40 bolts and
+5 kg retained panel material. A supplied 0.8 yield needs 6.25 kg panel feed. A
+separate 0.9-yield alternative needs about 5.555556 kg. These yields are example
+inputs, not machine-specific defaults or results of a new Test 2 BOM run.
+
+Validation completed
+201 targeted tests passed (including 35 route/state and flow-arithmetic cases).
+Execution used one Python process, disabled pytest plugin autoload and one-thread
+numerical-library settings. No live model, internet search or full BOM run was used.
+outputs/route-state-validation/regression.xml stores the test results.
+outputs/route-state-validation/example_plan.json contains the two example plans.
+The saved representative Step 2 output was also read successfully: 13 operations
+across four route alternatives. Its adapter smoke result remains partial because
+final demand was not supplied and some source execution dependencies are unknown.
+outputs/route-state-validation/saved_step2_smoke.json records that compatibility
+check; it is not a complete manufacturing or quantity calculation for Test 2.

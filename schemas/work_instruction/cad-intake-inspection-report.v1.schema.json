@@ -1,0 +1,310 @@
+{
+  "$defs": {
+    "GeometryCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "enum": [
+            "open_shells",
+            "topology"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_checked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "method": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Method",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scope",
+          "type": "string"
+        },
+        "checked_entities": {
+          "minimum": 0,
+          "title": "Checked Entities",
+          "type": "integer"
+        },
+        "issue_count": {
+          "minimum": 0,
+          "title": "Issue Count",
+          "type": "integer"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "status",
+        "method",
+        "scope",
+        "checked_entities",
+        "issue_count",
+        "detail"
+      ],
+      "title": "GeometryCheck",
+      "type": "object"
+    },
+    "InspectionScope": {
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceBinding"
+        },
+        "reader": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "request",
+        "source",
+        "reader"
+      ],
+      "title": "InspectionScope",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "RequiredReference": {
+      "additionalProperties": false,
+      "properties": {
+        "owner_source_id": {
+          "minLength": 1,
+          "title": "Owner Source Id",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference",
+          "type": "string"
+        },
+        "target_source_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Source Id"
+        }
+      },
+      "required": [
+        "owner_source_id",
+        "reference"
+      ],
+      "title": "RequiredReference",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "UnitEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Scope",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "declared",
+            "file"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit",
+        "scope",
+        "basis",
+        "detail"
+      ],
+      "title": "UnitEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "cad-intake-validation/1",
+      "default": "cad-intake-validation/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/InspectionScope"
+    },
+    "format": {
+      "minLength": 1,
+      "title": "Format",
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Version",
+      "type": "string"
+    },
+    "units": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/UnitEvidence"
+      },
+      "title": "Units",
+      "type": "array"
+    },
+    "references": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RequiredReference"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "dependency_inventory": {
+      "default": "not_checked",
+      "enum": [
+        "complete_for_file",
+        "partial",
+        "not_checked"
+      ],
+      "title": "Dependency Inventory",
+      "type": "string"
+    },
+    "geometry": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/GeometryCheck"
+      },
+      "title": "Geometry",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "scope",
+    "format",
+    "version",
+    "limitations"
+  ],
+  "title": "InspectionReport",
+  "type": "object"
+}

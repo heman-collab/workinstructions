@@ -1,0 +1,150 @@
+{
+  "schema_version": "work-instruction-requirements/1",
+  "request": {
+    "schema_version": "work-instruction-requirements/1",
+    "record_id": "shaft-requirements",
+    "revision": "1",
+    "context": {
+      "assembly_id": "assembly",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "instruction-request",
+        "revision": "A",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "settings": [],
+      "dependencies": [
+        {
+          "record_id": "cad-evidence",
+          "revision": "A",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "part_id": "shaft",
+    "part_revision": "A",
+    "feature_ids": [],
+    "observations": [
+      {
+        "schema_version": "work-instruction-requirements/1",
+        "record_id": "cad-diameter",
+        "revision": "1",
+        "owner_id": "shaft",
+        "property": "tightening_torque",
+        "quantity_kind": "torque",
+        "value": 16.0,
+        "unit": "N*m",
+        "status": "measured",
+        "purpose": "physical_value",
+        "basis": "per part definition",
+        "sources": [
+          {
+            "record": {
+              "record_id": "cad-evidence",
+              "revision": "A",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            "binding": {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "kind": "cad",
+            "locator": "property:diameter"
+          }
+        ],
+        "verification_report": null,
+        "representation": "scalar",
+        "supplied_expression": null,
+        "unresolved_reason": null
+      }
+    ],
+    "resolutions": [],
+    "history": []
+  },
+  "requirements": [
+    {
+      "owner_id": "shaft",
+      "property": "tightening_torque",
+      "status": "unresolved",
+      "comparison_status": "unresolved",
+      "value": null,
+      "unit": null,
+      "quantity_kind": "torque",
+      "observations": [
+        {
+          "original": {
+            "schema_version": "work-instruction-requirements/1",
+            "record_id": "cad-diameter",
+            "revision": "1",
+            "owner_id": "shaft",
+            "property": "tightening_torque",
+            "quantity_kind": "torque",
+            "value": 16.0,
+            "unit": "N*m",
+            "status": "measured",
+            "purpose": "physical_value",
+            "basis": "per part definition",
+            "sources": [
+              {
+                "record": {
+                  "record_id": "cad-evidence",
+                  "revision": "A",
+                  "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "fingerprint_version": "wi-canonical-json/1"
+                },
+                "binding": {
+                  "source_id": "cad",
+                  "revision": "A",
+                  "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "kind": "cad",
+                "locator": "property:diameter"
+              }
+            ],
+            "verification_report": null,
+            "representation": "scalar",
+            "supplied_expression": null,
+            "unresolved_reason": null
+          },
+          "handoff_status": "declared",
+          "conversion": null,
+          "normalized_value": null,
+          "normalized_unit": null,
+          "issues": [
+            {
+              "code": "unsupported_reconciliation_kind",
+              "path": "observations.cad-diameter",
+              "message": "This upstream reconciliation owner supports text, length, mass, count, angle, area, volume and density; other meanings remain explicit"
+            }
+          ]
+        }
+      ],
+      "conflicting_observation_pairs": [],
+      "kind_conflict": false,
+      "resolutions": [],
+      "issues": [
+        {
+          "code": "unsupported_reconciliation_kind",
+          "path": "observations.cad-diameter",
+          "message": "This upstream reconciliation owner supports text, length, mass, count, angle, area, volume and density; other meanings remain explicit"
+        }
+      ],
+      "evidence_state": "unresolved",
+      "engineering_suitability": "not_assessed"
+    }
+  ],
+  "upstream_schema": "stonair-routing-requirements-1",
+  "completeness": "not_assessed",
+  "validation_scope": "evidence_reconciliation_only"
+}

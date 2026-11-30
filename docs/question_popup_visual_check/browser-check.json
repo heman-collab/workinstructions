@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "Isolated UI fixture, native rerun queued only",
+  "checks": [
+    "automatic popup",
+    "escaped question text",
+    "defer without reopening on poll",
+    "manual reopen",
+    "mobile layout",
+    "saved-input restoration",
+    "invalid JSON rejection",
+    "new revision parent and BOM preservation",
+    "no false resolution",
+    "manual missing-fields popup",
+    "no browser exceptions"
+  ]
+}

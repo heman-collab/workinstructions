@@ -1,0 +1,30 @@
+{
+  "name": "Independent subassembly planning",
+  "mindmap_bubble": "wi_independent",
+  "implementation": "work_instruction/subassembly_planner.py",
+  "implementation_sha256": "1170f1b15e7c0a93a9a617a091bf296476ea19d095c404c2337298c9e6e34cbd",
+  "documentation": "docs/INDEPENDENT_SUBASSEMBLY_PLANNING.txt",
+  "schemas": [
+    {
+      "class_name": "SubassemblyRequest",
+      "path": "schemas/work_instruction/independent-subassembly-request.v1.schema.json"
+    },
+    {
+      "class_name": "SubassemblyResult",
+      "path": "schemas/work_instruction/independent-subassembly-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "SubassemblyRequest",
+      "path": "examples/work_instruction/independent-subassembly-request.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    },
+    {
+      "class_name": "SubassemblyResult",
+      "path": "examples/work_instruction/independent-subassembly-result.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    }
+  ],
+  "saved_result_lifecycle": "Cold joining validator artifacts require explicit owner reload once; downstream consumers never derive joining semantics."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Base selection",
+  "mindmap_bubble": "wi_selection",
+  "implementation": "work_instruction/base_selection.py",
+  "implementation_sha256": "7e841b1e233476f8e9b30d924872fbb07d7a8b5db6d5d5da250fb0b804779dec",
+  "documentation": "docs/BASE_SELECTION.txt",
+  "schemas": [
+    {
+      "class_name": "SelectionRequest",
+      "path": "schemas/work_instruction/base-selection-request.v1.schema.json"
+    },
+    {
+      "class_name": "SelectionResult",
+      "path": "schemas/work_instruction/base-selection-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "SelectionRequest",
+      "path": "examples/work_instruction/base-selection-request.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    },
+    {
+      "class_name": "SelectionResult",
+      "path": "examples/work_instruction/base-selection-result.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    }
+  ],
+  "saved_result_lifecycle": "Cold joining validator artifacts require explicit owner reload once; downstream consumers never derive joining semantics."
+}

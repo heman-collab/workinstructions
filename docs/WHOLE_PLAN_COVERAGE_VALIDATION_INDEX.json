@@ -1,0 +1,29 @@
+{
+  "mindmap_bubble": "wi_review",
+  "implementation": "work_instruction/assembly_plan_validation.py",
+  "implementation_sha256": "9618c1ab85be6cc4f94a135f90b32972662e990b523e43978f814d449a70e989",
+  "documentation": "docs/WHOLE_PLAN_COVERAGE_VALIDATION.txt",
+  "schemas": [
+    {
+      "class_name": "PlanCoverageRequest",
+      "path": "schemas/work_instruction/whole-plan-coverage-request.v1.schema.json"
+    },
+    {
+      "class_name": "PlanCoverageResult",
+      "path": "schemas/work_instruction/whole-plan-coverage-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "PlanCoverageRequest",
+      "path": "examples/work_instruction/whole-plan-coverage-request.v1.json",
+      "purpose": "Synthetic offline contract example; no production qualification or approval"
+    },
+    {
+      "class_name": "PlanCoverageResult",
+      "path": "examples/work_instruction/whole-plan-coverage-result.v1.json",
+      "purpose": "Synthetic offline contract example; no production qualification or approval"
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source-owner fixture reload, then structural validation. Evidence and coverage reuse requires identical inputs; no downstream physical redispatch."
+}

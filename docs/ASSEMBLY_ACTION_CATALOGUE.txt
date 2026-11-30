@@ -1,0 +1,26 @@
+Program 12: Assembly action catalogue
+
+Frozen owner: wi_action_plan; work_instruction/assembly_action_plan.py.
+build_catalogue consumes geometry, joining and optional compiler output plus
+explicit source-backed action definitions. It preserves physical occurrence/frame
+identity and exact joint specifications. Candidate IDs derive from assembly and
+semantic key; source/definition changes revise actions and list invalidated old
+references. Supplied completed actions remain history with applicability/rework
+review requirements. Unchanged catalogue inputs are deterministic.
+
+Effects, specialist checks, preconditions, completion criteria, temporary
+attachments and timed requirements are explicit. Positioning does not join;
+loose fastening does not tighten; joining does not inspect; finish does not
+release. Inspection, removal, loosening, replacement and repeat inspection are
+supported only with explicit distinct definitions and recovery invalidations.
+No automatic recovery strategy is chosen. Missing semantics become unsupported
+actions, retaining intended kinds and precise gaps, rather than completed work.
+
+Two phases: build_catalogue publishes canonical IDs/mappings; attach_constraints
+binds the exact prerequisite result without regenerating any action or ID. Initial
+availability requires supplied evidence. Full source/tooling alternatives remain
+linked; tooling rank is not a selected or approved physical tool.
+
+verified_plan permits exact owner-produced content only. Cold saved plans require
+reload_catalogue(serialized, current_request); source owners must first reload
+their verified artifacts. No CAD, joining calculation or physics redispatch occurs.

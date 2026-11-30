@@ -1,0 +1,23 @@
+{
+  "name": "Joining specification handoff",
+  "mindmap_bubble": "wi_reviewed_joining",
+  "implementation": "work_instruction/reviewed_joining_bridge.py",
+  "documentation": "docs/JOINING_SPECIFICATION_HANDOFF.txt",
+  "schemas": [
+    {
+      "class_name": "JoiningHandoffRequest",
+      "path": "schemas/work_instruction/joining-specification-handoff-request.v1.schema.json"
+    },
+    {
+      "class_name": "JoiningHandoff",
+      "path": "schemas/work_instruction/joining-specification-handoff-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "JoiningHandoffRequest",
+      "path": "examples/work_instruction/joining-specification-handoff-request.v1.json",
+      "purpose": "Synthetic source-bound declarations for offline contract verification; no real-joint suitability or production approval."
+    }
+  ]
+}

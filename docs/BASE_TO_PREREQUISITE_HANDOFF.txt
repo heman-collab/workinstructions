@@ -1,0 +1,17 @@
+Program 13: Base-to-prerequisite handoff
+
+Frozen owner: wi_prereq_bridge; work_instruction/support_prerequisite_bridge.py.
+handoff_prerequisites translates an existing selection and canonical mappings.
+It consumes the original support result and joining provenance by exact reference
+without selecting/ranking bases, rerunning support/joining or inventing actions.
+Scene, joining, selected orientation and candidate identities must agree.
+
+Supplied positioning mappings cover every base member; multi-member starting
+assemblies require mapped internal joining completion. Applicable consumer actions
+are supplied with evidence. Missing or stale action mappings stay unresolved;
+unselected alternatives stay conditional. A provisional selection is never promoted
+to an active physical prerequisite. Independent builds are not globally gated by
+base completion. Constraint normalization belongs to Program 14.
+
+Saved selection artifacts require explicit base owner reload on cache miss;
+handoff verification itself performs no physical or selection derivation.

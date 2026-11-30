@@ -1,0 +1,32 @@
+Program 26 - CAD instruction content and evidence (wi_output)
+
+Owner: work_instruction/cad_instruction_output.py. Frozen architecture source:
+root Full_Process_Mindmap.html, node wi_output. The instructions' docs/ path is
+absent in this checkout; the existing frozen root file is used unchanged.
+
+prepare_content consumes an exact owner-verified whole-plan coverage result and
+the identical BOM/CAD InputSnapshot. It preserves selected action/state order,
+canonical action semantics, physical tool selections/devices, original validation
+references, requirement applicability, future conditions, and prerequisite rules.
+Full original evidence remains in request.coverage; references are not rewritten.
+Timing, milestones and readiness criteria retain their authoritative semantics.
+
+Every selected action needs explicit sourced method, tools, settings, safety,
+acceptance and readiness declarations. Missing categories or not-required claims
+contradicting existing canonical fields produce action-scoped diagnostics.
+Supplied prose and deterministic wording remain review-required. No engineering
+values, OSHA applicability, source facts or production approval are invented.
+Optional search attempts are retained as audit records, not evidence of coverage.
+
+Illustration intents preserve before/after state identities and occurrence scope.
+They request static target views only, not validated movement. This owner does
+not search, render pages, select tools or dispatch engineering validation.
+
+Coverage is registered by its owner after validation. Its bounded cache checks
+current coverage/native/state, canonical plan/source-engine and prerequisite
+owner stamps. Cold/evicted coverage requires explicit reload_coverage first.
+Content uses the same exact-byte/current-owner lifecycle with reload_content.
+Hashes provide integrity, not authentication of supplied evidence or authors.
+
+Focused tests: tests/test_wi_instruction_programs.py and independent regressions.
+Portable examples are synthetic and do not establish factory qualification.

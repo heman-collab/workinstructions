@@ -1,0 +1,90 @@
+{
+  "schema_version": "conveyor-weld-continuation/1",
+  "checked_at": "2026-11-29T08:53:42.657451+00:00",
+  "status": "review_draft_generated_production_pipeline_blocked",
+  "job_id": "566bd7577ff94d399ee8805d622cc18b",
+  "revision_id": "12b962342d9a415aa857444d3792fd3b",
+  "cad_restarted": false,
+  "retained_report_hashes_unchanged": true,
+  "retained_report_count": 17,
+  "verified_geometry_count": 9,
+  "matched_occurrences": 9,
+  "balanced_quantity_rows": 9,
+  "candidate_steps": 9,
+  "completed_native_stages": [
+    "plan_matcher",
+    "wi_scene",
+    "wi_interfaces",
+    "wi_proposals",
+    "wi_auto",
+    "wi_independent_gap"
+  ],
+  "stage_counts": {
+    "retained": 16,
+    "reported": 6,
+    "needs_information": 5,
+    "waiting_for_upstream": 18
+  },
+  "runtime_report": "outputs\\standalone\\566bd7577ff94d399ee8805d622cc18b\\12b962342d9a415aa857444d3792fd3b\\continuation-weld-final\\continuation-result.json",
+  "joining": {
+    "schema_version": "review-declarations/1",
+    "record_id": "conveyor-user-weld-2026-11-29",
+    "revision": "1",
+    "source": "User instruction in Codex, 2026-11-29",
+    "source_quote": "Joining is welding 1/4 inch fillet weld, tooling is not requried for now leave the place blank where tooling is requried. Same with support, safety.",
+    "joining_method": "welding",
+    "weld_type": "fillet",
+    "nominal_size_inch": 0.25,
+    "size_basis": "nominal_unspecified",
+    "tooling": "",
+    "support": "",
+    "safety": "",
+    "blank_fields_status": "deferred_by_user"
+  },
+  "blank_fields": [
+    "tooling",
+    "support",
+    "safety"
+  ],
+  "production_pipeline_complete": false,
+  "validated_instruction_renderer_used": false,
+  "release_authorized": false,
+  "remaining_blockers": [
+    "Fillet welding and nominal size are user-declared. Joint locations, weld length/side, size basis, procedure and inspection requirements remain unresolved.",
+    "Tools, fixtures, lifting method and stable support require engineering review.",
+    "Workplace hazards, protective equipment and safety controls are not established.",
+    "Acceptance criteria, inspection method and production approval are not supplied.",
+    "Saved mating-analysis limits skip part-pair or face-pair checks. Connection completeness has not been established."
+  ],
+  "native_gate_limitations": [
+    "No scoped joint specifications or qualified weld procedure were supplied.",
+    "Action scopes and policy are not constructed for the validated planning branch; these are backend records, not questions for an operator to fill in.",
+    "Tooling, support and safety were deferred by the user. Their blank fields are not successful validation results.",
+    "Search, coverage, validated recipe, illustrations and validated rendering remain downstream of those gates."
+  ],
+  "artifact": "outputs/conveyor-welding-review/instructions.html",
+  "live_artifact": "http://127.0.0.1:8765/files/566bd7577ff94d399ee8805d622cc18b/12b962342d9a415aa857444d3792fd3b/instructions.html",
+  "tests": [
+    "35 scene/registry/review/retained-report tests passed",
+    "43 tooling/runtime/live-answer/preflight tests passed",
+    "4 confirmed-mapping tests passed",
+    "7 integration-ledger tests passed"
+  ],
+  "test_fixture_note": "A version-pinned fixture initially failed the scene-version gate; it now rebuilds its synthetic scene through native owners instead of relabeling old evidence. The regression passed.",
+  "evidence": [
+    "docs/conveyor_weld_registry_check.json",
+    "docs/conveyor_weld_visual_check/browser-check.json",
+    "outputs\\standalone\\566bd7577ff94d399ee8805d622cc18b\\12b962342d9a415aa857444d3792fd3b\\continuation-weld-final\\retained-report-manifest.json",
+    "docs/conveyor_weld_backend_activation.json"
+  ],
+  "distinct_tests_passed": 89,
+  "worker_active": false,
+  "backend_activation": {
+    "checked_at": "2026-11-29T08:55:52.890961+00:00",
+    "backend": "reloaded_idle_backend_with_tested_fixes",
+    "new_workflow_started": false,
+    "draft_http_bytes_match_published_file": true,
+    "artifact_sha256": "6c0ce9decc273feae6dd6115e0c776690ab89b02c883c752ff73e9713062b4fb",
+    "job_count": 10
+  }
+}

@@ -1,0 +1,24 @@
+import pytest
+import test_recipe_review as repro
+from work_instruction import manual_assembly_adapter as adapter, manual_assembly_service as service
+
+
+def test_original_reproductions_now_reject():
+    with pytest.raises(ValueError, match='owner-verified sourced content'):
+        repro.test_changed_manual_declaration_is_accepted_as_complete()
+    with pytest.raises(ValueError, match='owner-verified conversion'):
+        repro.test_omitted_manual_action_is_accepted_as_complete()
+
+
+def test_native_service_handoff_renders_without_replay(monkeypatch):
+    snap = repro.fixtures.snapshot()
+    req = service.ManualRequest(record_id='compile-review', revision='1', operation='compile',
+        snapshot=snap, expected_snapshot=snap.as_reference())
+    compiled = service.execute(req, services=adapter.services())
+    assert compiled.outcome == 'succeeded'
+    native = adapter.verified_handoff(compiled.recipe)
+    monkeypatch.setattr(adapter.graph, 'validate_graph', lambda *a, **kw: pytest.fail('Graph replay'))
+    monkeypatch.setattr(adapter, 'convert_recipe', lambda *a, **kw: pytest.fail('Conversion replay'))
+    rendered = repro.generate.render_instructions(repro.render_request(native))
+    assert rendered.produced_profile == 'authored_manual_draft'
+    assert rendered.request.handoff == compiled.recipe

@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "VersionBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "minLength": 1,
+          "title": "Component",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "version"
+      ],
+      "title": "VersionBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "assembly-planning-coordinator/1",
+      "default": "assembly-planning-coordinator/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "stages": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "policy_references": {
+      "items": {
+        "$ref": "#/$defs/RecordReference"
+      },
+      "title": "Policy References",
+      "type": "array"
+    },
+    "runtime_versions": {
+      "items": {
+        "$ref": "#/$defs/VersionBinding"
+      },
+      "minItems": 1,
+      "title": "Runtime Versions",
+      "type": "array"
+    },
+    "interpretation_schema": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Interpretation Schema",
+      "type": "string"
+    },
+    "cache_policy": {
+      "default": "disabled",
+      "enum": [
+        "disabled",
+        "prefer_current",
+        "require_current"
+      ],
+      "title": "Cache Policy",
+      "type": "string"
+    },
+    "max_owner_calls": {
+      "default": 64,
+      "exclusiveMinimum": 0,
+      "title": "Max Owner Calls",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "stages",
+    "policy_references",
+    "runtime_versions",
+    "interpretation_schema"
+  ],
+  "title": "CadConfiguration",
+  "type": "object"
+}

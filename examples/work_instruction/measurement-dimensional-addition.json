@@ -1,0 +1,85 @@
+{
+  "schema_version": "work-instruction-measurements/1",
+  "request": {
+    "schema_version": "work-instruction-measurements/1",
+    "record_id": "calculation-1",
+    "revision": "1",
+    "left": {
+      "schema_version": "work-instruction-measurements/1",
+      "record_id": "observation-1",
+      "revision": "1",
+      "value": 1.0,
+      "unit": "m",
+      "quantity_kind": "length",
+      "representation": "scalar",
+      "supplied_expression": null,
+      "source_field": null,
+      "unresolved_reason": null,
+      "attribution": {
+        "subject_id": "motor-1",
+        "role": "declared_dimension",
+        "purpose": "physical_value",
+        "basis": "One supplied occurrence",
+        "sources": [
+          {
+            "record_id": "source-specification",
+            "revision": "A",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "evidence_status": "declared",
+        "verification_report": null
+      }
+    },
+    "right": {
+      "schema_version": "work-instruction-measurements/1",
+      "record_id": "observation-2",
+      "revision": "1",
+      "value": 200.0,
+      "unit": "mm",
+      "quantity_kind": "length",
+      "representation": "scalar",
+      "supplied_expression": null,
+      "source_field": null,
+      "unresolved_reason": null,
+      "attribution": {
+        "subject_id": "motor-1",
+        "role": "declared_dimension",
+        "purpose": "physical_value",
+        "basis": "One supplied occurrence",
+        "sources": [
+          {
+            "record_id": "source-specification",
+            "revision": "A",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "evidence_status": "declared",
+        "verification_report": null
+      }
+    },
+    "operation": "add",
+    "target": {
+      "quantity_kind": "length",
+      "unit": "mm",
+      "convention": "explicit"
+    },
+    "result_subject_id": "motor-1",
+    "result_role": "declared_dimension",
+    "result_purpose": "physical_value",
+    "result_basis": "One supplied occurrence"
+  },
+  "status": "calculated",
+  "quantity": {
+    "value": 1200.0,
+    "unit": "millimeter",
+    "quantity_kind": "length"
+  },
+  "unit_engine_version": "stonair-measurements-2",
+  "issues": [],
+  "evidence_status": "derived_unverified",
+  "validation_scope": "dimensional_arithmetic_only",
+  "engineering_suitability": "not_assessed"
+}

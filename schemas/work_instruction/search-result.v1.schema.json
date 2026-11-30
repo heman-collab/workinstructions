@@ -1,0 +1,577 @@
+{
+  "$defs": {
+    "CandidatePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "catalogue": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "initial_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "final_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "initially_completed_actions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Initially Completed Actions",
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/CandidateStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "required_goals": {
+          "items": {
+            "$ref": "#/$defs/ScopeTarget"
+          },
+          "minItems": 1,
+          "title": "Required Goals",
+          "type": "array"
+        },
+        "achieved_goals": {
+          "items": {
+            "$ref": "#/$defs/ScopeTarget"
+          },
+          "title": "Achieved Goals",
+          "type": "array"
+        },
+        "completion": {
+          "enum": [
+            "complete_candidate",
+            "partial",
+            "blocked"
+          ],
+          "title": "Completion",
+          "type": "string"
+        },
+        "execution_scope": {
+          "const": "planning_simulation",
+          "default": "planning_simulation",
+          "title": "Execution Scope",
+          "type": "string"
+        },
+        "release_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Release Authorized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "catalogue",
+        "initial_state",
+        "final_state",
+        "initially_completed_actions",
+        "steps",
+        "required_goals",
+        "achieved_goals",
+        "completion"
+      ],
+      "title": "CandidatePlan",
+      "type": "object"
+    },
+    "CandidateStep": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "before_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "after_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "transition": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "validation": {
+          "$ref": "#/$defs/RecordReference"
+        }
+      },
+      "required": [
+        "action",
+        "before_state",
+        "after_state",
+        "transition",
+        "validation"
+      ],
+      "title": "CandidateStep",
+      "type": "object"
+    },
+    "ContractContext": {
+      "additionalProperties": false,
+      "properties": {
+        "assembly_id": {
+          "minLength": 1,
+          "title": "Assembly Id",
+          "type": "string"
+        },
+        "assembly_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assembly Revision",
+          "type": "string"
+        },
+        "request": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "settings": {
+          "items": {
+            "$ref": "#/$defs/SettingsDependency"
+          },
+          "title": "Settings",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assembly_id",
+        "assembly_revision",
+        "request",
+        "sources",
+        "settings",
+        "dependencies"
+      ],
+      "title": "ContractContext",
+      "type": "object"
+    },
+    "ContractFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "information",
+            "warning",
+            "blocker"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Message",
+          "type": "string"
+        },
+        "affected": {
+          "items": {
+            "$ref": "#/$defs/ScopeTarget"
+          },
+          "minItems": 1,
+          "title": "Affected",
+          "type": "array"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "affected"
+      ],
+      "title": "ContractFinding",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "ScopeTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "assembly",
+            "source",
+            "occurrence",
+            "part",
+            "feature",
+            "joint",
+            "group",
+            "action",
+            "state",
+            "requirement",
+            "path_segment",
+            "step",
+            "asset",
+            "page",
+            "tool",
+            "fixture"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target_id"
+      ],
+      "title": "ScopeTarget",
+      "type": "object"
+    },
+    "SearchBranch": {
+      "additionalProperties": false,
+      "properties": {
+        "branch_id": {
+          "minLength": 1,
+          "title": "Branch Id",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "action_history": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Action History",
+          "type": "array"
+        },
+        "accumulated_cost": {
+          "minimum": 0,
+          "title": "Accumulated Cost",
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "branch_id",
+        "state",
+        "action_history",
+        "accumulated_cost",
+        "evidence"
+      ],
+      "title": "SearchBranch",
+      "type": "object"
+    },
+    "SearchCheckpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-contracts/1",
+          "default": "work-instruction-contracts/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/ContractContext"
+        },
+        "catalogue": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "initial_state": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "objective_policy": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "engine_revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Engine Revision",
+          "type": "string"
+        },
+        "frontier": {
+          "items": {
+            "$ref": "#/$defs/SearchBranch"
+          },
+          "title": "Frontier",
+          "type": "array"
+        },
+        "incumbent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CandidatePlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explored": {
+          "minimum": 0,
+          "title": "Explored",
+          "type": "integer"
+        },
+        "unresolved_branch_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unresolved Branch Ids",
+          "type": "array"
+        },
+        "unassessed_branch_count": {
+          "minimum": 0,
+          "title": "Unassessed Branch Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "context",
+        "catalogue",
+        "initial_state",
+        "objective_policy",
+        "engine_revision",
+        "frontier",
+        "incumbent",
+        "explored",
+        "unresolved_branch_ids",
+        "unassessed_branch_count"
+      ],
+      "title": "SearchCheckpoint",
+      "type": "object"
+    },
+    "SettingsDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "consumer_id": {
+          "minLength": 1,
+          "title": "Consumer Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "work-instruction-settings/1",
+          "default": "work-instruction-settings/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "subset_encoding": {
+          "const": "wi-settings-subset/1",
+          "default": "wi-settings-subset/1",
+          "title": "Subset Encoding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "consumer_id",
+        "snapshot_sha256",
+        "relevant_settings_sha256"
+      ],
+      "title": "SettingsDependency",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/ContractContext"
+    },
+    "checkpoint": {
+      "$ref": "#/$defs/SearchCheckpoint"
+    },
+    "termination": {
+      "enum": [
+        "exhausted",
+        "budget_limited",
+        "cancelled",
+        "found_candidate"
+      ],
+      "title": "Termination",
+      "type": "string"
+    },
+    "quality": {
+      "enum": [
+        "optimal_declared_model",
+        "best_complete_unproven",
+        "no_complete_candidate"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "optimality_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "findings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ContractFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "context",
+    "checkpoint",
+    "termination",
+    "quality"
+  ],
+  "title": "SearchResult",
+  "type": "object"
+}

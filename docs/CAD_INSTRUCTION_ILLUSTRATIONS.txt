@@ -1,0 +1,32 @@
+Program 28 - CAD instruction illustrations (wi_illustrations)
+
+Owner: work_instruction/cad_instruction_illustrations.py; frozen wi_illustrations.
+Supported backend: deterministic SVG from supplied source-bound triangle meshes,
+orthographic XY/XZ/YZ projections, common root frame, before/after planning states.
+No generated substitute geometry, animation, trajectory interpolation or physical
+motion approval is provided. Other geometry/frame representations remain explicit
+missing capabilities; the caller must supply qualified CAD tessellation.
+
+Occurrence mesh identities bind the full source package revision AND file hash,
+the original occurrence record, geometry key and local frame. Tool/fixture meshes
+bind the exact validation environment object/geometry/pose. Source world poses
+apply once. Installed/positioned context is shown; uninstalled/removed context is
+omitted. Step occurrences are highlighted. Environment tools/fixtures use their
+supplied static context pose; no evolving tool state is inferred.
+
+Every step declares whether its asset is required or optional and why. Required
+missing/stale geometry yields an incomplete manifest, never substitute geometry.
+Optional omissions remain reported. Grouped steps with incompatible tool poses
+remain unsupported. SVGs preserve source/action/recipe/step/state references and
+exact bytes/hashes. Static target views never become validated-motion evidence.
+
+SVG output contains numbered callouts and full occurrence legends, source units,
+orientation projection and explicit static status. Screen/print legibility,
+occlusion and layout remain pending until actual artifact inspection. Camera
+projection does not mutate planning geometry. External CAD tessellation quality
+is supplied provenance, not independently reconstructed by this program.
+
+verified_illustrations and reload_illustrations preserve current recipe/owner
+bindings with bounded result reuse. No planning/physics rerun is performed.
+Focused tests include source-byte revisions, stale meshes, missing assets,
+tool visibility, state visibility, unit/mesh validation and byte integrity.

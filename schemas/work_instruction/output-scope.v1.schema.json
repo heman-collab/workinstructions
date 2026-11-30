@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Result dimensions only. Owner gate evaluation is a later workflow task.\n\nNo 'complete' designation or validated artifact may appear without reference\nto its owner's gate report. The referenced report is not verified here.",
+  "properties": {
+    "schema_version": {
+      "const": "work-instruction-contracts/1",
+      "default": "work-instruction-contracts/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/RecordReference"
+    },
+    "requested_profile": {
+      "enum": [
+        "diagnostic",
+        "authored_manual_draft",
+        "validated_planning_draft"
+      ],
+      "title": "Requested Profile",
+      "type": "string"
+    },
+    "produced_profile": {
+      "anyOf": [
+        {
+          "enum": [
+            "diagnostic",
+            "authored_manual_draft",
+            "validated_planning_draft"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Produced Profile"
+    },
+    "requested_completion": {
+      "enum": [
+        "complete",
+        "incomplete",
+        "blocked"
+      ],
+      "title": "Requested Completion",
+      "type": "string"
+    },
+    "command_outcome": {
+      "enum": [
+        "succeeded",
+        "invalid_input",
+        "needs_information",
+        "failed",
+        "cancelled",
+        "budget_limited"
+      ],
+      "title": "Command Outcome",
+      "type": "string"
+    },
+    "engineering_completeness": {
+      "enum": [
+        "unassessed",
+        "incomplete",
+        "complete"
+      ],
+      "title": "Engineering Completeness",
+      "type": "string"
+    },
+    "validation_scope": {
+      "enum": [
+        "unassessed",
+        "partial",
+        "declared_model"
+      ],
+      "title": "Validation Scope",
+      "type": "string"
+    },
+    "search_quality": {
+      "enum": [
+        "not_run",
+        "supplied_candidate",
+        "optimal_declared_model",
+        "best_complete_unproven",
+        "no_complete_candidate"
+      ],
+      "title": "Search Quality",
+      "type": "string"
+    },
+    "optimality_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "coverage": {
+      "enum": [
+        "not_checked",
+        "incomplete",
+        "blocked",
+        "complete_draft"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "document_integrity": {
+      "enum": [
+        "not_checked",
+        "incomplete",
+        "failed",
+        "passed"
+      ],
+      "title": "Document Integrity",
+      "type": "string"
+    },
+    "review": {
+      "enum": [
+        "pending",
+        "current",
+        "stale"
+      ],
+      "title": "Review",
+      "type": "string"
+    },
+    "publication": {
+      "enum": [
+        "not_requested",
+        "pending",
+        "complete",
+        "failed"
+      ],
+      "title": "Publication",
+      "type": "string"
+    },
+    "gate_report": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecordReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "open_execution_requirement_ids": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Open Execution Requirement Ids",
+      "type": "array"
+    },
+    "release_authorized": {
+      "const": false,
+      "default": false,
+      "title": "Release Authorized",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "request",
+    "requested_profile",
+    "produced_profile",
+    "requested_completion",
+    "command_outcome",
+    "engineering_completeness",
+    "validation_scope",
+    "search_quality",
+    "coverage",
+    "document_integrity",
+    "review",
+    "publication"
+  ],
+  "title": "OutputScope",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

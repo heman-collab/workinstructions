@@ -1,0 +1,49 @@
+Programs 11-15 independent gap review
+Date: 2026-11-27 (America/New_York)
+
+Authority: workinstruction.md and root Full_Process_Mindmap.html. Three independent
+read-only reviewers checked compiler/catalogue, base/prerequisites, and state.
+All findings below were reproduced before being reported. No reviewer edited the
+repository. Corrections and regression tests were implemented by the primary.
+
+12.1 Fragment preconditions were dropped during canonicalization.
+Correction: preserve both fragment and definition preconditions and source evidence.
+12.2 A whole joint could be completed with only one member in the action/check scope.
+Correction: require complete current joint membership and specialist scope.
+12.3 Unknown unit IDs could produce supported actions without canonical group IDs.
+Correction: validate unit identity/boundaries and integrate supplied compiler groups.
+
+13.1 Exact cached selections did not notice changed upstream support implementation.
+Correction: check current upstream stamps without redispatching domain calculations.
+13.2 Equal orientation matrices in different parent frames were accepted.
+Correction: compare explicit parent frame as well as matrix; child names may differ.
+13.3 All-blocked nonempty inventories omitted a missing-selected-base obligation.
+Correction: emit an explicit unresolved requirement retaining receiver scope.
+
+14.1 Request evidence could override an inherited current source fingerprint.
+14.1a Local rule identity could contradict an inherited record reference.
+Correction: reject both source-version overrides and local identity collisions.
+14.2 Missing mappings on unselected alternatives globally blocked ready work.
+Correction: distinguish applicability predicates from required-state predicates;
+unselected branches retain conditional gaps without gating independent builds.
+14.3 Domain-supplied due actions were retained but not enforced by the frontier.
+Correction: gate due actions and bind elapsed-time evidence at the declared due action.
+14.4 Follow-up: a stale positioning reference obscured an explicit affected receiver.
+Correction: preserve the union of affected action scope, including stale-map diagnostics.
+
+15.1 Removal could leave a removed occurrence's joint marked joined.
+15.1a The affected unit could also retain internally-assembled readiness.
+Correction: require complete affected joint/inspection resets, explicit unit readiness
+invalidation and support-check coverage, retaining original completion history.
+15.2 A qualified native failed receipt in a partial bundle was classified unresolved.
+Correction: qualifying failure is decisive independently of aggregate status.
+15.3 A pending request identity could be reused for a different action.
+Correction: retain exact intent identity through pending/invalidation/resolved history.
+15.4 Changing external constraint phase left before/after fingerprints unchanged.
+Correction: bind the exact normalized prerequisite revision into every planning state.
+
+Self-review additionally covered sourced timing, milestone stage progression,
+action-kind-specific effects, explicit initial availability, owner-verified saved
+artifact lifecycle, canonical source-frame preservation, and durable atomic writes.
+Fresh recheck outcomes and final verification evidence are recorded separately in
+INDEPENDENT_GAP_REVIEW_PROGRAMS_11_15_CLOSURE.txt after all required checks pass.

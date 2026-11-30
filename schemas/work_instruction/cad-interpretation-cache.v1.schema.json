@@ -1,0 +1,253 @@
+{
+  "$defs": {
+    "InterpretationKey": {
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceBinding"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "source_formats": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Formats",
+          "type": "array"
+        },
+        "interpreter_implementation": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Interpreter Implementation",
+          "type": "string"
+        },
+        "runtime_versions": {
+          "items": {
+            "$ref": "#/$defs/VersionBinding"
+          },
+          "title": "Runtime Versions",
+          "type": "array"
+        },
+        "configuration": {
+          "$ref": "#/$defs/RecordReference"
+        },
+        "policy_references": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "title": "Policy References",
+          "type": "array"
+        },
+        "relevant_settings_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Relevant Settings Sha256",
+          "type": "string"
+        },
+        "interpretation_schema": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Interpretation Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sources",
+        "source_formats",
+        "interpreter_implementation",
+        "runtime_versions",
+        "configuration",
+        "policy_references",
+        "relevant_settings_sha256",
+        "interpretation_schema"
+      ],
+      "title": "InterpretationKey",
+      "type": "object"
+    },
+    "OwnerPayload": {
+      "additionalProperties": false,
+      "description": "Lossless owner-schema data: context facts/content stay with that owner.\n\nThe coordinator verifies canonical encoding and fingerprints; the named\nproducer and consumer validate the specialist schema and engineering meaning.\nA JSON string avoids mutable dictionaries inside the frozen run snapshot.",
+      "properties": {
+        "schema_version": {
+          "const": "work-instruction-workflow/1",
+          "default": "work-instruction-workflow/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "owner_schema": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Owner Schema",
+          "type": "string"
+        },
+        "data_json": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Data Json",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/RecordReference"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "owner_schema",
+        "data_json",
+        "evidence"
+      ],
+      "title": "OwnerPayload",
+      "type": "object"
+    },
+    "RecordReference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "record_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Sha256",
+          "type": "string"
+        },
+        "fingerprint_version": {
+          "const": "wi-canonical-json/1",
+          "default": "wi-canonical-json/1",
+          "title": "Fingerprint Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision",
+        "record_sha256"
+      ],
+      "title": "RecordReference",
+      "type": "object"
+    },
+    "SourceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "content_sha256"
+      ],
+      "title": "SourceBinding",
+      "type": "object"
+    },
+    "VersionBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "minLength": 1,
+          "title": "Component",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component",
+        "version"
+      ],
+      "title": "VersionBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "assembly-planning-coordinator/1",
+      "default": "assembly-planning-coordinator/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Revision",
+      "type": "string"
+    },
+    "key": {
+      "$ref": "#/$defs/InterpretationKey"
+    },
+    "payload": {
+      "$ref": "#/$defs/OwnerPayload"
+    },
+    "payload_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Payload Sha256",
+      "type": "string"
+    },
+    "producer_validation": {
+      "$ref": "#/$defs/RecordReference"
+    }
+  },
+  "required": [
+    "record_id",
+    "revision",
+    "key",
+    "payload",
+    "payload_sha256",
+    "producer_validation"
+  ],
+  "title": "InterpretationCache",
+  "type": "object"
+}

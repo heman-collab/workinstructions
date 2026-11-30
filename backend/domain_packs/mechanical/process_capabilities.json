@@ -1,0 +1,845 @@
+{
+  "version": "2",
+  "scope": "Engineering candidates for supplied geometric goals; no part-name matching",
+  "capabilities": [
+    {
+      "goal": "external_cylindrical_surface",
+      "materials": [
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "bar",
+        "billet",
+        "plate",
+        "preform",
+        "tube"
+      ],
+      "operations": [
+        "turn"
+      ]
+    },
+    {
+      "goal": "planar_face",
+      "materials": [
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "bar",
+        "billet",
+        "plate",
+        "preform"
+      ],
+      "operations": [
+        "mill"
+      ]
+    },
+    {
+      "goal": "pocket",
+      "materials": [
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "bar",
+        "billet",
+        "plate",
+        "preform"
+      ],
+      "operations": [
+        "mill"
+      ]
+    },
+    {
+      "goal": "through_hole",
+      "materials": [
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "bar",
+        "billet",
+        "plate",
+        "preform",
+        "sheet",
+        "tube"
+      ],
+      "operations": [
+        "drill"
+      ]
+    },
+    {
+      "goal": "blind_hole",
+      "materials": [
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "bar",
+        "billet",
+        "plate",
+        "preform"
+      ],
+      "operations": [
+        "drill"
+      ]
+    },
+    {
+      "goal": "internal_thread",
+      "materials": [
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "bar",
+        "billet",
+        "plate",
+        "preform",
+        "sheet",
+        "tube"
+      ],
+      "operations": [
+        "drill",
+        "tap"
+      ]
+    },
+    {
+      "goal": "external_thread",
+      "materials": [
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "bar",
+        "preform"
+      ],
+      "operations": [
+        "turn",
+        "thread_turn"
+      ]
+    },
+    {
+      "goal": "planar_profile",
+      "materials": [
+        "metal"
+      ],
+      "stock": [
+        "plate",
+        "sheet"
+      ],
+      "operations": [
+        "laser_cut"
+      ]
+    },
+    {
+      "goal": "planar_profile",
+      "materials": [
+        "ceramic",
+        "composite",
+        "glass",
+        "metal",
+        "thermoplastic"
+      ],
+      "stock": [
+        "plate",
+        "sheet"
+      ],
+      "operations": [
+        "waterjet"
+      ]
+    },
+    {
+      "goal": "planar_profile",
+      "materials": [
+        "elastomer"
+      ],
+      "stock": [
+        "sheet"
+      ],
+      "operations": [
+        "knife_cut"
+      ]
+    },
+    {
+      "goal": "angular_fold",
+      "materials": [
+        "metal"
+      ],
+      "stock": [
+        "sheet"
+      ],
+      "operations": [
+        "bend"
+      ]
+    },
+    {
+      "goal": "curved_centerline",
+      "materials": [
+        "metal"
+      ],
+      "stock": [
+        "tube"
+      ],
+      "operations": [
+        "tube_bend"
+      ]
+    },
+    {
+      "goal": "external_spur_teeth",
+      "materials": [
+        "metal"
+      ],
+      "stock": [
+        "preform"
+      ],
+      "operations": [
+        "gear_hob"
+      ]
+    },
+    {
+      "goal": "bevel_teeth",
+      "materials": [
+        "metal"
+      ],
+      "stock": [
+        "preform"
+      ],
+      "operations": [
+        "bevel_cut"
+      ]
+    },
+    {
+      "goal": "three_dimensional_shape",
+      "materials": [
+        "thermoplastic"
+      ],
+      "stock": [
+        "pellets"
+      ],
+      "operations": [
+        "injection_mold"
+      ]
+    },
+    {
+      "goal": "three_dimensional_shape",
+      "materials": [
+        "thermoplastic"
+      ],
+      "stock": [
+        "powder"
+      ],
+      "operations": [
+        "polymer_sls"
+      ]
+    },
+    {
+      "goal": "three_dimensional_shape",
+      "materials": [
+        "metal"
+      ],
+      "stock": [
+        "powder"
+      ],
+      "operations": [
+        "metal_lpbf"
+      ]
+    },
+    {
+      "goal": "three_dimensional_shape",
+      "materials": [
+        "elastomer"
+      ],
+      "stock": [
+        "compound"
+      ],
+      "operations": [
+        "rubber_mold"
+      ]
+    },
+    {
+      "goal": "edge_condition",
+      "materials": [
+        "metal"
+      ],
+      "stock": [
+        "sheet",
+        "plate"
+      ],
+      "operations": [
+        "deburr"
+      ]
+    },
+    {
+      "goal": "dimensional_acceptance",
+      "materials": [
+        "metal",
+        "thermoplastic",
+        "elastomer",
+        "composite",
+        "glass",
+        "ceramic"
+      ],
+      "stock": [
+        "sheet",
+        "plate",
+        "bar",
+        "billet",
+        "tube",
+        "preform",
+        "powder",
+        "pellets",
+        "compound"
+      ],
+      "operations": [
+        "inspect"
+      ]
+    }
+  ],
+  "feature_routing": {
+    "version": "stonair-feature-capability-rules-1",
+    "activation": "optional_plan_feature_capabilities_entry_point",
+    "legacy_capabilities_sha256": "92973bec248a5e6ede01ef56afdcf643a8a712e360fc0aaddcbaf84c72eb0381",
+    "scope": "Candidate methods for explicit required geometric transformations; no part-name matching or machine qualification",
+    "global_preconditions": [
+      "validated_feature_constraints",
+      "recognized_target_geometry",
+      "confirmed_stock_scenario",
+      "resolved_material_family",
+      "qualified_material_grade",
+      "required_feature_transformation"
+    ],
+    "unknown_precondition_policy": "retain_as_unresolved_requirement_never_assume_true",
+    "feature_state_policy": {
+      "already_present": "retain_coverage_evidence_without_creation_operation",
+      "transformation_required": "consider_matching_candidate_rules",
+      "unknown": "unresolved_no_automatic_creation_operation",
+      "incompatible_nominal_size": "reject_this_stock_scenario"
+    },
+    "operation_order_scope": "listed operations describe this local method only; cross-feature/setup sequencing is deferred to step 08",
+    "rules": [
+      {
+        "id": "external-cylinder-turn",
+        "goal": "external_cylinder",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform",
+          "tube"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "turn"
+        ],
+        "required_constraints": [
+          "diameter_mm",
+          "axial_extent_mm"
+        ],
+        "preconditions": [
+          "target_axis_established",
+          "stock_contains_target",
+          "rotational_tool_access",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Full cylinder only; a trimmed patch is not a shaft",
+          "No automatic shaft-length or facing operation"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation",
+        "geometric_forms": [
+          "complete_external_cylinder"
+        ]
+      },
+      {
+        "id": "through_hole-drill",
+        "goal": "through_hole",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform",
+          "sheet",
+          "tube"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "drill"
+        ],
+        "required_constraints": [
+          "diameters_mm[0]",
+          "depth_mm"
+        ],
+        "preconditions": [
+          "target_axis_established",
+          "tool_entry_access",
+          "depth_and_breakthrough_clearance",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Straight circular hole only",
+          "Drill-point shape, tolerance and finish require validation",
+          "No reaming or tapping inferred"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation",
+        "profile_types": [
+          "straight"
+        ]
+      },
+      {
+        "id": "blind_hole-drill",
+        "goal": "blind_hole",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "drill"
+        ],
+        "required_constraints": [
+          "diameters_mm[0]",
+          "depth_mm"
+        ],
+        "preconditions": [
+          "target_axis_established",
+          "tool_entry_access",
+          "depth_and_breakthrough_clearance",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Straight circular hole only",
+          "Drill-point shape, tolerance and finish require validation",
+          "No reaming or tapping inferred"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation",
+        "profile_types": [
+          "straight"
+        ]
+      },
+      {
+        "id": "through_hole-counterbore",
+        "goal": "through_hole",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "drill",
+          "mill"
+        ],
+        "required_constraints": [
+          "diameters_mm[0]",
+          "depth_mm",
+          "entrance_features[0].diameter_mm",
+          "entrance_features[0].axial_depth_mm"
+        ],
+        "preconditions": [
+          "single_counterbore_entrance",
+          "pilot_hole_absent",
+          "tool_entry_access",
+          "stock_contains_target",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "One counterbore entrance only; multiple/compound profiles remain unsupported",
+          "Milling must use a suitable counterbore strategy; this is not a tool specification"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation",
+        "profile_types": [
+          "counterbore"
+        ]
+      },
+      {
+        "id": "blind_hole-counterbore",
+        "goal": "blind_hole",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "drill",
+          "mill"
+        ],
+        "required_constraints": [
+          "diameters_mm[0]",
+          "depth_mm",
+          "entrance_features[0].diameter_mm",
+          "entrance_features[0].axial_depth_mm"
+        ],
+        "preconditions": [
+          "single_counterbore_entrance",
+          "pilot_hole_absent",
+          "tool_entry_access",
+          "stock_contains_target",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "One counterbore entrance only; multiple/compound profiles remain unsupported",
+          "Milling must use a suitable counterbore strategy; this is not a tool specification"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation",
+        "profile_types": [
+          "counterbore"
+        ]
+      },
+      {
+        "id": "pocket-mill",
+        "goal": "pocket",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "mill"
+        ],
+        "required_constraints": [
+          "depth_mm",
+          "width_mm",
+          "length_mm"
+        ],
+        "preconditions": [
+          "tool_entry_access",
+          "internal_corner_access",
+          "stock_contains_target",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "No undercuts or inaccessible closed cavities",
+          "Internal corner radii must be achievable"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation"
+      },
+      {
+        "id": "slot-mill",
+        "goal": "slot",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform",
+          "tube"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "mill"
+        ],
+        "required_constraints": [
+          "depth_mm",
+          "width_mm",
+          "length_mm"
+        ],
+        "preconditions": [
+          "tool_entry_access",
+          "internal_corner_access",
+          "stock_contains_target",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Open tool path and end-radius compatibility must be established"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation"
+      },
+      {
+        "id": "hex-head-mill",
+        "goal": "hex_head",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "mill"
+        ],
+        "required_constraints": [
+          "height_mm",
+          "across_flats_mm",
+          "across_corners_mm"
+        ],
+        "preconditions": [
+          "stock_contains_target",
+          "all_six_flats_accessible",
+          "head_shank_connection_preserved",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Only the head geometry is covered, not shank, thread or complete fastener",
+          "Cold heading and forging are not inferred"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation"
+      },
+      {
+        "id": "cylindrical-shoulder-turn",
+        "goal": "shoulder",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "turn"
+        ],
+        "required_constraints": [
+          "inner_diameter_mm",
+          "outer_diameter_mm"
+        ],
+        "preconditions": [
+          "target_axis_established",
+          "stock_contains_target",
+          "shoulder_location_established",
+          "rotational_tool_access",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Cylindrical step only; does not cover hex-head transitions"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation",
+        "geometric_forms": [
+          "cylindrical_step"
+        ]
+      },
+      {
+        "id": "hex-shoulder-mill",
+        "goal": "shoulder",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "mill"
+        ],
+        "required_constraints": [
+          "inner_diameter_mm",
+          "outer_across_flats_mm"
+        ],
+        "preconditions": [
+          "stock_contains_target",
+          "shoulder_location_established",
+          "tool_entry_access",
+          "head_shank_connection_preserved",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Underside transition only; avoid duplicate stock removal with the head operation"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation",
+        "geometric_forms": [
+          "hex_head_to_shank"
+        ]
+      },
+      {
+        "id": "L-profile-mill",
+        "goal": "L_profile",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "billet",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "mill"
+        ],
+        "required_constraints": [
+          "extrusion_length_mm",
+          "section_leg_extents_mm[0]",
+          "section_leg_extents_mm[1]",
+          "section_leg_thicknesses_mm[0]",
+          "section_leg_thicknesses_mm[1]"
+        ],
+        "preconditions": [
+          "stock_contains_target",
+          "both_legs_accessible",
+          "internal_corner_access",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "L geometry does not prove bending or extrusion",
+          "Purchased angle requires an explicit existing-feature declaration"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation"
+      },
+      {
+        "id": "fillet-mill",
+        "goal": "fillet",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "mill"
+        ],
+        "required_constraints": [
+          "radius_mm",
+          "length_mm"
+        ],
+        "preconditions": [
+          "support_surfaces_established",
+          "tool_entry_access",
+          "tool_radius_compatible",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "Recognized fillet only; revolved cable geometry is not a manufacturing fillet"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation"
+      },
+      {
+        "id": "chamfer-mill",
+        "goal": "chamfer",
+        "materials": [
+          "metal",
+          "thermoplastic"
+        ],
+        "stock": [
+          "bar",
+          "billet",
+          "plate",
+          "preform"
+        ],
+        "required_feature_state": "transformation_required",
+        "operations": [
+          "mill"
+        ],
+        "required_constraints": [
+          "length_mm",
+          "face_width_mm"
+        ],
+        "preconditions": [
+          "support_surfaces_established",
+          "chamfer_angles_established",
+          "tool_entry_access",
+          "workholding_defined"
+        ],
+        "limitations": [
+          "No default 45-degree angle",
+          "Milling is one candidate; deburring is not assumed equivalent"
+        ],
+        "status": "candidate_rule",
+        "evidence_basis": "authored engineering proposal; requires case-specific validation"
+      }
+    ],
+    "unsupported": [
+      {
+        "goal": "rectangular_channel",
+        "reason": "Existing hollow stock can satisfy it only with explicit target-conformity evidence. Creation from solid requires a separate qualified process/stock study."
+      },
+      {
+        "goal": "through_hole",
+        "profile_types": [
+          "stepped",
+          "countersink",
+          "compound"
+        ],
+        "reason": "Profile-specific methods and access checks are not yet defined."
+      },
+      {
+        "goal": "blind_hole",
+        "profile_types": [
+          "stepped",
+          "countersink",
+          "compound"
+        ],
+        "reason": "Profile-specific methods and bottom geometry checks are not yet defined."
+      },
+      {
+        "goal": "revolved_surface",
+        "reason": "Geometry description does not establish a manufacturing target."
+      },
+      {
+        "goal": "joint",
+        "reason": "Mating parts, joining requirements and joint definitions are required."
+      },
+      {
+        "goal": "assembly",
+        "reason": "Assembly hierarchy alone does not establish a joining method."
+      }
+    ],
+    "default_policy": "unknown_goal_material_stock_profile_or_form_remains_unsupported",
+    "not_inferred": [
+      "threads absent from CAD",
+      "heat treatment",
+      "coating",
+      "material grade",
+      "tolerances",
+      "stock allowances",
+      "setup order"
+    ]
+  }
+}

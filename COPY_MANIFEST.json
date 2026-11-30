@@ -1,0 +1,2713 @@
+{
+  "created": "2026-11-25",
+  "source": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\Gigafactory Work Instructions",
+  "destination": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2",
+  "scope": "Complete maintained upstream system from the source directory; existing work-instruction implementation and architecture excluded",
+  "application_file_policy": "All selected source/configuration/test/example files copied byte-for-byte; main run_workflow.py unchanged",
+  "architecture_reference_policy": "User requested architecture remain only in original folder; none copied",
+  "copied_files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "a3f139afad6470bbb7d59a5267a6de9e667bf28bf653b06d6349ee2e470e8cc4",
+      "bytes": 103,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "3c8bf99023558985cd894b63872fa5628df3bb271ddb201f3c3b4ac8da2f9644",
+      "bytes": 73,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "bd926651baaf1a23cfaa0333fbed34d16150d158c8166ee6ba0f49da59c7047a",
+      "bytes": 40,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/core/__init__.py",
+      "sha256": "bd926651baaf1a23cfaa0333fbed34d16150d158c8166ee6ba0f49da59c7047a",
+      "bytes": 40,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/core/knowledge.py",
+      "sha256": "9cc4b423774d60e1e62a5a20128d355ace553ed15eee87f7388f317c180396fb",
+      "bytes": 1967,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/core/measurements.py",
+      "sha256": "785a95f17c9ad5216ee906c29c9a7e41f17e3501fd3626316a81b7f961b1f309",
+      "bytes": 12629,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "sha256": "bd926651baaf1a23cfaa0333fbed34d16150d158c8166ee6ba0f49da59c7047a",
+      "bytes": 40,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/assembly_context.py",
+      "sha256": "e4946853a8892b86869cac0157b1ba8f064f8ddb3cfbe803877e8afc9ed50a7a",
+      "bytes": 6841,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/bom_description.py",
+      "sha256": "22d53660b374fc1430537b5b608d6b8a92d10ebed6e09450775907d37a1c5181",
+      "bytes": 7347,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/bom_measurements.py",
+      "sha256": "775f2b437d11d915eb1b30ef36c3de4bfb382813f4b35eff9210763c0fadf59f",
+      "bytes": 8722,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/bom_parser.py",
+      "sha256": "264003973cd9b976f29724066f05a8523f827e986f29624a1c6a64c222662fd7",
+      "bytes": 8266,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/bom_semantics.py",
+      "sha256": "3a08a9146126fb6413d30a63ca6e9acefa65969e7cec55092dd4f54611d371d1",
+      "bytes": 4730,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/brochure_discovery.py",
+      "sha256": "e266e538fdc80a37bd005f4997c169c4760f3299e537fef352a02743defb99b7",
+      "bytes": 21664,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/brochure_pipeline.py",
+      "sha256": "35120fd0389c4ab7c3fff5e158f98cb1777d2c5aa64a95a4618c4a0c6ae47333",
+      "bytes": 10733,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/description_model.py",
+      "sha256": "5a58b2f3c472fe7b3d1b196c2b69f9e653b32d41ce6ed38d9dd4980f0e274e6c",
+      "bytes": 8383,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/document_intelligence.py",
+      "sha256": "48b61c8cc4ff0bc48402857dbbc6c3923d34e5a5f15aa79979361b06c1ea4778",
+      "bytes": 7651,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/equipment_queries.py",
+      "sha256": "de33b7492ac1891cced9d3a29ee8b9ced7174c87eece704a9b84d167afcaf67d",
+      "bytes": 1119,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/government_table_mapping.py",
+      "sha256": "7f2af8648a7780911b927d1d0f03e57fa3e9811aa10cb36349858c8f19df60a7",
+      "bytes": 2659,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/knowledge_loader.py",
+      "sha256": "1b9aa84d2d22e5e7a3b16ce9c38558a1b69368c4e8bc52ccb37e0b78df982330",
+      "bytes": 654,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/machine_intelligence.py",
+      "sha256": "b9ab2cbe4fb7669c62337fdb651748a9cce463a18a93d6fe330e0e453a40cd2a",
+      "bytes": 4556,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/machine_source_finder.py",
+      "sha256": "4c5a69083c76b93fc81727cfab335984b12a6c52533911bd11a08c0f0c048a85",
+      "bytes": 21485,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/machine_suitability.py",
+      "sha256": "61b07af711aa0eda0d829fcfa0e3ac38d40dbb17176d23e49f30760e38f0c9a0",
+      "bytes": 7211,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/material_properties.json",
+      "sha256": "adf43a580c4a659aa587a3686176b1e3cc6f880f4385353d60475f95022d507b",
+      "bytes": 7861,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/material_properties.py",
+      "sha256": "8ca95de2b1199a39333ee2389172acf1bb39648dfd4d6d8fa5f9b26c5e9212fd",
+      "bytes": 5031,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/measurement_fallback.py",
+      "sha256": "07a96525413aded541fe753db17baf5761d5c44729fac5792c5930547006291f",
+      "bytes": 7256,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/app/services/specification_attribution.py",
+      "sha256": "58faba798e11ccebc3679ed4677db5d649bc69a93088afd9b30090149ef173ae",
+      "bytes": 25422,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/__init__.py",
+      "sha256": "bd926651baaf1a23cfaa0333fbed34d16150d158c8166ee6ba0f49da59c7047a",
+      "bytes": 40,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/__init__.py",
+      "sha256": "bd926651baaf1a23cfaa0333fbed34d16150d158c8166ee6ba0f49da59c7047a",
+      "bytes": 40,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/battery_knowledge.json",
+      "sha256": "13a0c707ade91a066a4c925a05955353b5a5fc8d783e4cc6eaca15a50ced72fa",
+      "bytes": 6404,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/bom_reconstruction.py",
+      "sha256": "9357018310b6ec3c94d173ea4f9bd70d95356486e5776bedeef3562b56c39910",
+      "bytes": 1496,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/chemistry_classifier.py",
+      "sha256": "46e2e3cc0722705f2de1f3601aefeda14f6f8e81c1b70ea45126a89fea4d1268",
+      "bytes": 6185,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/chemistry_knowledge.py",
+      "sha256": "fe266acde2cad4ec07b713fbbc0a9f0ca5fd9cf5e0999758b70d854c2ede8571",
+      "bytes": 6602,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/material_knowledge.py",
+      "sha256": "97ef95ce2b1b1ec5ba0f5c186362c3cbd22e5632ee37ac081b184187c397f67d",
+      "bytes": 4965,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/scenario_training.py",
+      "sha256": "c58778acfb84937ae461fd1352f9374222f4aa1e867ba91208d102a6ea5389c9",
+      "bytes": 287,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/universal_battery.py",
+      "sha256": "81882dcd89b5e7a969592bb0e1a374d191d65b441747f9e2bd2573aaf037d167",
+      "bytes": 9362,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__init__.py",
+      "sha256": "bd926651baaf1a23cfaa0333fbed34d16150d158c8166ee6ba0f49da59c7047a",
+      "bytes": 40,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/cad_scope_coverage.py",
+      "sha256": "b0d0ed65ca1aad1979fd44683a780f5dd3751c769b738a093a1c26c25a361b7a",
+      "bytes": 8047,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/capability_planner.py",
+      "sha256": "7e68c50d313cc2bee02c795ca23541eb6feacddb1607ba29c5575d61bc937660",
+      "bytes": 16158,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/description_inference.py",
+      "sha256": "1054713672ba271839145adf11aa44e667270c00b83875a20e080dad7b5a3ae1",
+      "bytes": 6597,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/machine_catalog.json",
+      "sha256": "9d814d469ebfa08e04f30b0c3bbf9c6687793063a51d20e9df90de86f8756bee",
+      "bytes": 28139,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/machine_workflow.py",
+      "sha256": "a7b9a83b882a59d6a3adef7dc3e29ca70ddf24b276865390c5c5e21b586bd116",
+      "bytes": 16188,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/manufacturing_reference.json",
+      "sha256": "1f832f970ac9521fd64c3f0bd4ae4d09cd49f9b28a92ddccfea56fe05eaa7efb",
+      "bytes": 189864,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/process_capabilities.json",
+      "sha256": "e991653e6efa4132cb7b309b8a55c60c7eaa6ab5aa968e61d44721875be4649d",
+      "bytes": 21619,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/process_machine_lookup.py",
+      "sha256": "4c220fd15b3c30bb3b114992a61c4c4f8deb82c80f30a89ba4b2d20f58762c26",
+      "bytes": 5660,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/process_reference_matching.py",
+      "sha256": "2df9146b14f1a038a9b195f1dab45040c7135da9c8a0dfdf143ad3a1711e528a",
+      "bytes": 1473,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/process_requirements.py",
+      "sha256": "07b9b0a0b419f4afb1f03937ca9c28898c8b6613635ee889b5f8ee6127edaab3",
+      "bytes": 6007,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/process_workflow.py",
+      "sha256": "d48bbf1159325062766f8c78f575357fc615c022e3857dcf93fcb8556bbbfe14",
+      "bytes": 25116,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/reconstruction.py",
+      "sha256": "7843187147c3f8e8acdfa39c616da15d12f70aed947ce373d3dfbcb382cc8c7f",
+      "bytes": 19874,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/scope_coverage.py",
+      "sha256": "5193e77d384637e805dc6acb31c50cc6feb84724c4bab443ac506c524edf1769",
+      "bytes": 9770,
+      "reason": "Upstream backend, shared helpers and knowledge assets"
+    },
+    {
+      "path": "BOM_UNITS_UPDATE.txt",
+      "sha256": "50f469cded5b673915ea74ca648d6f9abe1047bda8a9463f4b42729d357c96ba",
+      "bytes": 4825,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "cad_bom_matcher.py",
+      "sha256": "feff4e87029465f9f45cda18c8055822ae96703c0214479b6f7663f8ecdf9b40",
+      "bytes": 7827,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "cad_external_forms.py",
+      "sha256": "6f1cf4b7c86851da66404cced388d63a80d493dc90903b3c58b8255798873b59",
+      "bytes": 12921,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "cad_feature_adapter.py",
+      "sha256": "55ea04578d8763274c0e72d35cb5a09713da586581deeca8d10c629949780a5a",
+      "bytes": 10101,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "cad_hole_recognition.py",
+      "sha256": "d0a48421cb70be5223e89aa626ec18b5cd06e35dfbfed741e4b6687bf2ee64ec",
+      "bytes": 21900,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "cad_interpreter.py",
+      "sha256": "d33b0e3e3feb18761c7bfac15e8ae9bfe7659070c6265317197fc75af5dd23e3",
+      "bytes": 197,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "cad_surface_features.py",
+      "sha256": "c685edea83a5bb93f22e1343de11a543bca3f741ca9bd4ad5268f4fab85994d3",
+      "bytes": 17318,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "DESCRIPTION_PARSER.txt",
+      "sha256": "412d7ee342dc42a7b584861360968efba8738076854dd243f55f00b384ef8667",
+      "bytes": 2040,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "DISCOVERY_AND_CONTEXTUAL_SCENARIOS.txt",
+      "sha256": "e0a2ee9d80f0cd0c46298ba95e90c8eaf4216481bbb53d57701e9292a6669e2f",
+      "bytes": 8468,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "docs/build_operation_code_map.py",
+      "sha256": "00152ffc26c7cc25b5b018c15d22dc1ec7d039d1e42d17f0b0a294d0ee265233",
+      "bytes": 25591,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/CAD_BOM_MATCHER.md",
+      "sha256": "8d8da4f0be5cd3290f26b0698e92c9c975c5c1a7f7226a3d0b2d968afff1053c",
+      "bytes": 2445,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/CAD_FEATURE_ADAPTER.md",
+      "sha256": "17fd23b59af1b6724a1f77faba90b2786649e17a8d58ea9340594072c92dc36b",
+      "bytes": 3347,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/CAD_INTERPRETER.md",
+      "sha256": "e32b820f770e7b01d8b85643ac95b093e38a7dd2d20ac9b5b8ef30f785732687",
+      "bytes": 13731,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/CAD_SCOPE_COVERAGE.md",
+      "sha256": "ae674e0a5e3928b25640349a7ade38e44a25fea64cd084a4ef27b0b98c2ab776",
+      "bytes": 2127,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/FEATURE_CAPABILITY_PLANNER.md",
+      "sha256": "4c6b78b5400f62af7711819c415b63242f3dd64b23c8efd293bb94f01e70270e",
+      "bytes": 3236,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/FEATURE_CAPABILITY_RULES.md",
+      "sha256": "f67cfa2abb085941029fde1c9eaef5ed3b2d5e0a0f090c1abe772f3a9f3b1e39",
+      "bytes": 2739,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/FEATURE_CONSTRAINTS.md",
+      "sha256": "b3b9c9c4630f90877c887d9ad55b496e9c60d1c640476258830e07c8897c7df2",
+      "bytes": 3089,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/MANUFACTURING_SEQUENCE_PLANNER.md",
+      "sha256": "674ba7f5515f1f03e1ddd07c1d39a7b011184f0a20a2eb2cf724afcf3f809f5c",
+      "bytes": 4407,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/MODEL_CATALOGUE.md",
+      "sha256": "da50d1896f7e4333b7f2def2518ceeff1667a5861d686a74acf1fff92de3278c",
+      "bytes": 36260,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/operation_code_map_template.html",
+      "sha256": "1a66fa5640ecbe625736f1b589892f3725fde3b8471aa96ddd923de376a7a9e2",
+      "bytes": 17313,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/OPTIONAL_CAD_PROCESS_WORKFLOW.md",
+      "sha256": "fe35ce468e74d55fd576c80808c3fd966959ea4623d2ed046a940384b6514af2",
+      "bytes": 3695,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/OPTIONAL_CAD_RECONSTRUCTION.md",
+      "sha256": "b15c7cf6f47e149ff52407fb35c5bde89b1508eda9281014d771d8942d8bae28",
+      "bytes": 2702,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/OPTIONAL_CAD_RUN_WORKFLOW.md",
+      "sha256": "8705973f12e14ce9afd3b1ed3e8b7e7aa351cd92b2c4201560b6900347837078",
+      "bytes": 2448,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/PROJECT_COST_ESTIMATOR.md",
+      "sha256": "18e1d004b73ea1f5e746610813bd20b6c631b0ff389d722ffb2607157c8152c3",
+      "bytes": 4427,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/ROUTING_REQUIREMENTS.md",
+      "sha256": "9f0c6bef51d3de4eabdf5a8d99ad26f40edb80a23a59112e96bb5e16136c8f6a",
+      "bytes": 2630,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/STOCK_SIZE_CALCULATOR.md",
+      "sha256": "80522183c97b73e5f053a81495bab83d0be269bf9c137cc9a802432c4e1ed0c9",
+      "bytes": 3738,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/STOCK_STATE_PLANNER.md",
+      "sha256": "3e3695b8ad51bad3564ee365b3f65bd99aa2d65cffe45ef91803f6e3c96e1a2a",
+      "bytes": 3579,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "docs/universal_operation_agent_code_map.html",
+      "sha256": "a9ad788ab8ee899fa35dd3545cc0adfa910fc61c19ba16cc79df8dd79b3891ac",
+      "bytes": 103904,
+      "reason": "Upstream module documentation/tool"
+    },
+    {
+      "path": "engineering_calculation_engine.py",
+      "sha256": "19549dcb791e64f9f11007e05016cbfb3f572ebf222a0fd5587c343a16d8140e",
+      "bytes": 114838,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "ENGINEERING_CALCULATION_ENGINE.txt",
+      "sha256": "3c27a6ba9312344809c17da3b6be1ad90328709e601c7f84db070e2483d04114",
+      "bytes": 10805,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "engineering_evidence.py",
+      "sha256": "f92eaf0fc98ef5f4242477924782b34968d00d0256699e15cf42a8583a41d6f0",
+      "bytes": 37164,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "engineering_models.py",
+      "sha256": "432ea7184a1839f2df3d5f3894598bdd62a14ca2398cc1588f8268292cd228fa",
+      "bytes": 25344,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "EV_Battery_Test_BOM_.xlsx",
+      "sha256": "2dd2e1102e8f8f287f5b56ca65693ed79e1891b886d8f67b4bf5cd95ab322585",
+      "bytes": 7843,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "EV_Battery_Test_BOM__Rows.xlsx",
+      "sha256": "908286d69e02fb3294c9345f487d610eb0b627535486f83033cf921fcb4d0754",
+      "bytes": 6584,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "examples/copper_busbar_flowline.json",
+      "sha256": "9af9efbd6e1dc9e7b4fb701da18c572dbd97853a924e9c538b93ac40d5e2392b",
+      "bytes": 78441,
+      "reason": "Upstream example input"
+    },
+    {
+      "path": "examples/engineering_calculation.json",
+      "sha256": "78bc686bdae93232ff623a00a6832376fd82414d0044902213798e4fc525dea6",
+      "bytes": 2473,
+      "reason": "Upstream example input"
+    },
+    {
+      "path": "examples/flowline_numerical_control.json",
+      "sha256": "3e3bfd4fc36886988faf02f6cf736b97db885a60eef2d551b010a66fdda98d9f",
+      "bytes": 47372,
+      "reason": "Upstream example input"
+    },
+    {
+      "path": "examples/project_cost_inputs.json",
+      "sha256": "275f647c84d3aab9b17e5082ca965be5996518b5d4ab56a771e7c49d2a97182b",
+      "bytes": 1422,
+      "reason": "Upstream example input"
+    },
+    {
+      "path": "examples/provisional_hydraulic_work.json",
+      "sha256": "0c77604525f2c3152dda1836b096edf0b0d809626e55e7e9a2a9398331851132",
+      "bytes": 1305,
+      "reason": "Upstream example input"
+    },
+    {
+      "path": "examples/route_state_plan.json",
+      "sha256": "3b2fc16926dfa29d39e339596685e58b5bd6fbf589178e49cdfc3457fa229fca",
+      "bytes": 3154,
+      "reason": "Upstream example input"
+    },
+    {
+      "path": "examples/universal_operation.json",
+      "sha256": "b324d938fe3a7298fdb8ff20d368c67c6d8a54e30c5ecdb9c78ccb0cba67c63d",
+      "bytes": 5450,
+      "reason": "Upstream example input"
+    },
+    {
+      "path": "flowline_contract.py",
+      "sha256": "4104b6aa9ba9ea4481ff48674b433545d9f9cab66dc29d33c5fbe78c0b50a58d",
+      "bytes": 24491,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "manufacturing_engineer.py",
+      "sha256": "acd6c856365eaa0af7320d4ca7da84437d00eba0cda91a8502cbb5cb40f6311e",
+      "bytes": 42426,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "MANUFACTURING_ENGINEER.txt",
+      "sha256": "beec322e620cc2ed4932280323bb7aef30600bfe37046c2ae50d14a80692c84d",
+      "bytes": 3840,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "manufacturing_sequence_planner.py",
+      "sha256": "92aeb3883faacb33e28c0485c9665b8e878c87119462326fb057835201a3a0d2",
+      "bytes": 12294,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "manufacturing_systems_engineer.py",
+      "sha256": "bb7e6e1e6645d80617592f3c2131a3abb41660ff2bc76cb442e86e53d30cf8be",
+      "bytes": 51982,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "MANUFACTURING_SYSTEMS_ENGINEER.txt",
+      "sha256": "a854372977355f11fcea36927b7353dded15a68e9c082c05f8a3c3fa18e2b41c",
+      "bytes": 10254,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "MEASUREMENT_FALLBACK.txt",
+      "sha256": "882683bea8c934684c14746eaf8de9a68b93989eae379d9e82ad347d72054406",
+      "bytes": 1678,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "MODEL_DESCRIPTION_SETUP.txt",
+      "sha256": "b89126d26f58f3ab9a1f47395a9e430864154f12e4d1adcd27c3388e3414709b",
+      "bytes": 4869,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "model_metering.py",
+      "sha256": "3653079065efe6afdbae486885dc5797ca804749624fff2fae3e85f3ff959344",
+      "bytes": 7342,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "ollama_config.json",
+      "sha256": "99b6056576b83aea87aab391d6f9e0f64311ec4f57b3e8c6e6039b11a653e1aa",
+      "bytes": 125,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "physics_validation.py",
+      "sha256": "ef47ef8e26efe66c126376bc53cfc9b7b493f45fcd2986e1ddf01ade28c06cec",
+      "bytes": 17408,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "process_engineering_agent.py",
+      "sha256": "e0fe9b25acdab40f6415e109ed78c8c2a708cc6fba9109d5b9a2002f55c58c24",
+      "bytes": 14744,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "PROCESS_ENGINEERING_AGENT.txt",
+      "sha256": "cff57c176e53b1b114d043c7c5ce2f48b566dcbe69dd76fb2634512534eea028",
+      "bytes": 4425,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "project_cost_estimator.py",
+      "sha256": "ad3dd397ad8c0bc6a2209de8caaabf2e34cae257096c835c27ab374975ddb4e0",
+      "bytes": 11692,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "provisional_engineering_models.py",
+      "sha256": "05b6488948932917fbcd0246cb6b9910e5f15a7943d6bd21fb36e405f2dbce00",
+      "bytes": 21579,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "PROVISIONAL_MODEL_FALLBACK.txt",
+      "sha256": "f7a170f8ff958faed490ce9df83f8052ca3131560bacc2a6cc7640462f61e75e",
+      "bytes": 7151,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "pytest.ini",
+      "sha256": "2d750738fc64c518c439a1ec7f028aac418942b864265259a4b23ada3630bae6",
+      "bytes": 59,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "requirements-cad.txt",
+      "sha256": "bf450f03c3e5d0b68a8313de87d95f803a353be885632fc781d62dcca6a4180e",
+      "bytes": 38,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "sha256": "b61c5992f5ba84f6bda23a40190604dd82fcc2ecfdf6525affbcae99f0ddd754",
+      "bytes": 40,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "d099f9ca6280408b33b3f12d7b26678e4dd95555dcd1fd172f71ee7fb87b5338",
+      "bytes": 85,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "route_reader.py",
+      "sha256": "ba104482739b7b0c6b1e3d622c1de1a2d6f4c5a3dc90067ef388d869b5d9a2b7",
+      "bytes": 16942,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "ROUTE_READER.txt",
+      "sha256": "44ed0a3f34c279c4cf1a0e67d7ef6f7d6c74742e940a1c5ed3635619e5047f89",
+      "bytes": 2936,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "route_state_planner.py",
+      "sha256": "d2e5efd6f41c1e7f1fdf0c2b60688e716df9adf7e041aa27a2092cebcf8f7974",
+      "bytes": 36888,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "ROUTE_STATE_PLANNER.txt",
+      "sha256": "24499a5122ad71197b464a9f0619a944604e437800d0d2b45f3fea104340b1e1",
+      "bytes": 10575,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "routing_requirements.py",
+      "sha256": "7e9f40b54addf62c4da2da4509758642398543cdad34f200da3c296089a373e7",
+      "bytes": 8068,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "run_description_understanding.py",
+      "sha256": "276a7675a419e33e638dc1aba824175e9ec56d4e014423e222714b9d1bf12790",
+      "bytes": 841,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "run_process_engineering.ps1",
+      "sha256": "6636092cb3f912e3b3c470a4b94d67de2df1394d2c8765c7e10f1d6b573ab157",
+      "bytes": 1331,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "run_process_reconstruction.py",
+      "sha256": "b89b27fca458b41cf51bd1989c5c2ecdccd096a301a5dc996310018b24fdf71d",
+      "bytes": 1295,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "run_workflow.py",
+      "sha256": "62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6",
+      "bytes": 21461,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "STAGE2_PROCESS_RECONSTRUCTION.txt",
+      "sha256": "020ae395884af2e1f425ac72598ea85940b9aa617eb2c76c5562c54ee770809f",
+      "bytes": 2688,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "stock_size_calculator.py",
+      "sha256": "6a087a25d7b958a99f63ecc21588271da3fa20d16299f42d29262fe41f92584b",
+      "bytes": 12582,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "stock_state_planner.py",
+      "sha256": "f6aa8e2926811121f21cef136ab70ea498cfd87262edcd4f942ac36a3230b97e",
+      "bytes": 9911,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "c5e3d04a10683ba43cc1cf908d8febd4d9b07532be5c88b1afe339c445c72ac2",
+      "bytes": 490,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/live_ollama_smoke.py",
+      "sha256": "a0c9492bfd4fa62ebaa647ae3c72f78e1f27215368cb59c8c105359704639dd5",
+      "bytes": 966,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_behavior_safeguards.py",
+      "sha256": "f4e12a287afaf85e2102b727c12098ad85e2c086c6a1adceb94d06203dda2b7e",
+      "bytes": 37965,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_bom_description.py",
+      "sha256": "12f0b7137fb75dca73d52e3165085b1def33d31df3c2a034136e71e4da36c921",
+      "bytes": 2923,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_bom_parameter_handoff.py",
+      "sha256": "a273f1fa074348ffcda1a51d79da5a8ad87dddf57c76a24916f460f9457dda95",
+      "bytes": 1526,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_bom_semantics.py",
+      "sha256": "b67d51a339bc0bdadab1e0fa7d25db4991ac31b01650d284cd5b45ca0706bd0e",
+      "bytes": 3887,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_bom_units.py",
+      "sha256": "1bbfe6497e5b3d22ffbc6d0125eeb369d1861d826c3dfb0a23bf2d60d8a970fc",
+      "bytes": 4895,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_bom_matcher.py",
+      "sha256": "4c3c25cc5068de4fc9f1c62067e6b09aff1b25f7b47c427584b0c64fb58ad96a",
+      "bytes": 5249,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_coverage_channels.py",
+      "sha256": "610b522cd24bbdf1b5e07318f4a383d808c9ff1904a95f0335734dd61b2da326",
+      "bytes": 4364,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_external_forms.py",
+      "sha256": "9fccfef610776a8402b0bbc96cd38c5d9344f3e75c4f1244e9c3fe6042f67191",
+      "bytes": 3119,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_feature_adapter.py",
+      "sha256": "b0cf09db0d1ca52a9215dfda41792bcec355ccaf2f76c83777b825bf85812a1f",
+      "bytes": 7358,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_hole_recognition.py",
+      "sha256": "3c7e37e7acabd609a52956d9b9c39b217d9b677132d7e77640e71c5d9ddc43d3",
+      "bytes": 8273,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_interpreter.py",
+      "sha256": "e45edbd90d3d6a054da51a0f0da697c0d85ad3225526d2063c2732d432cef151",
+      "bytes": 3682,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_scope_coverage.py",
+      "sha256": "fb121cad56948409d47aa5d30368663772b03c165ad08daed26c440a2b0e9b2a",
+      "bytes": 9513,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_surface_features.py",
+      "sha256": "a7230cd30d457f0b619e6f56f08c7374387cd3b98fab1ba762160bb934eefc2d",
+      "bytes": 4822,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_cad_workflow_selection.py",
+      "sha256": "3198f2c952585409aa34a4e0c15a692992d1ec529bab41f6b8f109c9ab13079a",
+      "bytes": 9947,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_contextual_scenarios.py",
+      "sha256": "2859d664af48056182111cebf32a863381e1bc2800d45371c409e6a31979d716",
+      "bytes": 13974,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_description_model_transport.py",
+      "sha256": "7e0c99cc391ab9f27263ca8c1b5d2ff38875d8760e45f0f2f39a844e90fc60cb",
+      "bytes": 2353,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_dimension_material_handoff.py",
+      "sha256": "e1473e702ccab724dc6acf70864492b14fa4c5fb69b24e86b692ae7601e03609",
+      "bytes": 4174,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_engineering_calculation.py",
+      "sha256": "e33252bfc423a2216065c966431bb9bb0c97790a63f60c5274f612360da71bd0",
+      "bytes": 24305,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_evidence_first_candidates.py",
+      "sha256": "7032fbd21cde9237be2906ab310d2544379551106842d6e2bcc7b5fa4e4166a4",
+      "bytes": 31013,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_feature_capability_planner.py",
+      "sha256": "89ba826d88671a4415f9247468d3b4eae1c3a15190b65397b226cbc8031d34f3",
+      "bytes": 6504,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_feature_capability_rules.py",
+      "sha256": "c084823ae50fcd30736f0c1d93efcd66d002172e4c07dbd425a029550700745c",
+      "bytes": 4995,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_feature_constraints.py",
+      "sha256": "2210bd3225d07ffd4d49028c473daad18b046af5a40b09ec58ce495c53f10e24",
+      "bytes": 6135,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_manufacturing_engineer.py",
+      "sha256": "ea7a5ee7ba09b1b776cf3823347ce5170bae17e4bc6e42c3a091c4bdaf44c79c",
+      "bytes": 31273,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_manufacturing_sequence_planner.py",
+      "sha256": "70686ec2701e69da2c2563e145000149b11ddb649e60dd695c2d6e912e0e0c38",
+      "bytes": 8943,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_manufacturing_systems_engineer.py",
+      "sha256": "f3a2dd0d5d31a5790f47f5576020951c56dcdbfe634e6b58b41af4b866fd2eff",
+      "bytes": 29500,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_material_search_queries.py",
+      "sha256": "f661c9f28a03778ff78f3f1c4fb5336ca6fe71b4263001d784df23cd6ef77986",
+      "bytes": 1202,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_measurement_fallback.py",
+      "sha256": "e8a88316b4b11791fd420027ce6f787aab1f914a5fb29577980452229cf7c898",
+      "bytes": 2257,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_measurements.py",
+      "sha256": "a6cbcb006c5270e912e1548ef2709a62ebc50d7b8f9487452dc1cca3e0d3375d",
+      "bytes": 3752,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_optional_cad_reconstruction.py",
+      "sha256": "0b7b3a63656b63625a646e358a18a83bd1519387746bc267b0124b1ac60c666f",
+      "bytes": 5618,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_optional_cad_workflow.py",
+      "sha256": "888d196093db46f17e4502482ca0d5081c15a94d1f2abf848512a768b38e0ac0",
+      "bytes": 6176,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_process_engineering_agent.py",
+      "sha256": "7361216e286c074090afbc437626ed8f06edecc8f6cfe22ea084c51b73aeb370",
+      "bytes": 8688,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_process_oem_discovery.py",
+      "sha256": "21f20d1f24331b3f8531fefeb1630eeb11f83419a6521af3089a18c9e473903d",
+      "bytes": 12362,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_process_stage.py",
+      "sha256": "7a3dcc9a254e81491ebb0ffe32752deeb2a60814a6924a4e0f43fb17f243ef42",
+      "bytes": 2315,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_project_cost_estimator.py",
+      "sha256": "ade523c4cba40d70c87cc127fb4549f2af016a4d66973ebebeb6b6fb5ca8b849",
+      "bytes": 6243,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_provisional_engineering_models.py",
+      "sha256": "3afc0efd9662d47c05e6bb6a3963ccdc7001790b7e24859da4ca341f8df9d52b",
+      "bytes": 14599,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_reusable_reconstruction.py",
+      "sha256": "c0baa97da065e3d9dafc2052cd6248c468ec1335eae662b50382201f28c60a43",
+      "bytes": 7613,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_route_reader.py",
+      "sha256": "4492a91cfb3fbad8a92225588f1ca37826a00c6819d14f58047ffe6d960c76b6",
+      "bytes": 3337,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_route_state_feedback.py",
+      "sha256": "602aa37d3dd482ad200e382d12b84757240762b3c2a85b12f026acaa603c7001",
+      "bytes": 7459,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_route_state_planner.py",
+      "sha256": "c3f4c1039b243729660939dbd238d84cb15a98b872103be9958b598b2a7952bc",
+      "bytes": 15784,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_routing_requirements.py",
+      "sha256": "953a3b8444b507322a1f695873cbd8f739a8aba1fa31e5e323ea66dbc01abf21",
+      "bytes": 5634,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_search_prefilter.py",
+      "sha256": "c72ddf5ed4226ea526e681943712645292f309765b752e3e15f95800ecd96405",
+      "bytes": 4247,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_stock_size_calculator.py",
+      "sha256": "2676b7e0d84e06420b6523d423773da518f1935c6febe3879bbe10155f6a16d1",
+      "bytes": 7663,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_stock_state_planner.py",
+      "sha256": "c31838a873ae41fdeb899f373e95fa6853d1cba5abd527265518e29fc32b2769",
+      "bytes": 6440,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_universal_cad_interpreter.py",
+      "sha256": "66a11c1f7e488f0f64c9ca9c22efcfca66747b953da96297544da6eb8c380c5c",
+      "bytes": 2672,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_universal_operation_agent.py",
+      "sha256": "e1e0c3456ebf8b02b669834a73367c53cb59fb010a86ce094ba6c3dd573f252f",
+      "bytes": 12137,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tests/test_workflow_order.py",
+      "sha256": "bdc38ead92b9f356dfc7f1df0bf2c8e2ff5205e22621569200ac81a6e148dbac",
+      "bytes": 7532,
+      "reason": "Upstream regression test/helper"
+    },
+    {
+      "path": "tools/benchmark_model.py",
+      "sha256": "a9e5be0ae53e3bde58e57c791064f8fea117edc68b10c02156b3c0526415d18d",
+      "bytes": 6382,
+      "reason": "Upstream validation/model/reporting tool"
+    },
+    {
+      "path": "tools/model_catalogue.py",
+      "sha256": "38d2c6543d615968d82a177b25c228194074c9293dee0b56700e3e0a6e0f0f6c",
+      "bytes": 4217,
+      "reason": "Upstream validation/model/reporting tool"
+    },
+    {
+      "path": "tools/run_busbar_flowline_test.py",
+      "sha256": "da8cf4a49547c2537d35ece0d436438ee62e501a8689ff016b3ce5a878d591c0",
+      "bytes": 18850,
+      "reason": "Upstream validation/model/reporting tool"
+    },
+    {
+      "path": "tools/validate_flowline_integration.py",
+      "sha256": "72878c32e897cb0e83733564f9dc7df6cc6916465eab055093612ec35fcb9bdf",
+      "bytes": 6104,
+      "reason": "Upstream validation/model/reporting tool"
+    },
+    {
+      "path": "universal_cad_interpreter.py",
+      "sha256": "b027f446b82c48f95a01122f6f264d8236ec5ac291288761405382c24f066c8f",
+      "bytes": 21214,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "universal_operation_agent.py",
+      "sha256": "ae2c04245acd8de08289731e08f1c41cbfda0d81ab36cb2f0809c231c1e7ac3a",
+      "bytes": 22173,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    },
+    {
+      "path": "UNIVERSAL_OPERATION_AGENT.txt",
+      "sha256": "cf5fc003a686cb37bc1b7d8cf758e3d01b7aa60dee64372e6db9e52176b561ff",
+      "bytes": 11383,
+      "reason": "Upstream source, configuration, requirements, notes or BOM sample"
+    }
+  ],
+  "copied_count": 177,
+  "excluded_files": [
+    {
+      "path": ".pytest_cache/.gitignore",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": ".pytest_cache/README.md",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": ".pytest_cache/v/cache/lastfailed",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": ".pytest_cache/v/cache/nodeids",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/cad_bom_matcher.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/cad_external_forms.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/cad_feature_adapter.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/cad_hole_recognition.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/cad_surface_features.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/engineering_calculation_engine.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/engineering_evidence.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/engineering_models.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/flowline_contract.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/manufacturing_engineer.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/manufacturing_sequence_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/manufacturing_systems_engineer.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/model_metering.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/process_engineering_agent.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/project_cost_estimator.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/provisional_engineering_models.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/route_reader.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/route_state_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/routing_requirements.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/run_cad_assembly_proposal.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/run_workflow.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/stock_size_calculator.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/stock_state_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/universal_cad_interpreter.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "__pycache__/universal_operation_agent.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/__pycache__/__init__.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/core/__pycache__/__init__.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/core/__pycache__/knowledge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/core/__pycache__/measurements.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/__init__.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/assembly_context.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/bom_description.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/bom_measurements.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/bom_parser.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/bom_semantics.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/brochure_discovery.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/brochure_pipeline.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/description_model.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/equipment_queries.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/machine_source_finder.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/material_properties.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/measurement_fallback.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/app/services/__pycache__/specification_attribution.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/__pycache__/__init__.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/__pycache__/__init__.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/__pycache__/chemistry_classifier.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/__pycache__/chemistry_knowledge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/__pycache__/material_knowledge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/ev_battery/__pycache__/universal_battery.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/__init__.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/cad_scope_coverage.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/capability_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/description_inference.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/process_reference_matching.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/process_requirements.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/process_workflow.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/reconstruction.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "backend/domain_packs/mechanical/__pycache__/scope_coverage.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "docs/ACTIONS_AND_STATES_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_CONNECTION_QUERY_ARCHITECTURE.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_INTERFACES.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_JOINT_RULES.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_MOTION_VALIDATOR.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_PLAN_VALIDATION.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_PLANNING_CONTRACTS.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_PLANNING_LOOP.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_PRECEDENCE.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_RECIPE_ADAPTER.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_REVIEW.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_SCENE_ADAPTER.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_SCENE_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_SEQUENCE_PLANNER.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_STATE.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/ASSEMBLY_TOOL_ACCESS.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/AUTOMATIC_CAD_SEQUENCE_PROPOSAL.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/BASE_PREREQUISITES_SUBASSEMBLY_ARCHITECTURE.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/BASE_SUPPORT_PLANNER.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/CAD_ASSEMBLY_START_SELECTION.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/CAD_NATIVE_INPUT_ARCHITECTURE.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/COPY_MANIFEST.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/extraction-tests.txt",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/extraction-tests.xml",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/EXTRACTION_VERIFICATION.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/file-mindmap.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/fixture-recheck.txt",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/full-process-map.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/full-program-copy-tests.txt",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/full-program-copy-tests.xml",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/Full_Process_Mindmap.html",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/FULL_PROGRAM_COPY_MANIFEST.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/INDEPENDENT_SUBASSEMBLIES.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/INDEPENDENT_SUBASSEMBLY_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/INSTRUCTIONS_REVIEW_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/JOINING_ENGINEERING_ARCHITECTURE.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/JOINING_SPECIFICATION_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/MANUAL_ASSEMBLY_WORKSHEET.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/MOTION_SUPPORT_ACCESS_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/OPERATIONS_WORKPLACE_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/OSHA_SAFETY_BRIDGE_ARCHITECTURE.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/PLANNING_SEQUENCE_SEARCH_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/PREREQUISITES_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/RUN_COMMANDS_DIAGNOSTICS_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/SHARED_CONTRACTS_UNITS_RESPONSIBILITIES.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/test-collection.txt",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/UNIVERSAL_CAD_SIX_PROGRAMS.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/WORK_INSTRUCTION.md",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/Work_Instruction_File_Mindmap.html",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "docs/WORK_INSTRUCTION_WORKFLOW_ARCHITECTURE.json",
+      "reason": "Work-instruction architecture/implementation documentation or historical inventory/test record"
+    },
+    {
+      "path": "examples/manual_assembly_compile_request.json",
+      "reason": "Existing manual work-instruction example/schema"
+    },
+    {
+      "path": "examples/manual_assembly_worksheet.schema.json",
+      "reason": "Existing manual work-instruction example/schema"
+    },
+    {
+      "path": "output/pdf/Gigafactory_Categories_and_Programs_Guide.pdf",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "outputs/manual_assembly_response.json",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "provisional_models/5ac49ad42e79889fc22864fe882f52cad5fb4791a6538a35052d9fbf5f1eb3a2.json",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "README.md",
+      "reason": "Prior-workspace readme replaced with a clean-copy README.txt"
+    },
+    {
+      "path": "README.txt",
+      "reason": "Prior-workspace readme replaced with a clean-copy README.txt"
+    },
+    {
+      "path": "run_cad_assembly_proposal.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "tests/__pycache__/conftest.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_action_motion_bridge.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_action_plan.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_baseline.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_contracts.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_interfaces.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_joining_proposals.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_joint_rules.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_joint_rules.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_loop.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_loop_geometry.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_loop_search.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_motion_validator.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_plan_validation.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_precedence.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_recipe_adapter.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_review.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_scene_adapter.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_sequence_planner.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_state.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_assembly_tool_access.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_base_selection_connection.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_base_support_planner.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_assembly_entry.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_bom_matcher.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_external_forms.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_hole_recognition.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_instruction_output.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_scope_coverage.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_sequence_bridge.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_sequence_proposal.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_cad_surface_features.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_geometry_actions.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_independent_subassemblies.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_instruction_planning_evidence.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_joining_support_bridge.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_manual_assembly_worksheet.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_manufacturing_engineer.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_manufacturing_sequence_planner.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_material_search_queries.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_optional_assembly_workflow.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_optional_cad_reconstruction.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_optional_cad_workflow.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_project_cost_estimator.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_reviewed_joining_bridge.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_search_prefilter.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_start_position_planner.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_state_execution_checks.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_state_motion_bridge.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_state_support_bridge.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_stock_size_calculator.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_structural_base_planning.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_support_prerequisite_bridge.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_universal_cad_interpreter.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_work_instruction.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/__pycache__/test_workflow_order.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tests/fixtures/assembly/README.md",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/01_parsed_bom.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/02_reconstructed_processes.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/03_machine_discovery.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/04_public_brochures.csv",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/04_public_brochures.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/05_flowline_input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/06_flowline_result.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/07_flowline_report.txt",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_flowline/RUN_SUMMARY.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_only/01_parsed_bom.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_only/02_reconstructed_processes.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_only/03_machine_discovery.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_only/04_public_brochures.csv",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_only/04_public_brochures.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/bom_only/RUN_SUMMARY.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/dependency_cycle/expected.html",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/dependency_cycle/expected.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/dependency_cycle/input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/duplicate_instance/expected_error.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/duplicate_instance/input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/enclosure/expected.html",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/enclosure/expected.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/enclosure/input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/manifest.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/missing_method/expected.html",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/missing_method/expected.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/missing_method/input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/motor_base/expected.html",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/motor_base/expected.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/motor_base/input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/repeated_fasteners/expected.html",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/repeated_fasteners/expected.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/repeated_fasteners/input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/single_part/expected.html",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/single_part/expected.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/single_part/input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/assembly/v1/workflow_bom.csv",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/cad/conveyor/Drinova_Conveyor_Assembly_Rev_A.step",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/cad/conveyor/Parts_255_Index.csv",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/cad/conveyor/planning_input.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/fixtures/cad/conveyor/reconstructed_bom.json",
+      "reason": "Existing work-instruction/CAD-assembly test fixtures"
+    },
+    {
+      "path": "tests/test_action_motion_bridge.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_action_plan.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_baseline.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_contracts.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_interfaces.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_joining_proposals.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_joint_rules.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_loop.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_loop_geometry.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_loop_search.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_motion_validator.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_plan_validation.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_precedence.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_recipe_adapter.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_review.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_scene_adapter.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_sequence_planner.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_state.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_assembly_tool_access.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_base_selection_connection.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_base_support_planner.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_cad_assembly_entry.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_cad_instruction_output.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_cad_sequence_bridge.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_cad_sequence_proposal.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_geometry_actions.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_independent_subassemblies.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_instruction_planning_evidence.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_joining_support_bridge.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_manual_assembly_worksheet.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_optional_assembly_workflow.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_reviewed_joining_bridge.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_start_position_planner.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_state_execution_checks.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_state_motion_bridge.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_state_support_bridge.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_structural_base_planning.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_support_prerequisite_bridge.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tests/test_work_instruction.py",
+      "reason": "Work-instruction test or dependent test helper"
+    },
+    {
+      "path": "tmp/add_osha_architecture.py",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/expand_cad_architecture.py",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/osha-review/ADM_04-00-003.txt",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/osha-review/Form-1-Production-Safety-Guidelines.txt",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/osha-review/OSHA3465.txt",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/osha-review/OSHA_2201.txt",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/osha-review/OSHA_3676.txt",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/osha-review/SHIB120415.txt",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/build_guide.py",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/contact-1.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/contact-2.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/contact-3.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/coverage.json",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/final-10.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/final-27.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-01.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-02.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-03.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-04.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-05.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-06.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-07.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-08.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-09.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-10.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-11.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-12.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-13.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-14.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-15.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-16.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-17.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-18.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-19.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-20.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-21.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-22.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-23.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-24.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-25.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-26.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-27.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-28.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-29.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-30.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-31.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-32.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/page-33.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-34.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-35.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-36.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-37.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-38.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-39.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-40.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough-contact.png",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tmp/pdfs/program-guide/walkthrough.json",
+      "reason": "Historical/generated output, temporary file or model cache"
+    },
+    {
+      "path": "tools/__pycache__/run_busbar_flowline_test.cpython-312-pytest-9.2.0.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "tools/extract_workflow.py",
+      "reason": "Historical extraction utility; not part of the maintained runtime"
+    },
+    {
+      "path": "work_instruction/__init__.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/__pycache__/__init__.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/action_motion_bridge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_action_plan.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_contracts.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_interfaces.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_joining_proposals.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_joint_rules.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_loop.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_motion_validator.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_plan_validation.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_precedence.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_recipe_adapter.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_review.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_scene_adapter.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_sequence_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/assembly_state.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/base_selection.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/base_support_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/cad_entry.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/cad_instruction_output.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/cad_sequence_bridge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/cad_sequence_proposal.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/generate.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/geometry_actions.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/joining_support_bridge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/manual_assembly_adapter.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/manual_assembly_graph.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/manual_assembly_service.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/native_validation_evidence.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/plan.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/reviewed_joining_bridge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/start_position_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/state_attachment_motion.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/state_execution_checks.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/state_motion_bridge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/state_support_bridge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/structural_base_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/subassembly_planner.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/__pycache__/support_prerequisite_bridge.cpython-312.pyc",
+      "reason": "Runtime cache/environment or version-control metadata"
+    },
+    {
+      "path": "work_instruction/action_motion_bridge.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_action_plan.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_contracts.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_interfaces.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_joining_proposals.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_joint_rules.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_loop.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_motion_validator.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_plan_validation.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_precedence.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_recipe_adapter.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_review.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_scene_adapter.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_sequence_planner.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/assembly_state.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/base_selection.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/base_support_planner.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/cad_entry.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/cad_instruction_output.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/cad_sequence_bridge.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/cad_sequence_proposal.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/generate.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/geometry_actions.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/joining_support_bridge.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/manual_assembly_adapter.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/manual_assembly_graph.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/manual_assembly_service.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/native_validation_evidence.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/plan.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/reviewed_joining_bridge.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/start_position_planner.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/state_attachment_motion.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/state_execution_checks.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/state_motion_bridge.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/state_support_bridge.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/structural_base_planner.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/subassembly_planner.py",
+      "reason": "Existing work-instruction implementation or its command"
+    },
+    {
+      "path": "work_instruction/support_prerequisite_bridge.py",
+      "reason": "Existing work-instruction implementation or its command"
+    }
+  ],
+  "generated_files": [
+    "README.txt",
+    "COPY_MANIFEST.json"
+  ],
+  "legacy_optional_work_instruction_hooks": {
+    "file": "run_workflow.py",
+    "unchanged": true,
+    "unavailable_options": [
+      "--assembly-inputs",
+      "--assembly-planning-inputs"
+    ],
+    "behavior": "Imports are conditional on these options; leave them unset. No work-instruction implementation is present."
+  },
+  "known_source_test_resource_gaps": [
+    {
+      "test": "tests/test_route_reader.py::test_stage2_actual",
+      "missing_path": "outputs/stage2-test2/02_manufacturing_processes.json",
+      "source_file_present": false
+    }
+  ],
+  "verification": {
+    "copied_file_sha256": "All 177 selected files match the source byte-for-byte; destination read-back is required by the copy operation",
+    "main_run_workflow_sha256": "62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6",
+    "source_application_files": "Unchanged against pre-copy snapshot",
+    "work_instruction_programs_present": false,
+    "architecture_documents_copied": false,
+    "cli_help": {
+      "status": "passed",
+      "main_runner": "run_workflow.py"
+    },
+    "regression_tests": {
+      "passed": 922,
+      "failed": 1,
+      "deselected": 1,
+      "failure": {
+        "test": "tests.test_cad_scope_coverage::test_bom_only_scope_matches_original_git_source",
+        "classification": "Unavailable Git-history baseline in clean-copy context",
+        "detail": "The unchanged test invokes git show HEAD:backend/domain_packs/mechanical/scope_coverage.py; the containing Git history has no such path. No application assertion was reached."
+      },
+      "deselected_tests": [
+        "tests/test_route_reader.py::test_stage2_actual"
+      ],
+      "deselected_reason": "Required outputs/stage2-test2/02_manufacturing_processes.json fixture is absent in the source directory",
+      "cad_test_files_not_run": [
+        "tests/test_cad_coverage_channels.py",
+        "tests/test_cad_external_forms.py",
+        "tests/test_cad_hole_recognition.py",
+        "tests/test_cad_interpreter.py",
+        "tests/test_cad_surface_features.py",
+        "tests/test_stock_size_calculator.py",
+        "tests/test_universal_cad_interpreter.py"
+      ],
+      "cad_test_reason": "cadquery/CAD kernel is not installed in the test interpreter; these source files/tests are retained unchanged",
+      "model_and_network_usage": "Description model disabled; upstream tests use offline/stubbed provider/discovery paths",
+      "whole_suite_claim": "Partial verification only; not a claim that the full dependency-installed suite passed"
+    }
+  },
+  "copy_integrity_policy": "Verify every destination file hash and original source-program snapshot before reporting success; no existing destination files may be overwritten."
+}

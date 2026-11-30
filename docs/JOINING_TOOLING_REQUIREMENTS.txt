@@ -1,0 +1,103 @@
+Joining tooling requirements
+Frozen mindmap bubble: joining_tooling
+Implementation: joining_tooling_requirements.py
+
+Architecture reference
+The named docs/Full_Process_Mindmap.html remains absent. The supplied root-level
+Full_Process_Mindmap.html is the read-only frozen reference, as already recorded
+for Joining engineering calculations. No architecture or workflow entry point is
+changed. BUILD_STATUS.md remains the implementation tracker.
+
+Implemented boundary
+ToolingRequest consumes current Assembly connection query evidence, supplied
+joint/specification/method declarations, optional consumer-bound calculation
+evidence, the existing handling_fixture_context.Device inventory contract and
+explicitly documented ordered tool/adapter combinations. It does not rediscover
+CAD features, calculate joint settings, perform access checks or authenticate
+engineering declarations. Source IDs, revisions, record fingerprints, settings,
+original measurements, physical occurrence scope and unresolved evidence remain
+in the result and consumer-specific handoffs.
+
+Supported function derivation
+Declared mechanical_fastening requires tightening; welding requires welding;
+adhesive_bonding requires dispensing; interference_fit requires pressing.
+Additional required functions can be declared explicitly. Unsupported methods,
+proposed methods and missing engineering evidence remain unresolved. No joining
+method is changed. Numerical operating requirements, accuracy limits or their
+evidenced nonrequirement must be supplied; no torque, WPS setting, grade, friction,
+tool model, price or capability is invented.
+
+Capability checks
+Required functions, exact documented interface identifiers, ordered tool/adapter
+port compatibility, composite output operating ranges and applicable absolute
+accuracy limits are hard requirements. Composite ratings explicitly belong to
+the exact complete combination. Individual tool ratings are never silently
+extended through adapters. Unsupported ranges/uncertainties and missing ratings
+remain unknown. No adapter offset, ratio or torque transformation is guessed.
+Existing measurement conversion retains original quantities and conversion
+evidence. Indistinguishable boundaries across different units remain unresolved;
+floating-point resolution is not an engineering acceptance tolerance. Existing
+device gaps/restrictions require resolution and cannot be silently ignored.
+
+Ranking and selection
+RankingPolicy is an explicit versioned tooling-local policy, bound into the
+request and result. It does not introduce defaults into the shared settings
+catalogue. Preferences are ordered lexicographically: current documented
+availability, calibration, clear access, fewer adapters and supplied task
+suitability. Each criterion records its meaning and evidence. Equal preferences
+produce equal ranks and all tied top suggestions are retained. IDs only determine
+stable presentation order. Capability-excluded and unknown combinations are not
+ranked. Unavailable, failed-calibration and obstructed combinations retain their
+separate capability assessment but are withheld from suggestions. Unknown
+availability/calibration/access are explicitly provisional conditions.
+
+Availability and calibration apply to the complete combination and require
+source evidence, explicit timezone-aware validity bounds and evaluation time.
+A catalogue listing does not establish local availability. Expired or incomplete
+status evidence becomes unknown. The supplied reviewed selection is preserved
+independently of suggestions; conflicts and unresolved conditions are exposed
+without automatically substituting a different tool. Review identity/reference
+is provenance, not authenticated approval.
+
+Access boundary and bounded feedback
+AccessRequest carries exact job/specification, connection-result and combination
+references, actual source geometry for every tool/adapter, action/state, frame,
+pose and fixture/workplace constraints. Missing geometry or state/pose produces
+an explicit information request. External AccessFeedback must match the full
+current access request. Partial clear feedback cannot prove clearance; supported
+obstruction evidence can exclude a suggestion even when coverage is partial.
+Feedback reranks alternatives under the same policy. Attempts are bounded,
+allocated by rank, and an unchanged attempted combination is not retried. This
+owner emits requests only; execution belongs to existing access/process owners.
+
+Invalidation and coverage
+Changing specifications, devices, adapters, poses, state, constraints, status
+evaluation time, policy or implementation invalidates replay. Results validate
+their deterministic derivation; tampered rankings, access claims, settings or
+coverage are rejected. Evaluation limits retain every unassessed combination as
+not_evaluated. Coverage describes supplied inventory only, not the entire market
+or physical feasibility. Missing tools/data produce concrete information requests
+and the required function type without fabricating a product.
+
+Public API
+suggest_tools, reload_tooling, tooling_handoff, reload_handoff.
+Consumers: Joining specification validator, Joining specification handoff, and
+Handling, tooling and fixture context. Handoffs retain the complete request,
+rankings, alternatives, excluded/unknown work and reviewed intent.
+
+Acceptance
+Synthetic fixtures exercise capability boundaries, mixed units, adapters,
+calibration/availability dates, ranking/ties, budgets, access feedback, current
+calculation conflicts, stale revisions, physical IDs and tamper rejection.
+These tests establish software contract behavior, not production suitability,
+physical access, WPS qualification, source authenticity or engineering approval.
+Artifact index: docs/JOINING_TOOLING_REQUIREMENTS_INDEX.json
+
+Independent review corrections (2026-11-27)
+Composite range and accuracy observations must retain the rating's engineering
+role; dimensions cannot substitute breakaway torque for operating torque.
+Unsupported access coverage remains unknown, including a supplied blocked label;
+supported partial obstruction remains usable. Identical ordered physical asset
+chains cannot be submitted under different device-record aliases. Conflicting
+aliases need explicit reconciliation; distinct actual adapter chains remain valid.
+An individual chain also cannot use the same physical asset twice under aliases.

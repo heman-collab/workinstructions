@@ -1,0 +1,29 @@
+{
+  "schema_version": "cad-physical-properties/1",
+  "mindmap_bubble": "cad_task_properties",
+  "name": "6. Units, dimensions and mass",
+  "category": "CAD interpretation",
+  "implementation": "cad_physical_properties.py",
+  "implementation_revision": "wi-cad-physical-properties-1",
+  "documentation": "docs/UNITS_DIMENSIONS_AND_MASS.txt",
+  "schemas": [
+    {
+      "class_name": "PropertyRequest",
+      "path": "schemas/work_instruction/cad-physical-properties-request.v1.schema.json"
+    },
+    {
+      "class_name": "PropertyResult",
+      "path": "schemas/work_instruction/cad-physical-properties-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "PropertyRequest",
+      "path": "examples/work_instruction/cad-physical-properties-request.v1.json",
+      "original": "examples/work_instruction/cad-intake-tetra.v1.stl",
+      "purpose": "Unavailable structure/geometry stays explicit, no fabricated zero mass; refresh runtime stamps before execution"
+    }
+  ],
+  "tests": "tests/test_wi_cad_physical_properties.py",
+  "regression_tests": "tests/test_wi_cad_physical_properties_regressions.py"
+}

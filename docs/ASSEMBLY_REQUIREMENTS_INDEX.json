@@ -1,0 +1,69 @@
+{
+  "schema_version": "work-instruction-requirements/1",
+  "mindmap_bubble": "plan_contract",
+  "name": "Part requirements and evidence reconciliation",
+  "implementation": "work_instruction/assembly_requirements.py",
+  "upstream_owner": "routing_requirements.py",
+  "schemas": [
+    {
+      "class": "RequirementSource",
+      "path": "schemas/work_instruction/requirement-source.v1.schema.json"
+    },
+    {
+      "class": "RequirementObservation",
+      "path": "schemas/work_instruction/requirement-observation.v1.schema.json"
+    },
+    {
+      "class": "ResolutionDeclaration",
+      "path": "schemas/work_instruction/requirement-resolution-declaration.v1.schema.json"
+    },
+    {
+      "class": "HistoricalConflict",
+      "path": "schemas/work_instruction/historical-requirement-conflict.v1.schema.json"
+    },
+    {
+      "class": "RequirementsRequest",
+      "path": "schemas/work_instruction/requirements-request.v1.schema.json"
+    },
+    {
+      "class": "RequirementsResult",
+      "path": "schemas/work_instruction/requirements-result.v1.schema.json"
+    },
+    {
+      "class": "RequirementAnswerRequest",
+      "path": "schemas/work_instruction/requirement-answer-request.v1.schema.json"
+    },
+    {
+      "class": "RequirementAnswerResult",
+      "path": "schemas/work_instruction/requirement-answer-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class": "RequirementsResult",
+      "path": "examples/work_instruction/requirements-equivalent-units.json",
+      "record_sha256": "e9cf5d1d630a8ef09bf8bac8048d99ea2f7a0c7520b81c10fe93a61d8393aee5"
+    },
+    {
+      "class": "RequirementsResult",
+      "path": "examples/work_instruction/requirements-conflict.json",
+      "record_sha256": "f3de9a6c85da10da841295a6a1c991c1d70aea0215d1d51ca96e725c87b25f7a"
+    },
+    {
+      "class": "RequirementsResult",
+      "path": "examples/work_instruction/requirements-explicit-resolution.json",
+      "record_sha256": "ab2f1473ac18b8f17125eb16e821c670c9394d10854a1881c2a0dbe6c68c0197"
+    },
+    {
+      "class": "RequirementsResult",
+      "path": "examples/work_instruction/requirements-unresolved-specialist.json",
+      "record_sha256": "ace4b408a8e1e5e2542dba8be02e9945495a02c1529b145ac7c09b3c1ca7ecc1"
+    },
+    {
+      "class": "RequirementAnswerResult",
+      "path": "examples/work_instruction/requirements-answer-verdict.json",
+      "record_sha256": "7c07ba6321908d1629f9b242a51dd450e2490222d3022112f5f4e05c2d9dee47"
+    }
+  ],
+  "example_note": "Illustrative observations and declarations with placeholder content hashes/record fingerprints; not authenticated engineering evidence."
+}

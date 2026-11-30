@@ -1,0 +1,52 @@
+{
+  "schema_version": "work-instruction-measurements/1",
+  "request": {
+    "schema_version": "work-instruction-measurements/1",
+    "record_id": "conversion-1",
+    "revision": "1",
+    "observation": {
+      "schema_version": "work-instruction-measurements/1",
+      "record_id": "observation-1",
+      "revision": "1",
+      "value": null,
+      "unit": "mm",
+      "quantity_kind": "length",
+      "representation": "range",
+      "supplied_expression": "1..3 mm",
+      "source_field": null,
+      "unresolved_reason": "Required range semantics are not yet supplied",
+      "attribution": {
+        "subject_id": "motor-1",
+        "role": "declared_dimension",
+        "purpose": "physical_value",
+        "basis": "One supplied occurrence",
+        "sources": [
+          {
+            "record_id": "source-specification",
+            "revision": "A",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "evidence_status": "declared",
+        "verification_report": null
+      }
+    },
+    "target": {
+      "quantity_kind": "length",
+      "unit": "mm",
+      "convention": "explicit"
+    }
+  },
+  "status": "unresolved",
+  "quantity": null,
+  "issues": [
+    {
+      "code": "unsupported_representation",
+      "path": "observation",
+      "message": "Range/uncertainty/unsupported observations remain unresolved; no scalar has been substituted"
+    }
+  ],
+  "validation_scope": "units_only",
+  "engineering_suitability": "not_assessed"
+}

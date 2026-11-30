@@ -1,0 +1,898 @@
+{
+  "schema_version": "wi-cad-bom-matching/1",
+  "record_id": "matching-example",
+  "revision": "1",
+  "structure": {
+    "schema_version": "cad-assembly-structure/1",
+    "record_id": "unavailable-structure-example:structure",
+    "revision": "1",
+    "implementation_revision": "wi-cad-assembly-structure-2",
+    "request": {
+      "schema_version": "cad-assembly-structure/1",
+      "record_id": "unavailable-structure-example",
+      "revision": "1",
+      "adapter": {
+        "schema_version": "cad-format-adapters/1",
+        "record_id": "unavailable-adapter-example:adapters",
+        "revision": "1",
+        "implementation_revision": "wi-cad-format-adapters-2",
+        "request": {
+          "schema_version": "cad-format-adapters/1",
+          "record_id": "unavailable-adapter-example",
+          "revision": "1",
+          "intake": {
+            "schema_version": "cad-intake-validation/1",
+            "record_id": "intake-request:intake",
+            "revision": "1",
+            "implementation_revision": "wi-cad-intake-validation-2",
+            "request": {
+              "schema_version": "cad-intake-validation/1",
+              "record_id": "intake-request",
+              "revision": "1",
+              "context": {
+                "assembly_id": "assembly",
+                "assembly_revision": "1",
+                "request": {
+                  "record_id": "workflow-request",
+                  "revision": "1",
+                  "record_sha256": "3e95dcdb355e239fa4316d1c8a769170423f16f39d917cb206037c056e6a1813",
+                  "fingerprint_version": "wi-canonical-json/1"
+                },
+                "sources": [
+                  {
+                    "source_id": "model",
+                    "revision": "1",
+                    "content_sha256": "248079e47f1b954b73aaf6b4a51691fc8cc22a8f4971455cb1f3362e685004b5"
+                  }
+                ],
+                "settings": [],
+                "dependencies": []
+              },
+              "files": [
+                {
+                  "path": "synthetic-tetra.stl",
+                  "source": {
+                    "source_id": "model",
+                    "revision": "1",
+                    "kind": "cad",
+                    "declared_format": "caller-declared",
+                    "location": "captured-upload:model",
+                    "availability": "available",
+                    "content_sha256": "248079e47f1b954b73aaf6b4a51691fc8cc22a8f4971455cb1f3362e685004b5",
+                    "issue": null,
+                    "dependency_source_ids": [],
+                    "declared_unit": "mm"
+                  }
+                }
+              ],
+              "root_source_id": "model",
+              "declared_origin": {
+                "cad_system": "declared system",
+                "version": "v1"
+              },
+              "selected_configuration": "selected configuration",
+              "required_references": [],
+              "readers": [],
+              "limits": {
+                "max_bytes": 134217728,
+                "max_mesh_facets": 200000
+              }
+            },
+            "manifest": [
+              {
+                "file": {
+                  "path": "synthetic-tetra.stl",
+                  "source": {
+                    "source_id": "model",
+                    "revision": "1",
+                    "kind": "cad",
+                    "declared_format": "caller-declared",
+                    "location": "captured-upload:model",
+                    "availability": "available",
+                    "content_sha256": "248079e47f1b954b73aaf6b4a51691fc8cc22a8f4971455cb1f3362e685004b5",
+                    "issue": null,
+                    "dependency_source_ids": [],
+                    "declared_unit": "mm"
+                  }
+                },
+                "byte_count": 451,
+                "preserved": true
+              }
+            ],
+            "files": [
+              {
+                "source_id": "model",
+                "detection": {
+                  "format": "stl_ascii",
+                  "version": null,
+                  "basis": "content_structure",
+                  "detail": "ASCII STL grammar candidate; facet syntax is checked separately"
+                },
+                "units": [
+                  {
+                    "unit": "mm",
+                    "scope": "file",
+                    "basis": "declared",
+                    "detail": "Caller source declaration; no geometry rescaled"
+                  }
+                ],
+                "unit_state": "known",
+                "dependency_inventory": "complete_for_file",
+                "geometry": [
+                  {
+                    "check": "open_shells",
+                    "status": "passed",
+                    "method": "exact-vertex STL mesh checks; no welding/repair",
+                    "scope": "All facets in this mesh; excludes self-intersections, vertex-link manifoldness and B-rep validity",
+                    "checked_entities": 4,
+                    "issue_count": 0,
+                    "detail": "0 boundary edges"
+                  },
+                  {
+                    "check": "topology",
+                    "status": "passed",
+                    "method": "exact-vertex STL mesh checks; no welding/repair",
+                    "scope": "All facets in this mesh; excludes self-intersections, vertex-link manifoldness and B-rep validity",
+                    "checked_entities": 4,
+                    "issue_count": 0,
+                    "detail": "0 degenerate facets, 0 nonmanifold edges, 0 orientation conflicts, 0 duplicate facets"
+                  }
+                ],
+                "inspection": null,
+                "issues": [],
+                "limitations": [
+                  "File checks do not establish complete assembly coverage or manufacturing feasibility",
+                  "STL carries no authoritative length unit or assembly reference semantics; mesh checks exclude self-intersections and B-rep validity"
+                ]
+              }
+            ],
+            "dependencies": [],
+            "repair_proposals": [],
+            "assembly_coverage": "not_established",
+            "diagnostics": []
+          },
+          "registry": {
+            "schema_version": "cad-format-adapters/1",
+            "record_id": "empty-verified-registry",
+            "revision": "1",
+            "adapters": []
+          },
+          "runtimes": [],
+          "preferred_adapter": null,
+          "allow_neutral_conversion": false,
+          "max_entities": 100000,
+          "max_output_bytes": 134217728
+        },
+        "selection": {
+          "status": "needs_information",
+          "adapter": null,
+          "reason": "Verified model format and version are required; declarations/extensions are insufficient"
+        },
+        "semantics": null,
+        "geometry": null,
+        "failure": null,
+        "fields": [
+          {
+            "field": "geometry",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "source_ids",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "assembly_tree",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "transforms",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "metadata",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "declared_mates",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "feature_history",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "semantic_pmi",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "graphical_annotations",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          },
+          {
+            "field": "material_assignments",
+            "status": "not_assessed",
+            "scope": "No verified reader scope",
+            "detail": "No field extraction was performed"
+          }
+        ],
+        "outcome": "unavailable",
+        "assembly_coverage": "not_established",
+        "diagnostics": [
+          {
+            "code": "adapter_selection",
+            "severity": "warning",
+            "message": "Verified model format and version are required; declarations/extensions are insufficient",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "geometry: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "source_ids: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "assembly_tree: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "transforms: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "metadata: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "declared_mates: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "feature_history: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "semantic_pmi: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "graphical_annotations: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          },
+          {
+            "code": "adapter_field_gap",
+            "severity": "warning",
+            "message": "material_assignments: not_assessed; No field extraction was performed",
+            "affected": [
+              {
+                "kind": "source",
+                "target_id": "model"
+              }
+            ],
+            "sources": [
+              {
+                "record_id": "unavailable-adapter-example",
+                "revision": "1",
+                "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "scope": "Registered reader scope; no engineering approval",
+            "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+          }
+        ]
+      },
+      "world_frame_id": "example-world",
+      "definition_bindings": [],
+      "root_frames": [],
+      "max_occurrences": 100000
+    },
+    "structure": {
+      "definitions": [],
+      "occurrences": [],
+      "root_occurrence_ids": [],
+      "groups": [],
+      "unresolved_references": [],
+      "coverage": {
+        "denominator_scope": "retained_adapter_occurrence_identities",
+        "source_identity_status": {
+          "field": "source_ids",
+          "status": "not_assessed",
+          "scope": "No verified reader scope",
+          "detail": "No field extraction was performed"
+        },
+        "source_hierarchy_status": {
+          "field": "assembly_tree",
+          "status": "not_assessed",
+          "scope": "No verified reader scope",
+          "detail": "No field extraction was performed"
+        },
+        "source_transform_status": {
+          "field": "transforms",
+          "status": "not_assessed",
+          "scope": "No verified reader scope",
+          "detail": "No field extraction was performed"
+        },
+        "known_definitions": 0,
+        "known_occurrences": 0,
+        "supplied_instance_records": 0,
+        "world_placed_occurrences": 0,
+        "active_occurrences": 0,
+        "suppressed_occurrences": 0,
+        "unresolved_configuration_occurrences": 0,
+        "status": "unavailable",
+        "assembly_coverage": "not_established"
+      },
+      "diagnostics": [
+        {
+          "code": "adapter_selection",
+          "severity": "warning",
+          "message": "Verified model format and version are required; declarations/extensions are insufficient",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "geometry: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "source_ids: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "assembly_tree: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "transforms: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "metadata: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "declared_mates: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "feature_history: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "semantic_pmi: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "graphical_annotations: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "adapter_field_gap",
+          "severity": "warning",
+          "message": "material_assignments: not_assessed; No field extraction was performed",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-adapter-example",
+              "revision": "1",
+              "record_sha256": "4ade262f22964141954815239eb5bb55bd87e5ffa0d857ab0d34ef9ecd73845b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Registered reader scope; no engineering approval",
+          "recovery": "Supply a verified compatible reader/current runtime or preserve the reported gap"
+        },
+        {
+          "code": "cad_structure_unavailable",
+          "severity": "warning",
+          "message": "No source semantic report; zero observed occurrences is not proof of an empty assembly",
+          "affected": [
+            {
+              "kind": "source",
+              "target_id": "model"
+            }
+          ],
+          "sources": [
+            {
+              "record_id": "unavailable-structure-example",
+              "revision": "1",
+              "record_sha256": "18128e913729cda7ff2c204e68af0a98b998a1f93f310db363cde63a4be7747f",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "scope": "Adapter source evidence unavailable",
+          "recovery": "Supply a current verified adapter semantic report"
+        }
+      ],
+      "limitations": [
+        "Canonical identities are source-revision/configuration scoped, not permanent cross-revision product IDs",
+        "Coverage denominators include retained source occurrence identities only; unobserved assembly content is not ruled out",
+        "World poses include retained suppressed/unresolved source placements; configuration state must be honored by consumers",
+        "Hierarchy groups preserve model-tree membership only; they do not establish rigidity, independent build feasibility or assembly order"
+      ]
+    }
+  },
+  "metadata": null,
+  "bom": {
+    "schema_version": "work-instruction-bom-handoff/1",
+    "source": {
+      "source_id": "example-bom",
+      "revision": "example-1",
+      "content_sha256": "10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b"
+    },
+    "rows": [
+      {
+        "row_id": "example-bom:row:2",
+        "source_id": "example-bom",
+        "source_row_id": "row:2",
+        "part_id": "EXAMPLE-1",
+        "quantity": {
+          "value": 2.0,
+          "unit": "stonair_piece",
+          "basis": "per_assembly",
+          "issue": null
+        },
+        "parent_part_id": null,
+        "description": "Declared component"
+      }
+    ],
+    "bases": [
+      {
+        "source_row_id": "row:2",
+        "basis": "per_assembly",
+        "evidence": {
+          "record_id": "example-quantity-basis",
+          "revision": "1",
+          "record_sha256": "82d02ec09bbad101b57d1d61fe43003883ade296b847f6eb906e40d97f049f35",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "explanation": "Declared example basis; CAD population remains unknown"
+      }
+    ],
+    "original_json": "{\"description_understanding_summary\":{\"cache_hits\":0,\"model\":null,\"model_calls\":0,\"rows\":1,\"statuses\":{\"model_not_configured\":1}},\"rows\":[{\"component_id\":\"EXAMPLE-1\",\"description_interpretation\":{\"assembly_context\":{\"interpretation\":\"Declared context only; fit and hierarchy are not verified\",\"parent_description\":\"\",\"parent_id\":\"\"},\"assessment\":{\"calibrated\":false,\"method\":\"deterministic evidence rules\",\"probability\":null,\"scope\":\"Description attributes, not manufacturing certainty\"},\"attributes\":[{\"certainty\":\"stated\",\"evidence\":{\"field\":\"material\",\"reference\":\"sha256:10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b:row:2\",\"span\":[0,5],\"text\":\"Steel\"},\"kind\":\"material\",\"polarity\":\"positive\",\"value\":\"Steel\"}],\"dimension_constraints_mm\":{},\"inputs\":{\"description\":\"Declared component\",\"material\":\"Steel\",\"specification\":\"\"},\"issues\":[],\"measurements\":[],\"part_label\":\"Declared component\",\"status\":\"partial\",\"uninterpreted_fields\":[\"description\"],\"version\":\"bom-description-1\"},\"description_understanding\":{\"knowledge_support\":{\"chemistry\":{\"classification\":null,\"classification_confidence\":null,\"confidence_method\":\"uncovered\",\"conflicting_signals\":[],\"coverage_version\":\"battery-knowledge-1\",\"descriptors\":[],\"resolution\":\"unresolved\",\"status\":\"unresolved\",\"supporting_evidence\":[],\"unresolved_signals\":[\"no_supported_chemistry_alias_detected\"]},\"material\":{\"candidate_materials\":[],\"component_id\":\"EXAMPLE-1\",\"confidence_method\":\"unverified_declaration_match\",\"conflicting_signals\":[],\"input_evidence\":{\"component_id\":\"EXAMPLE-1\",\"declared_material_label\":\"Steel\",\"evidence_reference\":\"sha256:10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b:row:2\"},\"material_match_confidence\":null,\"selected_material\":null,\"status\":\"unresolved\",\"unmatched_qualifiers\":\"steel\",\"unresolved_signals\":[\"grade_formulation_and_purity_not_verified\",\"material_not_in_current_knowledge\"]},\"role\":\"Restored alias/reference support; neither universal inference nor proof of composition\"},\"quantity_allocation\":\"Not inferred from chemistry name or model narrative\",\"quantity_context\":{\"gaps\":[],\"mass_derivation\":null,\"normalized\":{\"quantity\":{\"dimension_formula\":\"[item]^1\",\"dimensions\":{\"item\":1.0},\"original\":{\"basis\":\"as_stated\",\"quantity_kind\":null,\"role\":\"quantity\",\"source\":{\"column\":\"quantity (pcs)\",\"raw_value\":\"2\",\"reference\":\"sha256:10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b:row:2\",\"unit_source\":\"header\"},\"subject_id\":null,\"unit\":\"pcs\",\"value\":2.0},\"possible_quantity_kinds\":[\"count\"],\"quantity_kind\":\"count\",\"schema_version\":\"stonair-measurements-2\",\"semantic_status\":\"dimension_only\",\"si_base\":{\"unit\":\"stonair_piece\",\"value\":2.0},\"status\":\"normalized\",\"suitability\":\"unit_validated_only; model attribution and operating meaning unverified\",\"unit\":\"stonair_piece\",\"unit_source\":\"header\",\"value\":2.0}},\"stated_mass_kg\":null},\"semantic_interpretation\":{\"reason\":\"No model in ollama_config.json or STONAIR_DESCRIPTION_MODEL (or it is set to none); references alone are not AI interpretation\",\"status\":\"model_not_configured\"},\"source_reference\":\"sha256:10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b:row:2\",\"version\":\"bom-semantics-1\"},\"evidence_reference\":\"sha256:10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b:row:2\",\"fields\":{\"description\":\"Declared component\",\"id\":\"EXAMPLE-1\",\"material\":\"Steel\",\"quantity\":\"2.0\"},\"gaps\":[],\"measurements\":{\"fallback\":{\"candidates\":[],\"invoked\":false,\"reason\":\"Primary extraction sufficient for detected fields\"},\"gaps\":[],\"issues\":[],\"mass_derivation\":null,\"normalized\":{\"quantity\":{\"dimension_formula\":\"[item]^1\",\"dimensions\":{\"item\":1.0},\"original\":{\"basis\":\"as_stated\",\"quantity_kind\":null,\"role\":\"quantity\",\"source\":{\"column\":\"quantity (pcs)\",\"raw_value\":\"2\",\"reference\":\"sha256:10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b:row:2\",\"unit_source\":\"header\"},\"subject_id\":null,\"unit\":\"pcs\",\"value\":2.0},\"possible_quantity_kinds\":[\"count\"],\"quantity_kind\":\"count\",\"schema_version\":\"stonair-measurements-2\",\"semantic_status\":\"dimension_only\",\"si_base\":{\"unit\":\"stonair_piece\",\"value\":2.0},\"status\":\"normalized\",\"suitability\":\"unit_validated_only; model attribution and operating meaning unverified\",\"unit\":\"stonair_piece\",\"unit_source\":\"header\",\"value\":2.0}},\"observations\":{\"quantity\":[{\"dimension_formula\":\"[item]^1\",\"dimensions\":{\"item\":1.0},\"original\":{\"basis\":\"as_stated\",\"quantity_kind\":null,\"role\":\"quantity\",\"source\":{\"column\":\"quantity (pcs)\",\"raw_value\":\"2\",\"reference\":\"sha256:10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b:row:2\",\"unit_source\":\"header\"},\"subject_id\":null,\"unit\":\"pcs\",\"value\":2.0},\"possible_quantity_kinds\":[\"count\"],\"quantity_kind\":\"count\",\"schema_version\":\"stonair-measurements-2\",\"semantic_status\":\"dimension_only\",\"si_base\":{\"unit\":\"stonair_piece\",\"value\":2.0},\"status\":\"normalized\",\"suitability\":\"unit_validated_only; model attribution and operating meaning unverified\",\"unit\":\"stonair_piece\",\"unit_source\":\"header\",\"value\":2.0}]},\"stated_mass_kg\":null},\"parent_id\":\"\",\"raw_fields\":{\"description\":\"Declared component\",\"material\":\"Steel\",\"part number\":\"EXAMPLE-1\",\"quantity (pcs)\":\"2\"},\"stated_mass_kg\":null}],\"source_file\":\"wi-cad-bom-matching-source.v1.csv\",\"source_sha256\":\"10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b\"}",
+    "issues": []
+  },
+  "context": {
+    "assembly_id": "example-assembly",
+    "assembly_revision": "1",
+    "request": {
+      "record_id": "example-request",
+      "revision": "1",
+      "record_sha256": "b016e55b0cbbc00b219fbd4c32368fc2c733f0613cdb2ba9f6fa3cdd0fe5736d",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "sources": [
+      {
+        "source_id": "model",
+        "revision": "1",
+        "content_sha256": "248079e47f1b954b73aaf6b4a51691fc8cc22a8f4971455cb1f3362e685004b5"
+      },
+      {
+        "source_id": "example-bom",
+        "revision": "example-1",
+        "content_sha256": "10d31d989ba5cbf5b16b8443b47c39867e2202b11bddaaa1ca3767807cd3420b"
+      }
+    ],
+    "settings": [],
+    "dependencies": [
+      {
+        "record_id": "unavailable-structure-example:structure",
+        "revision": "1",
+        "record_sha256": "884fc3d604529a68040fafc180e54dcb00940327f994e21aa2fb9ddeef58e08d",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      {
+        "record_id": "bom-preparation:example-bom",
+        "revision": "example-1",
+        "record_sha256": "90bd5de3c72f20ff76d01e8da3c9a11cf031cda1f147852e2ee51a4c90089cb4",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      {
+        "record_id": "example-quantity-basis",
+        "revision": "1",
+        "record_sha256": "82d02ec09bbad101b57d1d61fe43003883ade296b847f6eb906e40d97f049f35",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "engine": {
+    "code": [
+      {
+        "module": "work_instruction.cad_bom_matcher",
+        "sha256": "d80e436fc5ce363b1662444f16aa78cffdb9c46459b82aba75aca3c6bba77cdf"
+      },
+      {
+        "module": "cad_bom_matcher",
+        "sha256": "feff4e87029465f9f45cda18c8055822ae96703c0214479b6f7663f8ecdf9b40"
+      },
+      {
+        "module": "work_instruction.assembly_requirements",
+        "sha256": "a7a6d228198317dd28f2b85158cd81be073a0e18b7dd7e2343b5b69dce7e1bdf"
+      },
+      {
+        "module": "work_instruction.assembly_measurements",
+        "sha256": "3dc43dcc600d95414ebf48ad9f343bdcbecd85615bff7b7b232a616e9889b8e7"
+      },
+      {
+        "module": "backend.app.core.measurements",
+        "sha256": "785a95f17c9ad5216ee906c29c9a7e41f17e3501fd3626316a81b7f961b1f309"
+      },
+      {
+        "module": "routing_requirements",
+        "sha256": "7e9f40b54addf62c4da2da4509758642398543cdad34f200da3c296089a373e7"
+      },
+      {
+        "module": "work_instruction.plan",
+        "sha256": "ee5fba34606c1a5a83dfdc1ac282a10ad92a5131090e0f65184ba04ee1cb6efc"
+      }
+    ],
+    "pint_version": "0.26.2",
+    "upstream_schema": "stonair-cad-bom-matches-1"
+  },
+  "occurrence_ids": null,
+  "identity_declarations": [],
+  "associations": [],
+  "quantity_scopes": [],
+  "observations": [],
+  "max_records": 100000
+}

@@ -1,0 +1,121 @@
+CAD metadata and PMI
+Mindmap bubble: cad_metadata | Category: CAD interpretation
+Implementation: cad_metadata_pmi.py | Revision: wi-cad-metadata-pmi-1
+Schema: cad-metadata-pmi/1
+
+Purpose
+Expose the original CAD declarations as sourced, categorized records for later
+interpretation and reconciliation. Preserve material/grade, tolerances, finish,
+threads, annotations and declared constraints when the source provides them.
+Missing values stay missing. There are no default torque, fit or material values.
+This program does not parse CAD files, read drawing text, infer engineering
+properties, match CAD to BOM, normalize units, select a source winner or approve
+manufacturing feasibility. Those operations remain with their existing owners.
+
+Input and output
+MetadataRequest contains the exact current AdapterResult, an explicit record
+budget, optional exact-property classifications, optional supplied discrepancies,
+and the current ContractContext required for those external evidence mappings.
+build_cad_metadata(request, adapted_package) returns MetadataPackage: a strict
+MetadataResult plus the preserved adapter runtime package. Original and geometry
+artifact bytes are checked through the public adapter reload boundary. A different
+valid report cannot substitute for the requested report.
+
+MetadataResult.metadata contains:
+- facts: every original SourceProperty, deterministic content-bound fact ID,
+  property category, classification basis, original representation and issues;
+- declared_constraints: exact DeclaredMate records with participant/entity links;
+- alternatives: distinct raw declarations for the same entity/field/source name;
+- discrepancies: supplied conflicting CAD/external observations and associations;
+- coverage: original field outcomes, retained counts and explicit availability;
+- translation_effects, original/new diagnostics and interpretation limitations.
+
+Source preservation and classification
+Original properties retain subject SourceBinding, source revision/hash, document,
+configuration, entity and property IDs, name, text/Quantity value, units and the
+source_declared basis. Source properties and constraints are never discarded
+because their meaning is unknown or another declaration appears preferable.
+
+The built-in classification vocabulary uses only these exact case-sensitive
+source names: material, material_grade, grade, tolerance, surface_finish, finish,
+thread, torque, fit, mass, density, units and annotation. Categories route data;
+they are not verification of its engineering meaning. Vendor-specific names and
+unfamiliar capitalization remain unclassified unless explicitly mapped.
+
+PropertyClassification maps one exact current SourceProperty to a category with
+current evidence references. Duplicate/conflicting, missing and stale mappings
+are rejected. A mapping changes neither the original value nor representation.
+Graphical annotations remain graphical even when named or classified as torque.
+Their text is not parsed into a numerical value or promoted to semantic PMI.
+Semantic PMI, graphical annotations, ordinary metadata, material assignments and
+feature-history properties retain separate source fields. All extracted facts
+remain source_declared with engineering_suitability=not_assessed. An incompatible
+supplied mass/density/torque quantity kind is retained and flagged for owner review.
+
+Alternatives and supplied discrepancies
+Different raw values on the same source entity, field and exact source name are
+listed as alternatives, retaining every fact ID. Different units, text formats or
+conditions can explain a difference; this is not a physical contradiction verdict.
+Equal raw declarations remain individual facts without an invented discrepancy.
+
+SuppliedDiscrepancy retains the exact CAD properties, subject, external
+RequirementObservation records, association evidence and explanation. External
+observations keep their declared/inferred/proposed/conflicting and other original
+statuses, quantities, scopes and source references. The discrepancy remains
+unresolved; no CAD/BOM winner is selected. CAD-BOM association must be explicitly
+supplied, never derived from a filename, display name or part-number resemblance.
+
+The current ContractContext must bind the exact adapter result and all retained
+CAD source revisions. Every external observation fingerprint, source binding,
+source record, supplied verification report and association/classification
+evidence reference must be current in that context. Missing or stale references
+are rejected. Different snapshots sharing an external observation ID are rejected.
+These checks bind the caller's evidence; they do not authenticate external source
+bytes or verify the truth of its association or engineering claims.
+
+Coverage and conversion
+The original recognized, partial, not_present, unsupported and not_assessed
+outcomes are retained for metadata, semantic PMI, graphical annotations, material
+assignments, feature history and declared mates. Zero retained properties does
+not change those outcomes. Counts describe retained evidence, not total original
+assembly content. Assembly coverage remains the adapter's not_established or
+incomplete value. No complete assembly or engineering-approval claim is produced.
+
+No semantic report produces unavailable. Partial/unsupported/unassessed source
+fields, incomplete source coverage, unclassified/graphical/value-kind issues,
+alternatives or supplied discrepancies produce partial. Available only describes
+the supplied metadata scope; engineering_approval stays not_assessed.
+
+Original native semantics remain separate from geometry conversion losses.
+TranslationEffect records and upstream diagnostics pass through, even if translated
+geometry lost metadata that remains available in the original semantic report.
+Geometry extraction failure does not erase successful semantic extraction.
+
+Snapshots and diagnostics
+MetadataResult rederives every output from its immutable request and rejects
+altered facts, representations, constraints, discrepancies, coverage or findings.
+reload_cad_metadata additionally checks the current request and original/artifact
+bytes. Source/configuration/adapter/settings or evidence changes invalidate reuse.
+Each derivation calculates its request reference once and uses it for all local
+diagnostics. Upstream diagnostic records are retained unchanged.
+
+Mindmap connections
+Native CAD format adapters -> CAD metadata and PMI: original declarations,
+semantic fields, source/entity links and exact extraction/translation coverage.
+CAD metadata and PMI -> 2. Mating surfaces and constraints: declared constraints
+and participants, separate from any later geometric inference.
+CAD metadata and PMI -> 6. Units, dimensions and mass: sourced material, units,
+mass/density declarations and unknown/conflicting evidence; no guessed density.
+CAD metadata and PMI -> 4. Fastener identification: original thread/material and
+other available source metadata; no guessed fastener specification.
+CAD metadata and PMI -> Interpretation coverage and evidence: field outcomes,
+source/entity evidence, gaps, alternatives, supplied discrepancies and losses.
+Part requirements and evidence reconciliation owns downstream source comparison
+and resolution. Runtime connections to future owners remain their implementation
+work; this module exposes the validated records needed by those connections.
+
+Acceptance scope
+Tests use synthetic native provider reports with real shared contracts, arithmetic
+types, source/artifact hashes and public adapter/reload calls. They do not establish
+real vendor CAD import acceptance. No upstream program, main run_workflow.py,
+existing work-instruction application program or frozen mindmap is changed.

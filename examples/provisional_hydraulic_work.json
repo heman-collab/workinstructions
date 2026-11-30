@@ -1,0 +1,22 @@
+{
+  "description": "Synthetic fallback smoke test, not a real machine or BOM observation.",
+  "operations": [{
+    "operation_id": "hydraulic-fallback-example",
+    "part_id": "example-part",
+    "name": "Displace hydraulic fluid at constant differential pressure",
+    "requirements": {"material": "Hydraulic fluid"},
+    "equipment_families": [{
+      "name": "Hydraulic actuator",
+      "required_capability": "Displace a stated fluid volume at a constant differential pressure",
+      "rationale": "Fluid pressure performs useful boundary work during displacement",
+      "assumptions": ["Ignore leakage and pressure variation; do not infer pump electrical consumption"]
+    }],
+    "parameters": {
+      "pressure_difference": {"value": 100, "unit": "kPa", "basis": "Explicit synthetic example input"},
+      "displaced_volume": {"value": 10, "unit": "liter", "basis": "Explicit synthetic example input"}
+    },
+    "calculation_requests": [{"id": "hydraulic_work", "model": "hydraulic_boundary_work", "bindings": {}, "rationale": "This specific physical model is absent from the registered catalog"}],
+    "desired_outputs": {"useful_work": {"unit": "J", "meaning": "Useful boundary work on displaced fluid, excluding pump and electrical losses"}},
+    "conditions": {}
+  }]
+}

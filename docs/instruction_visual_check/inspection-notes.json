@@ -1,0 +1,38 @@
+{
+  "purpose": "Synthetic renderer regression inspection; no engineering or production qualification",
+  "date": "2026-11-28",
+  "timezone": "America/New_York",
+  "html_sha256": "3d13881ec6174b19e686e8118567af91e2e9415d4663122b1bcee297f358352f",
+  "print_artifact_sha256": "659ca493d940e17b8908953e5fb6e585d229bc398c302608899cd0160f2341fc",
+  "screen_viewport": [
+    1440,
+    1000
+  ],
+  "print_format": "A4, 15 mm margins",
+  "printed_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "observations": [
+    "All three required synthetic CAD images loaded",
+    "All SVG text bounds remain inside their source viewBox",
+    "Complete long occurrence IDs and separate numbered callouts are visible",
+    "No clipped or overlapping content observed in the 11 printed pages",
+    "BOM units/basis, action scope, state effects, selected tools, source declarations and action-to-step trace remain visible"
+  ],
+  "limits": [
+    "Static orthographic synthetic tessellation only",
+    "Large engineering records continue across pages; this is a technical draft",
+    "The browser-produced PDF is a QA artifact, not an implemented PDF export API",
+    "Review/inspection evidence does not authenticate engineering source truth or production release"
+  ]
+}

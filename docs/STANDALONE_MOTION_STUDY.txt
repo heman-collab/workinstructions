@@ -1,0 +1,37 @@
+Program 34 - Standalone motion study (wi_action_motion)
+
+study_motion(StudyRequest) is a diagnostic adapter over the existing typed
+InstallationRequest or MountingRequest. It dispatches exactly once to the shared
+installation/mounting owner, which invokes the existing motion EngineAdapter and,
+when supplied, state-support owner. There is no second collision/physics kernel,
+geometry recognition, search, acceptance transition or implicit release.
+
+Callers supply original scene/state/action/environment/path/settings through the
+existing path request, plus any exact EngineRequest and SupportRequest records.
+The adapter checks all bindings and the original adapter-created MotionRequest.
+Missing engines/support, incomplete geometry, unsupported paths and bounded
+omissions remain explicit in the original delegated result. Qualified box
+translation, uncertainty/clearance and support limitations remain those of Programs
+19/21/22/23. Endpoint statics never certify continuous moving support.
+
+Results preserve the full request, original delegated report, original engine and
+support reports, unassessed supplied requests, selected/omitted paths and limits.
+Even an exact passing diagnostic cannot update state or approve execution.
+Any downstream engineering reuse must still use the existing evidence verifier and
+state owner. There is no converter from diagnostic authority to state acceptance.
+
+verified_study(saved,current_request) requires an owner-produced cache entry and
+exact request equality, including every source/action/state/path/settings/geometry,
+uncertainty/policy/budget/owner dependency. Altered, stale or cold results fail
+closed. reload_study(saved_json,current_request) explicitly reruns the shared
+owners at the diagnostic owner boundary; subsequent verified reuse performs no
+physics dispatch. Both request types are checked against current owner versions.
+
+Tests: tests/test_wi_action_motion_bridge.py includes real engine delegation,
+original receipt preservation, unchanged journal, missing capabilities, stale
+inputs/owners, altered saved results and mounting dispatch. No production
+qualification is represented by the synthetic fixtures.
+
+Independent review update - Programs 31-34
+Candidates with equal trajectory segments retain distinct source identities. Exact full adapter-built motion matching applies to both engine and support inputs.
+See docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_31_34.txt.

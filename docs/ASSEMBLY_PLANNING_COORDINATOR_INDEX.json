@@ -1,0 +1,67 @@
+{
+  "schema_version": "assembly-planning-coordinator/1",
+  "mindmap_bubble": "wi_cad_entry",
+  "name": "Assembly planning coordinator",
+  "category": "Run commands and diagnostics",
+  "implementation": "work_instruction/cad_entry.py",
+  "schemas": [
+    {
+      "class_name": "CadConfiguration",
+      "path": "schemas/work_instruction/cad-configuration.v1.schema.json"
+    },
+    {
+      "class_name": "InterpretationKey",
+      "path": "schemas/work_instruction/cad-interpretation-key.v1.schema.json"
+    },
+    {
+      "class_name": "InterpretationCache",
+      "path": "schemas/work_instruction/cad-interpretation-cache.v1.schema.json"
+    },
+    {
+      "class_name": "CacheVerdict",
+      "path": "schemas/work_instruction/cad-cache-verdict.v1.schema.json"
+    },
+    {
+      "class_name": "GeometryBinding",
+      "path": "schemas/work_instruction/cad-geometry-binding.v1.schema.json"
+    },
+    {
+      "class_name": "CadStageCall",
+      "path": "schemas/work_instruction/cad-stage-call.v1.schema.json"
+    },
+    {
+      "class_name": "CadOwnerResult",
+      "path": "schemas/work_instruction/cad-owner-result.v1.schema.json"
+    },
+    {
+      "class_name": "CadStageOutcome",
+      "path": "schemas/work_instruction/cad-stage-outcome.v1.schema.json"
+    },
+    {
+      "class_name": "CadReport",
+      "path": "schemas/work_instruction/cad-report.v1.schema.json"
+    },
+    {
+      "class_name": "CadAnswerDecision",
+      "path": "schemas/work_instruction/cad-answer-decision.v1.schema.json"
+    },
+    {
+      "class_name": "CadModelUpdate",
+      "path": "schemas/work_instruction/cad-model-update.v1.schema.json"
+    },
+    {
+      "class_name": "CadResumeReceipt",
+      "path": "schemas/work_instruction/cad-resume-receipt.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "CadConfiguration",
+      "path": "examples/work_instruction/cad-coordinator-scope.v1.json",
+      "purpose": "Explicit scene-only scope; caller must supply actual runtime/schema versions and source-owner bindings"
+    }
+  ],
+  "tests": "tests/test_wi_cad_entry.py",
+  "implementation_revision": "wi-cad-entry-2",
+  "regression_tests": "tests/test_wi_cad_entry_regressions.py"
+}

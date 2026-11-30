@@ -1,0 +1,46 @@
+Programs 31-34 completion (2026-11-28, America/New_York)
+Implemented in the requested original folder. Self-gap review completed; observed
+edit-context, prepared-BOM and artifact-name defects and the visual control issue
+were fixed with focused regression coverage.
+Initial focused suite: 29 passed in 97.01 seconds.
+Final manual suite after fixes: 27 passed in 13.32 seconds.
+Compatibility suite: 120 passed; one export schema filename collision failed.
+That collision was fixed and the exact compatibility artifact test then passed.
+The initial restricted compatibility run ended with a temporary-directory access
+error and is not counted as a passing run. The reported run used original-folder
+access. All pytest runs used Python -B, -W error, and no cache provider.
+JavaScript logic checks and actual Chromium interaction checks passed. Final
+screenshot inspected; browser-saved draft passed the documented CLI import.
+New schema/example bundles and four source-hash indexes exported. Existing manual
+service and shared-renderer artifacts refreshed. Eight new saved request/result
+examples passed separate cold owner reload/reuse checks; all ten existing
+instruction examples also passed their cold check. Downstream geometry/joining
+redispatch disabled; cached diagnostic reuse performs no physics dispatch after
+its explicit owner reload. Original motion reports remain diagnostic only.
+Protected Full_Process_Mindmap.html and run_workflow.py are unchanged.
+All 34 programs recorded in this tracker are complete within documented scope.
+No production release or unimplemented capability is claimed.
+Review: docs/GAP_REVIEW_PROGRAMS_31_34.txt.
+Closure/source hashes: docs/PROGRAMS_31_34_CLOSURE.txt.
+
+The instructions refer to docs/Full_Process_Mindmap.html, which is absent. The
+frozen root Full_Process_Mindmap.html matches the prior checkpoint and was used.
+
+Installed implementation/test SHA-256:
+work_instruction/manual_assembly_worksheet.py: def87f8241d8611d4eff6e25d744dadd4c3ef4a4881d4ddb8401e0489713fb20
+work_instruction/manual_assembly_worksheet.html: 497eed3143438229565405c41b85bf74bd979a0bc80e3de9658bbda8254ef421
+work_instruction/manual_assembly_worksheet.css: 4af0440460e25646ad96fb44552d671a25bc99e61e89de7887ca68a45421e04b
+work_instruction/manual_assembly_worksheet.js: f76411f08b5e8efb6bb6e5651f0146b7e9acedfd89b568fd5cdc3366cd91f90f
+work_instruction/manual_assembly_graph.py: 0bcd4e333b0bb716823f6cbf8c684ced548c280ed66b53468e8a09233b0bb943
+work_instruction/manual_assembly_adapter.py: ab1f2835e16be961d4e48bdc0e63f4f7e288bd406158c2b4a82546fbc92a6d2d
+work_instruction/action_motion_bridge.py: 27e7a7909a64eaf346ea1444afaec7445c540a163919501551c19bf66a453e60
+work_instruction/generate.py: 4a14a4266fef7d845d2105b78d215ca447aa6aca9b7988618c966b19ba348efd
+tools/export_manual_programs.py: 0c6987f649250ed64bb8f929184f3ace0c860d15cb5996460592bd5a3f859190
+tests/test_wi_manual_programs.py: 1fc956d1af9c652237d711d0a1a5d42a36c2d5067d10f1da2dce5906e8a61734
+tests/test_wi_action_motion_bridge.py: 0c9fbdb64dbbc87441d9a4635dde4061bc696fb4631fd3002f84a0670bd4a547
+tests/test_manual_worksheet_editor.cjs: eeebb2824a66628e3624e7397ecb294b39f3bd600debe9151f0c90ced61e2589
+tests/check_manual_worksheet_browser.cjs: 6f9372975ca217141f80a1764ca073d7a3799a8297888054deec41a7d874287d
+
+Protected baseline SHA-256:
+Full_Process_Mindmap.html: eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f
+run_workflow.py: 62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6

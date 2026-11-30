@@ -1,0 +1,45 @@
+{
+  "description":"Synthetic single-operation example. All mass destinations, acceptance, cycle and power inputs are explicitly supplied test values, not busbar predictions or actual manufacturer specifications.",
+  "operation_context": {
+    "operation_id":"form-1","part_id":"sample-part","route_id":"sample-route","name":"Form one material stream and inspect",
+    "equipment_families":[{"name":"Forming equipment","required_capability":"Process the declared sample material","rationale":"Synthetic integration example only"}],
+    "rationale":"Demonstrate distinct material retention and quality acceptance with traced Step 4 calculations.",
+    "requirements":{},
+    "parameters":{
+      "addition_mass":{"value":0,"unit":"kg","source":"Explicit example input"},
+      "scrap_mass":{"value":0.10,"unit":"kg","source":"Explicit example removal quantity"},
+      "remnant_mass":{"value":0.06,"unit":"kg","source":"Explicit reusable offcut quantity"},
+      "loss_mass":{"value":0.04,"unit":"kg","source":"Explicit example loss quantity"},
+      "accumulation_mass":{"value":0,"unit":"kg","source":"No stock retained within this example boundary"},
+      "acceptance_yield_mass":{"value":0.9,"unit":"1","source":"Explicit example quality assumption; not a default"},
+      "batches":{"value":1,"unit":"1"},
+      "cycle_time":{"value":60,"unit":"s","machine":{"manufacturer":"Synthetic example only","model":"TEST-01","configuration":"test setup"}},
+      "setup_time":{"value":0,"unit":"s","source":"Explicit zero-setup example"},
+      "operating_input_power":{"value":2,"unit":"kW","machine":{"manufacturer":"Synthetic example only","model":"TEST-01","configuration":"test setup"}}
+    },
+    "conditions":{"same_material_boundary_and_run":true,"disjoint_mass_destinations":true,"acceptance_is_mass_based":true,"retention_precedes_acceptance":true,"serial_batches_same_cycle":true,"constant_average_input_power":true},
+    "calculation_requests":[
+      {"id":"material","model":"operation_forward_material","bindings":{"input_mass":"incoming.feed.mass"},"rationale":"Disjoint example streams","condition_assumptions":{}},
+      {"id":"time","model":"batch_time","bindings":{},"rationale":"One supplied cycle","condition_assumptions":{}},
+      {"id":"energy","model":"operating_power_energy","bindings":{"duration":"@time.duration"},"rationale":"Stated constant operating input power over cycle","condition_assumptions":{}}
+    ]
+  },
+  "incoming_material_states":[{"state_id":"feed","material_id":"example-material","parameters":{"mass":{"value":1,"unit":"kg","source":"Synthetic starting state"}}}],
+  "target_output":{"state_id":"accepted-part","parameters":{"mass":{"value":0.72,"unit":"kg"}}},
+  "machine_configuration":{"manufacturer":"Synthetic example only","model":"TEST-01","configuration":"test setup"},
+  "tool_configuration":{"tool_id":"example-tool","configuration":"test setup","parameters":{}},
+  "result_contract":[
+    {"id":"accepted","category":"outgoing_state","meaning":"Accepted outgoing material","unit":"kg","binding":"@material.accepted_mass","quantity_basis":"per declared operation run","target_parameter":"mass"},
+    {"id":"feed","category":"required_inputs","meaning":"Incoming material used","unit":"kg","binding":"@material.input_mass","quantity_basis":"per declared operation run","stream_id":"feed"},
+    {"id":"addition","category":"additions","meaning":"Added retained material","unit":"kg","binding":"@material.addition_mass","quantity_basis":"per declared operation run"},
+    {"id":"scrap","category":"scrap","meaning":"Material removed as scrap before inspection","unit":"kg","binding":"@material.scrap_mass","quantity_basis":"per declared operation run"},
+    {"id":"remnants","category":"reusable_remnants","meaning":"Separated usable offcuts","unit":"kg","binding":"@material.remnant_mass","quantity_basis":"per declared operation run"},
+    {"id":"loss","category":"losses","meaning":"Other removed material","unit":"kg","binding":"@material.loss_mass","quantity_basis":"per declared operation run"},
+    {"id":"rejected","category":"rejected_outputs","meaning":"Formed material rejected at inspection; disposition unknown","unit":"kg","binding":"@material.rejected_mass","quantity_basis":"per declared operation run"},
+    {"id":"retention","category":"material_retention","meaning":"Formed material, including rejects, divided by total input including additions","unit":"1","binding":"@material.material_retention","quantity_basis":"same material and run"},
+    {"id":"acceptance","category":"acceptance_yield","meaning":"Accepted mass divided by formed mass","unit":"1","binding":"@material.acceptance_yield_mass","quantity_basis":"same inspection boundary","yield_basis":"mass"},
+    {"id":"time","category":"processing_time","meaning":"Serial batch processing and setup duration","unit":"s","binding":"@time.duration","quantity_basis":"per declared operation run"},
+    {"id":"energy","category":"energy","meaning":"Electrical input for the stated cycle; auxiliaries excluded","unit":"kWh","binding":"@energy.input_energy","quantity_basis":"per declared operation run"},
+    {"id":"consumables","category":"consumables","meaning":"Consumables within this synthetic boundary","applicability":"not_applicable","rationale":"This supplied example explicitly excludes consumed media; actual production applicability must be supplied separately."}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "work-instruction-run-records/1",
+  "run_id": "run-1",
+  "invocation_id": "command-1",
+  "parent_run": null,
+  "created_at": "2026-11-26T00:00:00Z",
+  "context": {
+    "assembly_id": "assembly",
+    "assembly_revision": "A",
+    "request": {
+      "record_id": "request",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "sources": [
+      {
+        "source_id": "CAD",
+        "revision": "A",
+        "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "settings": [],
+    "dependencies": [
+      {
+        "record_id": "specification",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "effective_settings": {
+    "record_id": "settings",
+    "revision": "1",
+    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "fingerprint_version": "wi-canonical-json/1"
+  },
+  "code_revision": "implementation-test-1",
+  "schema_versions": [
+    {
+      "component": "contracts",
+      "version": "work-instruction-contracts/1"
+    }
+  ],
+  "runtime_versions": [
+    {
+      "component": "cad_kernel",
+      "version": "not_used"
+    }
+  ],
+  "input_paths": [],
+  "requested_profile": "validated_planning_draft"
+}

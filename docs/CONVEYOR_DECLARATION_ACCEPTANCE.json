@@ -1,0 +1,25 @@
+{
+  "schema_version": "conveyor-declaration-acceptance/1",
+  "scope": "Source-bound requirement reconciliation only; no full CAD workflow or engineering approval claimed",
+  "declaration_revision": "2026-11-28-3",
+  "output_directory": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\outputs\\integration-conveyor-materials\\27acf63dea7146cc9cb9609ce2b6f832",
+  "cad_sha256": "51fa2b080275b3e21c83b29fc772c10249c89181f2703ee9ecd571f9a854ab72",
+  "input_sha256": "225d98c9edeb580ea7dbb6d3021c2985a4454b02c74871e930506ff805e39459",
+  "definition_count": 9,
+  "declared_materials_resolved": 9,
+  "declared_6061_grades_resolved": 9,
+  "declared_thicknesses_resolved": 9,
+  "original_thickness": {
+    "value": 0.125,
+    "unit": "inch"
+  },
+  "normalized_thickness": {
+    "value": 3.175,
+    "unit": "mm"
+  },
+  "proposed_tempers_retained": 9,
+  "open_questions": 9,
+  "open_question_property": "material_temper",
+  "engineering_completeness": "not_assessed",
+  "release_authorized": false
+}

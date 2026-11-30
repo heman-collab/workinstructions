@@ -1,0 +1,33 @@
+Program 15: Assembly state and transitions
+
+Frozen owner: wi_state; work_instruction/assembly_state.py.
+initial_state, propose, transition and JournalStore operate on shared canonical
+action/state/validation contracts. Candidate effects are separate until accepted.
+Unknown/unsupported/missing checks stay unresolved; qualified native failures reject;
+stale before/action/after receipt bindings reject. Planning acceptance is simulation,
+not authenticated factory execution or a statement that physical work occurred.
+
+Physical inventory identities survive removal/replacement. Resting, held, clamped,
+loose and joined effects are distinct. Completion requires catalogue conditions
+and specialist checks. Partial/failed/interrupted progress is retained in events
+without committing completion effects. Finish cannot imply inspection, cure,
+transfer readiness or release. Milestones bind definitions and evidence; future
+execution/both conditions remain obligations, including phase-aware constraints
+in the journal. Elapsed conditions need explicit sufficient clock evidence.
+
+Exact idempotency retries return the previous outcome; changed payload reuse fails.
+Expected accepted-state comparison rejects conflicting updates. Completed actions
+cannot be completed again; explicit repeat inspection/rework uses distinct actions.
+Recovery invalidates affected evidence while preserving prior completion history.
+Source/catalogue/phase changes require explicit applicability/rework review.
+
+JournalStore is local file persistence only. One atomic document contains state,
+events, complete packets (dedup payloads), constraints, source/catalogue references
+and separately marked pending proposals. Schema, checksum, owner and deterministic
+event replay are checked on resume. Corruption never silently resets state. A
+same-directory fsynced temporary file plus atomic replace preserves the old or new
+complete document. Exclusive file creation protects cross-process writes; an
+orphan lock after a crash requires operator review, never automatic lock stealing.
+This is not a distributed database, physical evidence authentication or a factory
+execution ingestion service. Downstream evidence execution/verification owners
+remain Programs 16-25 and are not substituted with hidden optimistic defaults.

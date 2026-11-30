@@ -1,0 +1,206 @@
+PART REQUIREMENTS AND EVIDENCE RECONCILIATION - WI HANDOFF
+========================================================
+Mindmap bubble: plan_contract / Part requirements and evidence reconciliation
+Category: Shared contracts and units
+Existing owner: routing_requirements.py (reused unchanged)
+WI boundary: work_instruction/assembly_requirements.py
+Schema: work-instruction-requirements/1
+
+What was built
+--------------
+This program accepts versioned observations about one part definition and its
+features, reconciles supported properties through the existing upstream owner,
+and returns immutable, source-bound results for scene/planning/workflow owners.
+It implements the existing bubble's WI boundary, not a new reconciliation or
+approval engine. It does not parse CAD/BOM files, map occurrences or run a workflow.
+
+Example: a CAD diameter of 16 mm and a BOM declaration of 1.6 cm can agree at
+16 mm. Both original observations, statuses, source locators, revisions and
+hashes remain in the result. A BOM declaration of 17 mm creates a conflict with
+no automatic source winner. An explicit current resolution declaration may
+select one supported observation; the disagreement and rejected alternatives
+remain visible. An inferred selection remains provisional.
+
+Public APIs
+-----------
+reconcile_requirements(RequirementsRequest | dict) -> RequirementsResult
+  Validates the versioned request, uses assembly_measurements for explicit unit
+  normalization, and delegates numeric/text comparison to the unchanged
+  routing_requirements.build_requirements. Returns one group per owner/property.
+
+handoff_status(source_status)
+  measured -> declared (a supplied measurement is not independent verification)
+  inferred -> proposed
+  proposed/declared/verified/conflicting/unresolved/rejected -> retained
+  A verified source label requires its original owner report, bound to the
+  current evidence dependencies. Agreement never creates a verified receipt.
+  Even an agreed group of verified inputs reports supplied aggregate evidence;
+  its individual input reports/statuses remain available to specialist owners.
+
+RequirementsResult.assert_current(current_request)
+  Rejects stale assembly/request/source/settings/evidence context and changed
+  observation, declaration, revision or history snapshots. The caller supplies
+  the current request; this library does not query a source database.
+
+RequirementsResult.conflict_history()
+  Produces explicit history entries for current conflicts and declared
+  resolutions, appended to retained history. Pass this history when constructing
+  a later request revision. It preserves original claims and source bindings,
+  including conflicts on features removed from the current part definition.
+  HistoricalConflict entries are supplied audit records, not authenticated facts.
+
+validate_requirement_answer(RequirementAnswerRequest | dict)
+  Checks question/request/owner/property bindings, current sources, answer type
+  and units, evidence references and the supplied declaration. Returns question
+  ID, plan_contract verdict, reasons, affected evidence dependencies and an
+  evaluated proposed reconciliation when the answer can be evaluated.
+  Wrong/stale bindings are rejected without an applied result. A contradictory
+  declaration is rejected with its conflict evaluation retained. To explicitly
+  resolve an unknown/conflicting property, supply a ResolutionDeclaration bound
+  to every current claim plus the new answer, its provider and its evidence.
+  Missing or stale resolution references cannot silently override the conflict.
+
+Inputs and bindings
+-------------------
+RequirementsRequest:
+  record_id/revision; part_id/part_revision; feature_ids; ContractContext;
+  observations; explicit resolution declarations; retained conflict history.
+  Observations belong to the part definition or a declared feature. Physical
+  occurrence mapping and quantity expansion remain with CAD/BOM and scene owners.
+
+RequirementObservation:
+  stable ID/revision; owner/property; explicit kind, original value and unit;
+  source status; physical purpose; comparison basis; source references;
+  optional supplied verification report; scalar/range/uncertainty representation.
+  Basis identifies comparable measurement meaning, such as per-part versus
+  per-batch. Different bases or purposes cannot be merged because numbers match.
+  Original whitespace/text, unit spelling and nonscalar expressions are retained.
+
+RequirementSource separates:
+  binding.content_sha256: hash of source bytes supplied by ingestion;
+  record.record_sha256: fingerprint of a versioned evidence record;
+  source kind and optional source locator.
+  ContractContext.sources supplies current source revisions/content hashes.
+  ContractContext.dependencies supplies current evidence/report/decision record
+  revisions/fingerprints. Both must match. Differing revision labels on different
+  sources are allowed; each is checked against its own declared current binding.
+  This module verifies supplied bindings, not actual file authenticity/content.
+
+ResolutionDeclaration:
+  target owner/property; all considered observation references; explicit selected
+  observation; all affected source bindings; current decision evidence; provider;
+  rationale. No default BOM/CAD/engineering priority or latest-wins policy exists.
+  Selection of an invalid, unsupported, stale or unresolved observation fails.
+  Incompatible kind/purpose/basis cannot be fixed by relabeling through selection.
+  Competing selections stay conflicting. Superseding decisions require the caller
+  to carry previous decisions into history and supply a new immutable snapshot.
+
+Outputs and statuses
+--------------------
+Each ReconciledRequirement retains:
+  original and normalized observations; source-to-handoff status mapping;
+  resolved/provisional/conflict/unresolved status; comparison_status before any
+  explicit resolution; conflict pairs; kind conflicts; declaration assessments;
+  scoped issues; value only when resolved; completeness not assessed at result.
+  A successful explicit selection may resolve the supplied requirement while
+  retaining issues and comparison conflicts from the nonselected observations.
+  Consumers must inspect both effective status and retained evidence/history.
+
+Known values remain visible in individual observations even when their group is
+unresolved. Missing claims do not imply a complete or safe instruction set.
+Range/uncertainty strings are never converted to a midpoint or nominal scalar.
+Numerical equality uses the upstream owner's 1e-12 relative/absolute conversion
+roundoff rule, not manufacturing tolerance or required clearance.
+Text comparison trims outer whitespace for comparison only. Material aliases,
+grades and engineering intent are not inferred.
+
+Supported reconciliation and explicit limits
+-------------------------------------------
+The unchanged upstream owner supports:
+  text; length -> mm; mass -> kg; count -> piece; angle -> degree;
+  area -> mm**2; volume -> mm**3; density -> kg/m**3.
+The adapter passes those targets explicitly to the shared measurement boundary.
+Its positive size/mass/count rules and integral count rule remain authoritative.
+
+Force, pressure, torque, temperature, friction and other specialist quantities
+already have measurement contracts, but the reused reconciliation owner does
+not compare them. They remain typed original observations with
+unsupported_reconciliation_kind diagnostics. They are not coerced into text,
+ratios or lengths. Extending those comparisons needs an explicit owner extension;
+no unsupported case is reported resolved. Missing/invalid units and unsupported
+values remain explicit rather than making valid neighboring claims disappear.
+
+Answer/workflow boundary
+------------------------
+An answer's provider, question correlation, evidence and source revisions are
+retained in RequirementAnswerResult.request. Its declaration is always declared,
+never a verified check. An accepted evaluation proposes a new reconciliation
+revision; it does not revise the instruction request, persist data, invalidate
+caches, run downstream stages or authorize production.
+
+The future work-instruction workflow must commit the new immutable instruction
+request revision, retain accepted/rejected exchanges, route affected dependencies
+to invalidation owners and rerun the affected stages. It can then construct the
+shared InformationExchange/OwnerVerdict with its revised instruction reference.
+RequirementsAnswerResult is the owner's pre-commit assessment, not a completed
+InformationExchange. Unknown answer supersession stays explicitly rejected;
+workflow must retain and resolve the predecessor before resubmitting.
+
+An explicit answer resolution archives previous decisions for the affected
+property, retains all old claims, and binds the new selection to the full updated
+observation set. Without an explicit selection, contradictory claims do not
+become an automatic new source winner.
+
+Connections preserved
+---------------------
+BOM/CAD/engineering owners -> plan_contract:
+  versioned attributed claims with stable part/feature identities.
+module_29 -> plan_contract:
+  explicit normalized units, preserved originals and conversion issues.
+plan_contract -> wi_scene and other planning consumers:
+  version-bound requirement results and unresolved/conflicting evidence.
+wi_plan <-> plan_contract:
+  owner-scoped question/answer checks, verdicts and dependency references.
+Source verification, physical occurrence mapping, engineering applicability,
+requirement due-phase classification by specialist owners and downstream gate
+enforcement remain with those owners. No engineering thresholds are invented.
+
+Neutral primitives and upstream compatibility
+--------------------------------------------
+The new WI boundary imports ContractModel from work_instruction.contract_core.
+It imports the existing reconciliation functions lazily and does not use the
+legacy routing ContractModel as a shared WI schema base. No circular routing
+dependency is introduced.
+The frozen architecture's broader migration of legacy upstream ContractModel
+imports is intentionally still pending under the instruction to leave upstream
+programs unchanged. Its controlled migration needs a separate upstream change.
+This boundary is implemented/tested; full scene/workflow integration is pending.
+
+Serialization, examples and testing
+-----------------------------------
+Eight JSON schemas and five runnable example records are indexed in
+docs/ASSEMBLY_REQUIREMENTS_INDEX.json. Examples use placeholder hashes and are
+not verified engineering data. Objects reject unsupported versions/extra fields,
+use immutable records and the existing canonical fingerprint convention.
+Saved result and answer envelopes re-evaluate derived outputs and reject
+tampered verdicts, values, mappings, conflict lists or completeness claims.
+Historical/source authenticity remains the responsibility of the supplying owner.
+
+From the project root:
+  from pathlib import Path
+  from work_instruction.assembly_requirements import RequirementsResult
+  result = RequirementsResult.model_validate_json(
+      Path('examples/work_instruction/requirements-conflict.json').read_text())
+  print(result.requirements[0].status)
+  print(result.requirements[0].conflicting_observation_pairs)
+
+Acceptance command:
+  python -m pytest tests/test_wi_assembly_contracts.py tests/test_wi_complete_contracts.py tests/test_wi_planning_settings.py tests/test_wi_assembly_measurements.py tests/test_wi_assembly_requirements.py tests/test_routing_requirements.py -q -W error
+
+Results: 546 passed (511 WI cases plus 35 existing upstream reconciliation cases).
+The WI total contains 89 new requirements cases, 107 measurement cases and 315
+existing assembly/settings cases. No CAD kernel, model service or network call
+is needed by these focused tests. The complete application suite was not run.
+
+Architecture reference (unchanged):
+C:/Users/himan/Downloads/Stonair/train test 4/Gigafactory Work Instructions/docs/Full_Process_Mindmap.html

@@ -1,0 +1,2536 @@
+{
+  "updated": "2026-11-28",
+  "baseline_mindmap": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\Gigafactory Work Instructions\\docs\\Full_Process_Mindmap.html",
+  "baseline_status": "frozen architecture; original baseline files unchanged",
+  "programs": {
+    "wi_contracts": {
+      "path": "work_instruction/assembly_contracts.py",
+      "name": "Assembly data contracts",
+      "status": "shared contract scope implemented and acceptance-tested; owner algorithms and integration remain with their bubbles",
+      "helper": "work_instruction/contract_core.py",
+      "schema_version": "work-instruction-contracts/1",
+      "acceptance_tests": [
+        "tests/test_wi_assembly_contracts.py",
+        "tests/test_wi_complete_contracts.py"
+      ],
+      "test_result": {
+        "passed": 236,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "existing intake, source/occurrence, quantity/pose, information-loop, requirement-phase and output-profile foundation",
+        "source/settings/evidence-bound shared records and status-preserving evidence handoff",
+        "CAD and manual occurrence models, frames, groups, joints and canonical action catalogues",
+        "planning states, transitions, durable checkpoint envelopes and deduplication consistency",
+        "explicit motion representations, scoped owner receipts and complete/partial validation bundles",
+        "candidate/search checkpoint/result contracts with honest completeness and optimality labels",
+        "whole-plan coverage request/result binding and scoped findings",
+        "bidirectional action-to-step recipes preserving canonical engineering content",
+        "revision-bound illustration/page/integrity manifests and draft packages",
+        "scoped reviews, editorial/engineering change records, invalidation requests and diagnostics"
+      ],
+      "remaining": [
+        "Consumer integration and actual source/native-evidence verification belong to the downstream owner programs.",
+        "State transition execution/persistence, physics, search, coverage, recipe conversion, illustration/rendering and review algorithms remain with their respective bubbles."
+      ],
+      "documentation": "docs/WORK_INSTRUCTION_CONTRACTS.txt",
+      "contract_index": "docs/ASSEMBLY_CONTRACT_INDEX.json",
+      "new_exported_schemas": 32,
+      "new_examples": 7,
+      "compatibility": "Additive contract types; existing foundation schemas/settings encoding unchanged.",
+      "reference_basis": [
+        "frozen mindmap and cross-category connections",
+        "category acceptance requirements",
+        "earlier architecture chat decisions"
+      ]
+    },
+    "wi_settings": {
+      "name": "Planning settings resolver",
+      "path": "work_instruction/planning_settings.py",
+      "category": "Shared contracts and units",
+      "status": "resolver implemented and acceptance-tested; future consumer integration pending",
+      "schema_version": "work-instruction-settings/1",
+      "catalog_version": "work-instruction-settings-catalog/1",
+      "documentation": "docs/PLANNING_SETTINGS_RESOLVER.txt",
+      "catalog": "docs/planning-settings-catalog.v1.json",
+      "example": "examples/work_instruction/planning-settings-request.json",
+      "acceptance_tests": "tests/test_wi_planning_settings.py",
+      "test_result": {
+        "passed": 79,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "combined_contract_and_settings_tests": {
+        "passed": 315,
+        "failed": 0,
+        "warnings_as_errors": true,
+        "python": "3.12.7",
+        "pydantic": "2.10.4"
+      },
+      "scope": [
+        "documented versioned defaults and explicit project overrides",
+        "strict keys, units, ranges, states and cross-field validation",
+        "immutable snapshot, per-field provenance and consumer subsets",
+        "scoped missing/unresolved/invalid engineering references outside precedence",
+        "coherent handoff validation and relevant settings/source/result cache bindings",
+        "versioned input/snapshot schemas, generated catalog and runnable library example"
+      ],
+      "remaining_integration": [
+        "Future work-instruction entry point must resolve once and propagate the snapshot.",
+        "Future consumers must declare applicable requirements, enforce budgets and check handoff coherence.",
+        "Specialist owners must validate engineering sources, applicability and acceptance; supplied references are not verified evidence.",
+        "Future result/cache and reporting owners must use bindings and retain reuse provenance."
+      ],
+      "validation_fix": {
+        "date": "2026-11-26",
+        "change": "Compare full canonical records when reloading snapshots and validating consumer handoffs; integer and float values remain distinct, including in provenance.",
+        "regression_tests_added": 13,
+        "red_green_verification": "12 defect cases failed before the fix; all 13 new cases passed after it. The positive case preserves canonical zero equivalence and valid roundtrips.",
+        "compatibility": "Record schemas, catalog version and fingerprint encoding unchanged; valid existing snapshots retain their identity."
+      }
+    },
+    "module_29": {
+      "name": "Measurements and unit conversion",
+      "category": "Shared contracts and units",
+      "path": "backend/app/core/measurements.py",
+      "upstream_status": "existing shared engine reused unchanged",
+      "work_instruction_adapter": "work_instruction/assembly_measurements.py",
+      "status": "WI boundary implemented and acceptance-tested; future owner integration pending",
+      "schema_version": "work-instruction-measurements/1",
+      "documentation": "docs/ASSEMBLY_MEASUREMENTS.txt",
+      "schema_example_index": "docs/ASSEMBLY_MEASUREMENTS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_assembly_measurements.py",
+      "test_result": {
+        "passed": 107,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "explicit mm/degree/second mappings and caller-declared specialist targets",
+        "typed observations preserving source, subject, role, purpose, basis and evidence status",
+        "missing/ambiguous/range/uncertainty/invalid-unit diagnostics without scalar fabrication",
+        "explicit attributed dimensional arithmetic through the existing unit engine",
+        "pose translation-unit conversion without frame composition or rotation changes",
+        "result serialization validation and deterministic immutable records"
+      ],
+      "remaining_integration": [
+        "Scene/source owners must verify source units/content and compose frames.",
+        "Specialist owners retain engineering meaning, physical models and suitability decisions.",
+        "Requirements reconciliation now consumes this boundary; remaining future consumers must preserve attribution and source statuses."
+      ],
+      "review_fix": {
+        "date": "2026-11-26",
+        "regression_tests_added": 7,
+        "change": "Arithmetic rejects conflicting observation/source/verification-report identities and explicit unresolved reasons. Matching repeated operands remain supported.",
+        "red_green_verification": "Six defect cases failed before the fix; all seven added cases pass after the fix.",
+        "compatibility": "Public schemas and successful existing example fingerprints unchanged; contradictory arithmetic operands now return unresolved."
+      }
+    },
+    "plan_contract": {
+      "name": "Part requirements and evidence reconciliation",
+      "category": "Shared contracts and units",
+      "path": "routing_requirements.py",
+      "upstream_status": "existing comparison owner reused unchanged",
+      "work_instruction_adapter": "work_instruction/assembly_requirements.py",
+      "status": "WI handoff and owner answer validation implemented and acceptance-tested; scene/workflow integration pending",
+      "schema_version": "work-instruction-requirements/1",
+      "documentation": "docs/ASSEMBLY_REQUIREMENTS.txt",
+      "schema_example_index": "docs/ASSEMBLY_REQUIREMENTS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_assembly_requirements.py",
+      "test_result": {
+        "passed": 89,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "version-bound part/feature claims and separate source-content/evidence-record hashes",
+        "explicit unit normalization and reuse of the upstream comparisons",
+        "source-to-assembly evidence status mappings without verification promotion",
+        "retained unknowns/conflicts, explicit current resolution declarations and historical conflicts",
+        "question-bound declarations, owner verdicts and affected dependency references",
+        "immutable snapshots, strict schemas and revalidated persisted results"
+      ],
+      "remaining_integration": [
+        "Source owners authenticate observations and supply current source/evidence bindings.",
+        "Scene/CAD-BOM owners map physical occurrences; downstream specialist owners enforce applicability and required phases.",
+        "Work-instruction workflow now coordinates revised requests, exchanges, supersession and invalidation; actual Engineering specifications and constraints/CAD-owner bindings remain to be connected.",
+        "Unsupported specialist reconciliation kinds stay explicitly unresolved until the upstream owner is extended.",
+        "Controlled migration of legacy upstream ContractModel imports remains pending because upstream changes are excluded."
+      ]
+    },
+    "wi_run_records": {
+      "name": "Run records and diagnostic reporting",
+      "category": "Run commands and diagnostics",
+      "path": "run_records.py",
+      "status": "Reporting/publication service integrated with Work-instruction workflow and Assembly planning coordinator stage events; other scoped callers pending",
+      "schema_version": "work-instruction-run-records/1",
+      "documentation": "docs/RUN_RECORDS.txt",
+      "schema_example_index": "docs/RUN_RECORDS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_run_records.py",
+      "test_result": {
+        "passed": 83,
+        "failed": 0,
+        "skipped": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "immutable provenance manifest and parent/run/stage/attempt correlation",
+        "version-bound hash-chained event history, strict retries and owner outcome fidelity",
+        "structured diagnostics, reported model metrics, checkpoint references and information/request lineage",
+        "readable/machine reports with pending work and separate profile/engineering/review/publication status",
+        "locked local writes, staged checksummed artifact publication, coherent completion receipts and incomplete staging inspection",
+        "input/output collision, traversal, Windows alias/reparse, stale/mixed-run and corrupted artifact rejection"
+      ],
+      "remaining_integration": [
+        "Future workflow/coordinators/scoped commands must submit current context, owner outcomes and publication decisions.",
+        "Source/settings/domain owners supply authentic data, applicable versions, gate reports and checkpoint validation.",
+        "State/search owners retain checkpoint execution and resume; model service retains cache/budget accounting.",
+        "The service guarantees local process-crash coherence, not distributed storage or power-loss durability.",
+        "No workflow scheduling, physical validation, production release or authoritative worksheet storage is added."
+      ]
+    },
+    "wi_plan": {
+      "name": "Work-instruction workflow",
+      "category": "Run commands and diagnostics",
+      "path": "work_instruction/plan.py",
+      "status": "Coordinator implemented and tested; Assembly planning coordinator binding integrated; remaining domain owner algorithms/bindings incomplete",
+      "schema_version": "work-instruction-workflow/1",
+      "documentation": "docs/WORK_INSTRUCTION_WORKFLOW.txt",
+      "schema_example_index": "docs/WORK_INSTRUCTION_WORKFLOW_INDEX.json",
+      "acceptance_tests": "tests/test_wi_workflow.py",
+      "test_result": {
+        "passed": 63,
+        "failed": 0,
+        "skipped": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "single versioned entry, five explicit modes, source integrity and one effective settings snapshot",
+        "explicit raw/prepared BOM bridge preserving source rows and quantity basis without multiplication",
+        "named-owner dispatch, canonical context boundaries and bounded cancellation/continuation",
+        "exact candidate/validation/coverage/recipe/asset/page/review gates and separate output profiles",
+        "owner-validated answers, immutable revisions, descendant invalidation and compatible reuse/resume",
+        "run events, coherent publication, exact retries, explicit diagnostics and standalone CLI"
+      ],
+      "remaining_integration": [
+        "Assembly planning coordinator and Planning scene adapter now have tested owner bindings. Remaining context/rule, search/validation, whole-plan coverage, content, recipe, illustration/rendering and review integrations follow their owner implementations.",
+        "The raw parser binding requires explicit caller-owned parser/model configuration; no model/network call is selected implicitly.",
+        "Legacy CLI flags and callable name are retained; unknown unversioned legacy planning shapes and bare validation callbacks are explicitly rejected.",
+        "Workflow tests use explicit owner contract doubles; actual CAD/physics/rendering acceptance remains pending.",
+        "In-flight synchronous/native owners must cooperate with cancellation; hard-interrupted runs are inspected rather than blindly redispatched."
+      ],
+      "implementation_revision": "wi-plan-2"
+    },
+    "wi_cad_entry": {
+      "name": "Assembly planning coordinator",
+      "category": "Run commands and diagnostics",
+      "path": "work_instruction/cad_entry.py",
+      "status": "CAD preparation/dispatch coordinator implemented and acceptance-tested; domain owner algorithms remain to be implemented/bound",
+      "schema_version": "assembly-planning-coordinator/1",
+      "documentation": "docs/ASSEMBLY_PLANNING_COORDINATOR.txt",
+      "schema_example_index": "docs/ASSEMBLY_PLANNING_COORDINATOR_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_entry.py",
+      "test_result": {
+        "passed": 103,
+        "failed": 0,
+        "skipped": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Exact named-owner stage graph with canonical IDs before prerequisite attachment; requested scope and independent diagnostics preserved",
+        "Source/quantity/settings preflight and owner-attested interpreter/kernel/configuration-bound interpretation cache validation",
+        "Loaded geometry handle/source bindings, same-run prepared products and original-owner geometry restoration",
+        "Parent workflow integration, current context boundaries, original-owner questions/verdict forwarding and phase-aware requirements",
+        "Cooperative cancellation/budgets, retained best candidates and adapter plus state/search-owner checkpoint compatibility",
+        "Correlated child stage events with original owners; final profile/coverage/rendering/publication decisions remain with the parent"
+      ],
+      "remaining_integration": [
+        "Planning scene adapter and Assembly connection query now supply tested existing coordinator bindings, including real STEP preparation/restoration and diagnostic uncertainty handoff. Joining/base/prerequisite/action/state/search algorithms remain with their owners.",
+        "Existing STEP/STP interpretation is available through an explicit unchanged-source callable bridge; other formats require the proper native intake adapter.",
+        "CAD-owner tests use contract doubles; no CAD kernel or actual physical/rendering validation is claimed.",
+        "Domain owners retain evidence authenticity, native geometry semantics/lifetime and checkpoint persistence/execution.",
+        "The coordinator consumes an existing parent run; it introduces no alternate workflow or publication runner."
+      ],
+      "implementation_revision": "wi-cad-entry-2",
+      "regression_tests": "tests/test_wi_cad_entry_regressions.py",
+      "review_fix": {
+        "date": "2026-11-26",
+        "regression_tests_added": 45,
+        "changes": [
+          "Due planning readiness uses current original-owner requirement verdicts, including ready shared context; dependent stages block while original invocation outcomes and execution obligations are preserved.",
+          "Versioned source-preserving model updates carry original connection/joining/group-owner evidence into the canonical catalogue; unauthorized, stale or blocked updates cannot replace current inputs.",
+          "Every search checkpoint binds the actual initial state, including no-complete-candidate outcomes.",
+          "Explicit original-owner resume receipts establish consumption; compatibility approval and callback completion alone do not."
+        ],
+        "verification": "Three focused false-readiness/state/resume cases failed before the fix and passed afterward; all new enrichment and regression acceptance cases passed.",
+        "compatibility": "Coordinator implementation revision 2 changes the binding identity and requires old coordinator reports to be reprepared. Schema family remains version 1 with CadModelUpdate, CadResumeReceipt and explicit optional handoff fields."
+      }
+    },
+    "wi_auto": {
+      "name": "Diagnostic CAD sequence proposals",
+      "category": "Run commands and diagnostics",
+      "path": "work_instruction/cad_sequence_proposal.py",
+      "status": "Bounded diagnostic engine and existing CAD-coordinator binding implemented and acceptance-tested; no physical planning approval claimed",
+      "schema_version": "diagnostic-cad-proposals/2",
+      "implementation_revision": "wi-auto-3",
+      "documentation": "docs/DIAGNOSTIC_CAD_SEQUENCE_PROPOSALS.txt",
+      "schema_example_index": "docs/DIAGNOSTIC_CAD_SEQUENCE_PROPOSALS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_sequence_proposal.py",
+      "regression_tests": "tests/test_wi_cad_sequence_proposal_regressions.py",
+      "test_result": {
+        "passed": 79,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Versioned source/model/settings-bound common-frame envelopes with explicit missing geometry and unit/base hypotheses",
+        "Deterministic bounded six-axis removal diagnostics, reversed proposed order, partial progress and unresolved core",
+        "Optional exact-query-bound solid-motion capability with occurrence-to-resource mappings, source placements and retained evidence scope",
+        "Trial, obstacle-pair, reported-solid-evaluation, time and cancellation bounds with checked/unchecked scope",
+        "Explicit catalogue-owner occurrence/action mapping; missing/stale mappings rejected and existing state/validation/search/coverage gates retained",
+        "Existing CAD coordinator owner binding and correlated run events; no alternate instruction workflow or publication authority"
+      ],
+      "remaining_integration": [
+        "Planning scene adapter must supply trustworthy common-frame bounds and native source geometry; a caller-owned typed input projection is explicit.",
+        "Actual solid-motion checks require the later motion owner's capability; tests use owner contract doubles, not an installed CAD kernel.",
+        "Unit/base hypotheses do not establish support, joining, tooling, handling, independence or manufacturing feasibility.",
+        "Assembly action catalogue and the state/physical-validation/search/whole-plan-coverage owners retain engineering interpretation and execution gates.",
+        "CAD proposal command is now implemented with explicit owner services; unrelated coordinator diagnostic forwarding remains deferred."
+      ],
+      "exported_schemas": 10,
+      "examples": 2,
+      "clarification_tests": "tests/test_wi_cad_proposal_command.py",
+      "reporting_clarifications": [
+        "Validated derived diagnostic coverage summary distinguishes unit/occurrence/target/obstacle/partial/unattempted scopes.",
+        "Scope-aware discrepancies retain original envelope/motion evidence; refinement and unconfirmed comparison remain distinct.",
+        "Original connection-owner payloads are retained without interpreting interface semantics; missing assessment remains unassessed."
+      ],
+      "compatibility": "Required coverage/reporting fields use diagnostic-cad-proposals/2. Version 1 artifacts remain historical; regenerate old proposals without silent migration."
+    },
+    "wi_auto_cli": {
+      "name": "CAD proposal command",
+      "category": "Run commands and diagnostics",
+      "path": "run_cad_assembly_proposal.py",
+      "status": "Implemented and acceptance-tested with explicit domain-owner services; unavailable owners remain explicit blockers",
+      "schema_version": "cad-proposal-command/1",
+      "implementation_revision": "wi-auto-cli-2",
+      "documentation": "docs/CAD_PROPOSAL_COMMAND.txt",
+      "schema_example_index": "docs/CAD_PROPOSAL_COMMAND_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_proposal_command.py",
+      "test_result": {
+        "passed": 55,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Versioned input/BOM/settings/dependency/output preflight and source capture/recheck",
+        "Existing CAD coordinator prepare/plan diagnostic invocation with explicitly configured owners",
+        "Machine/readable presentation of original proposal coverage, discrepancies and interface uncertainty",
+        "Shared run records and immutable coherent artifact publication, including interrupted-commit verification",
+        "Distinct command/diagnostic/publication outcomes and documented exit codes; no instruction or engineering approval"
+      ],
+      "remaining_integration": [
+        "Scene and Assembly connection query bindings now have generated-STEP coordinator/diagnostic acceptance. Complete real-input command service composition still requires explicit source providers and remaining unit/base/motion owner capabilities.",
+        "Optional base/independent/motion capabilities remain with their named owners; native CAD kernel was not exercised by contract-double tests.",
+        "Unsupported legacy reconstructed-BOM shapes need explicit adapters into the shared prepared-BOM handoff."
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_cad_proposal_command_regressions.py"
+    },
+    "wi_manual_service": {
+      "name": "Manual worksheet edit service",
+      "category": "Run commands and diagnostics",
+      "path": "work_instruction/manual_assembly_service.py",
+      "schema_version": "manual-worksheet-service/1",
+      "implementation_revision": "wi-manual-service-2",
+      "status": "Request/edit boundary and shared reporting implemented and acceptance-tested; graph/conversion owner implementations and collaborative deployment remain separate",
+      "documentation": "docs/MANUAL_WORKSHEET_EDIT_SERVICE.txt",
+      "schema_example_index": "docs/MANUAL_WORKSHEET_EDIT_SERVICE_INDEX.json",
+      "acceptance_tests": "tests/test_wi_manual_assembly_service.py",
+      "test_result": {
+        "passed": 65,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Transport-neutral schema/validate/edit/compile/generate requests with full supplied snapshot identity/revision/hash checks",
+        "Atomic in-memory document edits, rollback, incomplete draft preservation and exact parent/request/author lineage",
+        "Explicit graph and converter owner handoffs with current source/settings/call/recipe provenance validation",
+        "Existing canonical recipes and verified saved-snapshot delegation to the single Work-instruction workflow",
+        "Shared run records and diagnostic artifact publication with conflict, failure, interruption and verified-commit handling"
+      ],
+      "remaining_integration": [
+        "Manual assembly graph validator and Manual worksheet to recipe require their own implementations/bindings. Tests use explicit owner contract doubles.",
+        "Before collaborative integration, assign worksheet persistence, transport and access-control owners with authoritative revision comparison, atomic commit, retry deduplication and durable history.",
+        "The service is stateless; supplied-snapshot checks and diagnostic publication do not constitute a worksheet-store commit or multi-user concurrency guarantee.",
+        "Real instruction generation still requires the named context/content/illustration/rendering owners; no physical validation or release approval is added."
+      ],
+      "exported_schemas": 6,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_manual_assembly_service_regressions.py"
+    },
+    "ops_context": {
+      "name": "Operation context normalizer",
+      "category": "Operations and workplace",
+      "path": "operation_context.py",
+      "implementation_revision": "wi-operation-context-2",
+      "schema_version": "operation-context/1",
+      "status": "Supplied operation normalization, current-reference checks, workflow binding and reporting/invalidation handoffs implemented and tested; producer/consumer integrations remain explicit.",
+      "documentation": "docs/OPERATION_CONTEXT_NORMALIZER.txt",
+      "schema_example_index": "docs/OPERATION_CONTEXT_NORMALIZER_INDEX.json",
+      "acceptance_tests": "tests/test_wi_operation_context.py",
+      "test_result": {
+        "passed": 87,
+        "failed": 0,
+        "warnings_as_errors": true,
+        "scope": "60 existing tests and 27 focused regressions"
+      },
+      "scope": [
+        "Immutable manual/automatic operation declarations with source/action/occurrence/part/step identities and station/task phase",
+        "Preserved planned/declared/observed context, process/parameter/material/coating/consumable declarations and explicit dependencies",
+        "Supplied auxiliary and nonroutine tasks retained; unsupported operations and absent facts remain explicit",
+        "Existing unit-owner conversion with original attribution, scoped discrepancies and no evidence promotion",
+        "Exact result reload/reuse validation and dependent safety/content invalidation records",
+        "Existing workflow early/state context binding, cancellation/deadline handling and shared run-reporting payloads/events"
+      ],
+      "remaining_integration": [
+        "Source owners must authenticate evidence and project their native formats into current typed operation declarations; no legacy parser is guessed.",
+        "Canonical-action/manual-graph/reviewed-joining producers and handling/safety/content consumers must connect their real owner implementations as they are built.",
+        "Downstream artifacts must register their actual operation-context dependencies and enforce invalidation before reuse.",
+        "Process selection, engineering values, sequence/state/physical validation and safety applicability remain with their existing named owners."
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_operation_context_regressions.py"
+    },
+    "workplace_context": {
+      "name": "Workplace and exposure context",
+      "category": "Operations and workplace",
+      "path": "workplace_context.py",
+      "implementation_revision": "wi-workplace-context-1",
+      "schema_version": "workplace-context/1",
+      "status": "Supplied workplace/exposure/assessment/readiness normalization, dated scope/validity checks, current workflow bindings and reporting/invalidation handoffs implemented and tested; real source/provider and downstream integrations remain explicit.",
+      "documentation": "docs/WORKPLACE_AND_EXPOSURE_CONTEXT.txt",
+      "schema_example_index": "docs/WORKPLACE_AND_EXPOSURE_CONTEXT_INDEX.json",
+      "acceptance_tests": "tests/test_wi_workplace_context.py",
+      "test_result": {
+        "passed": 117,
+        "failed": 0,
+        "warnings_as_errors": true,
+        "scope": "98 existing tests and 19 station-scope regressions"
+      },
+      "scope": [
+        "Versioned typed site/station/task facts, provider responsibility, planned/declared/observed provenance and timezone-aware assessment/observation dates",
+        "Explicit expiry/validity conditions/review triggers with missing, expired, conflicting and out-of-scope records preserved",
+        "Product/chemical identity, SDS references, operating/exposure conditions and environment geometry availability/exclusions",
+        "Reviewed assessment covered/unassessed/unsupported scope, changes/nonroutine work and applicable readiness evidence without authentication or safety promotion",
+        "Shared unit conversion, scoped conflicts, required-fact conditions and revalidated immutable result records",
+        "Exact workflow invocation/current operation/catalogue task binding, cancellation/deadline handling, downstream invalidation and shared reporting events"
+      ],
+      "remaining_integration": [
+        "Responsible site/equipment source owners must supply actual versioned records, authenticated evidence and explicit source projections; no live site connection or source authentication is implemented.",
+        "Planning-intent, handling, safety and execution/content owners must connect their real producer/consumer implementations and define their applicable required facts.",
+        "Consumers must interpret supplied failed/passed readiness findings, enforce their own safety/physical gates and invalidate registered dependent results when the workplace result changes.",
+        "Exposure/ergonomic modeling, hazard/control decisions, physical checks, personnel authentication, scheduling and release remain outside this bubble."
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "workflow_scope_revision": "station-scope-1",
+      "regression_tests": "tests/test_wi_workplace_context_regressions.py"
+    },
+    "handling_context": {
+      "name": "Handling, tooling and fixture context",
+      "category": "Operations and workplace",
+      "path": "handling_fixture_context.py",
+      "implementation_revision": "wi-handling-fixture-context-2",
+      "schema_version": "handling-fixture-context/1",
+      "status": "Supplied task/load/device context, exact-use dated evidence, specialist-check requests, invalidation/reporting and explicit current workflow bindings implemented and tested; production source/specialist integrations remain explicit.",
+      "documentation": "docs/HANDLING_TOOLING_AND_FIXTURE_CONTEXT.txt",
+      "schema_example_index": "docs/HANDLING_TOOLING_AND_FIXTURE_CONTEXT_INDEX.json",
+      "acceptance_tests": "tests/test_wi_handling_fixture_context.py",
+      "test_result": {
+        "passed": 121,
+        "failed": 0,
+        "warnings_as_errors": true,
+        "scope": "93 existing tests and 28 focused correctness regressions"
+      },
+      "scope": [
+        "Versioned exact task/action/occurrence, station/phase, intended or state-bound poses and planning-state provenance",
+        "Sourced mass versus weight-force, centre-of-mass frames, geometry/dimensions and unresolved uncertainty through the unchanged shared unit engine",
+        "Device/tool/fixture/adapter inventory, original capacity conditions, attachment/load-path/lifting-point restrictions and explicit gaps",
+        "Exact-use availability/inspection/calibration/adapter evidence with the existing workplace provider and validity contracts; inventory is not availability",
+        "Original joining-owner tool selections and explicitly adopted company-only policy triggers, without suitability approval",
+        "Specialist check requests, immutable reload validation, dependent-check invalidation and shared run events",
+        "Current workflow owner payload/catalogue/invocation and candidate-step state checks; cancellation and budget outcomes preserved"
+      ],
+      "remaining_integration": [
+        "6. Units, dimensions and mass now supplies current LoadProperties/WorkplaceInput handoffs, verified with the actual handling consumer. Responsible source owners still supply authentic CAD/material/site/equipment evidence and canonical scope; no live source authentication is added.",
+        "Joining tooling, state/support, physical execution, safety and independent planning owners must connect their real source/result contracts and perform their own scoped decisions/checks.",
+        "The WI caller registers the explicit OwnerBinding; main run_workflow and existing owner programs are unchanged.",
+        "Consumers register downstream dependencies and enforce rechecks. The program neither approves suitability nor authorizes execution, instructions or release."
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_handling_fixture_context_regressions.py",
+      "review_fix": {
+        "date": "2026-11-26",
+        "changes": [
+          "Bind load occurrences to both current operation and canonical-action physical targets. Support explicit whole-subassembly relationships and group/joint member mappings; reject contradictory scope and keep missing source mappings unresolved.",
+          "Compare company thresholds with exact original values for matching declared units and at most eight floating-point spacings for cross-unit conversion noise. No engineering tolerance or rewritten measurements."
+        ],
+        "regression_tests": "tests/test_wi_handling_fixture_context_regressions.py",
+        "new_test_cases": 28,
+        "before_fix": "10 defect cases failed and 18 valid-scope/equivalent-unit/real-difference controls passed before the application changes.",
+        "compatibility": "Request schema and existing synthetic example unchanged. Result/workflow implementation revision advanced to wi-handling-fixture-context-2; revision-1 handling results must be recomputed under the corrected checks.",
+        "affected_acceptance": {
+          "date": "2026-11-26",
+          "passed": 432,
+          "failed": 0,
+          "warnings_as_errors": true,
+          "scope": "28 new handling correctness regressions, 93 existing handling tests, 117 workplace tests/regressions, 87 operation tests/regressions and 107 measurement tests. Actual shared/workflow contracts with synthetic source/domain evidence; no physical or live-site acceptance claimed.",
+          "runs": {
+            "handling_correctness_regressions": 28,
+            "existing_handling_context": 93,
+            "workplace_context": 117,
+            "operation_context": 87,
+            "assembly_measurements": 107
+          },
+          "application_files": [
+            "handling_fixture_context.py"
+          ],
+          "upstream_policy": "No upstream program, main run_workflow.py, other work-instruction application program or frozen mindmap changed."
+        }
+      }
+    },
+    "safety_sources": {
+      "name": "Safety sources and rule registry",
+      "category": "Operations and workplace",
+      "path": "safety_rule_registry.py",
+      "implementation_revision": "wi-safety-rule-registry-2",
+      "schema_version": "safety-rule-registry/1",
+      "status": "Versioned supplied source/rule registry, exact scoped review, adoption/lifecycle/conflicts, immutable snapshots, invalidation/reporting and explicit workflow binding implemented and tested; production source and safety-applicability integrations remain explicit.",
+      "documentation": "docs/SAFETY_SOURCES_AND_RULE_REGISTRY.txt",
+      "schema_example_index": "docs/SAFETY_SOURCES_AND_RULE_REGISTRY_INDEX.json",
+      "acceptance_tests": "tests/test_wi_safety_rule_registry.py",
+      "test_result": {
+        "passed": 119,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Exact source/document/rule identity, editions, classification, jurisdiction/industry/site declarations, effective dates and retrieval/extraction provenance",
+        "Source/section/page citations, typed structured predicates, required facts, control and evidence definitions without applicability evaluation",
+        "Exact-version scoped source/rule/reviewer decisions; all extraction remains draft until reviewed",
+        "Explicit company-policy adoption bound to the actual declared scope and exact policy version",
+        "Reviewed supersession/archive/withdrawal, concurrent version and reported authority/applicability conflicts routed without weaker-rule selection",
+        "Immutable snapshots, registered finding/control/instruction invalidation, preserved history and shared diagnostic events",
+        "Existing WI owner binding with exact invocation/context/source references and honest cancellation/budget outcomes"
+      ],
+      "remaining_integration": [
+        "Source/site owners supply actual captured documents, authenticated identities/reviews and explicit source projections; no crawler or extraction service is implemented.",
+        "Safety applicability and controls must consume the complete snapshot with actual task/site/handling facts and own applicability/control decisions.",
+        "Reported semantic/legal conflicts require responsible source/site reconciliation and new records; generic review cannot waive or clear them.",
+        "The WI caller registers the binding and existing run storage persists snapshots. No independent registry database or main workflow integration is added.",
+        "Finite rule coverage does not establish exhaustive hazard coverage, legal compliance, execution readiness or release authority."
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_safety_rule_registry_regressions.py"
+    },
+    "cad_osha": {
+      "name": "Safety applicability and controls",
+      "category": "Operations and workplace",
+      "path": "osha_safety_bridge.py",
+      "implementation_revision": "wi-safety-applicability-2",
+      "schema_version": "safety-applicability/1",
+      "status": "Scoped reviewed-rule evaluation, hazard-assessment coverage, control evidence/phase gates, review/check requests, invalidation/reporting and explicit current workflow binding implemented and acceptance-tested; production source and specialist/consumer integrations remain explicit.",
+      "documentation": "docs/SAFETY_APPLICABILITY_AND_CONTROLS.txt",
+      "schema_example_index": "docs/SAFETY_APPLICABILITY_AND_CONTROLS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_safety_applicability.py",
+      "test_result": {
+        "passed": 141,
+        "failed": 0,
+        "warnings_as_errors": true,
+        "scope": "114 existing tests and 27 focused phase/site regressions"
+      },
+      "scope": [
+        "Exact operation, workplace, handling, registry, state, source/settings and invocation bindings",
+        "Three-valued reviewed rule predicates with typed trigger facts, scoped reasons, citations and shared units",
+        "Preserved assessed/unassessed/unsupported hazard coverage and reviewed assessment controls",
+        "Required/proposed/supplied/verified/failed/unresolved control states with exact provider/validity/acceptance evidence",
+        "Planning/both blockers and separately open execution obligations; no phase weakening or dropped prior requirements",
+        "Shared requirement records, specialist requests through Action validation coordinator and scoped review tasks through Review decisions and revisions",
+        "Authored-step context retained without inventing physical actions or overriding upstream readiness findings",
+        "Immutable snapshots, registered dependent invalidation, reporting and existing WI owner binding"
+      ],
+      "remaining_integration": [
+        "6. Units, dimensions and mass now supplies current SafetyInput evidence/identities, verified with actual safety fact consumption and relevance rejection. Responsible callers still supply exact reviewed-rule/task/provider/validity projections and authentic source/site assessments; input registration alone is not applicability.",
+        "Physical specialists and Action validation coordinator must perform their scoped checks and return original receipts; this component records evidence states without verifying live execution.",
+        "Prerequisite, state, whole-plan coverage, instruction content, manual recipe and review consumers must connect their own implementations and enforce the emitted obligations.",
+        "The WI caller explicitly registers the binding and supplies current owner payloads; run storage persists results. Main run_workflow remains unchanged.",
+        "Missing canonical actions retain the Operation context normalizer's readiness blocker; authored-step controls remain available in the incomplete draft.",
+        "Finite rule/assessment coverage is not exhaustive hazard coverage, compliance certification or execution/release authorization."
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_safety_applicability_regressions.py"
+    },
+    "cad_intake_validation": {
+      "name": "CAD intake and geometry validation",
+      "category": "CAD interpretation",
+      "path": "cad_intake_validation.py",
+      "schema_version": "cad-intake-validation/1",
+      "implementation_revision": "wi-cad-intake-validation-2",
+      "status": "Intake boundary and STL mesh checks implemented and acceptance-tested; real native reader/kernel and later coverage-owner integration remain explicit",
+      "documentation": "docs/CAD_INTAKE_AND_GEOMETRY_VALIDATION.txt",
+      "schema_example_index": "docs/CAD_INTAKE_AND_GEOMETRY_VALIDATION_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_intake_validation.py",
+      "test_result": {
+        "passed": 104,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Immutable original-byte handoff, file manifest, actual source hashes and current context validation",
+        "Content-based STEP/STL/container identification without extension-based vendor guesses",
+        "Actual bounded STL syntax, finite-coordinate, open-boundary and selected mesh topology checks",
+        "Explicit scoped reader capabilities/reports for native formats, versions, geometry basis and unchecked operations",
+        "Preserved unit evidence and shared-unit validation without inferred defaults or rescaling",
+        "Declared/shared/reader-discovered reference reconciliation with missing-reference coverage gaps",
+        "Separate repair proposals, structured run diagnostics and source-bound snapshot replay"
+      ],
+      "remaining_integration": [
+        "Native CAD format adapters must supply individually verified readers and actual native/kernel checks; current native tests use synthetic reports",
+        "Calling artifact storage must persist the returned exact originals beside JSON results; no disk writes or archive extraction occur inside intake",
+        "Future coordinator/adapter bindings remain unmodified; no complete assembly coverage or manufacturing acceptance is granted"
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_cad_intake_validation_regressions.py",
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners"
+      }
+    },
+    "cad_native_adapter": {
+      "name": "Native CAD format adapters",
+      "category": "CAD interpretation",
+      "path": "cad_format_adapters.py",
+      "schema_version": "cad-format-adapters/1",
+      "implementation_revision": "wi-cad-format-adapters-2",
+      "status": "Extensible registry, verified dispatch and typed adapter execution/handoffs implemented and acceptance-tested; no native vendor reader or real CAD kernel support claimed",
+      "documentation": "docs/NATIVE_CAD_FORMAT_ADAPTERS.txt",
+      "schema_example_index": "docs/NATIVE_CAD_FORMAT_ADAPTERS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_format_adapters.py",
+      "test_result": {
+        "passed": 98,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Exact verified format/version registry with explicit ambiguity, runtime, licensing and macro-disable gates",
+        "Existing intake inspector integration through exact source/reader/request bindings; no intake code changes",
+        "Original native semantic extraction before geometry or neutral conversion, with failure isolation",
+        "Source revision/entity/configuration identities, repeated occurrences, local transforms, source properties and declared mates",
+        "Explicit native/neutral/mesh/drawing/analysis field capabilities and recognized/partial/absent/unsupported/unassessed outcomes",
+        "Per-field neutral conversion losses separate from retained original semantics",
+        "Immutable original/artifact byte handoff, content hashes, strict snapshot validation and diagnostic forwarding"
+      ],
+      "remaining_integration": [
+        "Real Creo, SOLIDWORKS, NX, CATIA, Inventor and Solid Edge readers require individual provider implementation, supported-version verification, installed runtime/licensing and native-file acceptance",
+        "Provider implementations must enforce read-only macro-disabled behavior and correct geometry normalization; supplied trusted callbacks are not sandboxed",
+        "Assembly structure and part identity and CAD metadata and PMI now consume the typed source reports; further consumers and real provider bindings remain explicit",
+        "Future normalized STEP artifact integration with universal_cad_interpreter.py and persistent artifact storage remains caller/owner work"
+      ],
+      "exported_schemas": 5,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_cad_format_adapters_regressions.py"
+    },
+    "cad_structure": {
+      "name": "Assembly structure and part identity",
+      "path": "cad_assembly_structure.py",
+      "category": "CAD interpretation",
+      "status": "Source identity, hierarchy and world-placement reconstruction implemented and acceptance-tested against the typed adapter handoff; no native vendor reader acceptance claimed",
+      "schema_version": "cad-assembly-structure/1",
+      "implementation_revision": "wi-cad-assembly-structure-2",
+      "documentation": "docs/ASSEMBLY_STRUCTURE_AND_PART_IDENTITY.txt",
+      "schema_index": "docs/ASSEMBLY_STRUCTURE_AND_PART_IDENTITY_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_assembly_structure.py",
+      "test_result": {
+        "passed": 74,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Deterministic source-revision/configuration identities separating unique definitions from every repeated occurrence; no name or filename matching",
+        "Exact evidenced definition bindings, parent/child tree, nested source groups and retained missing references",
+        "Original suppression/configuration and revision provenance with explicit effective descendant state",
+        "World-transform composition from shared rigid local poses and explicitly selected or registered root frames; unresolved branches retained",
+        "Known-occurrence coverage denominator, original adapter field coverage and diagnostics without an assembly-completeness claim",
+        "Strict derived-snapshot validation, current request binding and verification of original/artifact byte hashes"
+      ],
+      "remaining_integration": [
+        "Planning scene adapter now preserves and consumes this current occurrence/hierarchy/frame inventory. Independent subassembly planning remains a future consumer.",
+        "Real native CAD acceptance still requires individually verified vendor readers; these tests use explicitly synthetic native reports",
+        "Unobserved source content, missing references/placements and downstream geometry/BOM/planning decisions remain explicit owner gaps; hierarchy is not assembly order or independent-build approval"
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "regression_tests": "tests/test_wi_cad_assembly_structure_regressions.py",
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners",
+        "plan_matcher": "Exact current structure/metadata evidence consumed by the version-bound cad_bom_matcher.py WI handoff; extraction ownership unchanged"
+      }
+    },
+    "cad_metadata": {
+      "name": "CAD metadata and PMI",
+      "path": "cad_metadata_pmi.py",
+      "category": "CAD interpretation",
+      "status": "Source-property interpretation/preservation and current evidence handoff implemented, independently reviewed and acceptance-tested; real native reader acceptance and future consumer integrations remain explicit",
+      "schema_version": "cad-metadata-pmi/1",
+      "implementation_revision": "wi-cad-metadata-pmi-1",
+      "documentation": "docs/CAD_METADATA_AND_PMI.txt",
+      "schema_index": "docs/CAD_METADATA_AND_PMI_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_metadata_pmi.py",
+      "test_result": {
+        "passed": 51,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Retain every source property and declared constraint with original source revision/configuration/entity/value/unit links",
+        "Exact documented label classification or current evidenced property mapping; unknown names remain unclassified",
+        "Separate semantic PMI, graphical notes, source metadata/material assignments and feature history without evidence promotion",
+        "Preserve raw alternatives and explicitly supplied CAD/BOM/other discrepancies using current observation/source/association fingerprints; no source-winner selection",
+        "Retain extraction outcomes and native/translation losses separately, including unavailable/partial source evidence",
+        "Immutable recomputed snapshots and actual parent original/artifact byte verification"
+      ],
+      "remaining_integration": [
+        "CAD/BOM matching and Part requirements and evidence reconciliation own source comparison, scoped identity association and resolution; this program preserves their supplied evidence without inventing matches",
+        "Real vendor-reader and source-specific PMI extraction acceptance remains with Native CAD format adapters/provider integrations; these tests use synthetic reports"
+      ],
+      "exported_schemas": 2,
+      "examples": 1,
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners",
+        "plan_matcher": "Exact current structure/metadata evidence consumed by the version-bound cad_bom_matcher.py WI handoff; extraction ownership unchanged"
+      }
+    },
+    "cad_task_parts": {
+      "name": "1. Part list and descriptions",
+      "path": "cad_part_catalog.py",
+      "category": "CAD interpretation",
+      "status": "Source-owned definition/occurrence catalogue, observed quantities and evidence-backed description handoffs implemented, independently reviewed, fixed and acceptance-tested; real native/kernel acceptance and remaining owner integrations are explicit",
+      "schema_version": "cad-part-catalog/1",
+      "implementation_revision": "wi-cad-part-catalog-1",
+      "documentation": "docs/PART_LIST_AND_DESCRIPTIONS.txt",
+      "schema_index": "docs/PART_LIST_AND_DESCRIPTIONS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_part_catalog.py",
+      "regression_tests": "tests/test_wi_cad_part_catalog_regressions.py",
+      "test_result": {
+        "passed": 73,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Preserve structure-owned definitions and all individual occurrences, including unused definitions, suppression, unresolved links and exact hierarchy/group memberships",
+        "Observed occurrence counts split by effective configuration; no BOM multiplication, identity merging or flattened physical-parts total",
+        "Separate original source labels, occurrence-scoped BOM descriptions and definition-local geometry-envelope descriptions with source/import-mode provenance",
+        "Capture current version-7 universal interpreter JSON, verify source/converted-artifact lineage and explicit definition/part/frame mappings; retain unlinked records",
+        "Current same-adapter metadata and exact BOM source/row/matcher evidence; preserve ambiguous/conflicting/unmatched records and original quantity basis",
+        "Artifact entity ownership, overlapping metadata/BOM current-evidence consistency, immutable recomputed snapshots and actual CAD/artifact/BOM byte checks"
+      ],
+      "remaining_integration": [
+        "Native import and geometry recognition remain with existing interpreters/adapters. Synthetic interpreter-shaped reports here do not establish real kernel or vendor-reader acceptance",
+        "CAD/BOM matching and quantity reconciliation remain with their owning programs. 6. Units, dimensions and mass owns explicit physical contributor aggregation; no name-based matching or missing specification is inferred."
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners"
+      }
+    },
+    "cad_task_features": {
+      "name": "3. Part and assembly features",
+      "path": "cad_feature_recognition.py",
+      "category": "CAD interpretation",
+      "status": "Source-bound STEP/kernel feature coordination and occurrence-scoped geometric relations implemented, independently reviewed, corrected and acceptance-tested; recognition/clearance limits remain explicit",
+      "schema_version": "cad-feature-recognition/1",
+      "implementation_revision": "wi-cad-feature-recognition-1",
+      "documentation": "docs/PART_AND_ASSEMBLY_FEATURES.txt",
+      "schema_index": "docs/PART_AND_ASSEMBLY_FEATURES_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_feature_recognition.py",
+      "regression_tests": "tests/test_wi_cad_feature_recognition_regressions.py",
+      "test_result": {
+        "passed": 50,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Execute unchanged universal interpreter and hole/surface/exterior recognizers on verified original or converted STEP bytes",
+        "Exact catalogue definition mappings, numeric dimensions, original geometry/topology, distinct recognized/unresolved/description-only/boundary coverage",
+        "Evidenced geometry-to-occurrence frame composition; active occurrence scoped coaxiality, ordered regular translations and conservative world-envelope separation lower bounds",
+        "Actual engine/code/settings provenance, input/query budgets, unsupported/missing/failed cases and per-definition failure isolation",
+        "Immutable derived snapshots and actual byte/kernel replay; shared input part lists indexed once per derivation",
+        "Current source/occurrence geometry registration through existing SafetyInput without generating hazard facts or controls"
+      ],
+      "remaining_integration": [
+        "Recognition is limited to supported existing families; arbitrary bosses/profiles/freeform features remain unresolved/unclassified",
+        "Envelope separation is a static conservative lower bound, not exact solid clearance, contact, collision or motion/tool acceptance",
+        "Native vendor readers, real native semantic acceptance and physical/safety validation remain with their owners; no full-system acceptance claimed"
+      ],
+      "exported_schemas": 2,
+      "examples": 1,
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners"
+      }
+    },
+    "cad_task_mates": {
+      "name": "2. Mating surfaces and constraints",
+      "path": "cad_mating_analysis.py",
+      "category": "CAD interpretation",
+      "status": "Verified live-geometry mating observations and separate source-declared constraints implemented, independently reviewed and acceptance-tested; bounded scope and unknown native state/motion remain explicit",
+      "schema_version": "cad-mating-analysis/1",
+      "implementation_revision": "wi-cad-mating-analysis-1",
+      "documentation": "docs/MATING_SURFACES_AND_CONSTRAINTS.txt",
+      "schema_index": "docs/MATING_SURFACES_AND_CONSTRAINTS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_mating_analysis.py",
+      "regression_tests": "tests/test_wi_cad_mating_analysis_regressions.py",
+      "test_result": {
+        "passed": 42,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Consume exact current feature and same-adapter metadata packages; verify original/converted bytes, interpreter definition/face registry and explicit geometry-to-occurrence/world placement",
+        "Adapt existing bounded bbox, actual face-distance, solid-intersection, opposed-plane and coaxial-cylinder checks without restoring obsolete planning contracts",
+        "Versioned per-occurrence/face connections with supporting feature IDs, frames, quantities/units, source/settings/engine provenance and explicit geometric-only authority",
+        "Bounded plane parallel/perpendicular/coincident/offset/angular, cylinder-axis relationships and plane-cylinder tangent candidates with finite face-distance evidence",
+        "Retain every declared native constraint, multi-part participant list, extraction coverage and conversion loss; current evidenced mappings/details preserve suppression/health/quantities/motion, otherwise unknown",
+        "Explicit missing/suppressed/non-solid/failed inputs, partial pair/face counts and budgets; current byte/kernel replay rejects forged snapshots",
+        "One materialization per source and registry check per used definition; parse shared geometry once per phase, not once per repeated occurrence"
+      ],
+      "remaining_integration": [
+        "Assembly connection query now retrieves exact original pair assessments/native and geometric records without repeating discovery. Joining method proposals remains the next downstream consumer.",
+        "Native vendor-reader/state extraction acceptance remains with Native CAD format adapters; native source fixtures here are explicitly synthetic",
+        "General freeform/sphere/torus tangency, complete mate recovery, joint type, physical motion/fit validation and manufacturing decisions remain unestablished/outside this owner"
+      ],
+      "exported_schemas": 2,
+      "examples": 1,
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners"
+      }
+    },
+    "cad_task_fasteners": {
+      "name": "4. Fastener identification",
+      "path": "cad_fastener_recognition.py",
+      "category": "CAD interpretation",
+      "status": "Occurrence-scoped source/geometry hardware candidates, specification evidence and confidence/ambiguity policy implemented, independently reviewed and acceptance-tested; no hardware allocation or engineering approval",
+      "schema_version": "cad-fastener-recognition/1",
+      "implementation_revision": "wi-cad-fastener-recognition-1",
+      "documentation": "docs/FASTENER_IDENTIFICATION.txt",
+      "schema_index": "docs/FASTENER_IDENTIFICATION_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_fastener_recognition.py",
+      "regression_tests": "tests/test_wi_cad_fastener_recognition_regressions.py",
+      "test_result": {
+        "passed": 64,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Consume exact current catalogue/feature and same-adapter metadata packages; validate original CAD/artifact/BOM bytes and overlapping current source/evidence bindings",
+        "Per-occurrence bolt/screw/nut/washer/pin candidates and retained other declared hardware subtypes; source names/BOM quantities never become identities or extra physical fasteners",
+        "Separate semantic declarations, scoped BOM hypotheses, display/annotation hints, measured geometry and explicitly evidenced purchased-catalog provenance declarations",
+        "Qualify whole single-solid cylinder, annular and hex-head/shank compatibility using existing recognized feature/topology evidence; preserve shaft/rod/spacer/bushing/other-component alternatives",
+        "Deterministic confidence policy without probabilities or engineering authority; ambiguous/conflicting mappings cannot be upgraded through geometry agreement",
+        "Retain exact declared specification values/units and source text mentions; measured dimensions never supply missing nominal sizes, pitch, thread hand/class, grades, standards or torque",
+        "Preserve configuration, source conflicts, raw specification alternatives, missing/partial geometry, budget-unassessed outcomes and deterministic snapshots"
+      ],
+      "remaining_integration": [
+        "Assembly connection query now preserves endpoint identification, raw specifications, alternatives and uncertainty without promoting hardware ownership.",
+        "Automatic metadata association covers exact occurrence/definition subjects; other entity-level PMI remains retained without invented hardware association",
+        "Native vendor source acceptance, standard conformance, joint/engagement allocation, joining methods and physical assembly authorization are not established by identification"
+      ],
+      "exported_schemas": 2,
+      "examples": 1,
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners"
+      }
+    },
+    "cad_task_fastener_locations": {
+      "name": "5. Fastener locations and associations",
+      "path": "cad_fastener_locations.py",
+      "category": "CAD interpretation",
+      "status": "Current occurrence placements, feature-axis alternatives, hole/native associations and candidate contact membership implemented, independently reviewed and acceptance-tested; installed engagement/retained parts/stack order remain unestablished",
+      "schema_version": "cad-fastener-locations/1",
+      "implementation_revision": "wi-cad-fastener-locations-1",
+      "documentation": "docs/FASTENER_LOCATIONS_AND_ASSOCIATIONS.txt",
+      "schema_index": "docs/FASTENER_LOCATIONS_AND_ASSOCIATIONS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_fastener_locations.py",
+      "test_result": {
+        "passed": 38,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Bind exact identification/mating results with the same current feature/catalogue/structure and metadata; replay parent byte/kernel handoffs and reject contradictory source/evidence contexts",
+        "Retain source-local and world occurrence poses, explicit occurrence-from-geometry evidence and world geometry pose composed once; frame origins never become centres/insertion points",
+        "Resolve all supported recognized hole/external-cylinder feature axes with exact face/frame identities and known occurrence/world coordinates; missing mappings and competing axes stay explicit",
+        "Group existing mating records by physical occurrence and exact counterpart face ownership; separate opposed coaxial evidence, supporting-axis alignment and nearby-hole boundary candidates",
+        "Retain candidate contact membership graph with current trimmed-boundary evidence, multiple counterpart claims and no inferred stack order/clamped set/retained-part allocation",
+        "Preserve native multi-part declarations and suppression/broken/unknown/unmapped participants independently of geometric occurrence scope",
+        "Retain source-only/unclassified/ambiguous/unassessed hardware outcomes, actual parent checked/unchecked scope, explicit occurrence budgets and deterministic snapshot/current replay"
+      ],
+      "remaining_integration": [
+        "Assembly connection query now retains exact endpoint locations/axes and separately scoped pair associations/contact graphs. Joining method proposals will consume this versioned evidence next.",
+        "Physical engagement, joint ownership, retained/clamped parts and stack order are not established by location/contact evidence; no torque, tightening, assembly direction or release inference",
+        "Real native vendor/source acceptance and physical validation remain with their owners; generated STEP plus synthetic native fixtures do not establish full-system acceptance"
+      ],
+      "exported_schemas": 2,
+      "examples": 1,
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners"
+      }
+    },
+    "cad_task_properties": {
+      "name": "6. Units, dimensions and mass",
+      "path": "cad_physical_properties.py",
+      "category": "CAD interpretation",
+      "status": "Attributed source/calculated physical properties, justified distribution/inertia, explicit contributor aggregation and existing handling/safety handoffs implemented, independently reviewed and acceptance-tested; no physical acceptance or suitability approval",
+      "schema_version": "cad-physical-properties/1",
+      "implementation_revision": "wi-cad-physical-properties-1",
+      "documentation": "docs/UNITS_DIMENSIONS_AND_MASS.txt",
+      "schema_index": "docs/UNITS_DIMENSIONS_AND_MASS_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_physical_properties.py",
+      "regression_tests": "tests/test_wi_cad_physical_properties_regressions.py",
+      "test_result": {
+        "passed": 56,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Consume exact current executed universal-interpreter/catalogue/metadata packages, original unit evidence and explicitly bound physical declarations; replay actual byte/kernel and measurement/owner versions",
+        "Separate definition-local bounds, positioned local-box oriented envelopes and conservative world/assembly unions; no double conversion of normalized geometry or inferred stock/thickness",
+        "Measure real closed-solid volume/centroid/geometric inertia with exact shape-registry checks; detect overlapping multi-solid definitions and preserve unchecked overlap budgets",
+        "Prefer usable scoped source mass, retain volume-times-declared-density alternatives and discrepancies; no material density defaults or promotion of annotations/inferred/proposed evidence",
+        "Preserve explicit metadata discrepancies on affected mass/density evidence and block their selection until source reconciliation resolves them",
+        "Calculate COM/inertia only under explicit current uniform-over-volume distribution assumptions and positive selected mass; rotate tensors and use parallel-axis aggregation with exact current poses",
+        "Aggregate repeated physical occurrences without inclusive-parent/descendant doublecount; retain parent-material/configuration uncertainty, contributor/exclusion lists and incomplete known subtotals",
+        "Calculate optional weight only with valid explicit normalized gravity magnitude; no implicit gravity or force direction",
+        "Provide current LoadProperties, WorkplaceInput artifact registration and SafetyInput real occurrence identities; actual consumer tests preserve caller rule/task scope and declared/inferred evidence"
+      ],
+      "remaining_integration": [
+        "Workflow/canonical-action owners supply real current scopes and source mappings.",
+        "Unknown intra-part multi-material distributions, unsupported/invalid geometry, missing density/gravity/poses and unresolved hierarchy ownership remain explicit; no fabricated complete totals",
+        "Handling requires registration of the exact physical WorkplaceInput and actual canonical COM frame when a catalogue is supplied; SafetyFact rule/task/provider/validity projections remain caller/safety-owner responsibilities",
+        "Real native vendor-source acceptance, live material evidence and physical/handling/safety verification remain required with their owners"
+      ],
+      "exported_schemas": 2,
+      "examples": 1,
+      "current_integrations": {
+        "cad_coverage": "Exact current owner results and actual runtime package replay consumed by Interpretation coverage and evidence; downstream engineering decisions remain with their owners"
+      }
+    },
+    "cad_coverage": {
+      "name": "Interpretation coverage and evidence",
+      "path": "cad_interpretation_coverage.py",
+      "category": "CAD interpretation",
+      "status": "Scoped current CAD evidence coverage and consumer input availability implemented, independently reviewed and acceptance-tested; no engineering approval or complete source recovery claimed",
+      "schema_version": "cad-interpretation-coverage/1",
+      "implementation_revision": "wi-cad-interpretation-coverage-1",
+      "documentation": "docs/INTERPRETATION_COVERAGE_AND_EVIDENCE.txt",
+      "schema_index": "docs/INTERPRETATION_COVERAGE_AND_EVIDENCE_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_interpretation_coverage.py",
+      "test_result": {
+        "passed": 33,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Resolve exact supplied/embedded owner closure for intake, adapters, structure, catalogue, metadata, features, mates, fasteners, locations and physical properties; absent/reference-only owners remain missing evidence",
+        "Reject conflicting owner/source/evidence/settings bindings and malformed live package edges; replay current maximal owner packages and validate duplicate actual byte inventories",
+        "Retain known definitions and physical occurrences including suppressed/unresolved/out-of-request-scope records; denominator remains retained identities, not complete source assembly",
+        "Preserve source-native entities, definition/occurrence evidence, executed face roles and actual pair/query/assembly populations without invented edge coverage or absence from zero detections",
+        "Retain external CAD/BOM/property source bindings, first-class discrepancies/alternatives and original uncertainty; do not select source winners or promote hypotheses",
+        "Separate available reports from missing required values/mappings; zero checked geometric mating work remains not assessed while scoped native participant evidence survives",
+        "Preserve failed definition diagnostics and valid sibling geometry without inventing topology for failed definitions",
+        "Provide explicit consumer-specific input availability and a version-bound current evidence handoff for Planning scene adapter"
+      ],
+      "remaining_integration": [
+        "Planning scene adapter now validates and retains current coverage alongside CAD-BOM matching; required source-unit/hierarchy/placement gaps remain occurrence-scoped blockers without rerunning recognition/physical owners.",
+        "Legacy manufacturing-route/stock/dependency coverage is unchanged and is not duplicated by this CAD interpretation program",
+        "Real native vendor acceptance, engineering/physical validation and remaining downstream programs remain required; generated STEP and synthetic native fixtures do not establish end-to-end acceptance"
+      ],
+      "exported_schemas": 3,
+      "examples": 1
+    },
+    "plan_matcher": {
+      "name": "cad_bom_matcher.py",
+      "path": "work_instruction/cad_bom_matcher.py",
+      "upstream_unchanged": "cad_bom_matcher.py",
+      "category": "Assembly scene preparation",
+      "status": "Version-bound work-instruction CAD/BOM matching, explicit source associations, scoped quantity/property reconciliation and scene evidence handoff implemented, independently reviewed and acceptance-tested; no physical or engineering approval",
+      "schema_version": "wi-cad-bom-matching/1",
+      "implementation_revision": "wi-cad-bom-matcher-1",
+      "documentation": "docs/WORK_INSTRUCTION_CAD_BOM_MATCHER.txt",
+      "schema_index": "docs/WORK_INSTRUCTION_CAD_BOM_MATCHER_INDEX.json",
+      "acceptance_tests": "tests/test_wi_cad_bom_matcher.py",
+      "test_result": {
+        "passed": 45,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Consume exact current structure, optional same-adapter metadata, prepared BOM, source bytes and explicit meaning/mapping/population declarations; preserve original parser evidence without reparsing",
+        "Reuse unchanged upstream matcher for supported product identities; never treat generic parser component IDs or display names as product numbers",
+        "Preserve exact numeric source product identifiers, source artifact revisions independently from product revisions, competing CAD/BOM declarations and all implicated rows",
+        "Retain explicit associations to BOM rows with unknown product numbers as typed source declarations with unverified product comparison; no invented identifiers or hidden known contradictions",
+        "Preserve every physical occurrence, unused definition, BOM row, unresolved definition and configuration state; emit canonical version-bound OccurrenceMapping records",
+        "Compare positive integer piece quantities only within explicitly bound retained CAD populations and supported source bases; no hierarchy expansion, rounding or build multiplication",
+        "Keep quantity uncertainty from every competing identity claim so incomplete counts cannot appear balanced",
+        "Reuse Part requirements and evidence reconciliation inside exact occurrence-definition-row wrappers; identity association/counts remain separate from material/property disagreements",
+        "Require explicit per-associated-occurrence meaning for supplied BOM properties; row totals and unresolved meanings remain original unassessed records without division",
+        "Attach inherited metadata discrepancies only to exact compared properties and affected rows; preserve unrelated discrepancies in the complete handoff",
+        "Provide current SceneMatchingHandoff and canonical OwnerPayload with full MatchingData; reject stale snapshots, sources, mappings, meanings and engine versions"
+      ],
+      "remaining_integration": [
+        "Planning scene adapter now consumes this exact named matcher result, preserves full associations/conflicts/quantity/property evidence and checks current packages through owner validation; it adds no matching/reconciliation algorithm",
+        "No matcher coordinator stage or fictitious binding was added: existing CAD stage order and reconciliation ownership remain unchanged; the implemented scene binding consumes the prepared matcher service result",
+        "Unsupported per-parent/non-piece/fractional quantities and row-total property allocation require appropriately scoped source/owner evidence; no totals are invented",
+        "Captured native fixtures and real CSV parser tests do not establish native vendor-reader, complete assembly, physical or end-to-end acceptance"
+      ],
+      "exported_schemas": 3,
+      "examples": 1
+    },
+    "wi_scene": {
+      "name": "Planning scene adapter",
+      "path": "work_instruction/assembly_scene_adapter.py",
+      "category": "Assembly scene preparation",
+      "status": "Source-bound scene, verified local geometry reuse/materialization, scoped readiness and coordinator prepare/restore implemented, independently reviewed and acceptance-tested; no engineering acceptance",
+      "schema_version": "planning-scene/1",
+      "implementation_revision": "wi-planning-scene-1",
+      "documentation": "docs/PLANNING_SCENE_ADAPTER.txt",
+      "schema_index": "docs/PLANNING_SCENE_ADAPTER_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_assembly_scene_adapter.py",
+        "tests/test_wi_assembly_scene_adapter_contracts.py",
+        "tests/test_wi_assembly_scene_adapter_review.py"
+      ],
+      "test_result": {
+        "passed": 40,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Consume current catalogue/structure, version-bound CAD-BOM matching, interpretation coverage, source records, instruction context and explicit geometry mappings",
+        "Retain every physical occurrence, definition, hierarchy, local/world pose, configuration state, original BOM row, quantity basis, discrepancy and unavailable input",
+        "Bind exact original/converted input bytes, interpreter registry IDs, frames, millimetre normalization and current kernel; use verified intake format for original STEP",
+        "Reuse source-verified process-local shape handles without file imports; materialize each missing supported STEP input once and restore serialized scenes without dummy handles",
+        "Keep runtime geometry definition-local; compose explicit world geometry poses once without replacing original occurrence placements",
+        "Scope geometry/mapping/quantity availability to requested occurrences; retain upstream unit/hierarchy/placement gaps and linked property conflicts",
+        "Require quantity reconciliation to cover each requested occurrence; explicit-all and implicit-all scopes both retain extra BOM-row blockers",
+        "Supply full scene evidence even when shared AssemblyModel cannot represent unknown definitions or missing geometry; no dropped or invented occurrences",
+        "Emit consumer handoffs with exact scene/context, original matching result, prepared BOM, coverage reference, geometry/frame evidence and limitations",
+        "Register existing wi_scene coordinator boundary with current runtime attestations, exact interpretation/artifact/source checks and matching prepare/restore model/geometry bindings",
+        "Require an all-population geometry/mapping/quantity query before coordinator planning readiness; geometry-only/subset queries retain narrower scope"
+      ],
+      "remaining_integration": [
+        "Assembly connection query now retrieves existing CAD evidence against these exact occurrence/frame and stored topology-engine mappings. Joining, subassembly, motion, state, action and illustration algorithms remain with their own bubbles",
+        "Diagnostic proposal/command input assembly still needs connection evidence and explicit unit/base hypotheses from their owners; the scene does not invent those records or silently activate unsupported capabilities",
+        "Native vendor-reader acceptance and industrial physical/end-to-end instruction acceptance remain unestablished by generated STEP and synthetic native fixtures"
+      ],
+      "exported_schemas": 3,
+      "examples": 1
+    },
+    "wi_interfaces": {
+      "name": "Assembly connection query",
+      "path": "work_instruction/assembly_interfaces.py",
+      "category": "Interfaces and joining",
+      "status": "Bounded occurrence-pair evidence retrieval, source/frame/engine binding, uncertainty reporting and coordinator/diagnostic handoff implemented, independently reviewed and acceptance-tested; no confirmed-joint or physical acceptance",
+      "schema_version": "assembly-connection-query/1",
+      "implementation_revision": "wi-assembly-connection-query-1",
+      "documentation": "docs/ASSEMBLY_CONNECTION_QUERY.txt",
+      "schema_index": "docs/ASSEMBLY_CONNECTION_QUERY_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_assembly_interfaces.py",
+        "tests/test_wi_assembly_interfaces_contracts.py",
+        "tests/test_wi_assembly_interfaces_review.py"
+      ],
+      "test_result": {
+        "passed": 41,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Retrieve current mating, identification and location reports for explicit physical A/B occurrence queries; preserve endpoint order separately from original evidence order",
+        "Validate exact scene/catalogue/source/placement and stored topology-engine compatibility; locations close exact mating/identification parents; no kernel import, recognition or public owner replay during retrieval",
+        "Retain pair assessments including partial, screened, intersecting, unavailable, failed and unvisited work; keep source discovery coverage separate from query budget",
+        "Preserve native multipart declarations independently of geometric scope, partially mapped participants, unassigned declarations, suppression/health uncertainty and original discrepancies",
+        "Preserve endpoint fastener identity/specification alternatives; third hardware requires existing associations to both endpoints before appearing as pair-associated",
+        "Retain endpoint locations and axes separately even without pair association; preserve unordered contact graphs, candidate holes, ownership limitations and original frames",
+        "Project known geometry poses and axis alternatives into explicit world/occurrence frames in mm without selecting insertion axes or repeating transforms",
+        "Keep separately supplied joining-owner evidence and exact-target recorded engineering reviews as distinct overlays; no authenticated approval, new joining generation or physical-validation claim",
+        "Enforce resolved wi_interfaces query.max_evaluations, retain every unvisited query and per-field missing/partial availability; no absent-record negative inference",
+        "Emit exact current connection payloads through existing coordinator connections stage; actual diagnostic proposal integration preserves uncertainty records verbatim without changing the planning model"
+      ],
+      "remaining_integration": [
+        "Joining method proposals and Joining engineering calculations now consume current connection evidence; remaining joining validation/tooling/handoff and other planning owners must preserve this evidence without rediscovery or candidate promotion",
+        "Production joining specification construction/validation remains with its owners; optional supplied review metadata is preserved provenance, not authenticated approval",
+        "Full real-input workflow/command service composition and industrial native/physical/end-to-end acceptance remain incomplete; generated STEP and synthetic native semantics do not establish those capabilities"
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "example_source_files": 2
+    },
+    "wi_proposals": {
+      "name": "Joining method proposals",
+      "path": "work_instruction/assembly_joining_proposals.py",
+      "category": "Joining engineering",
+      "status": "Unconfirmed joining and hardware drafts, current-BOM role evidence, version-bound consumer handoffs and coordinator integration implemented, independently reviewed and acceptance-tested; no validated specification or production approval",
+      "schema_version": "joining-method-proposals/1",
+      "implementation_revision": "wi-joining-method-proposals-1",
+      "documentation": "docs/JOINING_METHOD_PROPOSALS.txt",
+      "schema_index": "docs/JOINING_METHOD_PROPOSALS_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_assembly_joining_proposals.py",
+        "tests/test_wi_assembly_joining_proposals_contracts.py",
+        "tests/test_wi_assembly_joining_proposals_review.py"
+      ],
+      "test_result": {
+        "passed": 38,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Use current connection records and physical occurrence identities without CAD import or repeated geometric recognition",
+        "Reuse the fastener owner lexical classifier for exact scene-matched BOM descriptions; retain original rows, matching, source and classifier provenance as text hypotheses only",
+        "Require actual linked role evidence; preserve stale catalogue BOM associations, conflicting properties, ambiguous mappings and weak geometry/text without upgrading them",
+        "Emit unconfirmed mechanical-fastening alternatives only from qualified bolt/screw/nut roles plus relevant existing interface evidence; third hardware must have relevant edges to both members",
+        "Keep opposed coaxial cylindrical-fit hypotheses generic; no fit class, interference, torque, engagement, selected method or feasibility invented",
+        "Preserve full native multipart declarations, endpoint locations, original query answers, review overlays and source coverage; duplicate/reversed pair queries share a draft group",
+        "Retain physical repeated hardware and shared candidate claims with unresolved allocation rather than multiplying definitions or granting ownership",
+        "Carry native declarations outside queried pairs through every standalone consumer handoff as original unassigned evidence",
+        "Bind result reload, payloads and five consumer handoffs to current sources, settings, prepared BOM, connection report and implementation fingerprints",
+        "Deliver successful draft-generation payloads through the existing joining_proposals stage and optional joining dependency without model updates or engineering acceptance"
+      ],
+      "remaining_integration": [
+        "Joining engineering calculations now consumes exact current proposals and connection evidence; Joining tooling requirements, Joining specification validator and Joining specification handoff remain pending owners",
+        "Base planning input handoff and Base-to-prerequisite handoff will consume the version-bound drafts when implemented",
+        "Real-input service composition, native vendor-reader acceptance and physical/end-to-end work-instruction validation remain incomplete; fixture tests do not establish those capabilities"
+      ],
+      "exported_schemas": 3,
+      "examples": 1,
+      "example_source_files": 2
+    },
+    "joining_calculations": {
+      "name": "Joining engineering calculations",
+      "path": "joining_engineering_calculations.py",
+      "category": "Joining engineering",
+      "status": "Initial explicit-input bolted calculation methods implemented, tested and independently reviewed; candidate values only, no validated joining specification or physical acceptance",
+      "documentation": "docs/JOINING_ENGINEERING_CALCULATIONS.txt",
+      "schema_index": "docs/JOINING_ENGINEERING_CALCULATIONS_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_joining_engineering_calculations.py",
+        "tests/test_wi_joining_engineering_calculations_review.py",
+        "tests/test_wi_joining_calculations_contracts.py"
+      ],
+      "test_result": {
+        "passed": 73,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "scope": [
+        "Nominal effective torque/preload with supplied nut-factor and applicability bases",
+        "Closed linear-elastic axial bolt loading with supplied effective load fraction and explicit separation boundary",
+        "Average projected side and annular bearing pressure without inferred material capacity",
+        "Usable full-thread engagement against supplied applicable minimum; no stripping-strength claim",
+        "Current source/context/connection/proposal/settings/implementation fingerprints and exact physical parameter subjects",
+        "Original observations and supplied-versus-calculated discrepancies retained independently of numerical-roundoff diagnostics",
+        "Bounded evaluation with independent unresolved/unsupported/unevaluated jobs preserved",
+        "Immutable snapshot replay and complete original-evidence handoffs to validator and tooling owners"
+      ],
+      "remaining_integration": [
+        "Joining tooling requirements and Joining specification validator must consume these candidate outputs through their owners",
+        "Weld, adhesive, interference-fit, thread-stripping and unsupported range methods require separately qualified capabilities; no inferred settings or approval",
+        "Actual engineering evidence, real-input workflow composition and end-to-end physical/production acceptance remain required"
+      ],
+      "exported_schemas": 3,
+      "examples": 1
+    },
+    "wi_structural": {
+      "name": "Structural base candidates",
+      "path": "work_instruction/structural_base_planner.py",
+      "status": "implemented_and_independently_reviewed_for_documented_bounded_scope",
+      "documentation": "docs/STRUCTURAL_BASE_CANDIDATES.txt",
+      "contract_index": "docs/STRUCTURAL_BASE_CANDIDATES_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_structural_base_planner.py",
+        "tests/test_wi_planning_independent_regressions.py"
+      ],
+      "implementation_sha256": "a72a0fdb5e0e4eba795583a7d7f019059caac7af3c7be432dc92fd3528e040bf"
+    },
+    "wi_base": {
+      "name": "Base support and stability",
+      "path": "work_instruction/base_support_planner.py",
+      "status": "implemented_and_independently_reviewed_for_documented_bounded_scope",
+      "documentation": "docs/BASE_SUPPORT_AND_STABILITY.txt",
+      "contract_index": "docs/BASE_SUPPORT_AND_STABILITY_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_base_support_planner.py",
+        "tests/test_wi_planning_independent_regressions.py"
+      ],
+      "implementation_sha256": "360307bd10ac2c1361e5c45f9c7a39df2d94f4c91c861f29af3d1f89e1ee303c"
+    },
+    "wi_selection": {
+      "name": "Base selection",
+      "path": "work_instruction/base_selection.py",
+      "status": "implemented_and_independently_reviewed_for_documented_bounded_scope",
+      "documentation": "docs/BASE_SELECTION.txt",
+      "contract_index": "docs/BASE_SELECTION_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_base_selection.py",
+        "tests/test_wi_planning_independent_regressions.py"
+      ],
+      "implementation_sha256": "39bec24ce3b6d1219e98c080fdffd27a4a5c6a74256a6ac14d7d154def851214"
+    },
+    "wi_independent": {
+      "name": "Independent subassembly planning",
+      "path": "work_instruction/subassembly_planner.py",
+      "status": "implemented_and_independently_reviewed_for_documented_bounded_scope",
+      "documentation": "docs/INDEPENDENT_SUBASSEMBLY_PLANNING.txt",
+      "contract_index": "docs/INDEPENDENT_SUBASSEMBLY_PLANNING_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_subassembly_planner.py",
+        "tests/test_wi_planning_independent_regressions.py"
+      ],
+      "implementation_sha256": "c3e2e769acb3b31676f09505d550f3e481d3bd05187de5820a0c41dd4ac1d67e"
+    },
+    "wi_geometry_actions": {
+      "name": "Geometry-based action candidates",
+      "path": "work_instruction/geometry_actions.py",
+      "status": "implemented_and_independently_reviewed_for_documented_bounded_scope",
+      "documentation": "docs/GEOMETRY_ACTION_CANDIDATES.txt",
+      "contract_index": "docs/GEOMETRY_ACTION_CANDIDATES_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_geometry_actions.py",
+        "tests/test_wi_planning_independent_regressions.py"
+      ],
+      "implementation_sha256": "d205e7957d66e4f2aa3d5d7794598894dfa209f7a7ecc21317fed972006340f6"
+    },
+    "wi_attach": {
+      "name": "Subassembly mounting checks",
+      "path": "work_instruction/state_attachment_motion.py",
+      "status": "implemented within documented bounded scope; independent findings fixed and tested",
+      "scope": [
+        "Exact source-unit/build/target poses, rigid member relationships, bounded path",
+        "alternatives and separate original motion/support receipts implemented.",
+        "Unsupported transfer representations remain explicit; no state completion."
+      ],
+      "documentation": "docs/SUBASSEMBLY_MOUNTING_CHECKS.txt",
+      "artifact_index": "docs/SUBASSEMBLY_MOUNTING_CHECKS_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_validation_programs.py"
+      ],
+      "test_result": {
+        "shared_focused_suite_passed": 45,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "independent_review": "docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_21_25.txt"
+    },
+    "wi_state_support": {
+      "name": "State-specific support checks",
+      "path": "work_instruction/state_support_bridge.py",
+      "status": "implemented within documented bounded scope; independent findings fixed and tested",
+      "scope": [
+        "Exact state/group/phase adaptation reuses the sole base-support statics kernel.",
+        "Original calculations, assumptions, geometry/uncertainty and missing load-path",
+        "coverage preserved. Endpoint stability never certifies moving transfer."
+      ],
+      "documentation": "docs/STATE_SPECIFIC_SUPPORT_CHECKS.txt",
+      "artifact_index": "docs/STATE_SPECIFIC_SUPPORT_CHECKS_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_validation_programs.py"
+      ],
+      "test_result": {
+        "shared_focused_suite_passed": 45,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "independent_review": "docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_21_25.txt"
+    },
+    "wi_motion": {
+      "name": "Motion and tool-clearance engine",
+      "path": "work_instruction/assembly_motion_validator.py",
+      "status": "implemented within documented bounded scope; independent findings fixed and tested",
+      "scope": [
+        "Continuous qualified-box translation uses bounded relative swept-pair tests,",
+        "exact environment/path/phase bindings, separate clearance/uncertainty bases and",
+        "explicit final contact. General rotations and composed tool envelopes remain",
+        "unsupported; conservative overlap does not invent a physical collision."
+      ],
+      "documentation": "docs/MOTION_AND_TOOL_CLEARANCE_ENGINE.txt",
+      "artifact_index": "docs/MOTION_AND_TOOL_CLEARANCE_ENGINE_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_validation_programs.py"
+      ],
+      "test_result": {
+        "shared_focused_suite_passed": 45,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "independent_review": "docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_21_25.txt"
+    },
+    "wi_native": {
+      "name": "Validation evidence verification",
+      "path": "work_instruction/native_validation_evidence.py",
+      "status": "implemented within documented bounded scope; independent findings fixed and tested",
+      "scope": [
+        "Original payload/receipt/artifact integrity, exact method/dependency/path scope",
+        "and applicability/coverage verification implemented. Typed authoritative reports",
+        "reject contradictory aggregate passes and malformed metadata; no physics replay."
+      ],
+      "documentation": "docs/VALIDATION_EVIDENCE_VERIFICATION.txt",
+      "artifact_index": "docs/VALIDATION_EVIDENCE_VERIFICATION_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_validation_programs.py"
+      ],
+      "test_result": {
+        "shared_focused_suite_passed": 45,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "independent_review": "docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_21_25.txt"
+    },
+    "wi_review": {
+      "name": "Whole-plan coverage validation",
+      "path": "work_instruction/assembly_plan_validation.py",
+      "status": "implemented within documented bounded scope; independent findings fixed and tested",
+      "scope": [
+        "Exact candidate/state-owner history, whole inventory, detailed goals and",
+        "requirement fingerprint/owner/due-step coverage implemented. Future action and",
+        "prerequisite obligations remain explicit, without claiming observed execution.",
+        "Changed engineering inputs invalidate saved coverage; release remains false."
+      ],
+      "documentation": "docs/WHOLE_PLAN_COVERAGE_VALIDATION.txt",
+      "artifact_index": "docs/WHOLE_PLAN_COVERAGE_VALIDATION_INDEX.json",
+      "acceptance_tests": [
+        "tests/test_wi_validation_programs.py"
+      ],
+      "test_result": {
+        "shared_focused_suite_passed": 45,
+        "failed": 0,
+        "warnings_as_errors": true
+      },
+      "independent_review": "docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_21_25.txt"
+    }
+  },
+  "next_program": {
+    "name": "Joining tooling requirements",
+    "path": "joining_tooling_requirements.py",
+    "category": "Joining engineering",
+    "status": "Next dependency-ready program"
+  },
+  "upstream_policy": "Do not modify existing upstream programs or main run_workflow.py; new consumers use adapters and the existing unit library.",
+  "source_implementation_policy": "No source copied from the legacy work_instruction package.",
+  "end_to_end_runtime_status": "Joining engineering calculations initial bolted scope is available in addition to previously listed owners. Joining tooling requirements is next. Remaining owners, integrations and real-input/physical/end-to-end acceptance are incomplete.",
+  "upstream_integrity_verification": {
+    "date": "2026-11-26",
+    "baseline": "COPY_MANIFEST.json",
+    "copied_files_checked": 177,
+    "copied_files_matching": 177,
+    "original_source_files_matching": 177,
+    "original_source": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\Gigafactory Work Instructions",
+    "current_comparison_directory": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\giga factory 6\\After work\\all finding fixed - H.M",
+    "copied_python_files_checked": 123,
+    "copied_python_files_matching_comparison": 123,
+    "historical_path_note": "The exact prior all finding directory is not currently present. Current byte comparisons use all finding fixed - H.M, not a claim about unavailable historical contents.",
+    "main_run_workflow_unchanged": true,
+    "scope": "Hash comparison of upstream files; this is an integrity check, not a new full upstream regression run."
+  },
+  "focused_work_instruction_tests": {
+    "passed": 760,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "breakdown": {
+      "assembly_foundation": 61,
+      "assembly_extensions": 175,
+      "planning_settings": 79,
+      "measurement_boundary": 107,
+      "requirements_boundary": 89,
+      "run_records": 83,
+      "work_instruction_workflow": 63,
+      "assembly_planning_coordinator": 103
+    },
+    "python": "3.12.7",
+    "pydantic": "2.10.4"
+  },
+  "focused_reconciliation_regression_tests": {
+    "passed": 35,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "path": "tests/test_routing_requirements.py"
+  },
+  "latest_combined_acceptance": {
+    "passed": 795,
+    "failed": 0,
+    "skipped": 0,
+    "warnings_as_errors": true,
+    "scope": "760 WI/reporting tests and 35 unchanged upstream reconciliation tests; not the complete application/CAD suite",
+    "runs": {
+      "existing_focused_tests": 692,
+      "assembly_planning_coordinator": 103
+    }
+  },
+  "correctness_review_fix": {
+    "date": "2026-11-26",
+    "scope": [
+      "Final output gates retain established requirements from blocked owners while preserving future execution conditions.",
+      "Resume bypasses output reuse and requires exact owner consumption confirmation; CAD forwards its existing original-owner confirmation during planning.",
+      "Candidate catalogue validation rejects unknown joint, occurrence, group and action goal identities."
+    ],
+    "regression_tests": "tests/test_wi_correctness_regressions.py",
+    "new_test_cases": 21,
+    "before_fix": "Eight defect cases failed and one positive control passed before implementation changes.",
+    "affected_acceptance": {
+      "passed": 423,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "21 new regressions plus 236 contract, 63 workflow and 103 CAD-coordinator tests; specialist owner doubles, not physical CAD validation."
+    },
+    "deferred": "Diagnostic forwarding remains deferred; run_records.py was not changed.",
+    "compatibility": "wi-plan-2 adds optional OwnerResult.consumed_resume. Resume owners must confirm exact checkpoint consumption. Persisted earlier workflow fingerprints are not silently migrated; use a fresh run if they no longer match.",
+    "upstream_policy": "Only listed work-instruction modules, tests, generated schemas and documentation delivered; no upstream programs or main run_workflow changes.",
+    "baseline_note": "The existing 795-test combined acceptance entry records the earlier full baseline; this fix reran the affected 423-test selection."
+  },
+  "diagnostic_proposal_initial_acceptance": {
+    "date": "2026-11-26",
+    "passed": 569,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "68 proposal tests, 236 shared-contract tests, 79 settings tests, 83 run-record tests and 103 CAD-coordinator tests; not the complete application/CAD-kernel suite."
+  },
+  "diagnostic_proposal_review_fix": {
+    "date": "2026-11-26",
+    "implementation_revision": "wi-auto-2",
+    "scope": [
+      "Reject stale or unrelated envelope evidence at the CAD binding; accept exact current scene/model handoff references.",
+      "Retain partial proposal output and final engine event when the motion callback raises KeyboardInterrupt; in-flight evaluations remain unknown."
+    ],
+    "regression_tests": "tests/test_wi_cad_sequence_proposal_regressions.py",
+    "new_test_cases": 11,
+    "before_fix": "Eight defect cases failed and three current-evidence controls passed before implementation changes.",
+    "compatibility": "No schema shape changes. Regenerate earlier proposal results rather than silently migrating their implementation bindings.",
+    "application_scope": "Only work_instruction/cad_sequence_proposal.py changed; upstream programs, main run_workflow.py and deferred diagnostic forwarding remain unchanged."
+  },
+  "latest_affected_acceptance": {
+    "date": "2026-11-27",
+    "passed": 259,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "Focused numerical/current-binding/independent/portable tests plus existing shared measurements and settings suites; synthetic engineering input fixtures do not establish real-joint applicability",
+    "test_suites": [
+      "tests/test_wi_joining_engineering_calculations.py",
+      "tests/test_wi_joining_engineering_calculations_review.py",
+      "tests/test_wi_joining_calculations_contracts.py",
+      "tests/test_wi_assembly_measurements.py",
+      "tests/test_wi_planning_settings.py"
+    ],
+    "run_accounting": {
+      "main": 49,
+      "independent": 20,
+      "portable": 4,
+      "affected": 186
+    },
+    "application_files": [
+      "joining_engineering_calculations.py"
+    ],
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "status": "fixes_verified_and_accepted",
+      "fixes": [
+        "Explicit unsupported method capability instead of hiding it as unresolved mechanical selection",
+        "Do not accept a floating cancellation residual as evidence that an exactly separated joint remains closed",
+        "Preserve unresolved numerical boundaries when unit-conversion roundoff cannot establish engagement shortfall, positive bearing area or axial separation state"
+      ]
+    },
+    "upstream_policy": "Upstream programs, main run_workflow.py, existing application modules and frozen mindmap unchanged",
+    "installation_status": "installed_and_verified",
+    "installed_verification": {
+      "passed": 12,
+      "failed": 0,
+      "files_verified": 567,
+      "new_files": 10,
+      "unchanged_prior_files": 555,
+      "status_files_updated": 2
+    }
+  },
+  "cad_proposal_command_initial_acceptance": {
+    "date": "2026-11-26",
+    "passed": 302,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "116 command/proposal tests after final version/publication changes, plus 186 unchanged coordinator/run-record tests from the affected suite. Explicit owner doubles, not CAD-kernel/physical acceptance.",
+    "runs": {
+      "final_command_and_proposal": 116,
+      "unchanged_coordinator_and_run_records": 186
+    },
+    "application_files": [
+      "run_cad_assembly_proposal.py",
+      "work_instruction/cad_sequence_proposal.py"
+    ],
+    "upstream_policy": "No upstream programs, main run_workflow.py, shared reporter or existing coordinator code changed."
+  },
+  "cad_proposal_command_review_fix": {
+    "date": "2026-11-26",
+    "implementation_revision": "wi-auto-cli-2",
+    "scope": [
+      "Guard final rendering, serialization and journal/publication work; retain completed records with failed/cancelled outcomes and one bounded fallback publication.",
+      "Validate command-result context against the full request, original source bindings, resolved settings and captured-input metadata, including blocked results."
+    ],
+    "regression_tests": "tests/test_wi_cad_proposal_command_regressions.py",
+    "new_test_cases": 18,
+    "before_fix": "The initial 16-case regression selection reproduced 15 failures and passed one valid-record control; two additional persistent-failure checks were added during the fix.",
+    "compatibility": "Command schema shapes are unchanged. Valid earlier command records remain readable; stale mixed bindings are rejected.",
+    "application_scope": "Only run_cad_assembly_proposal.py changed. Proposal engine, shared reporter, coordinators, upstream programs and main run_workflow.py remain unchanged.",
+    "affected_acceptance": {
+      "date": "2026-11-26",
+      "passed": 138,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "18 new regression cases, 37 existing command tests and 83 unchanged run-record tests. Uses real coordinator/engine contracts with explicit domain-owner doubles, not native CAD-kernel acceptance.",
+      "runs": {
+        "command_regressions": 18,
+        "existing_command": 37,
+        "run_records": 83
+      },
+      "application_files": [
+        "run_cad_assembly_proposal.py"
+      ],
+      "upstream_policy": "No upstream programs, main run_workflow.py, proposal engine, shared reporter or existing coordinator code changed."
+    }
+  },
+  "manual_worksheet_service_initial_acceptance": {
+    "date": "2026-11-26",
+    "passed": 203,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "57 manual-service tests plus 63 existing workflow and 83 existing run-record tests. Explicit graph/conversion/rendering owner doubles; not native CAD or physical acceptance.",
+    "runs": {
+      "manual_worksheet_service": 57,
+      "work_instruction_workflow": 63,
+      "run_records": 83
+    },
+    "application_files": [
+      "work_instruction/manual_assembly_service.py"
+    ],
+    "upstream_policy": "No upstream programs, main run_workflow.py, existing work-instruction modules or frozen mindmap changed."
+  },
+  "manual_worksheet_service_review_fix": {
+    "date": "2026-11-26",
+    "implementation_revision": "wi-manual-service-2",
+    "scope": [
+      "Check generated converter recipe origin and exact worksheet reference before the existing workflow consumes it for illustration, rendering or publication.",
+      "Retain completed proposal/recipe/owner reports and publish a cancelled diagnostic outcome when final request-file verification is interrupted."
+    ],
+    "regression_tests": "tests/test_wi_manual_assembly_service_regressions.py",
+    "new_test_cases": 8,
+    "before_fix": "Seven defect cases reproduced the gaps; one valid-origin control passed. The uncaught-interruption case was rerun with a test failure boundary after its initial pytest interruption.",
+    "compatibility": "Schema shapes and valid input records remain unchanged. Guarded converter revision changes generation invocation identity; use an explicit new workflow run ID for earlier generation runs.",
+    "application_scope": "Only work_instruction/manual_assembly_service.py changed. Existing workflow, reporting, upstream programs and main run_workflow.py remain unchanged."
+  },
+  "operation_context_normalizer_initial_acceptance": {
+    "date": "2026-11-26",
+    "passed": 250,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "60 focused operation-context tests, 107 existing measurement tests and 83 existing run-record tests. Real workflow and reporter integration use explicit source/domain fixtures; no engineering, safety or native CAD acceptance is claimed.",
+    "runs": {
+      "operation_context": 60,
+      "assembly_measurements": 107,
+      "run_records": 83
+    },
+    "application_files": [
+      "operation_context.py"
+    ],
+    "upstream_policy": "No upstream programs, main run_workflow.py, existing workflow, shared unit/reporting code or frozen mindmap changed."
+  },
+  "operation_context_normalizer_review_fix": {
+    "date": "2026-11-26",
+    "implementation_revision": "wi-operation-context-2",
+    "scope": [
+      "Compare projected canonical inputs and action/dependency references with the current concrete catalogue in workflow dependencies, including recipe handoffs; reject stale/missing/mismatched authority and invented identity inventories.",
+      "Compare quantities with a bounded eight-ULP conversion-roundoff allowance across units; preserve exact same-declared-unit values, quantity meaning, original evidence and genuine differences, checking all claim pairs."
+    ],
+    "regression_tests": "tests/test_wi_operation_context_regressions.py",
+    "new_test_cases": 27,
+    "before_fix": "The initial 25-case regression selection produced 17 failures and 8 passing controls before application changes; two route-identity bypass checks were then added.",
+    "compatibility": "Record shapes and input schemas are unchanged. The result implementation revision and result schema now identify version 2. Recompute version-1 results instead of relabeling their validation/comparison provenance.",
+    "test_fixture_change": "The existing later-context workflow fixture now supplies its actual current catalogue/action reference at the readiness boundary.",
+    "affected_acceptance": {
+      "date": "2026-11-26",
+      "passed": 277,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "27 focused regressions, 60 existing operation-context tests, 107 measurement tests and 83 run-record tests. Uses real workflow/reporting contracts with explicit source/domain fixtures; no physical or safety acceptance is claimed.",
+      "runs": {
+        "operation_context_regressions": 27,
+        "existing_operation_context": 60,
+        "assembly_measurements": 107,
+        "run_records": 83
+      },
+      "application_files": [
+        "operation_context.py"
+      ],
+      "upstream_policy": "Upstream programs, main run_workflow.py, shared units, existing workflow/reporting implementation and frozen mindmap unchanged."
+    }
+  },
+  "workplace_and_exposure_context_initial_acceptance": {
+    "date": "2026-11-26",
+    "passed": 375,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "98 focused workplace-context tests, 87 existing operation-context tests/regressions, 107 measurement tests and 83 run-record tests. Real workflow/reporting contracts use explicit source/domain fixtures. No live site, personnel authentication, exposure/physical or safety acceptance is claimed.",
+    "runs": {
+      "workplace_context": 98,
+      "operation_context": 60,
+      "operation_context_regressions": 27,
+      "assembly_measurements": 107,
+      "run_records": 83
+    },
+    "application_files": [
+      "workplace_context.py"
+    ],
+    "upstream_policy": "No upstream programs, main run_workflow.py, existing operation/workflow/unit/reporting implementations or frozen mindmap changed."
+  },
+  "workplace_and_exposure_context_review_fix": {
+    "date": "2026-11-26",
+    "workflow_scope_revision": "station-scope-1",
+    "scope": [
+      "Validate exact station identity and any supplied phase against the same current operation declaration for station-level workflow requests, including when no task ID is supplied."
+    ],
+    "preserved_behavior": [
+      "Matching stations accept an omitted optional phase without inventing a task.",
+      "Site-wide context remains supported; early station context may precede known operation station/phase facts.",
+      "Known contradictions are rejected in early and later rounds; later rounds with a supplied operation result cannot claim a match to unknown station/requested phase."
+    ],
+    "regression_tests": "tests/test_wi_workplace_context_regressions.py",
+    "new_test_cases": 19,
+    "before_fix": "Eight defect cases failed and eleven valid-scope/early/site-wide control cases passed before the application change.",
+    "compatibility": "Record schemas, normalization implementation revision and valid supplied-fact results remain unchanged. Workflow binding identity now includes station-scope-1 so prior workflow outputs are rechecked.",
+    "affected_acceptance": {
+      "date": "2026-11-26",
+      "passed": 204,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "19 station-scope regressions, 98 existing workplace-context tests and 87 existing operation-context tests/regressions. Uses real workflow contracts with explicit source/domain fixtures; no physical/safety or live-site acceptance is claimed.",
+      "runs": {
+        "workplace_scope_regressions": 19,
+        "existing_workplace_context": 98,
+        "operation_context": 60,
+        "operation_context_regressions": 27
+      },
+      "application_files": [
+        "workplace_context.py"
+      ],
+      "upstream_policy": "No upstream programs, main run_workflow.py, existing workflow, operation, measurement or reporting implementation, or frozen mindmap changed."
+    }
+  },
+  "handling_tooling_and_fixture_context_initial_acceptance": {
+    "date": "2026-11-26",
+    "passed": 404,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "93 handling tests, 117 workplace tests/regressions, 87 operation tests/regressions and 107 measurement tests. Actual shared/workflow contracts with explicit synthetic source/domain fixtures; no device suitability, native CAD, physical, live-site or regulatory acceptance is claimed.",
+    "runs": {
+      "handling_fixture_context": 93,
+      "workplace_context": 117,
+      "operation_context": 87,
+      "assembly_measurements": 107
+    },
+    "application_files": [
+      "handling_fixture_context.py"
+    ],
+    "upstream_policy": "Only the new handling module and its tests/contracts/docs were added. No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "handling_tooling_and_fixture_context_review_fix": {
+    "date": "2026-11-26",
+    "changes": [
+      "Bind load occurrences to both current operation and canonical-action physical targets. Support explicit whole-subassembly relationships and group/joint member mappings; reject contradictory scope and keep missing source mappings unresolved.",
+      "Compare company thresholds with exact original values for matching declared units and at most eight floating-point spacings for cross-unit conversion noise. No engineering tolerance or rewritten measurements."
+    ],
+    "regression_tests": "tests/test_wi_handling_fixture_context_regressions.py",
+    "new_test_cases": 28,
+    "before_fix": "10 defect cases failed and 18 valid-scope/equivalent-unit/real-difference controls passed before the application changes.",
+    "compatibility": "Request schema and existing synthetic example unchanged. Result/workflow implementation revision advanced to wi-handling-fixture-context-2; revision-1 handling results must be recomputed under the corrected checks.",
+    "affected_acceptance": {
+      "date": "2026-11-26",
+      "passed": 432,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "28 new handling correctness regressions, 93 existing handling tests, 117 workplace tests/regressions, 87 operation tests/regressions and 107 measurement tests. Actual shared/workflow contracts with synthetic source/domain evidence; no physical or live-site acceptance claimed.",
+      "runs": {
+        "handling_correctness_regressions": 28,
+        "existing_handling_context": 93,
+        "workplace_context": 117,
+        "operation_context": 87,
+        "assembly_measurements": 107
+      },
+      "application_files": [
+        "handling_fixture_context.py"
+      ],
+      "upstream_policy": "No upstream program, main run_workflow.py, other work-instruction application program or frozen mindmap changed."
+    }
+  },
+  "safety_sources_and_rule_registry_initial_acceptance": {
+    "date": "2026-11-26",
+    "passed": 338,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "85 new safety registry tests plus existing Assembly planning coordinator, Run records and diagnostic reporting, and Assembly measurements suites. Actual immutable/workflow contracts with synthetic source evidence; no real legal, physical or live-site acceptance claimed.",
+    "test_suites": [
+      "tests/test_wi_safety_rule_registry.py",
+      "tests/test_wi_workflow.py",
+      "tests/test_wi_run_records.py",
+      "tests/test_wi_assembly_measurements.py"
+    ],
+    "application_files": [
+      "safety_rule_registry.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing work-instruction application program or frozen mindmap changed."
+  },
+  "safety_sources_and_rule_registry_review_fix": {
+    "date": "2026-11-26",
+    "changes": [
+      "Separate review eligibility from approval completeness: valid scoped rejections and change requests remain effective with limitations or incomplete approval checks; opposing approvals cannot hide them.",
+      "Allow a strictly later archive after consistent supersession or withdrawal, retaining all history and replacement references. Competing replacements and ambiguous lifecycle ordering still require review."
+    ],
+    "regression_tests": "tests/test_wi_safety_rule_registry_regressions.py",
+    "new_test_cases": 34,
+    "before_fix": "24 defect cases and the revision-2 compatibility assertion failed; 9 controls passed before application changes.",
+    "compatibility": "Request schema and synthetic example unchanged. Snapshot/workflow implementation revision advanced to wi-safety-rule-registry-2; revision-1 snapshots require recomputation before current use. Historical artifacts remain preserved.",
+    "affected_acceptance": {
+      "date": "2026-11-26",
+      "passed": 202,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "34 focused review/lifecycle regressions, 85 existing safety registry tests (including workflow binding and schema checks), and 83 Run records and diagnostic reporting tests. Synthetic source evidence only.",
+      "test_suites": [
+        "tests/test_wi_safety_rule_registry_regressions.py",
+        "tests/test_wi_safety_rule_registry.py",
+        "tests/test_wi_run_records.py"
+      ],
+      "application_files": [
+        "safety_rule_registry.py"
+      ],
+      "upstream_policy": "No upstream program, main run_workflow.py, other work-instruction application program or frozen mindmap changed."
+    }
+  },
+  "safety_applicability_and_controls_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 641,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "114 Safety applicability and controls tests with actual context/registry/shared/workflow contracts, plus 527 existing registry, handling, workplace, operation and run-record tests. Synthetic source and specialist evidence; no live-site, legal or physical acceptance claimed.",
+    "runs": {
+      "safety_applicability_and_controls": 114,
+      "safety_sources_and_rule_registry": 119,
+      "handling_tooling_and_fixture_context": 121,
+      "workplace_and_exposure_context": 117,
+      "operation_context_normalizer": 87,
+      "run_records_and_diagnostic_reporting": 83
+    },
+    "test_suites": [
+      "tests/test_wi_safety_applicability.py",
+      "tests/test_wi_safety_rule_registry.py",
+      "tests/test_wi_safety_rule_registry_regressions.py",
+      "tests/test_wi_handling_fixture_context.py",
+      "tests/test_wi_handling_fixture_context_regressions.py",
+      "tests/test_wi_workplace_context.py",
+      "tests/test_wi_workplace_context_regressions.py",
+      "tests/test_wi_operation_context.py",
+      "tests/test_wi_operation_context_regressions.py",
+      "tests/test_wi_run_records.py"
+    ],
+    "application_files": [
+      "osha_safety_bridge.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing work-instruction application program or frozen mindmap changed."
+  },
+  "safety_applicability_and_controls_review_fix": {
+    "date": "2026-11-27",
+    "changes": [
+      "Require original receipt assessed_phases and retain them in evidence outcomes. Each evidence definition must cover every required phase; current separate receipts may jointly cover both. Expanding an obligation never expands old evidence.",
+      "Match both source and rule site restrictions to the actual current workplace task site. A multi-site registry is not a task-site substitute; a missing actual site remains unresolved for site-restricted sources/rules."
+    ],
+    "regression_tests": "tests/test_wi_safety_applicability_regressions.py",
+    "new_test_cases": 27,
+    "before_fix": "The initial 14 regression cases produced 10 defect failures and 4 passing controls before application changes. Additional cases validate explicit/split phase evidence, legacy inputs, validity and workflow handoffs.",
+    "compatibility": "Schema family remains safety-applicability/1 with additive assessed_phases input/output fields. Missing input phases default to empty and cannot verify an obligation. Result/workflow implementation revision is wi-safety-applicability-2; revision-1 results require recomputation. Historical evidence is not rewritten.",
+    "affected_acceptance": {
+      "date": "2026-11-27",
+      "passed": 343,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "27 focused phase/site regressions, 114 existing Safety applicability and controls tests, 119 safety registry tests and 83 run-record tests. Actual immutable/workflow contracts with synthetic evidence.",
+      "runs": {
+        "safety_correctness_regressions": 27,
+        "existing_safety_applicability": 114,
+        "safety_rule_registry": 119,
+        "run_records": 83
+      },
+      "test_suites": [
+        "tests/test_wi_safety_applicability_regressions.py",
+        "tests/test_wi_safety_applicability.py",
+        "tests/test_wi_safety_rule_registry.py",
+        "tests/test_wi_safety_rule_registry_regressions.py",
+        "tests/test_wi_run_records.py"
+      ],
+      "application_files": [
+        "osha_safety_bridge.py"
+      ],
+      "upstream_policy": "No upstream program, main run_workflow.py, other work-instruction application program or frozen mindmap changed."
+    }
+  },
+  "cad_intake_and_geometry_validation_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 502,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "76 focused intake tests using actual generated STL bytes and explicitly synthetic native reports, plus 426 existing shared contracts, measurement and reporting tests. No real native import acceptance claimed.",
+    "runs": {
+      "cad_intake_and_geometry_validation": 76,
+      "assembly_data_contracts": 236,
+      "measurements_and_unit_conversion": 107,
+      "run_records_and_diagnostic_reporting": 83
+    },
+    "test_suites": [
+      "tests/test_wi_cad_intake_validation.py",
+      "tests/test_wi_assembly_contracts.py",
+      "tests/test_wi_complete_contracts.py",
+      "tests/test_wi_assembly_measurements.py",
+      "tests/test_wi_run_records.py"
+    ],
+    "application_files": [
+      "cad_intake_validation.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing work-instruction application program or frozen mindmap changed."
+  },
+  "cad_intake_and_geometry_validation_review_fix": {
+    "date": "2026-11-27",
+    "changes": [
+      "Use exact integer cross products for the parsed finite coordinates to detect zero-area STL facets without normalization rounding, overflow, underflow or an invented geometric tolerance.",
+      "Merge unresolved dependency declarations with one consistent explicit target from caller, shared-source or reader evidence. Preserve original declarations; reject distinct known targets and retain missing/unavailable target gaps."
+    ],
+    "regression_tests": "tests/test_wi_cad_intake_validation_regressions.py",
+    "new_test_cases": 28,
+    "before_fix": "The initial 27 regressions produced 17 defect failures and 10 passing controls before application changes. A revision-2 snapshot compatibility test was added after the fixes.",
+    "compatibility": "Request and inspection-report schemas and examples unchanged. IntakeResult implementation revision advanced to wi-cad-intake-validation-2; revision-1 result snapshots require recomputation for current handoff. Historical artifacts are not rewritten.",
+    "affected_acceptance": {
+      "date": "2026-11-27",
+      "passed": 104,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "28 focused correctness/snapshot regressions and 76 existing intake tests. Actual ASCII/binary STL byte checks; explicit synthetic native-reader reports for dependency reconciliation.",
+      "test_suites": [
+        "tests/test_wi_cad_intake_validation_regressions.py",
+        "tests/test_wi_cad_intake_validation.py"
+      ],
+      "application_files": [
+        "cad_intake_validation.py"
+      ],
+      "upstream_policy": "No upstream program, main run_workflow.py, other work-instruction application program or frozen mindmap changed."
+    }
+  },
+  "native_cad_format_adapters_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 254,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "67 focused adapter registry/execution tests with explicitly synthetic provider outputs, 104 actual intake/correctness tests and 83 existing run-record tests. No real native CAD import acceptance claimed.",
+    "runs": {
+      "native_cad_format_adapters": 67,
+      "cad_intake_and_geometry_validation": 104,
+      "run_records_and_diagnostic_reporting": 83
+    },
+    "test_suites": [
+      "tests/test_wi_cad_format_adapters.py",
+      "tests/test_wi_cad_intake_validation.py",
+      "tests/test_wi_cad_intake_validation_regressions.py",
+      "tests/test_wi_run_records.py"
+    ],
+    "application_files": [
+      "cad_format_adapters.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing work-instruction application program or frozen mindmap changed."
+  },
+  "native_cad_format_adapters_review_fix": {
+    "date": "2026-11-27",
+    "changes": [
+      "Reject not_present for declared mates or the assembly tree when the semantic report retains corresponding mate or occurrence identities. Keep partial/not_assessed evidence and legitimate absence valid; apply the same validation to snapshots.",
+      "Run geometry only when the registered capability supports it. Unsupported geometry needs no callback or conversion permission and leaves an explicit unsupported outcome with retained semantics. A missing supported geometry callback fails at that phase after preserving successful semantic extraction."
+    ],
+    "regression_tests": "tests/test_wi_cad_format_adapters_regressions.py",
+    "new_test_cases": 31,
+    "before_fix": "The initial 24 regression cases exposed 13 failures and 11 passing controls. The two absence cases were separately confirmed to accept contradictory not_present claims before application changes. Seven additional snapshot/phase validation cases were added.",
+    "existing_test_correction": "The genuine-absence positive fixture now removes the known mate identity as well as decoded mate records. Its previous contradictory case is explicitly rejected by the new regressions.",
+    "compatibility": "Request and provider report schemas and examples are unchanged. AdapterResult implementation revision is now wi-cad-format-adapters-2; revision-1 result snapshots require recomputation for current use. Historical artifacts are not rewritten.",
+    "affected_acceptance": {
+      "date": "2026-11-27",
+      "passed": 98,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "31 focused source-absence/capability/snapshot regressions and 67 existing adapter tests, using actual intake contracts and explicitly synthetic providers. No real vendor-reader acceptance claimed.",
+      "test_suites": [
+        "tests/test_wi_cad_format_adapters_regressions.py",
+        "tests/test_wi_cad_format_adapters.py"
+      ],
+      "application_files": [
+        "cad_format_adapters.py"
+      ],
+      "upstream_policy": "No upstream program, main run_workflow.py, other work-instruction application program or frozen mindmap changed."
+    }
+  },
+  "assembly_structure_and_part_identity_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 390,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "56 focused structure tests, 98 current adapter tests and 236 shared-contract tests. Explicitly synthetic native reports with real shared contracts, world-transform arithmetic and source/artifact hash validation; no real vendor-reader acceptance claimed.",
+    "runs": {
+      "assembly_structure_and_part_identity": 56,
+      "native_cad_format_adapters": 98,
+      "assembly_data_contracts": 236
+    },
+    "test_suites": [
+      "tests/test_wi_cad_assembly_structure.py",
+      "tests/test_wi_cad_format_adapters.py",
+      "tests/test_wi_cad_format_adapters_regressions.py",
+      "tests/test_wi_assembly_contracts.py",
+      "tests/test_wi_complete_contracts.py"
+    ],
+    "application_files": [
+      "cad_assembly_structure.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing work-instruction application program or frozen mindmap changed."
+  },
+  "assembly_structure_and_part_identity_review_fix": {
+    "date": "2026-11-27",
+    "changes": [
+      "Compose validated rigid rotation and translation directly; exclude tolerated homogeneous-row roundoff from the arithmetic and emit the exact affine row in derived world poses. Preserve source and registration poses and existing validation/overflow behavior.",
+      "Compute one request reference per reconstruction and reuse it for all diagnostics, preserving every warning and avoiding a full-input hash for every occurrence issue."
+    ],
+    "regression_tests": "tests/test_wi_cad_assembly_structure_regressions.py",
+    "new_test_cases": 18,
+    "before_fix": "The initial 17 regressions exposed 13 failures and passed 4 controls before code changes. An implementation-revision compatibility regression was added with the fix.",
+    "compatibility": "Only the result implementation revision changed to wi-cad-assembly-structure-2. Revision-1 results require recomputation for current use; historical artifacts are not rewritten. Input/identity schemas, source identities and the example remain unchanged.",
+    "performance_check": {
+      "scope": "Same synthetic 200-occurrence missing-placement case from the review; one observed run per version, not a timing assertion or a production benchmark",
+      "before_seconds": 5.907,
+      "after_seconds": 0.305,
+      "retained_diagnostics": 407,
+      "deterministic_regression": "Public build and reload bound the number of request-reference calculations for 1 and 32 occurrences and verify all findings retain the exact request/occurrence bindings."
+    },
+    "affected_acceptance": {
+      "date": "2026-11-27",
+      "passed": 74,
+      "failed": 0,
+      "warnings_as_errors": true,
+      "scope": "18 focused regressions and all 56 existing structure tests. Real shared contracts, matrix arithmetic and source-byte handoffs with explicitly synthetic native reports; no real vendor-reader acceptance claimed.",
+      "test_suites": [
+        "tests/test_wi_cad_assembly_structure_regressions.py",
+        "tests/test_wi_cad_assembly_structure.py"
+      ],
+      "application_files": [
+        "cad_assembly_structure.py"
+      ],
+      "upstream_policy": "No upstream program, main run_workflow.py, other work-instruction application program or frozen mindmap changed."
+    }
+  },
+  "cad_metadata_and_pmi_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 238,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "51 metadata tests, 98 current adapter tests and 89 existing requirements tests. Real immutable/evidence/source-byte contracts with explicitly synthetic native reports; no vendor CAD acceptance claimed.",
+    "runs": {
+      "cad_metadata_and_pmi": 51,
+      "native_cad_format_adapters": 98,
+      "part_requirements_and_evidence_reconciliation": 89
+    },
+    "test_suites": [
+      "tests/test_wi_cad_metadata_pmi.py",
+      "tests/test_wi_cad_format_adapters.py",
+      "tests/test_wi_cad_format_adapters_regressions.py",
+      "tests/test_wi_assembly_requirements.py"
+    ],
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "outcome": "no_actionable_findings",
+      "scope": "Frozen bubble/links, staged application and tests; independently reran 50 focused cases and checked stale verification hashes and separate-subject alternatives before the final schema/example acceptance."
+    },
+    "application_files": [
+      "cad_metadata_pmi.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "automatic_build_review_cycle": {
+    "goal": "Complete all remaining work-instruction mindmap programs",
+    "status": "active",
+    "reviewer": "work_instruction_cycle",
+    "cycle": [
+      "build scoped bubble",
+      "focused tests",
+      "independent review",
+      "fix demonstrated gaps",
+      "affected tests and re-review",
+      "install verified changes and update status",
+      "next dependency-ready bubble"
+    ],
+    "last_completed_bubble": "joining_calculations",
+    "next_bubble": "joining_tooling",
+    "policy": "Use exact names and frozen responsibilities; no artificial gap quota, unnecessary refactors, upstream/main run_workflow changes or unsupported acceptance claims."
+  },
+  "part_list_and_descriptions_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 198,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "73 catalogue tests (62 initial including schemas/example, 11 independent-review regressions), 74 current structure tests and 51 metadata tests. Actual shared contracts/byte checks with synthetic native/interpreter reports; no real vendor/kernel acceptance claimed.",
+    "runs": {
+      "part_list_and_descriptions": 73,
+      "assembly_structure_and_part_identity": 74,
+      "cad_metadata_and_pmi": 51
+    },
+    "test_suites": [
+      "tests/test_wi_cad_part_catalog.py",
+      "tests/test_wi_cad_part_catalog_regressions.py",
+      "tests/test_wi_cad_assembly_structure.py",
+      "tests/test_wi_cad_assembly_structure_regressions.py",
+      "tests/test_wi_cad_metadata_pmi.py"
+    ],
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "initial_findings": 2,
+      "outcome": "demonstrated_gaps_fixed_and_re_reviewed",
+      "fixes": [
+        "Enforce converted-artifact entity scope when attaching geometry to a definition",
+        "Reject contradictory overlapping current metadata and catalogue source/evidence bindings"
+      ],
+      "regression_evidence": "Before the fixes: 7 failures and 4 controls passed. After the fixes: all 11 regressions passed, independently rerun by the reviewer; no further actionable findings."
+    },
+    "application_files": [
+      "cad_part_catalog.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "part_and_assembly_features_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 268,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "197 affected tests (50 new feature-owner/integration/regression tests, 73 catalogue, 74 structure), plus 71 unchanged real-kernel recognizer/interpreter baseline tests. Real generated STEP and geometry computations; native semantic fixtures remain synthetic.",
+    "runs": {
+      "part_and_assembly_features": 50,
+      "part_list_and_descriptions": 73,
+      "assembly_structure_and_part_identity": 74,
+      "existing_cad_kernel_baseline": 71
+    },
+    "test_suites": [
+      "tests/test_wi_cad_feature_recognition.py",
+      "tests/test_wi_cad_feature_recognition_regressions.py",
+      "tests/test_wi_cad_part_catalog.py",
+      "tests/test_wi_cad_part_catalog_regressions.py",
+      "tests/test_wi_cad_assembly_structure.py",
+      "tests/test_wi_cad_assembly_structure_regressions.py",
+      "tests/test_universal_cad_interpreter.py",
+      "tests/test_cad_hole_recognition.py",
+      "tests/test_cad_surface_features.py",
+      "tests/test_cad_external_forms.py",
+      "tests/test_cad_coverage_channels.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "pydantic": "2.10.4",
+      "pytest": "8.3.4",
+      "environment": "Isolated workspace wi-cad-runtime; original application environment unchanged"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "initial_findings": 1,
+      "outcome": "demonstrated_gap_fixed_and_re_reviewed",
+      "fixes": [
+        "Index one executed part list per input/derivation instead of reparsing it for every definition",
+        "Self-review: accept actual intake step_part21 vocabulary for direct original STEP execution"
+      ],
+      "regression_evidence": "Reviewer real four-definition probe observed 10 full input parses before fix. Regression verifies 4 boundary/derivation parses for both 1 and 4 definitions after fix. Original STEP regression failed unsupported_input before its fix and passed after. Reviewer independently reran six focused cases, all passing; no remaining actionable findings."
+    },
+    "application_files": [
+      "cad_feature_recognition.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "mating_surfaces_and_constraints_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 143,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "42 focused mating tests, 50 feature-owner tests and 51 metadata tests. Real generated original/converted STEP, actual kernel distance/intersection, exact frames and topology/replay; native semantic/status declarations are synthetic contract fixtures.",
+    "runs": {
+      "mating_surfaces_and_constraints": 42,
+      "part_and_assembly_features": 50,
+      "cad_metadata_and_pmi": 51
+    },
+    "test_suites": [
+      "tests/test_wi_cad_mating_analysis.py",
+      "tests/test_wi_cad_mating_analysis_regressions.py",
+      "tests/test_wi_cad_feature_recognition.py",
+      "tests/test_wi_cad_feature_recognition_regressions.py",
+      "tests/test_wi_cad_metadata_pmi.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace wi-cad-runtime; original application environment unchanged"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "outcome": "no_remaining_actionable_findings",
+      "scope": "Exact frozen bubble and legacy formulas, live shape/face registry, geometric vs declared evidence, frame composition, bounded coverage, snapshots and current native mappings",
+      "verification": "11 independently selected tests passed; separate real original STEP and nested/shared-definition assembly materialization probes passed. No owner/upstream files edited by reviewer."
+    },
+    "application_files": [
+      "cad_mating_analysis.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "fastener_identification_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 238,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "64 focused fastener tests, 50 feature-owner tests, 73 catalogue tests and 51 metadata tests. Actual shared contracts and real generated STEP whole-solid geometry; native metadata/BOM declarations and mappings are synthetic fixtures.",
+    "runs": {
+      "fastener_identification": 64,
+      "part_and_assembly_features": 50,
+      "part_list_and_descriptions": 73,
+      "cad_metadata_and_pmi": 51
+    },
+    "test_suites": [
+      "tests/test_wi_cad_fastener_recognition.py",
+      "tests/test_wi_cad_fastener_recognition_regressions.py",
+      "tests/test_wi_cad_feature_recognition.py",
+      "tests/test_wi_cad_feature_recognition_regressions.py",
+      "tests/test_wi_cad_part_catalog.py",
+      "tests/test_wi_cad_part_catalog_regressions.py",
+      "tests/test_wi_cad_metadata_pmi.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace wi-cad-runtime; original application environment unchanged"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "outcome": "no_actionable_findings",
+      "scope": "Frozen bubble, occurrence/BOM scoping, complete-solid qualification, source/graphical/purchased distinctions, specification and confidence policy, current parent handoffs",
+      "verification": "10 independently selected tests passed; real-geometry probes for an eccentric annulus and blind cylindrical cup remained unclassified without false pin/washer candidates. Documentation clarifies exact occurrence/definition metadata association."
+    },
+    "application_files": [
+      "cad_fastener_recognition.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "fastener_locations_and_associations_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 144,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "38 focused location/association tests, 64 fastener identification tests and 42 mating tests. Actual generated STEP/kernel geometry and parent replay; native declarations/state are synthetic fixtures.",
+    "runs": {
+      "fastener_locations_and_associations": 38,
+      "fastener_identification": 64,
+      "mating_surfaces_and_constraints": 42
+    },
+    "test_suites": [
+      "tests/test_wi_cad_fastener_locations.py",
+      "tests/test_wi_cad_fastener_recognition.py",
+      "tests/test_wi_cad_fastener_recognition_regressions.py",
+      "tests/test_wi_cad_mating_analysis.py",
+      "tests/test_wi_cad_mating_analysis_regressions.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace wi-cad-runtime; original application environment unchanged"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "outcome": "no_remaining_actionable_findings",
+      "scope": "Exact frozen bubble/connections; occurrence/frame/axis ownership; current parent byte/kernel handoff; geometric/native association scope; candidate contact membership and explicit unknown engagement/retention",
+      "verification": "11 independently selected focused tests passed. Three public real-kernel probes passed: original STEP with fastener-only identification scope preserves plate/hole association; head/washer/plate retains only evidenced contact edges without transitive retention/engagement; missing source/world poses remain null while local axes survive and geometric associations remain unavailable.",
+      "test_fixture_corrections": "Initial run passed 33 checks with two fixture construction errors: shape helper already returns Compound, and renamed metadata request required rederived metadata diagnostics. Corrected tests passed; no owner-code correctness change was required."
+    },
+    "application_files": [
+      "cad_fastener_locations.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "units_dimensions_and_mass_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 319,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "56 focused physical-property tests plus affected feature, metadata, assembly-measurement, handling and safety regression suites. Actual generated STEP/kernel/units and consumer contracts; native semantic properties, physical assumptions and reviewed safety rules are synthetic fixtures.",
+    "test_suites": [
+      "tests/test_wi_cad_physical_properties.py",
+      "tests/test_wi_cad_physical_properties_regressions.py",
+      "tests/test_wi_cad_feature_recognition.py",
+      "tests/test_wi_cad_feature_recognition_regressions.py",
+      "tests/test_wi_cad_metadata_pmi.py",
+      "tests/test_wi_assembly_measurements.py",
+      "tests/test_wi_handling_fixture_context_regressions.py",
+      "tests/test_wi_safety_applicability_regressions.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace wi-cad-runtime; original application environment unchanged",
+      "unavailable_runtime_check": "Exported unavailable-source example also executed successfully in original application Python without CAD runtime; no fabricated zero mass or runtime capability"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "initial_findings": 4,
+      "outcome": "demonstrated_gaps_fixed_and_re_reviewed",
+      "fixes": [
+        "WorkplaceInput registers physical artifact without unsupported occurrence entity type; actual identities remain in handling load and SafetyInput",
+        "Explicit unresolved metadata discrepancies remain on affected physical evidence and prevent source selection",
+        "Inferred/proposed or unresolved source observations retain their status and cannot be upgraded to source_declared",
+        "Normalize/check gravity magnitude before multiplication, including zero mass and negative-zero edge case"
+      ],
+      "verification": "15 independently selected cases passed, including real mode-0 multi-solid STEP disjoint/overlap/budget checks and actual handling/safety consumers. Caller-scoped task fact accepted; unrelated occurrence registration correctly remains insufficient. No remaining actionable owner finding."
+    },
+    "application_files": [
+      "cad_physical_properties.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed."
+  },
+  "interpretation_coverage_and_evidence_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 228,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "33 focused coverage tests plus affected feature, metadata, physical-property and fastener-location suites. Actual generated STEP/kernel package replay; native semantics, discrepancies and execution-failure cases are explicit synthetic fixtures.",
+    "test_suites": [
+      "tests/test_wi_cad_interpretation_coverage.py",
+      "tests/test_wi_cad_feature_recognition.py",
+      "tests/test_wi_cad_feature_recognition_regressions.py",
+      "tests/test_wi_cad_metadata_pmi.py",
+      "tests/test_wi_cad_physical_properties.py",
+      "tests/test_wi_cad_physical_properties_regressions.py",
+      "tests/test_wi_cad_fastener_locations.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace wi-cad-runtime; original application environment unchanged",
+      "unavailable_runtime_check": "3 intake-only/absent-owner/schema-example tests passed in original application Python without CAD runtime"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "outcome": "demonstrated_gaps_fixed_and_re_reviewed",
+      "verification": "12 independently selected tests passed after fixes; no remaining actionable owner findings",
+      "fixes": [
+        "Retain external discrepancy/BOM/property context source bindings in projected source inventory",
+        "Distinguish missing required mass, geometry mapping, units or hierarchy from a present partial report",
+        "Validate runtime parent package types/edges so malformed duplicate graphs cannot skip owner replay",
+        "Preserve failed-definition geometry JSON without fabricating topology or dropping completed siblings",
+        "Keep zero checked mating work not assessed and native participant evidence independent of geometric scope"
+      ],
+      "scaling": "Cache exact owner result references once per derivation rather than reserializing all nested evidence per emitted row"
+    },
+    "application_files": [
+      "cad_interpretation_coverage.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application program or frozen mindmap changed.",
+    "installed_verification": {
+      "passed": 7,
+      "failed": 0,
+      "files_verified": 511,
+      "unchanged_prior_files": 502,
+      "new_files": 8,
+      "status_files_updated": 1
+    }
+  },
+  "cad_bom_matching_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 347,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "45 focused WI matcher tests plus unchanged matcher, requirements, structure, metadata and workflow regression suites. Actual unit/reconciliation/parent APIs and real CSV parser bytes; native reports and prepared source declarations are explicit fixtures.",
+    "test_suites": [
+      "tests/test_wi_cad_bom_matcher.py",
+      "tests/test_cad_bom_matcher.py",
+      "tests/test_wi_assembly_requirements.py",
+      "tests/test_wi_cad_assembly_structure.py",
+      "tests/test_wi_cad_assembly_structure_regressions.py",
+      "tests/test_wi_cad_metadata_pmi.py",
+      "tests/test_wi_workflow.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "pydantic": "2.10.4",
+      "pint": "0.25.2",
+      "environment": "Isolated workspace runtime; original application environment unchanged",
+      "original_environment_check": "3 exported-example, unknown-product explicit mapping and row-total property controls passed in original application Python without CAD runtime"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "initial_findings": 4,
+      "outcome": "demonstrated_gaps_fixed_and_re_reviewed",
+      "verification": "12 independently selected tests passed; public actual JSON parser numeric-identity reproduction and exact-BOM-row inherited-discrepancy isolation also passed. No remaining demonstrated owner findings.",
+      "fixes": [
+        "Preserve every conflicting CAD identity claim and implicated BOM row in quantity uncertainty",
+        "Preserve numeric exact source product fields instead of treating them as missing and bypassing contradictions",
+        "Scope inherited metadata discrepancies to the compared exact property and affected BOM row",
+        "Require explicit per-occurrence meaning for supplied BOM properties and retain unallocated row totals as unassessed"
+      ]
+    },
+    "application_files": [
+      "work_instruction/cad_bom_matcher.py"
+    ],
+    "upstream_policy": "Root cad_bom_matcher.py, upstream programs, main run_workflow.py, existing WI application programs and frozen mindmap unchanged.",
+    "installed_verification": {
+      "passed": 7,
+      "failed": 0,
+      "files_verified": 520,
+      "unchanged_prior_files": 510,
+      "new_files": 9,
+      "status_files_updated": 1
+    }
+  },
+  "planning_scene_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 294,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "40 focused scene/portable/independent regression tests plus affected coordinator, catalogue, matcher and interpretation-coverage suites. Generated real STEP/kernel execution; native declarations and captured BOM reports are explicit fixtures.",
+    "test_suites": [
+      "tests/test_wi_assembly_scene_adapter.py",
+      "tests/test_wi_assembly_scene_adapter_contracts.py",
+      "tests/test_wi_assembly_scene_adapter_review.py",
+      "tests/test_wi_cad_entry.py",
+      "tests/test_wi_cad_entry_regressions.py",
+      "tests/test_wi_cad_part_catalog.py",
+      "tests/test_wi_cad_part_catalog_regressions.py",
+      "tests/test_wi_cad_bom_matcher.py",
+      "tests/test_wi_cad_interpretation_coverage.py"
+    ],
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace CAD runtime; original application environment unchanged",
+      "original_environment_check": "4 portable schema/unavailable-source/roundtrip/handoff controls passed without CAD runtime"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "outcome": "demonstrated_gaps_fixed_and_re_reviewed",
+      "verification": "11 independent regression cases passed; exact scope/conflict/handoff/artifact/coordinator readiness checks",
+      "fixes": [
+        "Quantity readiness requires each queried occurrence in the explicitly reconciled population",
+        "Retain conflicting/unresolved linked property comparisons as mapping/planning blockers",
+        "Carry full original matching/prepared BOM/coverage/context through minimum scene handoff",
+        "Require exact converted artifact provenance in coordinator interpretation",
+        "Geometry-only/subset queries do not authorize whole-scene planning readiness",
+        "Explicit-all occurrence queries preserve extra unmatched/mismatched BOM rows"
+      ]
+    },
+    "application_files": [
+      "work_instruction/assembly_scene_adapter.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application code or frozen mindmap changed.",
+    "installed_verification": {
+      "passed": 8,
+      "failed": 0,
+      "files_verified": 530,
+      "unchanged_prior_files": 519,
+      "new_files": 10,
+      "status_files_updated": 1
+    }
+  },
+  "assembly_connection_query_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 319,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "41 focused query/portable/independent tests plus affected mating, fastener identification/location, diagnostic proposal and command suites. Actual generated STEP owner outputs and coordinator/diagnostic integration; native declarations remain explicit fixtures.",
+    "test_suites": [
+      "tests/test_wi_assembly_interfaces.py",
+      "tests/test_wi_assembly_interfaces_contracts.py",
+      "tests/test_wi_assembly_interfaces_review.py",
+      "tests/test_wi_cad_mating_analysis.py",
+      "tests/test_wi_cad_mating_analysis_regressions.py",
+      "tests/test_wi_cad_fastener_recognition.py",
+      "tests/test_wi_cad_fastener_recognition_regressions.py",
+      "tests/test_wi_cad_fastener_locations.py",
+      "tests/test_wi_cad_sequence_proposal.py",
+      "tests/test_wi_cad_sequence_proposal_regressions.py",
+      "tests/test_wi_cad_proposal_command.py",
+      "tests/test_wi_cad_proposal_command_regressions.py"
+    ],
+    "run_accounting": {
+      "main_focused": 28,
+      "independent": 9,
+      "affected_run_including_four_portable_tests": 282
+    },
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace CAD runtime; original application environment unchanged",
+      "original_environment_check": "4 offline schema/source-byte/query/payload tests passed without CAD runtime; captured real geometry evidence retrieved without materialization"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "initial_findings": 2,
+      "outcome": "demonstrated_gaps_fixed_and_re_reviewed",
+      "verification": "9 independent cases passed: nontrivial frame projection, unmapped native scope, endpoint location retention, current stored engine compatibility and exact-target reviewed overlays",
+      "fixes": [
+        "Keep known endpoint location/axis evidence separate from pair hardware associations, including no-association and unassessed records",
+        "Reject incompatible stored feature/kernel/topology engine stamps while preserving offline retrieval without live engine lookup"
+      ]
+    },
+    "application_files": [
+      "work_instruction/assembly_interfaces.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application code or frozen mindmap changed.",
+    "installed_verification": {
+      "passed": 8,
+      "failed": 0,
+      "files_verified": 542,
+      "unchanged_prior_files": 529,
+      "new_files": 12,
+      "status_files_updated": 1
+    }
+  },
+  "joining_method_proposals_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 143,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "38 focused joining/main/portable/independent cases plus unchanged connection-query and fastener-role regression suites. Actual generated STEP evidence and existing coordinator optional dependency; native declarations and prepared BOM fixtures are explicit synthetic inputs.",
+    "test_suites": [
+      "tests/test_wi_assembly_joining_proposals.py",
+      "tests/test_wi_assembly_joining_proposals_contracts.py",
+      "tests/test_wi_assembly_joining_proposals_review.py",
+      "tests/test_wi_assembly_interfaces.py",
+      "tests/test_wi_assembly_interfaces_contracts.py",
+      "tests/test_wi_assembly_interfaces_review.py",
+      "tests/test_wi_cad_fastener_recognition.py",
+      "tests/test_wi_cad_fastener_recognition_regressions.py"
+    ],
+    "run_accounting": {
+      "main_portable_and_affected": 131,
+      "independent": 12,
+      "unique_focused": 38
+    },
+    "runtime": {
+      "python": "3.12.7",
+      "cadquery": "2.8.0",
+      "ocp": "7.9.3.1.1",
+      "environment": "Isolated workspace CAD runtime; original application environment unchanged",
+      "original_environment_check": "4 portable schema/source-byte/offline-handoff/snapshot tests passed without CAD runtime after the final fix"
+    },
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "initial_findings": 1,
+      "outcome": "demonstrated_gap_fixed_and_re_reviewed",
+      "verification": "12 independent cases passed after the fix, including current versus stale BOM association, suppressed occurrences, native partial/outside-pair scope, third-hardware two-edge controls and all five consumer handoffs",
+      "fixes": [
+        "Preserve exact unassigned native declarations in every standalone draft handoff, including evidence outside all queried proposal pairs"
+      ]
+    },
+    "application_files": [
+      "work_instruction/assembly_joining_proposals.py"
+    ],
+    "upstream_policy": "No upstream program, main run_workflow.py, existing WI application code or frozen mindmap changed.",
+    "installation_status": "installed_and_verified",
+    "installed_verification": {
+      "passed": 8,
+      "failed": 0,
+      "files_verified": 554,
+      "unchanged_prior_files": 541,
+      "new_files": 12,
+      "status_files_updated": 1
+    }
+  },
+  "joining_engineering_calculations_initial_acceptance": {
+    "date": "2026-11-27",
+    "passed": 259,
+    "failed": 0,
+    "warnings_as_errors": true,
+    "scope": "Focused numerical/current-binding/independent/portable tests plus existing shared measurements and settings suites; synthetic engineering input fixtures do not establish real-joint applicability",
+    "test_suites": [
+      "tests/test_wi_joining_engineering_calculations.py",
+      "tests/test_wi_joining_engineering_calculations_review.py",
+      "tests/test_wi_joining_calculations_contracts.py",
+      "tests/test_wi_assembly_measurements.py",
+      "tests/test_wi_planning_settings.py"
+    ],
+    "run_accounting": {
+      "main": 49,
+      "independent": 20,
+      "portable": 4,
+      "affected": 186
+    },
+    "application_files": [
+      "joining_engineering_calculations.py"
+    ],
+    "independent_review": {
+      "reviewer": "work_instruction_cycle",
+      "status": "fixes_verified_and_accepted",
+      "fixes": [
+        "Explicit unsupported method capability instead of hiding it as unresolved mechanical selection",
+        "Do not accept a floating cancellation residual as evidence that an exactly separated joint remains closed",
+        "Preserve unresolved numerical boundaries when unit-conversion roundoff cannot establish engagement shortfall, positive bearing area or axial separation state"
+      ]
+    },
+    "upstream_policy": "Upstream programs, main run_workflow.py, existing application modules and frozen mindmap unchanged",
+    "installation_status": "installed_and_verified",
+    "installed_verification": {
+      "passed": 12,
+      "failed": 0,
+      "files_verified": 567,
+      "new_files": 10,
+      "unchanged_prior_files": 555,
+      "status_files_updated": 2
+    }
+  },
+  "programs_6_10_verification": {
+    "date": "2026-11-27",
+    "timezone": "America/New_York",
+    "passed": 107,
+    "failed": 0,
+    "seconds": 569.66,
+    "warnings_as_errors": true,
+    "independent_review": "all original findings and follow-ups closed; three clean rechecks",
+    "schemas": 10,
+    "examples": 10,
+    "artifact_indexes": 5,
+    "protected_sha256": {
+      "Full_Process_Mindmap.html": "eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f",
+      "run_workflow.py": "62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6"
+    },
+    "next_program": 11,
+    "checkpoint": "stopped for a new session per workinstruction.md"
+  }
+}

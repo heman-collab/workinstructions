@@ -1,0 +1,2966 @@
+{
+  "schema_version": "handling-fixture-context/1",
+  "record_id": "handling-request",
+  "revision": "1",
+  "context": {
+    "assembly_id": "motor-module",
+    "assembly_revision": "A",
+    "request": {
+      "record_id": "instruction-request",
+      "revision": "1",
+      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "sources": [
+      {
+        "source_id": "bom",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "source_id": "cad",
+        "revision": "A",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "settings": [
+      {
+        "consumer_id": "wi_execution",
+        "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "schema_version": "work-instruction-settings/1",
+        "subset_encoding": "wi-settings-subset/1"
+      }
+    ],
+    "dependencies": [
+      {
+        "record_id": "engineering-specifications",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ]
+  },
+  "task": {
+    "schema_version": "handling-fixture-context/1",
+    "record_id": "task",
+    "revision": "1",
+    "operation": {
+      "record_id": "op",
+      "revision": "1",
+      "record_sha256": "b8371182f02f519d50fc0cdaf2114ff4c7314c64af15b16a6d6b5571898f98eb",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "scope": {
+      "level": "task",
+      "site": {
+        "kind": "site",
+        "target_id": "site-1",
+        "owner": {
+          "record_id": "route",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      },
+      "station": {
+        "kind": "station",
+        "target_id": "station-1",
+        "owner": {
+          "record_id": "route",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      },
+      "task": {
+        "kind": "action",
+        "target_id": "position",
+        "owner": {
+          "record_id": "catalogue",
+          "revision": "1",
+          "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      },
+      "task_phase": "assembly"
+    },
+    "mode": "mechanical_lifting",
+    "load": {
+      "schema_version": "handling-fixture-context/1",
+      "record_id": "load",
+      "revision": "1",
+      "occurrence_ids": [
+        "motor"
+      ],
+      "sources": [
+        {
+          "record_id": "spec",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "mass": {
+        "observation": {
+          "schema_version": "work-instruction-measurements/1",
+          "record_id": "mass",
+          "revision": "1",
+          "value": 12.0,
+          "unit": "kg",
+          "quantity_kind": "mass",
+          "representation": "scalar",
+          "supplied_expression": null,
+          "source_field": null,
+          "unresolved_reason": null,
+          "attribution": {
+            "subject_id": "load",
+            "role": "mass",
+            "purpose": "physical_value",
+            "basis": "Synthetic supplier evidence for this exact subject",
+            "sources": [
+              {
+                "record_id": "spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "evidence_status": "declared",
+            "verification_report": null
+          }
+        },
+        "target": {
+          "quantity_kind": "mass",
+          "unit": "kg",
+          "convention": "explicit"
+        }
+      },
+      "weight_force": null,
+      "centre_of_mass": {
+        "frame_id": "motor",
+        "coordinates": [
+          {
+            "observation": {
+              "schema_version": "work-instruction-measurements/1",
+              "record_id": "com-x",
+              "revision": "1",
+              "value": 0.0,
+              "unit": "mm",
+              "quantity_kind": "length",
+              "representation": "scalar",
+              "supplied_expression": null,
+              "source_field": null,
+              "unresolved_reason": null,
+              "attribution": {
+                "subject_id": "load",
+                "role": "com-x",
+                "purpose": "physical_value",
+                "basis": "Synthetic supplier evidence for this exact subject",
+                "sources": [
+                  {
+                    "record_id": "spec",
+                    "revision": "1",
+                    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "fingerprint_version": "wi-canonical-json/1"
+                  }
+                ],
+                "evidence_status": "declared",
+                "verification_report": null
+              }
+            },
+            "target": {
+              "quantity_kind": "length",
+              "unit": "mm",
+              "convention": "explicit"
+            }
+          },
+          {
+            "observation": {
+              "schema_version": "work-instruction-measurements/1",
+              "record_id": "com-y",
+              "revision": "1",
+              "value": 0.0,
+              "unit": "mm",
+              "quantity_kind": "length",
+              "representation": "scalar",
+              "supplied_expression": null,
+              "source_field": null,
+              "unresolved_reason": null,
+              "attribution": {
+                "subject_id": "load",
+                "role": "com-y",
+                "purpose": "physical_value",
+                "basis": "Synthetic supplier evidence for this exact subject",
+                "sources": [
+                  {
+                    "record_id": "spec",
+                    "revision": "1",
+                    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "fingerprint_version": "wi-canonical-json/1"
+                  }
+                ],
+                "evidence_status": "declared",
+                "verification_report": null
+              }
+            },
+            "target": {
+              "quantity_kind": "length",
+              "unit": "mm",
+              "convention": "explicit"
+            }
+          },
+          {
+            "observation": {
+              "schema_version": "work-instruction-measurements/1",
+              "record_id": "com-z",
+              "revision": "1",
+              "value": 0.0,
+              "unit": "mm",
+              "quantity_kind": "length",
+              "representation": "scalar",
+              "supplied_expression": null,
+              "source_field": null,
+              "unresolved_reason": null,
+              "attribution": {
+                "subject_id": "load",
+                "role": "com-z",
+                "purpose": "physical_value",
+                "basis": "Synthetic supplier evidence for this exact subject",
+                "sources": [
+                  {
+                    "record_id": "spec",
+                    "revision": "1",
+                    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "fingerprint_version": "wi-canonical-json/1"
+                  }
+                ],
+                "evidence_status": "declared",
+                "verification_report": null
+              }
+            },
+            "target": {
+              "quantity_kind": "length",
+              "unit": "mm",
+              "convention": "explicit"
+            }
+          }
+        ]
+      },
+      "dimensions": [],
+      "geometry": [
+        {
+          "record_id": "geometry",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "gaps": []
+    },
+    "operations": {
+      "record_id": "operation-context:ops",
+      "revision": "1",
+      "record_sha256": "ede683b5cc8463bee39ad510faadbc778e0030cc1dadb6197f3d38e0704da0f9",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "workplace": {
+      "record_id": "workplace-context:workplace",
+      "revision": "1",
+      "record_sha256": "98257764fadd0c9d38747e07bd920f7b7363b0d34059b3a469e94d6499ae5a46",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "before_state": {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "state",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "catalogue": {
+        "record_id": "catalogue",
+        "revision": "1",
+        "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "occurrences": [
+        {
+          "occurrence_id": "base",
+          "installation": "uninstalled",
+          "attachment": "resting",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "base",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "support_evidence": []
+        },
+        {
+          "occurrence_id": "motor",
+          "installation": "uninstalled",
+          "attachment": "held",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "motor",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "support_evidence": []
+        }
+      ],
+      "joints": [
+        {
+          "joint_id": "J1",
+          "connection": "loose",
+          "inspection": "unassessed",
+          "evidence": []
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "unit",
+          "occurrence_ids": [
+            "base",
+            "motor"
+          ],
+          "rigidity": "declared_rigid",
+          "evidence": []
+        }
+      ],
+      "progress": [
+        {
+          "action_id": "position",
+          "status": "pending",
+          "completion_record": null,
+          "reason": null
+        },
+        {
+          "action_id": "tighten",
+          "status": "pending",
+          "completion_record": null,
+          "reason": null
+        },
+        {
+          "action_id": "inspect",
+          "status": "pending",
+          "completion_record": null,
+          "reason": null
+        }
+      ],
+      "execution_scope": "planning_simulation"
+    },
+    "after_state": null,
+    "transition": null,
+    "poses": [
+      {
+        "occurrence_id": "motor",
+        "placement": {
+          "parent_frame_id": "world",
+          "child_frame_id": "motor",
+          "translation_unit": "mm",
+          "convention": "right_handed_column_vectors",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "pose_basis": "intended",
+    "state_provenance": "planning_simulation",
+    "execution_observation": null,
+    "conditions": [
+      {
+        "name": "grip",
+        "value": "Supplied grip",
+        "sources": [
+          {
+            "record_id": "spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "name": "reach",
+        "value": "Supplied reach",
+        "sources": [
+          {
+            "record_id": "spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "name": "posture",
+        "value": "Supplied posture",
+        "sources": [
+          {
+            "record_id": "spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "name": "frequency",
+        "value": "Supplied frequency",
+        "sources": [
+          {
+            "record_id": "spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      }
+    ],
+    "gaps": []
+  },
+  "catalogue": {
+    "schema_version": "work-instruction-contracts/1",
+    "record_id": "catalogue",
+    "revision": "1",
+    "context": {
+      "assembly_id": "motor-module",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "instruction-request",
+        "revision": "1",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "settings": [
+        {
+          "consumer_id": "wi_execution",
+          "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "schema_version": "work-instruction-settings/1",
+          "subset_encoding": "wi-settings-subset/1"
+        }
+      ],
+      "dependencies": [
+        {
+          "record_id": "engineering-specifications",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "model": {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "assembly-model",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "inputs": {
+        "schema_version": "work-instruction-contracts/1",
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "kind": "bom",
+            "declared_format": "csv",
+            "location": "example.bom",
+            "availability": "available",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issue": null,
+            "dependency_source_ids": [],
+            "declared_unit": null
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "kind": "cad",
+            "declared_format": "step",
+            "location": "example.cad",
+            "availability": "available",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "issue": null,
+            "dependency_source_ids": [],
+            "declared_unit": null
+          }
+        ],
+        "bom_rows": [],
+        "occurrences": [
+          {
+            "occurrence_id": "base",
+            "definition_id": "base",
+            "source_id": "cad",
+            "parent_occurrence_id": null,
+            "geometry_reference": "solid:base",
+            "placement": {
+              "parent_frame_id": "world",
+              "child_frame_id": "base",
+              "translation_unit": "mm",
+              "convention": "right_handed_column_vectors",
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "issues": []
+          },
+          {
+            "occurrence_id": "motor",
+            "definition_id": "motor",
+            "source_id": "cad",
+            "parent_occurrence_id": null,
+            "geometry_reference": "solid:motor",
+            "placement": {
+              "parent_frame_id": "world",
+              "child_frame_id": "motor",
+              "translation_unit": "mm",
+              "convention": "right_handed_column_vectors",
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "issues": []
+          }
+        ],
+        "mappings": []
+      },
+      "frames": [
+        {
+          "frame_id": "world",
+          "parent_frame_id": null,
+          "placement": null
+        },
+        {
+          "frame_id": "base",
+          "parent_frame_id": "world",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "base",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "frame_id": "motor",
+          "parent_frame_id": "world",
+          "placement": {
+            "parent_frame_id": "world",
+            "child_frame_id": "motor",
+            "translation_unit": "mm",
+            "convention": "right_handed_column_vectors",
+            "matrix": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "authored_occurrences": [],
+      "groups": [
+        {
+          "group_id": "unit",
+          "occurrence_ids": [
+            "base",
+            "motor"
+          ],
+          "rigidity": "declared_rigid",
+          "evidence": []
+        }
+      ],
+      "joints": [
+        {
+          "joint_id": "J1",
+          "occurrence_ids": [
+            "base",
+            "motor"
+          ],
+          "connection_evidence": [
+            {
+              "record_id": "connection",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "specification": {
+            "record_id": "joint-spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "unresolved_reason": null
+        }
+      ]
+    },
+    "actions": [
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "position",
+        "revision": "1",
+        "kind": "position",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [
+          "J1"
+        ],
+        "group_ids": [],
+        "depends_on": [],
+        "method": "Supplied position method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      },
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "tighten",
+        "revision": "1",
+        "kind": "tighten",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [
+          "J1"
+        ],
+        "group_ids": [],
+        "depends_on": [
+          "position"
+        ],
+        "method": "Supplied tighten method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      },
+      {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "inspect",
+        "revision": "1",
+        "kind": "inspect",
+        "occurrences": [
+          {
+            "occurrence_id": "motor",
+            "role": "reference",
+            "quantity": 1
+          }
+        ],
+        "joint_ids": [
+          "J1"
+        ],
+        "group_ids": [],
+        "depends_on": [
+          "tighten"
+        ],
+        "method": "Supplied inspect method",
+        "tools": [
+          {
+            "record_id": "socket-tool",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "specified_torque",
+            "value": {
+              "value": 12.0,
+              "unit": "N*m",
+              "quantity_kind": "torque"
+            },
+            "sources": [
+              {
+                "record_id": "joint-spec",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ]
+          }
+        ],
+        "preconditions": [],
+        "completion_conditions": [],
+        "effects": [],
+        "evidence": [],
+        "safety_requirements": [],
+        "authored_by": "engineering-owner",
+        "provenance": "owner_defined",
+        "original_action_kind": null,
+        "unsupported_reason": null
+      }
+    ]
+  },
+  "operations": {
+    "schema_version": "operation-context/1",
+    "record_id": "operation-context:ops",
+    "revision": "1",
+    "implementation_revision": "wi-operation-context-2",
+    "request": {
+      "schema_version": "operation-context/1",
+      "record_id": "ops",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "inputs": [
+        {
+          "record": {
+            "record_id": "catalogue",
+            "revision": "1",
+            "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "canonical_actions",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": [
+            {
+              "kind": "action",
+              "target_id": "position"
+            },
+            {
+              "kind": "action",
+              "target_id": "tighten"
+            },
+            {
+              "kind": "action",
+              "target_id": "inspect"
+            },
+            {
+              "kind": "occurrence",
+              "target_id": "base"
+            },
+            {
+              "kind": "occurrence",
+              "target_id": "motor"
+            },
+            {
+              "kind": "joint",
+              "target_id": "J1"
+            },
+            {
+              "kind": "group",
+              "target_id": "unit"
+            },
+            {
+              "kind": "part",
+              "target_id": "base"
+            },
+            {
+              "kind": "part",
+              "target_id": "motor"
+            }
+          ]
+        },
+        {
+          "record": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "manufacturing_route",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": [
+            {
+              "kind": "station",
+              "target_id": "station-1"
+            }
+          ]
+        }
+      ],
+      "declarations": [
+        {
+          "schema_version": "operation-context/1",
+          "record_id": "op",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "authorship": "manual",
+          "author": "route-owner",
+          "condition_basis": "planned",
+          "condition_scope": "Synthetic production configuration",
+          "operation_type": "position",
+          "process": null,
+          "task_phase": "assembly",
+          "action": {
+            "kind": "action",
+            "target_id": "position",
+            "owner": {
+              "record_id": "catalogue",
+              "revision": "1",
+              "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          },
+          "targets": [
+            {
+              "kind": "occurrence",
+              "target_id": "motor",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            }
+          ],
+          "presentation_steps": [],
+          "station": {
+            "kind": "station",
+            "target_id": "station-1",
+            "owner": {
+              "record_id": "route",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          },
+          "state": null,
+          "dependencies": [],
+          "parameters": [],
+          "materials": [],
+          "conditions": [],
+          "review_evidence": [],
+          "review_scope": null,
+          "missing_facts": [],
+          "conflicting_facts": []
+        }
+      ],
+      "invocation": null
+    },
+    "operations": [
+      {
+        "declaration": {
+          "record_id": "op",
+          "revision": "1",
+          "record_sha256": "b8371182f02f519d50fc0cdaf2114ff4c7314c64af15b16a6d6b5571898f98eb",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "task_type": "position",
+        "quantities": []
+      }
+    ],
+    "issues": [],
+    "conflicts": [],
+    "status": "normalized",
+    "validation_scope": "supplied_operation_facts_and_units_only",
+    "engineering_validation": "not_assessed",
+    "safety_validation": "not_assessed"
+  },
+  "workplace": {
+    "schema_version": "workplace-context/1",
+    "record_id": "workplace-context:workplace",
+    "revision": "1",
+    "implementation_revision": "wi-workplace-context-1",
+    "request": {
+      "schema_version": "workplace-context/1",
+      "record_id": "workplace",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "as_of": "2026-11-26T00:00:00Z",
+      "scope": {
+        "level": "task",
+        "site": {
+          "kind": "site",
+          "target_id": "site-1",
+          "owner": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        },
+        "station": {
+          "kind": "station",
+          "target_id": "station-1",
+          "owner": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        },
+        "task": {
+          "kind": "action",
+          "target_id": "position",
+          "owner": {
+            "record_id": "catalogue",
+            "revision": "1",
+            "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        },
+        "task_phase": "assembly"
+      },
+      "inputs": [
+        {
+          "record": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "site_record",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": [
+            {
+              "kind": "site",
+              "target_id": "site-1"
+            },
+            {
+              "kind": "station",
+              "target_id": "station-1"
+            },
+            {
+              "kind": "equipment",
+              "target_id": "device-1"
+            },
+            {
+              "kind": "equipment",
+              "target_id": "adapter-1"
+            }
+          ]
+        },
+        {
+          "record": {
+            "record_id": "catalogue",
+            "revision": "1",
+            "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "canonical_actions",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": [
+            {
+              "kind": "action",
+              "target_id": "position"
+            }
+          ]
+        },
+        {
+          "record": {
+            "record_id": "spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "geometry",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "provider",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "policy-source",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "adoption",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "selection",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        }
+      ],
+      "providers": [
+        {
+          "provider_id": "provider",
+          "role": "Synthetic equipment/site evidence provider",
+          "organization": null,
+          "record": {
+            "record_id": "provider",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "responsibility_scope": {
+            "level": "site",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": null,
+            "task": null,
+            "task_phase": null
+          },
+          "authentication": "not_performed"
+        }
+      ],
+      "records": [
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "site-condition",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "configuration",
+            "subject": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "A",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        }
+      ],
+      "required_facts": [],
+      "operation_context": {
+        "record_id": "operation-context:ops",
+        "revision": "1",
+        "record_sha256": "ede683b5cc8463bee39ad510faadbc778e0030cc1dadb6197f3d38e0704da0f9",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "invocation": null
+    },
+    "records": [
+      {
+        "record": {
+          "record_id": "site-condition",
+          "revision": "1",
+          "record_sha256": "91d6a27380078b0e4c09dc3316c0d645f1b76d447e62a80f2bdda485879abdb5",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      }
+    ],
+    "issues": [],
+    "conflicts": [],
+    "status": "normalized",
+    "validation_scope": "supplied_workplace_facts_dates_units_and_scope_only",
+    "evidence_authentication": "not_performed",
+    "live_verification": "not_performed",
+    "safety_assessment": "not_performed"
+  },
+  "evidence": {
+    "schema_version": "workplace-context/1",
+    "record_id": "workplace-context:equipment-evidence",
+    "revision": "1",
+    "implementation_revision": "wi-workplace-context-1",
+    "request": {
+      "schema_version": "workplace-context/1",
+      "record_id": "equipment-evidence",
+      "revision": "1",
+      "context": {
+        "assembly_id": "motor-module",
+        "assembly_revision": "A",
+        "request": {
+          "record_id": "instruction-request",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "sources": [
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "settings": [
+          {
+            "consumer_id": "wi_execution",
+            "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relevant_settings_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "schema_version": "work-instruction-settings/1",
+            "subset_encoding": "wi-settings-subset/1"
+          }
+        ],
+        "dependencies": [
+          {
+            "record_id": "engineering-specifications",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "as_of": "2026-11-26T00:00:00Z",
+      "scope": {
+        "level": "task",
+        "site": {
+          "kind": "site",
+          "target_id": "site-1",
+          "owner": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        },
+        "station": {
+          "kind": "station",
+          "target_id": "station-1",
+          "owner": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        },
+        "task": {
+          "kind": "action",
+          "target_id": "position",
+          "owner": {
+            "record_id": "catalogue",
+            "revision": "1",
+            "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        },
+        "task_phase": "assembly"
+      },
+      "inputs": [
+        {
+          "record": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "site_record",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": [
+            {
+              "kind": "site",
+              "target_id": "site-1"
+            },
+            {
+              "kind": "station",
+              "target_id": "station-1"
+            },
+            {
+              "kind": "equipment",
+              "target_id": "device-1"
+            },
+            {
+              "kind": "equipment",
+              "target_id": "adapter-1"
+            }
+          ]
+        },
+        {
+          "record": {
+            "record_id": "catalogue",
+            "revision": "1",
+            "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "canonical_actions",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": [
+            {
+              "kind": "action",
+              "target_id": "position"
+            }
+          ]
+        },
+        {
+          "record": {
+            "record_id": "spec",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "geometry",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "provider",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "policy-source",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "adoption",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        },
+        {
+          "record": {
+            "record_id": "selection",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "kind": "engineering",
+          "sources": [
+            {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "entities": []
+        }
+      ],
+      "providers": [
+        {
+          "provider_id": "provider",
+          "role": "Synthetic equipment/site evidence provider",
+          "organization": null,
+          "record": {
+            "record_id": "provider",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "responsibility_scope": {
+            "level": "site",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": null,
+            "task": null,
+            "task_phase": null
+          },
+          "authentication": "not_performed"
+        }
+      ],
+      "records": [
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "device-1:availability",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "availability",
+            "subject": {
+              "kind": "equipment",
+              "target_id": "device-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "available",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        },
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "device-1:inspection",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "inspection",
+            "subject": {
+              "kind": "equipment",
+              "target_id": "device-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "passed",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        },
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "device-1:calibration",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "calibration",
+            "subject": {
+              "kind": "equipment",
+              "target_id": "device-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "passed",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        },
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "adapter-1:availability",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "availability",
+            "subject": {
+              "kind": "equipment",
+              "target_id": "adapter-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "available",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        },
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "adapter-1:inspection",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "inspection",
+            "subject": {
+              "kind": "equipment",
+              "target_id": "adapter-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "passed",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        },
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "adapter-1:calibration",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "calibration",
+            "subject": {
+              "kind": "equipment",
+              "target_id": "adapter-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "passed",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        },
+        {
+          "schema_version": "workplace-context/1",
+          "record_id": "adapter-1:adapter_compatibility",
+          "revision": "1",
+          "source": {
+            "record_id": "route",
+            "revision": "1",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "provider_id": "provider",
+          "scope": {
+            "level": "task",
+            "site": {
+              "kind": "site",
+              "target_id": "site-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "station": {
+              "kind": "station",
+              "target_id": "station-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task": {
+              "kind": "action",
+              "target_id": "position",
+              "owner": {
+                "record_id": "catalogue",
+                "revision": "1",
+                "record_sha256": "71565ac709f885a47502519ade704a7812205eee3fab3a9845f528b8e289675b",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "task_phase": "assembly"
+          },
+          "condition_basis": "declared",
+          "condition_scope": "Supplied production configuration A, fixture arrangement A",
+          "observed_at": null,
+          "validity": {
+            "assessed_at": "2026-11-25T00:00:00Z",
+            "basis": "Synthetic documented period",
+            "valid_from": null,
+            "expires_at": "2026-12-01T00:00:00Z",
+            "conditions": [],
+            "review_triggers": []
+          },
+          "details": {
+            "kind": "fact",
+            "category": "operating_condition",
+            "property": "adapter_compatibility",
+            "subject": {
+              "kind": "equipment",
+              "target_id": "adapter-1",
+              "owner": {
+                "record_id": "route",
+                "revision": "1",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            },
+            "value": "passed",
+            "measurement": null,
+            "target": null,
+            "product": null,
+            "unsupported_reason": null
+          },
+          "missing_facts": [],
+          "conflicting_facts": []
+        }
+      ],
+      "required_facts": [],
+      "operation_context": {
+        "record_id": "operation-context:ops",
+        "revision": "1",
+        "record_sha256": "ede683b5cc8463bee39ad510faadbc778e0030cc1dadb6197f3d38e0704da0f9",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "invocation": null
+    },
+    "records": [
+      {
+        "record": {
+          "record_id": "device-1:availability",
+          "revision": "1",
+          "record_sha256": "2f556193199caab68ca20746e589f6baf5ecb706e552352118507f6157ea3edf",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      },
+      {
+        "record": {
+          "record_id": "device-1:inspection",
+          "revision": "1",
+          "record_sha256": "905538e7734b949cbde97ce8a3061d422eea18ef22447ec04ce93f2e1d033229",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      },
+      {
+        "record": {
+          "record_id": "device-1:calibration",
+          "revision": "1",
+          "record_sha256": "95ebacf3a9ef00139d7495c9026ed28abeb0465880b922eb2e9e5bd76ad433d6",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      },
+      {
+        "record": {
+          "record_id": "adapter-1:availability",
+          "revision": "1",
+          "record_sha256": "5cb55d967c544019916b0b382277ff3eea328c27492f6ae6d3f1f47059b95db7",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      },
+      {
+        "record": {
+          "record_id": "adapter-1:inspection",
+          "revision": "1",
+          "record_sha256": "a9aff774b4bee2ae8f99704d1a1c13667dd86ed31eb0f890bf23c41c82a6629e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      },
+      {
+        "record": {
+          "record_id": "adapter-1:calibration",
+          "revision": "1",
+          "record_sha256": "529093e486b8710a40c9474351ae6a71cd5499be9414b0f0173554d3a88daca3",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      },
+      {
+        "record": {
+          "record_id": "adapter-1:adapter_compatibility",
+          "revision": "1",
+          "record_sha256": "c2e54e407ca5883c092178c2fb9650c8b131380c92e5e8950e74c313a77a5d90",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "scope_status": "applicable",
+        "validity_status": "current_by_supplied_record",
+        "status": "usable_supplied_context",
+        "conversion": null,
+        "assessment_scope": "not_an_assessment"
+      }
+    ],
+    "issues": [],
+    "conflicts": [],
+    "status": "normalized",
+    "validation_scope": "supplied_workplace_facts_dates_units_and_scope_only",
+    "evidence_authentication": "not_performed",
+    "live_verification": "not_performed",
+    "safety_assessment": "not_performed"
+  },
+  "devices": [
+    {
+      "schema_version": "handling-fixture-context/1",
+      "record_id": "device-1",
+      "revision": "1",
+      "asset": {
+        "kind": "equipment",
+        "target_id": "device-1",
+        "owner": {
+          "record_id": "route",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      },
+      "kind": "device",
+      "sources": [
+        {
+          "record_id": "spec",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "documented_uses": [
+        "mechanical_lifting"
+      ],
+      "capabilities": [],
+      "capacities": [
+        {
+          "rating_id": "rating",
+          "quantity": {
+            "observation": {
+              "schema_version": "work-instruction-measurements/1",
+              "record_id": "rating-device-1",
+              "revision": "1",
+              "value": 100.0,
+              "unit": "kg",
+              "quantity_kind": "mass",
+              "representation": "scalar",
+              "supplied_expression": null,
+              "source_field": null,
+              "unresolved_reason": null,
+              "attribution": {
+                "subject_id": "device-1",
+                "role": "rating-device-1",
+                "purpose": "physical_value",
+                "basis": "Synthetic supplier evidence for this exact subject",
+                "sources": [
+                  {
+                    "record_id": "spec",
+                    "revision": "1",
+                    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "fingerprint_version": "wi-canonical-json/1"
+                  }
+                ],
+                "evidence_status": "declared",
+                "verification_report": null
+              }
+            },
+            "target": {
+              "quantity_kind": "mass",
+              "unit": "kg",
+              "convention": "explicit"
+            }
+          },
+          "meaning": "mass",
+          "arrangement": "Declared fixture arrangement A",
+          "orientation": "Declared orientation A",
+          "restrictions": [],
+          "sources": [
+            {
+              "record_id": "spec",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "record_id": "geometry",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "restrictions": [
+        "Configuration A only"
+      ],
+      "gaps": []
+    },
+    {
+      "schema_version": "handling-fixture-context/1",
+      "record_id": "adapter-1",
+      "revision": "1",
+      "asset": {
+        "kind": "equipment",
+        "target_id": "adapter-1",
+        "owner": {
+          "record_id": "route",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      },
+      "kind": "adapter",
+      "sources": [
+        {
+          "record_id": "spec",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "documented_uses": [
+        "mechanical_lifting"
+      ],
+      "capabilities": [],
+      "capacities": [
+        {
+          "rating_id": "rating",
+          "quantity": {
+            "observation": {
+              "schema_version": "work-instruction-measurements/1",
+              "record_id": "rating-adapter-1",
+              "revision": "1",
+              "value": 100.0,
+              "unit": "kg",
+              "quantity_kind": "mass",
+              "representation": "scalar",
+              "supplied_expression": null,
+              "source_field": null,
+              "unresolved_reason": null,
+              "attribution": {
+                "subject_id": "adapter-1",
+                "role": "rating-adapter-1",
+                "purpose": "physical_value",
+                "basis": "Synthetic supplier evidence for this exact subject",
+                "sources": [
+                  {
+                    "record_id": "spec",
+                    "revision": "1",
+                    "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "fingerprint_version": "wi-canonical-json/1"
+                  }
+                ],
+                "evidence_status": "declared",
+                "verification_report": null
+              }
+            },
+            "target": {
+              "quantity_kind": "mass",
+              "unit": "kg",
+              "convention": "explicit"
+            }
+          },
+          "meaning": "mass",
+          "arrangement": "Declared fixture arrangement A",
+          "orientation": "Declared orientation A",
+          "restrictions": [],
+          "sources": [
+            {
+              "record_id": "spec",
+              "revision": "1",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "record_id": "geometry",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "restrictions": [
+        "Configuration A only"
+      ],
+      "gaps": []
+    }
+  ],
+  "uses": [
+    {
+      "schema_version": "handling-fixture-context/1",
+      "record_id": "use",
+      "revision": "1",
+      "task": {
+        "record_id": "task",
+        "revision": "1",
+        "record_sha256": "7d8df0b3675dc902892ca65c9232d027c5f699d1ce87b2c18b8d3a16288ebb5e",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "device": {
+        "record_id": "device-1",
+        "revision": "1",
+        "record_sha256": "e65067c836989fb06a3263723fc2ff9325fbee43a32c96072d7392edda700713",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "adapters": [
+        {
+          "record_id": "adapter-1",
+          "revision": "1",
+          "record_sha256": "13b43a70295af0c45557483b84dd83a85c19b0355c4e16eaf27d23d9bc0c65c6",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "attachment_arrangement": "Declared arrangement A",
+      "lifting_points": [
+        "Supplier point P1"
+      ],
+      "load_path": "Supplier documented load path",
+      "restrictions": [],
+      "sources": [
+        {
+          "record_id": "spec",
+          "revision": "1",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ],
+      "gaps": []
+    }
+  ],
+  "equipment_evidence": [
+    {
+      "device": {
+        "record_id": "device-1",
+        "revision": "1",
+        "record_sha256": "e65067c836989fb06a3263723fc2ff9325fbee43a32c96072d7392edda700713",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "use": {
+        "record_id": "use",
+        "revision": "1",
+        "record_sha256": "8d43088a4a1d5f69a050c35eb9abf2853e7b13853629daa9517a2afae39a753f",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "availability",
+      "record": {
+        "record_id": "device-1:availability",
+        "revision": "1",
+        "record_sha256": "2f556193199caab68ca20746e589f6baf5ecb706e552352118507f6157ea3edf",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    },
+    {
+      "device": {
+        "record_id": "device-1",
+        "revision": "1",
+        "record_sha256": "e65067c836989fb06a3263723fc2ff9325fbee43a32c96072d7392edda700713",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "use": {
+        "record_id": "use",
+        "revision": "1",
+        "record_sha256": "8d43088a4a1d5f69a050c35eb9abf2853e7b13853629daa9517a2afae39a753f",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "inspection",
+      "record": {
+        "record_id": "device-1:inspection",
+        "revision": "1",
+        "record_sha256": "905538e7734b949cbde97ce8a3061d422eea18ef22447ec04ce93f2e1d033229",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    },
+    {
+      "device": {
+        "record_id": "device-1",
+        "revision": "1",
+        "record_sha256": "e65067c836989fb06a3263723fc2ff9325fbee43a32c96072d7392edda700713",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "use": {
+        "record_id": "use",
+        "revision": "1",
+        "record_sha256": "8d43088a4a1d5f69a050c35eb9abf2853e7b13853629daa9517a2afae39a753f",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "calibration",
+      "record": {
+        "record_id": "device-1:calibration",
+        "revision": "1",
+        "record_sha256": "95ebacf3a9ef00139d7495c9026ed28abeb0465880b922eb2e9e5bd76ad433d6",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    },
+    {
+      "device": {
+        "record_id": "adapter-1",
+        "revision": "1",
+        "record_sha256": "13b43a70295af0c45557483b84dd83a85c19b0355c4e16eaf27d23d9bc0c65c6",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "use": {
+        "record_id": "use",
+        "revision": "1",
+        "record_sha256": "8d43088a4a1d5f69a050c35eb9abf2853e7b13853629daa9517a2afae39a753f",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "availability",
+      "record": {
+        "record_id": "adapter-1:availability",
+        "revision": "1",
+        "record_sha256": "5cb55d967c544019916b0b382277ff3eea328c27492f6ae6d3f1f47059b95db7",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    },
+    {
+      "device": {
+        "record_id": "adapter-1",
+        "revision": "1",
+        "record_sha256": "13b43a70295af0c45557483b84dd83a85c19b0355c4e16eaf27d23d9bc0c65c6",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "use": {
+        "record_id": "use",
+        "revision": "1",
+        "record_sha256": "8d43088a4a1d5f69a050c35eb9abf2853e7b13853629daa9517a2afae39a753f",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "inspection",
+      "record": {
+        "record_id": "adapter-1:inspection",
+        "revision": "1",
+        "record_sha256": "a9aff774b4bee2ae8f99704d1a1c13667dd86ed31eb0f890bf23c41c82a6629e",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    },
+    {
+      "device": {
+        "record_id": "adapter-1",
+        "revision": "1",
+        "record_sha256": "13b43a70295af0c45557483b84dd83a85c19b0355c4e16eaf27d23d9bc0c65c6",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "use": {
+        "record_id": "use",
+        "revision": "1",
+        "record_sha256": "8d43088a4a1d5f69a050c35eb9abf2853e7b13853629daa9517a2afae39a753f",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "calibration",
+      "record": {
+        "record_id": "adapter-1:calibration",
+        "revision": "1",
+        "record_sha256": "529093e486b8710a40c9474351ae6a71cd5499be9414b0f0173554d3a88daca3",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    },
+    {
+      "device": {
+        "record_id": "adapter-1",
+        "revision": "1",
+        "record_sha256": "13b43a70295af0c45557483b84dd83a85c19b0355c4e16eaf27d23d9bc0c65c6",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "use": {
+        "record_id": "use",
+        "revision": "1",
+        "record_sha256": "8d43088a4a1d5f69a050c35eb9abf2853e7b13853629daa9517a2afae39a753f",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "kind": "adapter_compatibility",
+      "record": {
+        "record_id": "adapter-1:adapter_compatibility",
+        "revision": "1",
+        "record_sha256": "c2e54e407ca5883c092178c2fb9650c8b131380c92e5e8950e74c313a77a5d90",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    }
+  ],
+  "selections": [],
+  "policies": [],
+  "invocation": null
+}

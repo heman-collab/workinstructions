@@ -1,0 +1,455 @@
+{
+  "schema_version": "work-instruction-requirements/1",
+  "request": {
+    "schema_version": "work-instruction-requirements/1",
+    "record_id": "shaft-requirements",
+    "revision": "1",
+    "context": {
+      "assembly_id": "assembly",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "instruction-request",
+        "revision": "A",
+        "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "cad",
+          "revision": "A",
+          "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+          "source_id": "bom",
+          "revision": "A",
+          "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "settings": [],
+      "dependencies": [
+        {
+          "record_id": "cad-evidence",
+          "revision": "A",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "bom-evidence",
+          "revision": "A",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "resolution-evidence",
+          "revision": "A",
+          "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "part_id": "shaft",
+    "part_revision": "A",
+    "feature_ids": [],
+    "observations": [
+      {
+        "schema_version": "work-instruction-requirements/1",
+        "record_id": "cad-diameter",
+        "revision": "1",
+        "owner_id": "shaft",
+        "property": "diameter",
+        "quantity_kind": "length",
+        "value": 16.0,
+        "unit": "mm",
+        "status": "measured",
+        "purpose": "physical_value",
+        "basis": "per part definition",
+        "sources": [
+          {
+            "record": {
+              "record_id": "cad-evidence",
+              "revision": "A",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            "binding": {
+              "source_id": "cad",
+              "revision": "A",
+              "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "kind": "cad",
+            "locator": "property:diameter"
+          }
+        ],
+        "verification_report": null,
+        "representation": "scalar",
+        "supplied_expression": null,
+        "unresolved_reason": null
+      },
+      {
+        "schema_version": "work-instruction-requirements/1",
+        "record_id": "bom",
+        "revision": "1",
+        "owner_id": "shaft",
+        "property": "diameter",
+        "quantity_kind": "length",
+        "value": 17.0,
+        "unit": "mm",
+        "status": "declared",
+        "purpose": "physical_value",
+        "basis": "per part definition",
+        "sources": [
+          {
+            "record": {
+              "record_id": "bom-evidence",
+              "revision": "A",
+              "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            "binding": {
+              "source_id": "bom",
+              "revision": "A",
+              "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "kind": "bom",
+            "locator": "property:diameter"
+          }
+        ],
+        "verification_report": null,
+        "representation": "scalar",
+        "supplied_expression": null,
+        "unresolved_reason": null
+      }
+    ],
+    "resolutions": [
+      {
+        "schema_version": "work-instruction-requirements/1",
+        "record_id": "engineering-resolution",
+        "revision": "1",
+        "owner_id": "shaft",
+        "property": "diameter",
+        "considered_observations": [
+          {
+            "record_id": "cad-diameter",
+            "revision": "1",
+            "record_sha256": "6716ac6045c0a55d6d6e39fc43196dc7a38b736155029e7604a3e8a8f345316b",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          {
+            "record_id": "bom",
+            "revision": "1",
+            "record_sha256": "afe50c665116b33ece3dfcdf3cda0f1b18017c550a49fe8de70c29517a6c331d",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "selected_observation": {
+          "record_id": "bom",
+          "revision": "1",
+          "record_sha256": "afe50c665116b33ece3dfcdf3cda0f1b18017c550a49fe8de70c29517a6c331d",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "source_bindings": [
+          {
+            "source_id": "cad",
+            "revision": "A",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "source_id": "bom",
+            "revision": "A",
+            "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "evidence_references": [
+          {
+            "record_id": "resolution-evidence",
+            "revision": "A",
+            "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "provider_id": "engineer",
+        "rationale": "Explicit engineering declaration identifying the controlling drawing"
+      }
+    ],
+    "history": []
+  },
+  "requirements": [
+    {
+      "owner_id": "shaft",
+      "property": "diameter",
+      "status": "resolved",
+      "comparison_status": "conflict",
+      "value": 17.0,
+      "unit": "mm",
+      "quantity_kind": "length",
+      "observations": [
+        {
+          "original": {
+            "schema_version": "work-instruction-requirements/1",
+            "record_id": "cad-diameter",
+            "revision": "1",
+            "owner_id": "shaft",
+            "property": "diameter",
+            "quantity_kind": "length",
+            "value": 16.0,
+            "unit": "mm",
+            "status": "measured",
+            "purpose": "physical_value",
+            "basis": "per part definition",
+            "sources": [
+              {
+                "record": {
+                  "record_id": "cad-evidence",
+                  "revision": "A",
+                  "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "fingerprint_version": "wi-canonical-json/1"
+                },
+                "binding": {
+                  "source_id": "cad",
+                  "revision": "A",
+                  "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "kind": "cad",
+                "locator": "property:diameter"
+              }
+            ],
+            "verification_report": null,
+            "representation": "scalar",
+            "supplied_expression": null,
+            "unresolved_reason": null
+          },
+          "handoff_status": "declared",
+          "conversion": {
+            "schema_version": "work-instruction-measurements/1",
+            "request": {
+              "schema_version": "work-instruction-measurements/1",
+              "record_id": "conversion:cad-diameter",
+              "revision": "1",
+              "observation": {
+                "schema_version": "work-instruction-measurements/1",
+                "record_id": "cad-diameter",
+                "revision": "1",
+                "value": 16.0,
+                "unit": "mm",
+                "quantity_kind": "length",
+                "representation": "scalar",
+                "supplied_expression": null,
+                "source_field": null,
+                "unresolved_reason": null,
+                "attribution": {
+                  "subject_id": "shaft",
+                  "role": "diameter",
+                  "purpose": "physical_value",
+                  "basis": "per part definition",
+                  "sources": [
+                    {
+                      "record_id": "cad-evidence",
+                      "revision": "A",
+                      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "fingerprint_version": "wi-canonical-json/1"
+                    }
+                  ],
+                  "evidence_status": "declared",
+                  "verification_report": null
+                }
+              },
+              "target": {
+                "quantity_kind": "length",
+                "unit": "mm",
+                "convention": "explicit"
+              }
+            },
+            "status": "normalized",
+            "quantity": {
+              "original": {
+                "value": 16.0,
+                "unit": "mm",
+                "quantity_kind": "length"
+              },
+              "normalized": {
+                "value": 16.0,
+                "unit": "millimeter",
+                "quantity_kind": "length"
+              },
+              "conversion_schema": "stonair-measurements-2",
+              "validation_scope": "units_only"
+            },
+            "issues": [],
+            "validation_scope": "units_only",
+            "engineering_suitability": "not_assessed"
+          },
+          "normalized_value": 16.0,
+          "normalized_unit": "mm",
+          "issues": []
+        },
+        {
+          "original": {
+            "schema_version": "work-instruction-requirements/1",
+            "record_id": "bom",
+            "revision": "1",
+            "owner_id": "shaft",
+            "property": "diameter",
+            "quantity_kind": "length",
+            "value": 17.0,
+            "unit": "mm",
+            "status": "declared",
+            "purpose": "physical_value",
+            "basis": "per part definition",
+            "sources": [
+              {
+                "record": {
+                  "record_id": "bom-evidence",
+                  "revision": "A",
+                  "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "fingerprint_version": "wi-canonical-json/1"
+                },
+                "binding": {
+                  "source_id": "bom",
+                  "revision": "A",
+                  "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "kind": "bom",
+                "locator": "property:diameter"
+              }
+            ],
+            "verification_report": null,
+            "representation": "scalar",
+            "supplied_expression": null,
+            "unresolved_reason": null
+          },
+          "handoff_status": "declared",
+          "conversion": {
+            "schema_version": "work-instruction-measurements/1",
+            "request": {
+              "schema_version": "work-instruction-measurements/1",
+              "record_id": "conversion:bom",
+              "revision": "1",
+              "observation": {
+                "schema_version": "work-instruction-measurements/1",
+                "record_id": "bom",
+                "revision": "1",
+                "value": 17.0,
+                "unit": "mm",
+                "quantity_kind": "length",
+                "representation": "scalar",
+                "supplied_expression": null,
+                "source_field": null,
+                "unresolved_reason": null,
+                "attribution": {
+                  "subject_id": "shaft",
+                  "role": "diameter",
+                  "purpose": "physical_value",
+                  "basis": "per part definition",
+                  "sources": [
+                    {
+                      "record_id": "bom-evidence",
+                      "revision": "A",
+                      "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "fingerprint_version": "wi-canonical-json/1"
+                    }
+                  ],
+                  "evidence_status": "declared",
+                  "verification_report": null
+                }
+              },
+              "target": {
+                "quantity_kind": "length",
+                "unit": "mm",
+                "convention": "explicit"
+              }
+            },
+            "status": "normalized",
+            "quantity": {
+              "original": {
+                "value": 17.0,
+                "unit": "mm",
+                "quantity_kind": "length"
+              },
+              "normalized": {
+                "value": 17.0,
+                "unit": "millimeter",
+                "quantity_kind": "length"
+              },
+              "conversion_schema": "stonair-measurements-2",
+              "validation_scope": "units_only"
+            },
+            "issues": [],
+            "validation_scope": "units_only",
+            "engineering_suitability": "not_assessed"
+          },
+          "normalized_value": 17.0,
+          "normalized_unit": "mm",
+          "issues": []
+        }
+      ],
+      "conflicting_observation_pairs": [
+        [
+          "cad-diameter",
+          "bom"
+        ]
+      ],
+      "kind_conflict": false,
+      "resolutions": [
+        {
+          "declaration": {
+            "schema_version": "work-instruction-requirements/1",
+            "record_id": "engineering-resolution",
+            "revision": "1",
+            "owner_id": "shaft",
+            "property": "diameter",
+            "considered_observations": [
+              {
+                "record_id": "cad-diameter",
+                "revision": "1",
+                "record_sha256": "6716ac6045c0a55d6d6e39fc43196dc7a38b736155029e7604a3e8a8f345316b",
+                "fingerprint_version": "wi-canonical-json/1"
+              },
+              {
+                "record_id": "bom",
+                "revision": "1",
+                "record_sha256": "afe50c665116b33ece3dfcdf3cda0f1b18017c550a49fe8de70c29517a6c331d",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "selected_observation": {
+              "record_id": "bom",
+              "revision": "1",
+              "record_sha256": "afe50c665116b33ece3dfcdf3cda0f1b18017c550a49fe8de70c29517a6c331d",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            "source_bindings": [
+              {
+                "source_id": "cad",
+                "revision": "A",
+                "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              {
+                "source_id": "bom",
+                "revision": "A",
+                "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            ],
+            "evidence_references": [
+              {
+                "record_id": "resolution-evidence",
+                "revision": "A",
+                "record_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "provider_id": "engineer",
+            "rationale": "Explicit engineering declaration identifying the controlling drawing"
+          },
+          "status": "accepted_declaration",
+          "issues": []
+        }
+      ],
+      "issues": [],
+      "evidence_state": "supplied",
+      "engineering_suitability": "not_assessed"
+    }
+  ],
+  "upstream_schema": "stonair-routing-requirements-1",
+  "completeness": "not_assessed",
+  "validation_scope": "evidence_reconciliation_only"
+}

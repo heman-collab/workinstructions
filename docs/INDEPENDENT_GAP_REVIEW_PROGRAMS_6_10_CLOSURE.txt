@@ -1,0 +1,58 @@
+Programs 6-10 independent review closure
+Date: 2026-11-27 (America/New_York)
+
+Original findings: 7.1, 7.2, 8.1, 8.2, 9.1, 9.2, 9.3, 9.4.
+Follow-ups: 7.1a unverified fixture aggregate; 7.3 duplicate physical loads.
+All reproduced, fixed and regression-tested. Independent rechecks are clean:
+- Support reviewer: original applicability and stale-ref attacks reject/retain
+  unresolved status; unknown fixture reaction and duplicate load regressions pass;
+  verified qualified static pass/failure controls still classify correctly.
+- Selection reviewer: stale support rebinding and missing context reject;
+  unqualified/partial/unknown failures stay unknown; valid native controls work.
+- Unit/geometry reviewer: stale/wrapper-retagged priorities, duplicate IDs and
+  mismatched frames reject; unqualified failures cannot block/prioritize; exact
+  native positive control works. No outstanding Program 6 or 10 findings.
+
+Programs 6-10 verification (2026-11-27, America/New_York)
+Final relevant suite: 107 passed in 569.66 seconds, warnings
+treated as errors (Python -B, pytest -W error, no cache provider). Includes the
+five focused suites, independent-review regressions, base-input handoff and
+joining-handoff tests. All eight original independent findings plus both support
+follow-ups are closed. Three independent reviewers completed clean rechecks.
+Ten schemas and ten offline request/result examples regenerated and validated;
+five artifact indexes match the installed source hashes. Downstream joining
+semantic replay remains prohibited and is regression-tested.
+A separate cold-process check validated all ten saved examples after one
+explicit joining-owner reload, with zero downstream joining derivations.
+Protected root Full_Process_Mindmap.html and run_workflow.py are unchanged.
+Review record: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_6_10.txt.
+Closure and source hashes: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_6_10_CLOSURE.txt.
+
+STOPPED at the required five-program checkpoint. Start a new session before
+continuing. Next incomplete program: 11. Subassembly action compiler.
+
+Installed implementation SHA-256:
+work_instruction/structural_base_planner.py: a72a0fdb5e0e4eba795583a7d7f019059caac7af3c7be432dc92fd3528e040bf
+work_instruction/base_support_planner.py: 360307bd10ac2c1361e5c45f9c7a39df2d94f4c91c861f29af3d1f89e1ee303c
+work_instruction/base_selection.py: 39bec24ce3b6d1219e98c080fdffd27a4a5c6a74256a6ac14d7d154def851214
+work_instruction/subassembly_planner.py: c3e2e769acb3b31676f09505d550f3e481d3bd05187de5820a0c41dd4ac1d67e
+work_instruction/geometry_actions.py: d205e7957d66e4f2aa3d5d7794598894dfa209f7a7ecc21317fed972006340f6
+
+Protected baseline SHA-256:
+Full_Process_Mindmap.html: eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f
+run_workflow.py: 62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6
+
+Saved-result lifecycle
+The saved joining validator result remains owner-verified. In a cold process,
+explicitly call assembly_joint_rules.reload_validation with the saved validator
+result and its exact current owner request once. Then load the downstream
+request/result. No new downstream owner redispatches joining semantics. Examples
+are synthetic contract exercises, not proof of a production build or safety.
+
+Scope limitations
+Contact, friction, capacity and fixture assumptions need sourced qualifications;
+curved/rolling/compliant/dynamic regimes and nonzero free torsion remain unknown.
+Native build/mount/transfer reports are structurally checked supplied evidence.
+Their execution and verification stay with the frozen downstream owner programs.
+Directional face normals absent from the query interface remain an explicit gap.
+No architecture redesign, main workflow integration or production release occurred.

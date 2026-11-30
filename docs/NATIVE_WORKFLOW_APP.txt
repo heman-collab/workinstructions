@@ -1,0 +1,198 @@
+NATIVE CAD WORKFLOW IN THE TWO-TAB LOCAL APP
+==========================================
+
+Open Start Work Instructions.cmd. CAD Import accepts new STEP/STP uploads; no
+conveyor filename, geometry, occurrence ID or BOM is built into the application.
+Native Creo ASM/PRT must be exported to STEP. The local runtime requires the
+existing .venv, not Codex or a model API.
+
+1. Upload your assembly and wait for import to finish.
+2. Optionally select its matching BOM (CSV/TSV/XLSX/JSON, up to 32 MB).
+3. Optionally load or edit an engineering-input JSON package under Engineering
+   inputs. Draft JSON and the selected BOM persist per assembly in this browser.
+   An empty package is allowed for a gap-discovery run.
+4. Click Run planning workflow. Work Instructions shows the live stages and
+   missing inputs, retains the immutable revision, and offers the report download.
+5. Choose Revise these inputs on a saved native result. Its editable JSON and
+   captured BOM are restored. Correct the missing facts and run a new revision;
+   earlier inputs/reports remain immutable and the new row records its parent.
+   Download editable inputs exports JSON without internal BOM file paths; select
+   the matching captured BOM separately when importing that downloaded package.
+
+Missing-input popup
+-------------------
+As soon as a native stage reports missing inputs or open questions, a popup asks
+for the required information while independent checks continue. Mating questions open labeled numeric fields with units and explanations; no JSON
+editing is needed. Fill the geometry tolerances and the separate analysis limits,
+then choose Submit inputs and rerun. Other owners use schema-based text, number, date, Yes/No, choice and repeatable
+record forms. Choose I do not know yet to keep an answer unresolved. Supported
+answers are routed to the exact owner input; questions without an editable
+binding are explicitly saved for review and do not start an unchanged rerun. The captured BOM is reused
+and a new revision records its parent. Original reports are retained and native
+validators check the new input. No answer automatically approves a gate.
+Choose I will answer later or Close to defer; Answer missing-input questions
+reopens it. It prompts for newly reported gaps, not on every poll. While work is active,
+Save answers for later keeps edits in this browser; once the run finishes or is
+stopped, reopen the questions to submit a new revision. Existing edits survive
+new questions arriving. Completion prompts again so saved answers can be submitted.
+Manual-draft omissions also prompt and direct you back to the authoring fields.
+During Codex-assisted runs, missing facts should be asked directly in Codex chat.
+
+Process monitor and controls
+----------------------------
+The side panel shows each CAD import and native planning revision, percentage
+completed and the currently executing program. On narrow screens it appears above
+the workspace. Select a process to Pause/Resume, Stop, Rerun or View result.
+Pause/Stop are cooperative: a running native operation finishes before the next
+checkpoint acknowledges the request. The pending state stays visible. Resume
+continues the same worker; Stop retains the captured source and partial reports.
+Rerun creates a fresh import or parent-linked planning revision using saved inputs
+and BOM. It does not overwrite earlier runs or invent passing evidence.
+Import progress counts completed CAD nodes; workflow progress counts stage outcomes.
+It is not a time estimate or engineering approval. A finished diagnostic run can
+show 100% while still needing information. Stop/failure preserves partial progress.
+After an app restart, an unfinished or paused run is interrupted and must be rerun.
+
+The example conveyor is used only for acceptance testing. Each uploaded assembly
+gets a separate directory and each planning revision gets captured CAD/report/BOM
+bytes, the input JSON, request schemas, native results and publication records.
+A BOM upload from another assembly cannot be selected by passing its ID.
+
+What is connected
+-----------------
+STEP interpretation -> intake with original unit evidence -> neutral adapter ->
+physical structure -> metadata -> part catalog -> features -> source coverage.
+Additional real native owners receive explicit data: mates, fasteners, properties,
+fastener locations, BOM matching, planning scene, operations/workplace/handling/
+safety context, connections, joining proposals/calculations/tooling/validation,
+reviewed joining, support/base/subassembly/geometry actions, canonical catalogue,
+precedence/state, execution/search, original evidence, whole-plan coverage,
+content, recipe, source CAD tessellation illustrations and page rendering.
+
+The existing plan.plan_instructions coordinator dispatches the planning work and
+owns the final RunStore publication gate. With a captured BOM it uses cad_bom mode
+and the actual cad_entry.AssemblyPlanningCoordinator delegate. Native owners run
+on demand inside coordinator stages. A source-only run retains diagnostics and
+does not invent a BOM. The frozen mindmap and run_workflow.py are unchanged.
+No native record is relabeled as a different owner's accepted result. Original
+search journals, specialist bytes, reported limitations and pending checks remain.
+
+Read statuses carefully
+-----------------------
+Reported: a module returned a report, not proof that its engineering check passed.
+Needs information: required data/engineering capability is absent or invalid.
+Waiting for upstream: this stage cannot run until an earlier product is available.
+Diagnostic publication complete: diagnostic artifacts were saved successfully;
+the requested validated instruction may still be blocked.
+
+Only a successful existing coordinator gate labels an automatic instruction as
+ready. A native rendered draft can be viewed as draft_pending_checks while its
+coordinator publication is blocked; these are separate statuses. Missing context,
+original evidence, content, illustrations or required
+document integrity/review checks cannot be waived by the host. An automatic run
+never falls back to an authored recipe. Manual drafting remains an explicit,
+separate option in CAD Import and retains its physically-unassessed label.
+
+Input package (engineering integration interface)
+------------------------------------------------
+Schema version: native-workflow-inputs/1.
+Top-level keys: schema_version, title, owners, settings, bom, search, specialists.
+owners uses exact module IDs from the downloadable native request schemas:
+  {"schema_version":"native-workflow-inputs/1","owners":{
+    "cad_task_mates":{"request":{"settings":{...}}}
+  }}
+This fragment illustrates structure only; the ellipsis is not valid JSON.
+Each owner accepts request fields and documented function arguments as data.
+The app fills exact available upstream products, identity/hash fields, source
+context and matching settings snapshots. It retains module-local defaults.
+
+References inside JSON:
+  {"$ref":"wi_scene.result"}       exact live upstream product
+  {"$record":"input_record"}      fingerprint of this engineering input package
+  {"$ref":"runtime.execution"}    current search specialist execution
+Only declared public data fields are accessible. No module names, Python code,
+callbacks, private attributes or file paths can be loaded from JSON. Native model
+validation remains authoritative. Captured-source/context substitutions reject.
+
+BOM quantity bases must be explicit, source-bound per-row QuantityBasis records
+under bom.quantity_bases. A quantity label alone does not establish whether it is
+per-parent, per-assembly or a run total. The UI selects a captured BOM ID; a JSON
+bom.path is rejected. Offline BOM parsing never discovers a configured model.
+
+Search execution templates bind exact state proposals, environments and policy.
+specialists map check owners to allowlisted native motion/support implementations.
+Original-payload verification retains the native result and its assessed scope;
+it cannot replace the receipt or original bytes. Installation, mounting, support
+and direct motion reports have explicit original-payload codecs. Installation and
+mounting callbacks can invoke the real motion engine using supplied engineering
+templates. Missing capabilities remain unresolved. No passed receipt is invented.
+
+Current limits / unfinished acceptance
+-------------------------------------
+This is an engineering-input integration interface, not a CAD-only automatic
+instruction generator. A STEP file does not establish joining specifications,
+material density, tool selections, fixture capacity, safety applicability, process
+parameters, completion conditions, physical start states or scoring evidence.
+Input collection for these facts is currently a prepared JSON package; dedicated
+simple engineering forms are not implemented.
+
+The source bridge retains original hierarchy paths but publishes a flat physical
+occurrence registry. Native mates, suppression inventory, feature history, PMI
+and materials are not recovered. Dependency inventory and original topology/open
+shell checks remain unchecked. STEP FileUnits evidence is real; mixed units stay
+conflicted rather than being guessed.
+
+Existing motion capability is qualified box translation, not general solid,
+rotational or flexible assembly motion. Display tessellation is not a collision
+model. Tool/fixture meshes require their own source-bound input. Illustration
+layout review remains pending. No visual inspection or review approval is invented.
+
+A fully engineered new-CAD -> validated published instruction acceptance run has
+NOT passed yet. The verified real-CAD acceptance is import -> native reports ->
+truthful diagnostic publication for missing engineering inputs. Separate native
+fixture tests cover coverage -> content -> recipe -> illustration -> rendering.
+The original fully working authored text-only route remains available.
+
+Files: work_instruction/step_runtime.py, workflow_runtime.py, standalone.py,
+standalone_assets/. Tests: test_wi_step_runtime.py, test_wi_workflow_runtime.py,
+test_wi_standalone_workflow.py and check_standalone_workflow_browser.cjs.
+
+Coordinator binding details: work_instruction/workflow_bindings.py.
+Connection inventory: docs/WORKFLOW_CONNECTIONS.json (86 nodes, 537 relationships).
+Operating contract and input-template guidance: docs/WORKFLOW_CONNECTIONS.txt.
+Each new run also saves workflow-connections.json. Download it from Work
+Instructions; each stage with an artifact now offers its native report download.
+Earlier runs remain readable and are not relabeled with the new routing inventory.
+
+Revision-input integration (2026-11-28)
+---------------------------------------
+GET /api/jobs/<job>/revisions/<revision>/inputs returns the reusable submission
+envelope: inputs, bom_upload_id and parent_revision_id. With ?download=1 it
+exports only the portable engineering-input JSON. The raw captured inputs remain
+unchanged. The host verifies input hashes and BOM bytes, restricts parent/source
+identities to the current assembly, and checks inputs again before execution.
+Legacy rows without a BOM upload ID are matched to assembly-owned captured bytes.
+Every resubmission invokes the existing native workflow and its validation gates;
+lineage does not grant approval or reuse old checkpoints/review decisions.
+
+NODE 4 REQUIREMENT INPUTS
+The existing engineering JSON editor accepts an optional top-level requirements
+array. Each item follows /api/workflow/requirements/schema (RequirementsRequest).
+Use existing $ref/$record data references for current native source/definition
+records. Requests must name a current CAD definition, retain source/evidence
+bindings, and preserve declared/proposed/unresolved status. They are transported
+through the scene owner to native reconciliation. Occurrence/BOM-row comparisons
+are retained separately and are never promoted into definition-wide requirements.
+
+Explicit Qty / assembly and Qty / parent BOM columns now carry source-bound
+quantity bases. Plain Qty remains unresolved. The XLSX autofilter range defines
+the data table; surrounding notes and non-BOM worksheets remain in original_json.
+Unspecified material remains an unresolved source observation, not a material.
+
+AUTHORED WORKSHEET COORDINATION
+The existing authored editor now saves its exact worksheet and invokes the native
+manual service -> plan.plan_instructions -> graph/converter/content/renderer.
+An authored preview with unassessed screen/print checks is draft_pending_checks,
+not a completed publication. Its coordinator and manual-service JSON remain
+available alongside original authoring/recipe/render artifacts. Publication
+failure exposes no instruction preview. Missing content remains a native blocker.

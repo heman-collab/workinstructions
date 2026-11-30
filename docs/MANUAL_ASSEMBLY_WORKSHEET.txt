@@ -1,0 +1,48 @@
+Program 31 - Manual assembly worksheet (wi_manual_editor)
+
+Open work_instruction/manual_assembly_worksheet.html in a local browser. Open the
+synthetic examples/work_instruction/manual-worksheet-snapshot.v1.json to explore
+the editor. It is an editable example, not an approved assembly instruction.
+
+The local editor provides source part, subassembly and operation boxes, dragging,
+membership/prerequisite ports, label/method/hardware-role fields, advanced sourced
+tools/settings/criteria, explicit authored steps, deletion, undo/redo and JSON
+save/load. Undo history is bounded to 100 edits in memory. Box coordinates never
+create sequence or change authored steps. Prerequisite edits revise the affected
+action; old content declarations must be updated and validated explicitly.
+Deleting a box removes incident links but retains dangling engineering references
+for owner diagnostics, rather than silently erasing required work.
+
+New source import uses manual_assembly_worksheet.new_worksheet(InputSnapshot,
+assembly_id=..., assembly_revision=..., worksheet_id=..., revision=..., author=...,
+authored_occurrences=..., frames=...). The original source/row/occurrence registry
+is retained. BOM counts are not expanded into invented CAD occurrences. Supply
+canonical authored occurrences explicitly for BOM-only work. Scope and operations
+remain incomplete until authored. The CLI also accepts --new-from-inputs INPUT
+--assembly-id ID --assembly-revision REV --worksheet-id ID --revision REV
+--author AUTHOR --output NEW_SNAPSHOT.json. INPUT is a shared InputSnapshot JSON.
+
+Save draft exports an EditorDraft containing its original immutable base snapshot,
+current document, author and new revision. Import it with:
+python -B -m work_instruction.manual_assembly_worksheet --import-draft DRAFT.json
+  --output NEW_SNAPSHOT.json
+The output must not already exist. The existing edit service supplies an atomic
+in-memory edit batch and exact previous-snapshot/edit references. This import is
+not structural validation; incomplete drafts are preserved. Keep the draft/base
+files to retain full history behind their references.
+
+Validation and compilation use the existing manual service with the explicit
+--services work_instruction.manual_assembly_adapter:services factory. See Program
+32/33 documentation. No HTTP transport, collaborative persistence, authenticated
+author identity, live factory execution or CAD viewer is claimed. CAD selection
+is explicitly unavailable. Every draft remains physically unassessed.
+
+Tests: test_wi_manual_programs.py; test_manual_worksheet_editor.cjs; the local
+Chromium check_manual_worksheet_browser.cjs checks actual dragging, source import,
+part/hardware details, ports, deletion, undo/redo, authored order and save/load.
+Set WI_TEST_CHROMIUM to an installed Chromium executable to run that browser test.
+Visual evidence: docs/manual_worksheet_visual_check/.
+
+Independent review update - Programs 31-34
+Prerequisite synchronization preserves missing authored dependencies across unrelated edits. Only explicit link removal removes that relationship, including when another linked operation is unfinished.
+See docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_31_34.txt.

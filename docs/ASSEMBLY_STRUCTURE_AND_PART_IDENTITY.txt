@@ -1,0 +1,167 @@
+Assembly structure and part identity
+Mindmap bubble: cad_structure | Category: CAD interpretation
+Implementation: cad_assembly_structure.py | Revision: wi-cad-assembly-structure-2
+Schema: cad-assembly-structure/1 | Identity encoding: cad-source-identity/1
+
+Responsibility
+Consume the actual Native CAD format adapters graph, preserve unique source
+definitions and individual occurrences, resolve explicit definition links, retain
+the parent/subassembly tree and compute world placements where source evidence
+and root registration permit. Retain configuration/suppression, source revisions,
+unresolved references and the known occurrence denominator.
+Hierarchy does not establish assembly order, joining, rigidity, independent-build
+feasibility, instruction readiness or release. Those decisions remain with their
+existing owners. No CAD file parser, native reader or upstream program is replaced.
+
+API and validated handoff
+StructureRequest contains the current AdapterResult, an explicit world_frame_id,
+optional DefinitionBinding and RootFrameBinding records, and an occurrence budget.
+build_assembly_structure(request, adapted_package) returns StructuredAssembly with
+a StructureResult and the preserved AdaptedPackage. The parent report must exactly
+match the request. The public adapter reload boundary checks its request scope,
+source/artifact bytes, hashes and original diagnostics before structure is built.
+The service performs no file writes, network operations or source/geometry repair.
+
+StructureResult.structure contains definitions, occurrences, roots, hierarchy
+groups, unresolved references, coverage, diagnostics and limitations. Retained
+semantic data is usable even if geometry extraction is unsupported or failed;
+that does not make missing geometry available. The original geometry/status/loss
+reports and bytes remain in StructuredAssembly.source and the bound request.
+
+Identity contract
+SourceIdentity includes the exact SourceBinding (source ID, revision and byte hash),
+source document ID, configuration, source entity ID, definition/occurrence kind
+and native/neutral identity basis. canonical_id hashes that versioned canonical
+JSON key with SHA-256 and adds cad-def- or cad-occ-. This is deterministic for the
+same source identity across report order, runs, display-name changes, frame
+registration and explicit resolution of missing links.
+
+Names, filenames, equal geometry, equal byte hashes alone and part-number text
+never merge designs or occurrences. Different source revisions/configurations or
+identity namespaces produce different keys. These are source-revision identities,
+not permanent PLM product IDs or cross-revision equivalence claims. Instance paths
+are preserved as source evidence; an already unique source occurrence ID is not
+replaced by a display path. The adapter contract requires distinct source occurrence
+identities and preserves definition reuse before this consumer is invoked.
+
+Every reported source definition is retained once, including unused definitions.
+Each known source occurrence remains an individual record, even if multiple
+occurrences use one definition or have identical display names. A source occurrence
+identity without an extracted NativeInstance remains in the denominator with
+unresolved hierarchy/path/configuration/placement. It is never silently omitted or
+promoted to a root. Unknown assemblies are not synthesized from empty data.
+
+References and explicit resolution
+Adapter NativeInstance.definition links resolve only through exact source entity
+references. Missing definitions remain None and receive an UnresolvedReference.
+A DefinitionBinding may supply an exact known occurrence-to-definition mapping
+with evidence references. Both entities must belong to the current adapter report;
+stale, unknown, duplicate or contradictory mappings are rejected. A binding cannot
+override a different existing adapter link, invent a design, infer identity from a
+filename, supply missing source bytes or repair unextracted instance metadata.
+Consistent existing links remain adapter-derived. New resolved links are explicitly
+marked explicit_binding and retain their evidence in the immutable request.
+
+Intake missing/unresolved dependency references pass through unchanged in meaning.
+Other source inventory gaps remain in original diagnostics and assembly coverage.
+An explicit definition mapping cannot clear those missing-file gaps. Caller-supplied
+binding evidence is provenance, not authentication or engineering approval.
+
+Hierarchy and configuration
+PartOccurrence retains its original SourceEntity, instance path, local transform,
+definition link, parent status and direct children. parent_status distinguishes
+an explicitly reported root from an unextracted/unknown parent. Roots and output
+records are serialized deterministically; serialization order is not assembly order.
+The existing adapter boundary validates source graph links, cycles and local frame
+consistency. Structure evaluation uses an iterative parent-first traversal.
+
+HierarchyGroup is produced for a source occurrence with reported children. It keeps
+the original source group identity, root occurrence, parent group and direct member
+IDs. Nested group links preserve transitive membership without duplicating entire
+subtrees. Groups include retained suppressed and unresolved records. Their fixed
+interpretation is source_hierarchy_only; no group is labeled rigid or independently
+buildable by this program.
+
+Original active/suppressed/unresolved configuration state is retained separately
+from effective state. Ancestor suppression suppresses descendants. An unresolved
+ancestor makes an otherwise active descendant unresolved; explicit suppression
+still establishes suppression. No suppressed occurrence is deleted from the source
+inventory. Consumers must honor effective state when selecting physical task scope.
+
+World transforms
+Local and world poses use the existing shared RigidPose contract: row-major 4x4
+storage, column vectors, right-handed rigid rotation and millimetre translations.
+The child world matrix is parent_world multiplied by child_local. For example, a
+root translated by (10,0,0) and rotated 90 degrees about Z places a child with
+local translation (2,0,0) at world position (10,2,0).
+
+Composition uses R_parent * R_local and R_parent * t_local + t_parent. Only
+validated rotation/translation entries participate; tolerated serialization
+roundoff in the homogeneous last row cannot scale translations or alter rotations.
+Every derived world pose has the exact last row (0,0,0,1), including direct roots.
+Source local poses and explicit registration poses remain unchanged. This does
+not widen the shared tolerance or repair an invalid rotation, scale or shear.
+
+A root whose source parent_frame_id equals the explicitly selected world frame
+uses its supplied local pose. Other roots require RootFrameBinding: an evidenced
+world-to-source-parent transform tied to that exact root occurrence. This prevents
+unregistered coordinate systems from silently becoming identity transforms. Root
+bindings are scoped by root identity, not merely a repeated frame-name string.
+Bindings to a child, stale occurrence, unextracted root, wrong world or wrong parent
+frame are rejected. Multiple explicit roots remain separate; no parent is invented.
+
+World outputs use occurrence-specific canonical child frame IDs. Original native
+local transforms remain unchanged. Missing local/root/ancestor placement prevents
+world placement for the affected branch; independent roots still resolve. Finite
+overflow or failure of the shared rigid-pose checks remains a diagnostic gap; the
+program does not clamp values, normalize rotations or invent a repair. Suppressed
+or configuration-unresolved source poses may still be mathematically reconstructed
+and are retained with their configuration state, not treated as active assembly.
+
+Coverage and snapshot validation
+Coverage explicitly counts known definitions, all retained occurrence identities,
+supplied instance records, world placements and effective configuration states.
+Its denominator is retained_adapter_occurrence_identities. It does not estimate
+unobserved components or establish complete assembly coverage. Original source-ID,
+hierarchy and transform field outcomes are retained, including partial/unsupported/
+not-assessed states. Unresolved references, placements, configuration or upstream
+coverage keep the result partial. No semantic report yields unavailable, not a
+successful empty assembly. Known unresolved references make assembly coverage
+incomplete; otherwise the parent's non-approval coverage status is retained.
+
+StructureResult validation recomputes every derived field from the bound adapter
+snapshot and explicit bindings. reload_assembly_structure additionally validates
+the exact current request and preserved source/artifact bytes. Changes to source
+revision, configuration, adapter/runtime/settings, world registration or identity
+bindings invalidate current use. Original source findings and limitations remain
+available; recomputation does not authenticate external provider/evidence claims.
+Each reconstruction computes one request reference and reuses it for its
+diagnostics. All occurrence findings and upstream diagnostics remain present;
+the reference is local to that reconstruction and never reused across requests.
+
+Revision-1 StructureResult snapshots require recomputation for current handoff.
+Revision 2 identifies the corrected world-transform semantics; historical records
+are not rewritten. Request/identity schemas and valid input examples are unchanged.
+
+Mindmap connections
+Native CAD format adapters -> this program: source graph, document/configuration
+IDs, native occurrence paths and local transforms, with original field coverage.
+This program -> 1. Part list and descriptions: unique source definitions, individual
+canonical occurrences, names and preserved source provenance. Metadata stays with
+its original adapter report and the CAD metadata and PMI owner.
+This program -> Planning scene adapter: canonical definition/occurrence mappings,
+source hierarchy, world poses, original geometry package and explicit gaps. Scene
+must gate unresolved references/placements and missing geometry before constructing
+planning inputs; this module does not fabricate STEP solids or BOM matches.
+This program -> Interpretation coverage and evidence: the known occurrence
+denominator, unresolved references, configuration and placement coverage.
+This program -> Independent subassembly planning: preserved source groups,
+configuration/revision provenance and direct/nested membership for later validation.
+Run diagnostics retain upstream gaps and add occurrence-level structure findings.
+
+Validation and boundaries
+Tests use real immutable contracts, file/artifact hashes, exact source bindings and
+matrix arithmetic with explicitly synthetic native reports. They do not establish
+acceptance for real vendor CAD imports. No native reader support is added here.
+Upstream programs, existing work-instruction application programs, main
+run_workflow.py and the original frozen mindmap are unchanged.

@@ -1,0 +1,30 @@
+{
+  "name": "Geometry-based action candidates",
+  "mindmap_bubble": "wi_geometry_actions",
+  "implementation": "work_instruction/geometry_actions.py",
+  "implementation_sha256": "ef100228ac0977ae34d3049fc905f37eda63c09e314e27efc9c44ac83c5be0fc",
+  "documentation": "docs/GEOMETRY_ACTION_CANDIDATES.txt",
+  "schemas": [
+    {
+      "class_name": "GeometryRequest",
+      "path": "schemas/work_instruction/geometry-actions-request.v1.schema.json"
+    },
+    {
+      "class_name": "GeometryResult",
+      "path": "schemas/work_instruction/geometry-actions-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "GeometryRequest",
+      "path": "examples/work_instruction/geometry-actions-request.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    },
+    {
+      "class_name": "GeometryResult",
+      "path": "examples/work_instruction/geometry-actions-result.v1.json",
+      "purpose": "Synthetic contract example; missing physical/native validation inputs intentionally remain unresolved."
+    }
+  ],
+  "saved_result_lifecycle": "Cold joining validator artifacts require explicit owner reload once; downstream consumers never derive joining semantics."
+}

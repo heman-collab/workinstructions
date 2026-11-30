@@ -1,0 +1,1379 @@
+{
+  "schema_version": "work-instruction-contracts/1",
+  "record_id": "installation:result",
+  "revision": "c432c81f516bf3930a7f3bad0c18e58e8f0e49a87c70ce54d19a84877a904d9b",
+  "request": {
+    "record_id": "installation",
+    "revision": "1",
+    "record_sha256": "c432c81f516bf3930a7f3bad0c18e58e8f0e49a87c70ce54d19a84877a904d9b",
+    "fingerprint_version": "wi-canonical-json/1"
+  },
+  "receipt": {
+    "schema_version": "work-instruction-contracts/1",
+    "record_id": "request-1:intent:validation:position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:native:unresolved",
+    "revision": "1",
+    "context": {
+      "assembly_id": "assembly",
+      "assembly_revision": "A",
+      "request": {
+        "record_id": "wi-request",
+        "revision": "1",
+        "record_sha256": "a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "sources": [
+        {
+          "source_id": "model",
+          "revision": "1",
+          "content_sha256": "84ceba8b9339c6f8e781c76726fff0d9624d9629e88013bc1fe7f96d6566eb7f"
+        },
+        {
+          "source_id": "bom",
+          "revision": "B",
+          "content_sha256": "cf7a1133123d9bcc69e4dfe1afb15da0707645cd195591cb98ccaa367cc44ef4"
+        },
+        {
+          "source_id": "engineering-source",
+          "revision": "1",
+          "content_sha256": "82ba0a7279d0ba480a085d72ef05c45ad803b2259f3c2e28a73dad852eea0b5f"
+        }
+      ],
+      "settings": [
+        {
+          "consumer_id": "wi_interfaces",
+          "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+          "relevant_settings_sha256": "bece7538fff15ab2fcf15a9638ca1136078b30cc7c722cd4416c2fb20f34fa23",
+          "schema_version": "work-instruction-settings/1",
+          "subset_encoding": "wi-settings-subset/1"
+        },
+        {
+          "consumer_id": "joining_calculations",
+          "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+          "relevant_settings_sha256": "8a7ba97b15cdd91b6bc4850b240fca991ae51468814c431a03aa3db72fa98862",
+          "schema_version": "work-instruction-settings/1",
+          "subset_encoding": "wi-settings-subset/1"
+        },
+        {
+          "consumer_id": "wi_joint_rules",
+          "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+          "relevant_settings_sha256": "19f0e9ae613bc45b3dff0f7d951cc815916141e8244d5fa7750c06dcb3db533c",
+          "schema_version": "work-instruction-settings/1",
+          "subset_encoding": "wi-settings-subset/1"
+        }
+      ],
+      "dependencies": [
+        {
+          "record_id": "structure:structure",
+          "revision": "1",
+          "record_sha256": "55f55f1975bb02fdcdd57fe0b566cdd90bffa445a4834d20ab2906e4f86353de",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "real-interpretation",
+          "revision": "1",
+          "record_sha256": "38017218c0801025a9b4282796e2a6b27e7f43f3f92c1ae10bdcf6779dd0466d",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "geometry-map",
+          "revision": "1",
+          "record_sha256": "442a0095ed21eac5a420090e9099671b97bad88ebb494c339bbb5cec1d1afcea",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "geometry-frame-map",
+          "revision": "1",
+          "record_sha256": "72413ed56b779ffbf065972b0a0e20787d3a379bf7e32a0653a5ab7d04f48634",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "bom-preparation:bom",
+          "revision": "B",
+          "record_sha256": "cf2b28887f92f946b68a751159208211bd206f91edfe0fe53d50c5ae1ba5ea8c",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "quantity-basis-0",
+          "revision": "1",
+          "record_sha256": "a45172041f6d1e8905ecaf16ab793342ce74d2727e4ff23e2e25a57e7a04ab46",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "identity-definition-0-part_number-P1",
+          "revision": "1",
+          "record_sha256": "f504684726bcf5233af74389b1053aa3d0e2d0d7587a1c3ffe03f6c6ae702d4e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "identity-source-meaning",
+          "revision": "1",
+          "record_sha256": "824c973716108ad7ac966ff6df49bd0da7cb6c14d7d3e8dfd0a50668f143fd81",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "quantity-scope-0",
+          "revision": "1",
+          "record_sha256": "c983f2c2b43db40328050c163ea7e52b1b26ab45dfe8a32e9a52587b3807cbe5",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "declared-cad-count-population",
+          "revision": "1",
+          "record_sha256": "cadea9998d17a4177cee9b3632eefa2d5a43114b6495e668781f02498608f342",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "catalog:catalog",
+          "revision": "1",
+          "record_sha256": "9f2841113875aa0bcea1d87fd2d4470fe6b09bf4762068e58cf3167915ff28aa",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "scene-matching:matches",
+          "revision": "7",
+          "record_sha256": "fa225e7040a456737bb5d6c92614db2cef500b8eee1cecaacd27e8cc5793457c",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "scene-coverage:coverage",
+          "revision": "9",
+          "record_sha256": "8ea76d6ae9fee1286106682d7d256994f003f094a3efb41996720a12724044ea",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "scene-request:scene",
+          "revision": "3",
+          "record_sha256": "c67659cb592e1578f069e21977d44c5371b7ee86caa5177904b6b30e61c3cbe7",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "connection-mating-request:mating",
+          "revision": "1",
+          "record_sha256": "075d4cc5a79ce20c9282561592b889118b7e8a8ae8b711ea3a8b97a06ee93a3c",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "connection-request:connections",
+          "revision": "1",
+          "record_sha256": "7c7fde4c4ed4f59eef368b7e23ba040c130f6d369bf31ad1438748d73061154e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "joining-request:proposals",
+          "revision": "1",
+          "record_sha256": "27478b62e4a09dea6963b82d359b65b53c82d978bafd9515a9edb8621b97c5e5",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "supplied-engineering-record",
+          "revision": "1",
+          "record_sha256": "9c7decdf8e36ee08976638ca2da1f4d84a8b9da1398b5d805007373dcf18b9eb",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "wi-request",
+          "revision": "1",
+          "record_sha256": "a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "workflow-request",
+          "revision": "1",
+          "record_sha256": "3e95dcdb355e239fa4316d1c8a769170423f16f39d917cb206037c056e6a1813",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "synthetic-reader",
+          "revision": "1",
+          "record_sha256": "90cd88e591168449e2adaf8e7abf8dd795af83dae1abbe7a33ec7e6c97863cf6",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "intake-request",
+          "revision": "1",
+          "record_sha256": "a1f738e5e47e3009822f86afeaa4dd4b96e20446f93d9cb5223d20738dedc78c",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "synthetic-verification",
+          "revision": "1",
+          "record_sha256": "96e0af571350ad03e212a34b58fab65feb2d1058d1c1c8a6f35917359b4b644b",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "synthetic-adapter",
+          "revision": "1",
+          "record_sha256": "30045940b0264915637d81e4f01a0c0bfcc4d9e909d9eaab6d7b109ba1912975",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "synthetic-runtime-check",
+          "revision": "1",
+          "record_sha256": "b8221e39f789194c92df899dbf254f6132b517a150e59f714475d5e620476915",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "step-adapter-request",
+          "revision": "1",
+          "record_sha256": "2eb26a046007a4e4862bbdea0d58ffbad1444615f227185d91aeae652da36bcc",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "intake-request:intake",
+          "revision": "1",
+          "record_sha256": "9faa9e5538a81531271eaf47f20a4a24aafdb307e440d3ffe6da4fadbd840526",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "synthetic-runtime",
+          "revision": "1",
+          "record_sha256": "7f2f851499184dfa0273b4a42e328b12b8a40ba1bdb1f4242984b9f03fe4d5c6",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "native-semantics",
+          "revision": "1",
+          "record_sha256": "b8ed3cc9ed75b990e97045ddbd20e31475f8d0bbca8bf368ffe80cf2ddd9292a",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "step-adapter-request:adapters",
+          "revision": "1",
+          "record_sha256": "4d34ae59448fe2c12dd21f25464d4074be77ba48b0adfc12f312b32b6b1e6054",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "connection-policy",
+          "revision": "1",
+          "record_sha256": "6e82f0eed4797b6dae0434657527e4470d91dac2b90cf581facaf3a4f2464d7c",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "planning-settings-catalog",
+          "revision": "work-instruction-settings-catalog/1",
+          "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "connection-metadata-request",
+          "revision": "1",
+          "record_sha256": "0e8a59ede10506271cfeb9c01159e333284326127105ede9afb5433361b610f2",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "connection-mating-request",
+          "revision": "1",
+          "record_sha256": "ec17fbadd0df326d856d30d879b893b2b9fa2b73168cdefef660507c577ce2da",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "connection-feature-request:features",
+          "revision": "1",
+          "record_sha256": "1b79e141399cfb86b896277dc036c4c54c51d6b68a1f436fdd80d7a76fb756e3",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "joining-specification",
+          "revision": "1",
+          "record_sha256": "cac7773550934654af6ab4c35586059f705539bcc311ed5836f1c7dbcc164cd4",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "engineering-record",
+          "revision": "1",
+          "record_sha256": "fab680447b23266af768a804215710cc35f01b0ab280938cc2cfa23b99432289",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "ports",
+          "revision": "1",
+          "record_sha256": "87afb3f7f383fcdedb67dfaf2838115c1494336dac2cda15ca84c6397aba93e2",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "action",
+          "revision": "1",
+          "record_sha256": "bd938c688f49b77c7fc537c6b9222e2c97ebddd63076b87f2feaec66fb9c05d0",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "state",
+          "revision": "1",
+          "record_sha256": "4ba69735ca53765ed6a709edb56c6ea236b7193a3b29a6b390c346f0f4340e4e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "workplace-constraints",
+          "revision": "1",
+          "record_sha256": "3d355c12298e80b3c6143d747e4b5eb6337b1236a398e9c5c6a2b07bf42b07a3",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "job",
+          "revision": "1",
+          "record_sha256": "5ff111e84235574e9920932550f6899aa422c0f1f20eae7e74aced91336d8fa0",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "ranking-policy",
+          "revision": "1",
+          "record_sha256": "7e59f14c0fc6a5f50ad8ef806147c0d5b727e4dd209650d70eb9ffdeb8cf2446",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "policy",
+          "revision": "1",
+          "record_sha256": "3c668da9f710d25c2d6fc0d21f14690f72010a2010f58d98e2ca56fb34d3b28d",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "inventory-source",
+          "revision": "1",
+          "record_sha256": "a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "combination-a:tool:geometry",
+          "revision": "1",
+          "record_sha256": "ae90cc990b9874fbcc4fc0b5f7e82d5cc2150b18ef5eed4fa5a24e7a24ab2ee7",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "combination-a:tool",
+          "revision": "1",
+          "record_sha256": "be8c5416371f92ddcaa506e5e8bb19ef41f189ba93593c83d69b4c42c59115f4",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "composite-rating",
+          "revision": "1",
+          "record_sha256": "597a6c491067c5835274a4fd230408932cc10f185b40f1bc5304f3887a20688d",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "status-record",
+          "revision": "1",
+          "record_sha256": "92273e855c404b90650cbb85ad44bf08b7141de3e53ce655a3de5c96a9991373",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "specification",
+          "revision": "1",
+          "record_sha256": "87feb0fe23d16d1bd21171c0a410f1f51bd7ace7b2a945add50330eaab43e64b",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "combination-a",
+          "revision": "1",
+          "record_sha256": "e9f989889751501857cd6c04248fd1060d7bb8f297cd0a24530cfbd15c82d9bb",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        {
+          "record_id": "tooling-request:tooling:handoff:Joining specification validator",
+          "revision": "1",
+          "record_sha256": "9e813f3c3e6c6939cc51a14e60e3f3b6e75e3d5a5b4d2b3aa9df8997da7b70fa",
+          "fingerprint_version": "wi-canonical-json/1"
+        }
+      ]
+    },
+    "validation_request": {
+      "record_id": "request-1:intent:validation",
+      "revision": "1",
+      "record_sha256": "3855a7754b966dbeb6fc719ec4f5fd3562b49d2672aa2758ec987412c2468815",
+      "fingerprint_version": "wi-canonical-json/1"
+    },
+    "check_id": "position:cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:native",
+    "owner_id": "wi_state_motion",
+    "basis": "native_check",
+    "outcome": "unresolved",
+    "coverage": "partial",
+    "scope": {
+      "targets": [
+        {
+          "kind": "occurrence",
+          "target_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f"
+        }
+      ],
+      "path_segments": [],
+      "phases": [
+        "insert"
+      ],
+      "geometry_basis": "nominal_only",
+      "limitations": []
+    },
+    "original_artifacts": [],
+    "evidence": [],
+    "explanation": "No fully assessed passing installation path; see original attempts and omissions"
+  },
+  "attempts": [
+    {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "starts:translation:0:start:path:attempt",
+      "revision": "a4d566fe343282a7e52ba614256f895d3f1ddb1d6d2c6fff6120444a57eb7f05",
+      "attempt_sha256": "a4d566fe343282a7e52ba614256f895d3f1ddb1d6d2c6fff6120444a57eb7f05",
+      "candidate": {
+        "record_id": "starts:translation:0:start:path",
+        "revision": "cd7a78650ed162bc51baf7b5514c4afafc818bf4585e8318468f814f6c24f134",
+        "record_sha256": "990fcfb84a1f07eed6b6acfea7829623dd6919f0eaff7b3c4ce2b71ff9699a11",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "motion": {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "starts:translation:0:start:path:motion",
+        "revision": "c432c81f516bf3930a7f3bad0c18e58e8f0e49a87c70ce54d19a84877a904d9b",
+        "context": {
+          "assembly_id": "assembly",
+          "assembly_revision": "A",
+          "request": {
+            "record_id": "wi-request",
+            "revision": "1",
+            "record_sha256": "a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "sources": [
+            {
+              "source_id": "model",
+              "revision": "1",
+              "content_sha256": "84ceba8b9339c6f8e781c76726fff0d9624d9629e88013bc1fe7f96d6566eb7f"
+            },
+            {
+              "source_id": "bom",
+              "revision": "B",
+              "content_sha256": "cf7a1133123d9bcc69e4dfe1afb15da0707645cd195591cb98ccaa367cc44ef4"
+            },
+            {
+              "source_id": "engineering-source",
+              "revision": "1",
+              "content_sha256": "82ba0a7279d0ba480a085d72ef05c45ad803b2259f3c2e28a73dad852eea0b5f"
+            }
+          ],
+          "settings": [
+            {
+              "consumer_id": "wi_interfaces",
+              "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+              "relevant_settings_sha256": "bece7538fff15ab2fcf15a9638ca1136078b30cc7c722cd4416c2fb20f34fa23",
+              "schema_version": "work-instruction-settings/1",
+              "subset_encoding": "wi-settings-subset/1"
+            },
+            {
+              "consumer_id": "joining_calculations",
+              "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+              "relevant_settings_sha256": "8a7ba97b15cdd91b6bc4850b240fca991ae51468814c431a03aa3db72fa98862",
+              "schema_version": "work-instruction-settings/1",
+              "subset_encoding": "wi-settings-subset/1"
+            },
+            {
+              "consumer_id": "wi_joint_rules",
+              "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+              "relevant_settings_sha256": "19f0e9ae613bc45b3dff0f7d951cc815916141e8244d5fa7750c06dcb3db533c",
+              "schema_version": "work-instruction-settings/1",
+              "subset_encoding": "wi-settings-subset/1"
+            }
+          ],
+          "dependencies": [
+            {
+              "record_id": "structure:structure",
+              "revision": "1",
+              "record_sha256": "55f55f1975bb02fdcdd57fe0b566cdd90bffa445a4834d20ab2906e4f86353de",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "real-interpretation",
+              "revision": "1",
+              "record_sha256": "38017218c0801025a9b4282796e2a6b27e7f43f3f92c1ae10bdcf6779dd0466d",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "geometry-map",
+              "revision": "1",
+              "record_sha256": "442a0095ed21eac5a420090e9099671b97bad88ebb494c339bbb5cec1d1afcea",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "geometry-frame-map",
+              "revision": "1",
+              "record_sha256": "72413ed56b779ffbf065972b0a0e20787d3a379bf7e32a0653a5ab7d04f48634",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "bom-preparation:bom",
+              "revision": "B",
+              "record_sha256": "cf2b28887f92f946b68a751159208211bd206f91edfe0fe53d50c5ae1ba5ea8c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "quantity-basis-0",
+              "revision": "1",
+              "record_sha256": "a45172041f6d1e8905ecaf16ab793342ce74d2727e4ff23e2e25a57e7a04ab46",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "identity-definition-0-part_number-P1",
+              "revision": "1",
+              "record_sha256": "f504684726bcf5233af74389b1053aa3d0e2d0d7587a1c3ffe03f6c6ae702d4e",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "identity-source-meaning",
+              "revision": "1",
+              "record_sha256": "824c973716108ad7ac966ff6df49bd0da7cb6c14d7d3e8dfd0a50668f143fd81",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "quantity-scope-0",
+              "revision": "1",
+              "record_sha256": "c983f2c2b43db40328050c163ea7e52b1b26ab45dfe8a32e9a52587b3807cbe5",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "declared-cad-count-population",
+              "revision": "1",
+              "record_sha256": "cadea9998d17a4177cee9b3632eefa2d5a43114b6495e668781f02498608f342",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "catalog:catalog",
+              "revision": "1",
+              "record_sha256": "9f2841113875aa0bcea1d87fd2d4470fe6b09bf4762068e58cf3167915ff28aa",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "scene-matching:matches",
+              "revision": "7",
+              "record_sha256": "fa225e7040a456737bb5d6c92614db2cef500b8eee1cecaacd27e8cc5793457c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "scene-coverage:coverage",
+              "revision": "9",
+              "record_sha256": "8ea76d6ae9fee1286106682d7d256994f003f094a3efb41996720a12724044ea",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "scene-request:scene",
+              "revision": "3",
+              "record_sha256": "c67659cb592e1578f069e21977d44c5371b7ee86caa5177904b6b30e61c3cbe7",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-mating-request:mating",
+              "revision": "1",
+              "record_sha256": "075d4cc5a79ce20c9282561592b889118b7e8a8ae8b711ea3a8b97a06ee93a3c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-request:connections",
+              "revision": "1",
+              "record_sha256": "7c7fde4c4ed4f59eef368b7e23ba040c130f6d369bf31ad1438748d73061154e",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "joining-request:proposals",
+              "revision": "1",
+              "record_sha256": "27478b62e4a09dea6963b82d359b65b53c82d978bafd9515a9edb8621b97c5e5",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "supplied-engineering-record",
+              "revision": "1",
+              "record_sha256": "9c7decdf8e36ee08976638ca2da1f4d84a8b9da1398b5d805007373dcf18b9eb",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "wi-request",
+              "revision": "1",
+              "record_sha256": "a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "workflow-request",
+              "revision": "1",
+              "record_sha256": "3e95dcdb355e239fa4316d1c8a769170423f16f39d917cb206037c056e6a1813",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-reader",
+              "revision": "1",
+              "record_sha256": "90cd88e591168449e2adaf8e7abf8dd795af83dae1abbe7a33ec7e6c97863cf6",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "intake-request",
+              "revision": "1",
+              "record_sha256": "a1f738e5e47e3009822f86afeaa4dd4b96e20446f93d9cb5223d20738dedc78c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-verification",
+              "revision": "1",
+              "record_sha256": "96e0af571350ad03e212a34b58fab65feb2d1058d1c1c8a6f35917359b4b644b",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-adapter",
+              "revision": "1",
+              "record_sha256": "30045940b0264915637d81e4f01a0c0bfcc4d9e909d9eaab6d7b109ba1912975",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-runtime-check",
+              "revision": "1",
+              "record_sha256": "b8221e39f789194c92df899dbf254f6132b517a150e59f714475d5e620476915",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "step-adapter-request",
+              "revision": "1",
+              "record_sha256": "2eb26a046007a4e4862bbdea0d58ffbad1444615f227185d91aeae652da36bcc",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "intake-request:intake",
+              "revision": "1",
+              "record_sha256": "9faa9e5538a81531271eaf47f20a4a24aafdb307e440d3ffe6da4fadbd840526",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-runtime",
+              "revision": "1",
+              "record_sha256": "7f2f851499184dfa0273b4a42e328b12b8a40ba1bdb1f4242984b9f03fe4d5c6",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "native-semantics",
+              "revision": "1",
+              "record_sha256": "b8ed3cc9ed75b990e97045ddbd20e31475f8d0bbca8bf368ffe80cf2ddd9292a",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "step-adapter-request:adapters",
+              "revision": "1",
+              "record_sha256": "4d34ae59448fe2c12dd21f25464d4074be77ba48b0adfc12f312b32b6b1e6054",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-policy",
+              "revision": "1",
+              "record_sha256": "6e82f0eed4797b6dae0434657527e4470d91dac2b90cf581facaf3a4f2464d7c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "planning-settings-catalog",
+              "revision": "work-instruction-settings-catalog/1",
+              "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-metadata-request",
+              "revision": "1",
+              "record_sha256": "0e8a59ede10506271cfeb9c01159e333284326127105ede9afb5433361b610f2",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-mating-request",
+              "revision": "1",
+              "record_sha256": "ec17fbadd0df326d856d30d879b893b2b9fa2b73168cdefef660507c577ce2da",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-feature-request:features",
+              "revision": "1",
+              "record_sha256": "1b79e141399cfb86b896277dc036c4c54c51d6b68a1f436fdd80d7a76fb756e3",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "joining-specification",
+              "revision": "1",
+              "record_sha256": "cac7773550934654af6ab4c35586059f705539bcc311ed5836f1c7dbcc164cd4",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "engineering-record",
+              "revision": "1",
+              "record_sha256": "fab680447b23266af768a804215710cc35f01b0ab280938cc2cfa23b99432289",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "ports",
+              "revision": "1",
+              "record_sha256": "87afb3f7f383fcdedb67dfaf2838115c1494336dac2cda15ca84c6397aba93e2",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "action",
+              "revision": "1",
+              "record_sha256": "bd938c688f49b77c7fc537c6b9222e2c97ebddd63076b87f2feaec66fb9c05d0",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "state",
+              "revision": "1",
+              "record_sha256": "4ba69735ca53765ed6a709edb56c6ea236b7193a3b29a6b390c346f0f4340e4e",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "workplace-constraints",
+              "revision": "1",
+              "record_sha256": "3d355c12298e80b3c6143d747e4b5eb6337b1236a398e9c5c6a2b07bf42b07a3",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "job",
+              "revision": "1",
+              "record_sha256": "5ff111e84235574e9920932550f6899aa422c0f1f20eae7e74aced91336d8fa0",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "ranking-policy",
+              "revision": "1",
+              "record_sha256": "7e59f14c0fc6a5f50ad8ef806147c0d5b727e4dd209650d70eb9ffdeb8cf2446",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "policy",
+              "revision": "1",
+              "record_sha256": "3c668da9f710d25c2d6fc0d21f14690f72010a2010f58d98e2ca56fb34d3b28d",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "inventory-source",
+              "revision": "1",
+              "record_sha256": "a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "combination-a:tool:geometry",
+              "revision": "1",
+              "record_sha256": "ae90cc990b9874fbcc4fc0b5f7e82d5cc2150b18ef5eed4fa5a24e7a24ab2ee7",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "combination-a:tool",
+              "revision": "1",
+              "record_sha256": "be8c5416371f92ddcaa506e5e8bb19ef41f189ba93593c83d69b4c42c59115f4",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "composite-rating",
+              "revision": "1",
+              "record_sha256": "597a6c491067c5835274a4fd230408932cc10f185b40f1bc5304f3887a20688d",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "status-record",
+              "revision": "1",
+              "record_sha256": "92273e855c404b90650cbb85ad44bf08b7141de3e53ce655a3de5c96a9991373",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "specification",
+              "revision": "1",
+              "record_sha256": "87feb0fe23d16d1bd21171c0a410f1f51bd7ace7b2a945add50330eaab43e64b",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "combination-a",
+              "revision": "1",
+              "record_sha256": "e9f989889751501857cd6c04248fd1060d7bb8f297cd0a24530cfbd15c82d9bb",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "tooling-request:tooling:handoff:Joining specification validator",
+              "revision": "1",
+              "record_sha256": "9e813f3c3e6c6939cc51a14e60e3f3b6e75e3d5a5b4d2b3aa9df8997da7b70fa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        },
+        "action_id": "action:aab0b96fc8cb16ac33677bf30f5cabc4",
+        "catalogue": {
+          "record_id": "assembly:catalogue",
+          "revision": "8296f7e49b35419a2b8124f3eb34d11aa978e0df4d59c5c9b1aa883743989eb2",
+          "record_sha256": "a276ee1107ff9730481480f0f81f5a5742157881a4226c16c4f083694fdb9792",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "before_state": {
+          "record_id": "assembly:catalogue:state",
+          "revision": "0",
+          "record_sha256": "4759f87118c46fd1a32c88c81d725b3e901b3ce1855c588352cd5a92fb75411e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "segments": [
+          {
+            "segment_id": "starts:translation:0",
+            "kind": "translation",
+            "moving_occurrence_ids": [
+              "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f"
+            ],
+            "frame_id": "assembly",
+            "start_poses": [
+              {
+                "occurrence_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f",
+                "placement": {
+                  "parent_frame_id": "assembly",
+                  "child_frame_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:frame",
+                  "translation_unit": "mm",
+                  "convention": "right_handed_column_vectors",
+                  "matrix": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    -10.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    10.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              }
+            ],
+            "end_poses": [
+              {
+                "occurrence_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f",
+                "placement": {
+                  "parent_frame_id": "assembly",
+                  "child_frame_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:frame",
+                  "translation_unit": "mm",
+                  "convention": "right_handed_column_vectors",
+                  "matrix": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    10.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              }
+            ],
+            "trajectory": null,
+            "holding_conditions": [],
+            "unsupported_description": null
+          }
+        ],
+        "obstacles": [],
+        "tools": [],
+        "fixtures": [],
+        "handling_equipment": [],
+        "environment_completeness": "owner_declared_complete",
+        "limitations": [],
+        "clearance_requirements": [
+          {
+            "record_id": "clearance-policy",
+            "revision": "1",
+            "record_sha256": "a2a4c7fe7cb60eaebb0b6aafdf6844ea6936fe16ddda0df6b74c5c628fe8fa52",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "assessment": null,
+      "status": "unresolved",
+      "explanation": "Shared motion engine capability not installed"
+    },
+    {
+      "schema_version": "work-instruction-contracts/1",
+      "record_id": "starts:translation:1:start:path:attempt",
+      "revision": "2910352620520e3b14b49beafe7ccf4515fbda658a103ddb68077d7dc51285a5",
+      "attempt_sha256": "2910352620520e3b14b49beafe7ccf4515fbda658a103ddb68077d7dc51285a5",
+      "candidate": {
+        "record_id": "starts:translation:1:start:path",
+        "revision": "cd7a78650ed162bc51baf7b5514c4afafc818bf4585e8318468f814f6c24f134",
+        "record_sha256": "825976e7d663d865579eb845ce394fb8767bde4f1f8f7029051aa65544def37a",
+        "fingerprint_version": "wi-canonical-json/1"
+      },
+      "motion": {
+        "schema_version": "work-instruction-contracts/1",
+        "record_id": "starts:translation:1:start:path:motion",
+        "revision": "c432c81f516bf3930a7f3bad0c18e58e8f0e49a87c70ce54d19a84877a904d9b",
+        "context": {
+          "assembly_id": "assembly",
+          "assembly_revision": "A",
+          "request": {
+            "record_id": "wi-request",
+            "revision": "1",
+            "record_sha256": "a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575",
+            "fingerprint_version": "wi-canonical-json/1"
+          },
+          "sources": [
+            {
+              "source_id": "model",
+              "revision": "1",
+              "content_sha256": "84ceba8b9339c6f8e781c76726fff0d9624d9629e88013bc1fe7f96d6566eb7f"
+            },
+            {
+              "source_id": "bom",
+              "revision": "B",
+              "content_sha256": "cf7a1133123d9bcc69e4dfe1afb15da0707645cd195591cb98ccaa367cc44ef4"
+            },
+            {
+              "source_id": "engineering-source",
+              "revision": "1",
+              "content_sha256": "82ba0a7279d0ba480a085d72ef05c45ad803b2259f3c2e28a73dad852eea0b5f"
+            }
+          ],
+          "settings": [
+            {
+              "consumer_id": "wi_interfaces",
+              "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+              "relevant_settings_sha256": "bece7538fff15ab2fcf15a9638ca1136078b30cc7c722cd4416c2fb20f34fa23",
+              "schema_version": "work-instruction-settings/1",
+              "subset_encoding": "wi-settings-subset/1"
+            },
+            {
+              "consumer_id": "joining_calculations",
+              "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+              "relevant_settings_sha256": "8a7ba97b15cdd91b6bc4850b240fca991ae51468814c431a03aa3db72fa98862",
+              "schema_version": "work-instruction-settings/1",
+              "subset_encoding": "wi-settings-subset/1"
+            },
+            {
+              "consumer_id": "wi_joint_rules",
+              "snapshot_sha256": "aee3d9d6b3f629b9a748e060d1cd464ce029ff8ef94938f5549efc558f0f4197",
+              "relevant_settings_sha256": "19f0e9ae613bc45b3dff0f7d951cc815916141e8244d5fa7750c06dcb3db533c",
+              "schema_version": "work-instruction-settings/1",
+              "subset_encoding": "wi-settings-subset/1"
+            }
+          ],
+          "dependencies": [
+            {
+              "record_id": "structure:structure",
+              "revision": "1",
+              "record_sha256": "55f55f1975bb02fdcdd57fe0b566cdd90bffa445a4834d20ab2906e4f86353de",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "real-interpretation",
+              "revision": "1",
+              "record_sha256": "38017218c0801025a9b4282796e2a6b27e7f43f3f92c1ae10bdcf6779dd0466d",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "geometry-map",
+              "revision": "1",
+              "record_sha256": "442a0095ed21eac5a420090e9099671b97bad88ebb494c339bbb5cec1d1afcea",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "geometry-frame-map",
+              "revision": "1",
+              "record_sha256": "72413ed56b779ffbf065972b0a0e20787d3a379bf7e32a0653a5ab7d04f48634",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "bom-preparation:bom",
+              "revision": "B",
+              "record_sha256": "cf2b28887f92f946b68a751159208211bd206f91edfe0fe53d50c5ae1ba5ea8c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "quantity-basis-0",
+              "revision": "1",
+              "record_sha256": "a45172041f6d1e8905ecaf16ab793342ce74d2727e4ff23e2e25a57e7a04ab46",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "identity-definition-0-part_number-P1",
+              "revision": "1",
+              "record_sha256": "f504684726bcf5233af74389b1053aa3d0e2d0d7587a1c3ffe03f6c6ae702d4e",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "identity-source-meaning",
+              "revision": "1",
+              "record_sha256": "824c973716108ad7ac966ff6df49bd0da7cb6c14d7d3e8dfd0a50668f143fd81",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "quantity-scope-0",
+              "revision": "1",
+              "record_sha256": "c983f2c2b43db40328050c163ea7e52b1b26ab45dfe8a32e9a52587b3807cbe5",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "declared-cad-count-population",
+              "revision": "1",
+              "record_sha256": "cadea9998d17a4177cee9b3632eefa2d5a43114b6495e668781f02498608f342",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "catalog:catalog",
+              "revision": "1",
+              "record_sha256": "9f2841113875aa0bcea1d87fd2d4470fe6b09bf4762068e58cf3167915ff28aa",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "scene-matching:matches",
+              "revision": "7",
+              "record_sha256": "fa225e7040a456737bb5d6c92614db2cef500b8eee1cecaacd27e8cc5793457c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "scene-coverage:coverage",
+              "revision": "9",
+              "record_sha256": "8ea76d6ae9fee1286106682d7d256994f003f094a3efb41996720a12724044ea",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "scene-request:scene",
+              "revision": "3",
+              "record_sha256": "c67659cb592e1578f069e21977d44c5371b7ee86caa5177904b6b30e61c3cbe7",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-mating-request:mating",
+              "revision": "1",
+              "record_sha256": "075d4cc5a79ce20c9282561592b889118b7e8a8ae8b711ea3a8b97a06ee93a3c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-request:connections",
+              "revision": "1",
+              "record_sha256": "7c7fde4c4ed4f59eef368b7e23ba040c130f6d369bf31ad1438748d73061154e",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "joining-request:proposals",
+              "revision": "1",
+              "record_sha256": "27478b62e4a09dea6963b82d359b65b53c82d978bafd9515a9edb8621b97c5e5",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "supplied-engineering-record",
+              "revision": "1",
+              "record_sha256": "9c7decdf8e36ee08976638ca2da1f4d84a8b9da1398b5d805007373dcf18b9eb",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "wi-request",
+              "revision": "1",
+              "record_sha256": "a0aa75462b93f993a854ce2114d73a9d83b11c431204176c00f145bcbe0a0575",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "workflow-request",
+              "revision": "1",
+              "record_sha256": "3e95dcdb355e239fa4316d1c8a769170423f16f39d917cb206037c056e6a1813",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-reader",
+              "revision": "1",
+              "record_sha256": "90cd88e591168449e2adaf8e7abf8dd795af83dae1abbe7a33ec7e6c97863cf6",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "intake-request",
+              "revision": "1",
+              "record_sha256": "a1f738e5e47e3009822f86afeaa4dd4b96e20446f93d9cb5223d20738dedc78c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-verification",
+              "revision": "1",
+              "record_sha256": "96e0af571350ad03e212a34b58fab65feb2d1058d1c1c8a6f35917359b4b644b",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-adapter",
+              "revision": "1",
+              "record_sha256": "30045940b0264915637d81e4f01a0c0bfcc4d9e909d9eaab6d7b109ba1912975",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-runtime-check",
+              "revision": "1",
+              "record_sha256": "b8221e39f789194c92df899dbf254f6132b517a150e59f714475d5e620476915",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "step-adapter-request",
+              "revision": "1",
+              "record_sha256": "2eb26a046007a4e4862bbdea0d58ffbad1444615f227185d91aeae652da36bcc",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "intake-request:intake",
+              "revision": "1",
+              "record_sha256": "9faa9e5538a81531271eaf47f20a4a24aafdb307e440d3ffe6da4fadbd840526",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "synthetic-runtime",
+              "revision": "1",
+              "record_sha256": "7f2f851499184dfa0273b4a42e328b12b8a40ba1bdb1f4242984b9f03fe4d5c6",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "native-semantics",
+              "revision": "1",
+              "record_sha256": "b8ed3cc9ed75b990e97045ddbd20e31475f8d0bbca8bf368ffe80cf2ddd9292a",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "step-adapter-request:adapters",
+              "revision": "1",
+              "record_sha256": "4d34ae59448fe2c12dd21f25464d4074be77ba48b0adfc12f312b32b6b1e6054",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-policy",
+              "revision": "1",
+              "record_sha256": "6e82f0eed4797b6dae0434657527e4470d91dac2b90cf581facaf3a4f2464d7c",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "planning-settings-catalog",
+              "revision": "work-instruction-settings-catalog/1",
+              "record_sha256": "fc88ad94d148d12bad001888960961ee96629756764b9d7efbc7a506077bad1a",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-metadata-request",
+              "revision": "1",
+              "record_sha256": "0e8a59ede10506271cfeb9c01159e333284326127105ede9afb5433361b610f2",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-mating-request",
+              "revision": "1",
+              "record_sha256": "ec17fbadd0df326d856d30d879b893b2b9fa2b73168cdefef660507c577ce2da",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "connection-feature-request:features",
+              "revision": "1",
+              "record_sha256": "1b79e141399cfb86b896277dc036c4c54c51d6b68a1f436fdd80d7a76fb756e3",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "joining-specification",
+              "revision": "1",
+              "record_sha256": "cac7773550934654af6ab4c35586059f705539bcc311ed5836f1c7dbcc164cd4",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "engineering-record",
+              "revision": "1",
+              "record_sha256": "fab680447b23266af768a804215710cc35f01b0ab280938cc2cfa23b99432289",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "ports",
+              "revision": "1",
+              "record_sha256": "87afb3f7f383fcdedb67dfaf2838115c1494336dac2cda15ca84c6397aba93e2",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "action",
+              "revision": "1",
+              "record_sha256": "bd938c688f49b77c7fc537c6b9222e2c97ebddd63076b87f2feaec66fb9c05d0",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "state",
+              "revision": "1",
+              "record_sha256": "4ba69735ca53765ed6a709edb56c6ea236b7193a3b29a6b390c346f0f4340e4e",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "workplace-constraints",
+              "revision": "1",
+              "record_sha256": "3d355c12298e80b3c6143d747e4b5eb6337b1236a398e9c5c6a2b07bf42b07a3",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "job",
+              "revision": "1",
+              "record_sha256": "5ff111e84235574e9920932550f6899aa422c0f1f20eae7e74aced91336d8fa0",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "ranking-policy",
+              "revision": "1",
+              "record_sha256": "7e59f14c0fc6a5f50ad8ef806147c0d5b727e4dd209650d70eb9ffdeb8cf2446",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "policy",
+              "revision": "1",
+              "record_sha256": "3c668da9f710d25c2d6fc0d21f14690f72010a2010f58d98e2ca56fb34d3b28d",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "inventory-source",
+              "revision": "1",
+              "record_sha256": "a20b5b2c2cfebc1bb288159906fd2efab3a03db4f8db8fc5739b3b3ecabc4472",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "combination-a:tool:geometry",
+              "revision": "1",
+              "record_sha256": "ae90cc990b9874fbcc4fc0b5f7e82d5cc2150b18ef5eed4fa5a24e7a24ab2ee7",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "combination-a:tool",
+              "revision": "1",
+              "record_sha256": "be8c5416371f92ddcaa506e5e8bb19ef41f189ba93593c83d69b4c42c59115f4",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "composite-rating",
+              "revision": "1",
+              "record_sha256": "597a6c491067c5835274a4fd230408932cc10f185b40f1bc5304f3887a20688d",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "status-record",
+              "revision": "1",
+              "record_sha256": "92273e855c404b90650cbb85ad44bf08b7141de3e53ce655a3de5c96a9991373",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "specification",
+              "revision": "1",
+              "record_sha256": "87feb0fe23d16d1bd21171c0a410f1f51bd7ace7b2a945add50330eaab43e64b",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "combination-a",
+              "revision": "1",
+              "record_sha256": "e9f989889751501857cd6c04248fd1060d7bb8f297cd0a24530cfbd15c82d9bb",
+              "fingerprint_version": "wi-canonical-json/1"
+            },
+            {
+              "record_id": "tooling-request:tooling:handoff:Joining specification validator",
+              "revision": "1",
+              "record_sha256": "9e813f3c3e6c6939cc51a14e60e3f3b6e75e3d5a5b4d2b3aa9df8997da7b70fa",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ]
+        },
+        "action_id": "action:aab0b96fc8cb16ac33677bf30f5cabc4",
+        "catalogue": {
+          "record_id": "assembly:catalogue",
+          "revision": "8296f7e49b35419a2b8124f3eb34d11aa978e0df4d59c5c9b1aa883743989eb2",
+          "record_sha256": "a276ee1107ff9730481480f0f81f5a5742157881a4226c16c4f083694fdb9792",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "before_state": {
+          "record_id": "assembly:catalogue:state",
+          "revision": "0",
+          "record_sha256": "4759f87118c46fd1a32c88c81d725b3e901b3ce1855c588352cd5a92fb75411e",
+          "fingerprint_version": "wi-canonical-json/1"
+        },
+        "segments": [
+          {
+            "segment_id": "starts:translation:1",
+            "kind": "translation",
+            "moving_occurrence_ids": [
+              "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f"
+            ],
+            "frame_id": "assembly",
+            "start_poses": [
+              {
+                "occurrence_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f",
+                "placement": {
+                  "parent_frame_id": "assembly",
+                  "child_frame_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:frame",
+                  "translation_unit": "mm",
+                  "convention": "right_handed_column_vectors",
+                  "matrix": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    -15.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    10.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              }
+            ],
+            "end_poses": [
+              {
+                "occurrence_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f",
+                "placement": {
+                  "parent_frame_id": "assembly",
+                  "child_frame_id": "cad-occ-22d807a664fb5324c652bb8d1d4135cae221460bc56cb8e05b4d6cf92cb9537f:frame",
+                  "translation_unit": "mm",
+                  "convention": "right_handed_column_vectors",
+                  "matrix": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    10.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              }
+            ],
+            "trajectory": null,
+            "holding_conditions": [],
+            "unsupported_description": null
+          }
+        ],
+        "obstacles": [],
+        "tools": [],
+        "fixtures": [],
+        "handling_equipment": [],
+        "environment_completeness": "owner_declared_complete",
+        "limitations": [],
+        "clearance_requirements": [
+          {
+            "record_id": "clearance-policy",
+            "revision": "1",
+            "record_sha256": "a2a4c7fe7cb60eaebb0b6aafdf6844ea6936fe16ddda0df6b74c5c628fe8fa52",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      "assessment": null,
+      "status": "unresolved",
+      "explanation": "Shared motion engine capability not installed"
+    }
+  ],
+  "selected_path": null,
+  "omitted_paths": [],
+  "limitations": [],
+  "candidate_omissions": [],
+  "scope": "installation_motion_only_not_support_or_transition_acceptance"
+}

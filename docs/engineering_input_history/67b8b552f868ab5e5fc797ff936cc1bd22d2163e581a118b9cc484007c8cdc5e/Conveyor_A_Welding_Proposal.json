@@ -1,0 +1,410 @@
+{
+  "schema_version": "conveyor-welding-input-proposal/1",
+  "source": {
+    "source_id": "conveyor-engineering-declarations",
+    "revision": "2026-11-28-2",
+    "kind": "prepared_input",
+    "declared_format": "conveyor-user-declarations/1",
+    "location": "C:\\Users\\himan\\Downloads\\Stonair\\train test 4\\gigafactory work instrctions 2\\Conveyor_A_Engineering_Declarations.json",
+    "availability": "available",
+    "content_sha256": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+    "issue": null,
+    "dependency_source_ids": [],
+    "declared_unit": null
+  },
+  "evidence_record": {
+    "schema_version": "work-instruction-contracts/1",
+    "record_id": "conveyor-user-declarations",
+    "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e"
+  },
+  "procedure_template": {
+    "schema_version": "joining-specifications/1",
+    "record_id": "conveyor-welding-proposal",
+    "revision": "1",
+    "source_bindings": [
+      {
+        "source_id": "conveyor-engineering-declarations",
+        "revision": "2026-11-28-2",
+        "content_sha256": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e"
+      }
+    ],
+    "applicable_joint_ids": [],
+    "occurrence_ids": [
+      "cad-occ-079fec9f933748d7d604429732ac3b41bb70dece2666de4d1c7b8af258c05adf",
+      "cad-occ-1416bd598807b4092ab54199df0e8ba86219d2ec04e96e3e582343dfb0097ff0",
+      "cad-occ-31de8acd538ea7e3ad9135d9b73c15d4098400e4532b3b52ab69185fb96d2538",
+      "cad-occ-49256d26dd460dad4f6a8cb1c56376cb1b88c89e46a0aa677f527056d07af0af",
+      "cad-occ-ad396720b8920c4066311f9b912c9c56e90e583974d09e919746a065e2cad53f",
+      "cad-occ-b197f9446cd8b97e5c717e74c25b1701348f2fe434ad930438640fc3cdbd5837",
+      "cad-occ-d379a0afcc7ad17e752207cfdd77e416b4c46cc22c14f2f3b14f2049355d724e",
+      "cad-occ-db0f13862c7b090191adf17f9dd6022f3fad8434737a040d5697c51135033131",
+      "cad-occ-f32f3831cd9acc2091a3a6cbdb87e7cdd7c24ce5c1aa69357c6071a6c523e080"
+    ],
+    "applicability": "unresolved",
+    "evidence": [
+      {
+        "record_id": "conveyor-user-declarations",
+        "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+        "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+        "fingerprint_version": "wi-canonical-json/1"
+      }
+    ],
+    "fields": [
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:process",
+        "revision": "1",
+        "name": "process",
+        "text": "GMAW",
+        "measurement": null,
+        "status": "proposed",
+        "basis": "User-authorized provisional assumption; see captured declaration references",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:material_grade",
+        "revision": "1",
+        "name": "material_grade",
+        "text": "6061-T6",
+        "measurement": null,
+        "status": "proposed",
+        "basis": "User-authorized provisional assumption; see captured declaration references",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:thickness_range",
+        "revision": "1",
+        "name": "thickness_range",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:joint_preparation",
+        "revision": "1",
+        "name": "joint_preparation",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:weld_type",
+        "revision": "1",
+        "name": "weld_type",
+        "text": "fillet",
+        "measurement": null,
+        "status": "declared",
+        "basis": "User declaration",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:weld_size",
+        "revision": "1",
+        "name": "weld_size",
+        "text": null,
+        "measurement": {
+          "schema_version": "work-instruction-measurements/1",
+          "record_id": "conveyor-declared-fillet-size",
+          "revision": "1",
+          "value": 0.25,
+          "unit": "inch",
+          "quantity_kind": "length",
+          "representation": "scalar",
+          "supplied_expression": null,
+          "source_field": "user_nominal_fillet_size",
+          "unresolved_reason": null,
+          "attribution": {
+            "subject_id": "conveyor-all-declared-joining",
+            "role": "weld_size",
+            "purpose": "physical_value",
+            "basis": "User supplied 1/4 inch fillet weld for all joining. Exact joint locations and leg/throat convention are not established.",
+            "sources": [
+              {
+                "record_id": "conveyor-user-declarations",
+                "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+                "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+                "fingerprint_version": "wi-canonical-json/1"
+              }
+            ],
+            "evidence_status": "declared",
+            "verification_report": null
+          }
+        },
+        "status": "declared",
+        "basis": "User declaration",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:weld_length",
+        "revision": "1",
+        "name": "weld_length",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:weld_location",
+        "revision": "1",
+        "name": "weld_location",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:filler_consumables",
+        "revision": "1",
+        "name": "filler_consumables",
+        "text": "ER4043",
+        "measurement": null,
+        "status": "proposed",
+        "basis": "User-authorized provisional assumption; see captured declaration references",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:position",
+        "revision": "1",
+        "name": "position",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:operating_limits",
+        "revision": "1",
+        "name": "operating_limits",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:preheat_interpass",
+        "revision": "1",
+        "name": "preheat_interpass",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      },
+      {
+        "schema_version": "joining-specifications/1",
+        "record_id": "conveyor-weld:inspection_criteria",
+        "revision": "1",
+        "name": "inspection_criteria",
+        "text": null,
+        "measurement": null,
+        "status": "unresolved",
+        "basis": "Not supplied by a qualified procedure or occurrence-bound joint specification",
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "name": "weld_size",
+        "kind": "quantity",
+        "target": {
+          "quantity_kind": "length",
+          "unit": "mm",
+          "convention": "explicit"
+        },
+        "expected_text": null,
+        "allow_not_required": false,
+        "tool_setting": false,
+        "evidence": [
+          {
+            "record_id": "conveyor-user-declarations",
+            "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+            "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+            "fingerprint_version": "wi-canonical-json/1"
+          }
+        ],
+        "calculation_job": null,
+        "calculation_role": null
+      }
+    ],
+    "qualification_required": null,
+    "qualification": null,
+    "qualification_basis": []
+  },
+  "weld_size_conversion": {
+    "schema_version": "work-instruction-measurements/1",
+    "request": {
+      "schema_version": "work-instruction-measurements/1",
+      "record_id": "conveyor-weld-size-units",
+      "revision": "1",
+      "observation": {
+        "schema_version": "work-instruction-measurements/1",
+        "record_id": "conveyor-declared-fillet-size",
+        "revision": "1",
+        "value": 0.25,
+        "unit": "inch",
+        "quantity_kind": "length",
+        "representation": "scalar",
+        "supplied_expression": null,
+        "source_field": "user_nominal_fillet_size",
+        "unresolved_reason": null,
+        "attribution": {
+          "subject_id": "conveyor-all-declared-joining",
+          "role": "weld_size",
+          "purpose": "physical_value",
+          "basis": "User supplied 1/4 inch fillet weld for all joining. Exact joint locations and leg/throat convention are not established.",
+          "sources": [
+            {
+              "record_id": "conveyor-user-declarations",
+              "revision": "67b8b552f868ab5e5fc797ff936cc1bd22d2163e581a118b9cc484007c8cdc5e",
+              "record_sha256": "4e1d1504f320a2f400630181f85a878f85bc5605fb3753c4f46120506e0a3e59",
+              "fingerprint_version": "wi-canonical-json/1"
+            }
+          ],
+          "evidence_status": "declared",
+          "verification_report": null
+        }
+      },
+      "target": {
+        "quantity_kind": "length",
+        "unit": "mm",
+        "convention": "explicit"
+      }
+    },
+    "status": "normalized",
+    "quantity": {
+      "original": {
+        "value": 0.25,
+        "unit": "inch",
+        "quantity_kind": "length"
+      },
+      "normalized": {
+        "value": 6.35,
+        "unit": "millimeter",
+        "quantity_kind": "length"
+      },
+      "conversion_schema": "stonair-measurements-2",
+      "validation_scope": "units_only"
+    },
+    "issues": [],
+    "validation_scope": "units_only",
+    "engineering_suitability": "not_assessed"
+  },
+  "scope": "Unbound procedure proposal, not a qualified WPS or a set of validated joint specifications",
+  "missing_backend_connection": "assembly_joining_proposals.MethodHypothesis supports mechanical_fastening/cylindrical_fit only; no current owner maps a global fillet-weld declaration onto reviewed weld locations and complete joint specifications.",
+  "unresolved": [
+    "Exact joint/query bindings and weld locations",
+    "Qualification applicability and supporting WPS/PQR evidence",
+    "Thickness range, joint preparation, weld length, position, operating limits, preheat/interpass and inspection criteria",
+    "Actual site facts and applicability review for the proposed workplace rule basis"
+  ]
+}

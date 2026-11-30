@@ -1,0 +1,216 @@
+PLANNING SETTINGS RESOLVER
+=========================
+Mindmap bubble: wi_settings / Planning settings resolver
+Category: Shared contracts and units
+Implementation: work_instruction/planning_settings.py
+Architecture reference (kept in the original project):
+C:\Users\himan\Downloads\Stonair\train test 4\Gigafactory Work Instructions\docs\Full_Process_Mindmap.html
+
+Scope
+-----
+This program resolves computational settings and distributes one immutable
+snapshot. It implements the resolver boundary, not a planning algorithm or a
+workflow runner. Future consumers must enforce their budgets, interpret their
+policies and perform their own engineering/evidence checks. The main
+run_workflow.py and the upstream programs are unchanged.
+
+The implementation was written from the frozen architecture. It uses the new
+contract_core.py and assembly_contracts.py, and delegates unit conversion to
+the existing backend/app/core/measurements.py. No legacy WI source was copied.
+
+Versions and precedence
+-----------------------
+Input/snapshot version: work-instruction-settings/1
+Supported catalog: work-instruction-settings-catalog/1
+Only two layers exist: documented defaults, then explicit project overrides.
+There is no ambient environment, command-line or separate run override layer.
+The workflow must supply an explicit project-source record ID, revision and
+content hash whenever it supplies overrides. The resolver does not read that
+source file or authenticate its hash; the intake/source owner does that.
+
+Unknown schema/catalog versions fail explicitly. There are no implicit
+migrations. Changing setting meanings, consumer mappings, required policies or
+default rules requires a catalog version change and an explicit migration.
+Changing record shapes or hash rules requires the corresponding version change.
+
+Supported settings
+------------------
+docs/planning-settings-catalog.v1.json is the complete generated catalog,
+including field descriptions, units, ranges and consumer mappings.
+
+Setting                       Default             Meaning
+numerical.relative_roundoff    1e-9 dimensionless   Numerical comparison only
+numerical.length_roundoff      1e-9 m               Length computation only
+numerical.angular_roundoff     1e-9 radian          Angular computation only
+search.max_candidates         1000                Retained candidates
+search.max_expansions         10000               Evaluated search expansions
+search.max_refinements        10                  Refinement attempts
+query.max_evaluations         1000                Connection-query evaluations
+solver.max_evaluations        10000               Specialist-solver evaluations
+search.time_budget           unset               Explicit duration, if supplied
+search.travel_bound          unset               Explicit exploration distance
+search.objective_policy      unset               Versioned owner policy reference
+display.length_unit          unset               mm, cm, m, in or ft
+
+Numerical defaults are implementation roundoff controls. They are never
+manufacturing tolerances, required clearance or acceptance criteria. Specialist
+owners must assess suitability for their computations. Search/evaluation
+defaults bound work; exhausting them does not prove physical infeasibility.
+Travel bounds limit exploration, not the safe workspace or physical clearance.
+Objective-policy references must be recognized and assessed by the search owner.
+
+Integer budgets are strict integers. Candidate, expansion, query and solver
+budgets must be positive; refinements may be zero. Retained candidates cannot
+exceed expansions when both are set. Quantities must have the catalog's explicit
+quantity kind and compatible units, and must be finite and nonnegative.
+Relative roundoff must be less than 1. Ranges are checked after unit conversion.
+The unit library returns canonical unit names (for example, 'meter' for 'm').
+Original values/units and the conversion schema are retained separately.
+Uncertainty/range objects are not supported: unknown fields are rejected.
+
+States and completeness
+-----------------------
+A selection has one of three explicit states:
+  {"state": "set", "value": ...}
+  {"state": "unset"}
+  {"state": "disabled"}
+
+Omitting an override retains the default. Explicit unset masks the default and
+remains unset; it never falls back. Zero remains a supplied value. Zero time
+allows no further search work; zero refinements permits no refinement attempts.
+Only search.time_budget permits disabled, meaning no elapsed-time cap; the
+baseline finite count budget is still required. There is no numerical sentinel
+for disabled. Null, booleans and stringified numeric values are rejected.
+
+Consumers are explicitly registered in the request. The catalog supplies
+baseline required count budgets to search/query/solver owners. Callers can add
+required_settings; they cannot remove the baseline requirements. Any required
+unset/disabled setting produces a consumer-scoped blocking issue. Unknown
+consumer IDs or settings outside that consumer's subset are rejected.
+
+Engineering requirements
+------------------------
+Consumers declare applicable engineering requirements by ID and description.
+Supplied engineering inputs bind those IDs to versioned source/owner record
+references, outside setting override precedence. The resolver reports missing,
+unresolved and invalid requirements. Conflicting source revisions can be retained
+as unresolved/invalid references; they cannot be presented as one supplied
+revision. It never fills torque, friction, manufacturing clearance, handling
+limits, acceptance criteria or fixture approval with numerical defaults.
+
+'supplied' means references were supplied, not that the resolver verified their
+contents or approved the engineering. The output explicitly says
+validation_scope = reference_presence_only. Specialists own source verification,
+phase/applicability decisions, conflict resolution and evidence acceptance.
+Requirements not declared by owners cannot be discovered by this resolver.
+An issue-free subset therefore means only that its declared inputs and baseline
+computational controls are present. It is not a planning or production approval.
+
+Public API
+----------
+resolve_settings(SettingsRequest | dict) -> SettingsSnapshot
+  Validates input, applies precedence, normalizes quantities and validates policy
+  structure/ranges/cross-field consistency. No files or external services run.
+  Returns settings, provenance and missing/unresolved engineering/policy issues.
+
+snapshot.for_consumer(consumer_id) -> ConsumerSettings
+  Returns only that declared consumer's policies and engineering requirements,
+  its scoped issues, the same snapshot hash and a relevant_fingerprint() method.
+
+snapshot.assert_coherent(*subsets)
+  Rejects a different snapshot revision or altered handoff even when normalized
+  policy values happen to match. Consumers must use this when accepting handoffs.
+
+bind_result(snapshot, consumer_id, implementation_revision=..., dependencies=...)
+  Creates an immutable result/cache binding. Rejects a subset with blocking
+  issues. Dependencies are explicit RecordReference objects for the relevant
+  CAD, state, input, source and evidence records. Callers must supply the complete
+  dependency set; settings alone cannot identify a physics result.
+
+can_reuse_result(binding, snapshot, implementation_revision=..., dependencies=...)
+  Returns whether the relevant settings, engineering references, dependencies
+  and consuming implementation revision still match. Removed/blocked consumers
+  cannot reuse results. A reusable cached result retains its producing snapshot
+  provenance; the workflow records reuse into the current run separately.
+
+affected_consumers(previous, current)
+  Lists added/removed or changed consumers to drive future cache invalidation.
+  The resolver itself does not delete caches, run consumers or rewrite results.
+
+catalog_document()
+  Returns a detached JSON-ready catalog for documentation or configuration UIs.
+
+Errors
+------
+Malformed records, unsupported versions and extra input layers raise Pydantic
+ValidationError. Unknown settings, invalid values/units/ranges, contradictory
+budgets and undeclared engineering inputs raise SettingsResolutionError. Its
+issues tuple has stable codes, paths, messages and affected consumer IDs. Invalid
+configuration produces no usable snapshot. Missing/unresolved/invalid declared
+engineering inputs and missing required settings instead survive in snapshot
+issues so the future workflow can request information and block affected work.
+Unexpected dependency/runtime errors propagate; they are not engineering claims.
+
+Identity, persistence and invalidation
+--------------------------------------
+snapshot.fingerprint() is the full audit identity using the shared versioned
+canonical JSON rules. It includes every input, original value, source revision,
+effective setting and finding. Serialization uses model_dump_json(); reload with
+SettingsSnapshot.model_validate_json(). Reload recomputes resolution and compares
+complete canonical records, including provenance. Handoff validation uses the same
+comparison: integer 10000 and decimal 10000.0 are distinct. The shared encoding's
+intentional equivalence of negative and positive floating-point zero is preserved.
+Inconsistent saved content or handoffs are rejected. Fingerprints are content
+identities, not signatures.
+Use validated_replace for validated updates; Pydantic's model_construct and
+unchecked model_copy updates are trusted internal escape hatches, not intake APIs.
+
+Input sets (overrides, consumers, requirements and references) are sorted during
+resolution. Semantic subset hashes include consumer identity, versions,
+normalized values, unit-library version, required fields, engineering references
+and findings. They exclude unrelated project-source changes and original unit
+spellings. No extra rounding is applied to hide floating-point differences;
+only exactly equal normalized values share identity. Display changes affect
+reporting, not physics. Reporting's subset additionally binds the entire snapshot
+so a provenance-only change cannot reuse a stale diagnostic report.
+
+A result binding's cache key adds the consuming implementation revision and
+complete source/state/evidence dependency references. The producing snapshot
+hash is retained for audit but excluded from cross-snapshot physics cache keys.
+Changing a CAD/state/evidence revision or relevant policy invalidates that result.
+
+Connections to the frozen mindmap
+--------------------------------
+wi_plan supplies the request and propagates this one snapshot. wi_cad_entry and
+wi_execution receive the aggregate computational policies. The catalog defines
+subsets for wi_start, wi_search_bridge, wi_interfaces, wi_base, wi_motion,
+wi_state_motion, wi_state_support, wi_sequence, wi_joint_rules and
+joining_calculations. wi_auto receives diagnostic computational budgets/policies;
+wi_run_records receives the complete settings/provenance snapshot for reporting.
+These are handoff interfaces. Those future programs have not been implemented
+or connected merely by creating this resolver. No new runner is introduced.
+
+Example and tests
+-----------------
+examples/work_instruction/planning-settings-request.json deliberately leaves a
+required installation-clearance reference missing. It demonstrates explicit
+zero refinements and a scoped missing-engineering issue. Its source hash is an
+illustrative placeholder, not a verified document hash. To exercise the resolver
+from the project directory with its normal Python dependencies installed:
+
+  import json
+  from pathlib import Path
+  from work_instruction.planning_settings import resolve_settings
+  request = json.loads(Path('examples/work_instruction/planning-settings-request.json').read_text())
+  snapshot = resolve_settings(request)
+  print(snapshot.fingerprint())
+  print(snapshot.for_consumer('wi_motion').issues)
+
+JSON schemas live under schemas/work_instruction/. Run the focused acceptance
+suite using an interpreter with requirements.txt and requirements-dev.txt:
+
+  python -m pytest tests/test_wi_planning_settings.py tests/test_wi_assembly_contracts.py -q -W error
+
+The tests exercise precedence, units, strict input/range validation, zero/unset/
+disabled states, source conflicts, requirement blocking, immutability, snapshot
+roundtrips, coherent handoffs and relevant source/settings cache invalidation.

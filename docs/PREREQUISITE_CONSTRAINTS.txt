@@ -1,0 +1,20 @@
+Program 14: Prerequisite constraints
+
+Frozen owner: wi_precedence; work_instruction/assembly_precedence.py.
+normalize_constraints handles canonical references, source evidence, mandatory
+edges versus preferences, active/conditional/unresolved/inactive status, duplicate
+consolidation, due actions, owner-classified phases and sourced seconds. It derives
+logical availability from unambiguous introductions and joining before declared
+inspection/cure. Unknown/stale actions, ambiguous introductions and unclassified
+requirements remain explicit. Source model hierarchy/height supplies no ordering.
+
+ready_frontier is logical ordering only. Missing predicates stay blocked pending
+downstream state evaluation; conditional records never evaluate support or access.
+Execution obligations remain separate from planning constraints. A supplied time
+requirement is retained, never proof of elapsed time. State transitions must verify
+exact clock evidence. Cycles in active planning mandatory edges are reported;
+preferences never become mandatory feasibility constraints.
+
+rules_from_base preserves base handoff requirements for normalization. Independent
+compiler requirement mappings remain source references to be mapped to canonical
+IDs by the caller; absent mappings are unresolved, not invented action IDs.

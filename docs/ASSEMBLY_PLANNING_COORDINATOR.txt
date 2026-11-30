@@ -1,0 +1,251 @@
+Assembly planning coordinator
+=============================
+Exact mindmap bubble: wi_cad_entry
+Category: Run commands and diagnostics
+Program: work_instruction/cad_entry.py
+Schema: assembly-planning-coordinator/1
+Implementation revision: wi-cad-entry-2
+Reference: original project's frozen Full_Process_Mindmap.html and
+WORK_INSTRUCTION_WORKFLOW_ARCHITECTURE.json. Original architecture files unchanged.
+
+Responsibility
+--------------
+This is the CAD-stage delegate of Work-instruction workflow. It validates the CAD
+handoff, coordinates source interpretation and scene loading, dispatches explicitly
+requested planning stages, and returns their source-bound products, questions,
+context requests, requirements, stopping outcomes and checkpoint references.
+It consumes the parent's run identity and effective settings snapshot.
+
+It does not create another run, decide the final output profile, perform whole-plan
+coverage, convert recipes, render instructions or publish an instruction package.
+Those remain with Work-instruction workflow and their named domain owners.
+No upstream program or main run_workflow.py is imported or changed.
+
+API
+---
+  configuration = CadConfiguration(...)
+  coordinator = AssemblyPlanningCoordinator(configuration, CadServices(owners))
+  workflow_bindings["wi_cad_entry"] = coordinator.bind()
+
+Add configuration.as_reference() to WorkflowRequest.evidence. Declare wi_cad_entry
+and each selected settings consumer in the workflow's SettingsRequest. The parent
+still owns the single plan_instructions entry and its five input modes.
+
+The CAD delegate accepts the parent's "prepare" and "plan" operations in cad_bom
+mode. CadConfiguration explicitly declares stage scope, versioned policy inputs,
+interpreter/kernel/runtime versions, observation schema, cache policy and a finite
+owner-call bound. stage_scope("search") returns the explicit required dependency
+closure; optional exploratory stages are not silently enabled.
+
+Each registration freezes its configuration/service bindings. Rebind after changing
+configuration or implementations. Owner implementations must update their declared
+revision when behavior changes; callbacks remain responsible for their own contracts.
+
+CadStageCall carries the full InstructionRequest (including build quantity, source
+selection and mappings), prepared BOM with quantity bases, current context, the
+single effective settings snapshot, declarations, required upstream owner products,
+current shared context, current planning_model, and an optional owner-validated
+checkpoint. planning_model is absent until the source scene has been prepared.
+
+CadInvocation adds captured source bytes, current native geometry handles, cooperative
+run control and the prior result when an owner is asked to validate reuse/restore.
+CadOwnerResponse returns the typed CadOwnerResult and separate native geometry
+handles. Handles are never serialized or treated as a durable checkpoint.
+
+Owner connections and order
+---------------------------
+universal_cad_interpreter.py -> Planning scene adapter ->
+Part requirements and evidence reconciliation -> Assembly connection query.
+
+Optional Joining method proposals feed Joining specification handoff. Base planning
+input handoff supplies Base support and stability. Independent subassembly planning
+can return useful diagnostics even when base selection is blocked; base evidence
+is optional for that analysis, not an unconditional dependency.
+
+Geometry-based action candidates feed Assembly action catalogue. Its initial pass
+establishes canonical IDs before Base-to-prerequisite handoff and optional Build
+and mounting dependencies refer to them. Prerequisite constraints returns the
+normalized constraints, then Assembly action catalogue finalizes its catalogue.
+This separates identity creation from constraint attachment and avoids a circular
+dependency. It does not implement any of those algorithms.
+
+Assembly state and transitions establishes the initial planning state.
+Search and validation adapter prepares its handoff before Assembly sequence search.
+Explicit optional stages include Action validation coordinator, Standalone motion
+study and Diagnostic CAD sequence proposals. Diagnostic proposal/motion products
+cannot supply an accepted candidate or commit planning state.
+
+The existing assembly_requirements adapter is called when Planning scene adapter
+supplies actual RequirementsRequest observations. Reconciliation is not duplicated
+in main run_workflow or fabricated from unrelated manufacturing process fields.
+
+Source, interpretation cache and runtime checks
+-----------------------------------------------
+Preflight checks selected CAD/BOM source revisions and captured-byte hashes, the
+exact prepared BOM/quantity basis, the configuration evidence reference, consumer
+settings and source owners' attested runtime versions. No route, machine allocation
+or cost data is an unconditional CAD-planning requirement.
+
+InterpretationKey covers all selected source revisions/hashes and formats,
+interpreter implementation revision, interpreter/kernel/runtime versions, the
+configuration reference, policy references, applicable settings fingerprint and
+observation schema. InterpretationCache also checks its payload fingerprint.
+Cache reuse requires a matching complete key, a cache reference in workflow
+evidence, and the original interpreter owner's validate_cache verdict.
+
+Cache policies:
+- disabled: invoke the configured interpreter.
+- prefer_current: use a compatible owner-validated cache, otherwise explicitly
+  record the reason and perform fresh interpretation.
+- require_current: incompatible/missing/unvalidated cache blocks interpretation.
+
+There is no new cache database, guessed cache migration or silent source-format
+fallback. Runtime version declarations come from the source-owner binding; this
+coordinator does not claim to authenticate a kernel version merely from a filename.
+
+bind_interpreter(parser_callable, implementation_revision=..., runtime_versions=...)
+bridges an explicitly configured existing STEP/STP interpreter. The caller can use
+the unchanged universal_cad_interpreter.interpret_cad when its CAD dependencies are
+installed. Imports/capabilities remain caller-owned; no model or kernel is selected
+implicitly. The parser reads a temporary snapshot of verified bytes. The wrapper
+checks its source hash/schema and retains original observation fields. Any temporary
+path in native provenance is not an authoritative source path; consumers use the
+captured bytes and SourceBinding. Other native formats require their proper source
+adapter instead of pretending they are STEP.
+
+Scene and geometry
+------------------
+Planning scene adapter owns geometry loading, occurrence identity, coordinate frames
+and CAD-BOM interpretation. It returns AssemblyModel plus GeometryBinding records
+and their actual runtime handles. The coordinator checks source/kernel binding,
+physical occurrence coverage, geometry references and retained BOM rows/quantities.
+Incomplete or conflicting mappings cannot be labeled ready.
+
+Current prepared products can feed the plan phase only with matching request,
+source/settings/configuration/implementation/context bindings and producing-owner
+records in the same journal. The configuration document itself is retained in
+CadReport. Every search checkpoint must identify the actual canonical catalogue
+and initial state, including searches that found no complete candidate.
+
+The original scene remains the geometry-loading reference. CadModelUpdate is the
+explicit handoff for enriching a planning model before canonical action creation:
+- Assembly connection query can add joints with source connection evidence.
+  Their specification remains unresolved until the joining handoff.
+- Joining specification handoff can attach/refine specifications on those joints;
+  it cannot replace their occurrence identities or connection evidence.
+- Independent subassembly planning can add groups or refine their declared facts.
+  Changed membership requires a new group identity; existing groups are retained.
+
+Each update carries the exact previous model reference, a new model record
+identity/revision, and original-owner evidence. Sources, BOM rows, occurrence
+geometry/poses/mappings, authored identities and coordinate frames are unchanged.
+Owners cannot remove established joints/groups or edit another owner's fields.
+Updates from blocked owners are not used as current planning input.
+
+The next CadStageCall carries the accepted enriched planning_model. Assembly
+action catalogue must retain that exact model and may reference its new joints
+and groups; it cannot introduce its own unapproved model changes. Domain owners
+still establish engineering meaning and evidence authenticity. The coordinator
+does not infer joints, groups, rigidity or approved joining specifications.
+
+Geometry handles survive prepare-to-plan on one configured delegate. After a new
+process/delegate or clear_geometry(), Planning scene adapter receives an explicit
+restore_geometry call. It must return the same prepared scene and geometry bindings;
+otherwise dependent planning blocks. Native handle semantics and safe lifetime are
+the source owner's responsibility. No opaque handles are pickled.
+
+Context, questions and requirement phases
+-----------------------------------------
+A domain owner can return ContextNeed once canonical action/state identities exist.
+The CAD delegate pauses downstream work and forwards that boundary to Work-instruction
+workflow. The parent invokes the exact shared context owner and re-enters CAD with
+the current snapshot. Previously completed leaf work is reused on re-entry only
+through that leaf owner's approve_reuse hook returning a current-bound response;
+otherwise it runs again. A fresh request revision does not silently retain old CAD
+engineering decisions.
+
+Questions preserve their requesting owner, question/request revision, affected
+object, required evidence and source bindings. Engineering specifications and
+constraints remains the parent's answer-routing owner. The CAD delegate forwards
+the answer to its original leaf validator and returns that owner's verdict/evidence.
+The leaf retains its detailed affected-stage decision; the parent invalidates and
+re-enters wi_cad_entry plus its dependent output owners. Only the parent commits
+new immutable instruction revisions. A supplied declaration is not automatically
+a verified engineering receipt.
+
+Requirements retain planning/execution/both/unresolved classification. Failed
+planning requirements cannot be rewritten as execution-only within one request.
+CadReport separates unresolved planning obligations and open future execution
+conditions. Future-stage obligations do not deadlock early scene preparation;
+due-stage readiness is checked without inventing final instruction approval.
+
+Readiness requires a satisfied original-owner assessment bound to the exact
+requirement revision/fingerprint, as well as supplied/verified evidence. A
+supplied/verified label alone, or an unsatisfied/unresolved verdict, cannot clear
+a planning obligation. Current ready shared-context owners can supply their own
+verdicts before CAD dispatch; the CAD owner does not need to invent a duplicate.
+Required/failed/unresolved/proposed evidence still needs
+the parent's revision/evidence loop; a verdict does not rewrite that snapshot.
+Wrong-owner, stale and duplicate assessments are rejected.
+
+The native owner invocation outcome is preserved. The CAD stage outcome and its
+journal event separately report needs_information when a due obligation is not
+ready. Dependent stages stop while unrelated independent analysis may continue.
+Execution-only obligations stay open for future execution; a satisfied planning
+verdict for a both-phase obligation does not complete its execution requirement.
+
+Cancellation, resume and reporting
+----------------------------------
+The delegate consumes the parent's cooperative cancellation/deadline and an explicit
+owner-call bound. It stops further dispatch on cancellation/time/budget exhaustion.
+Running native callbacks must cooperate; this code cannot forcibly interrupt them.
+Valid best-complete candidates, partial progress, original search-quality labels
+and checkpoints are retained without promoting unfinished work.
+
+State/search owners alone own checkpoint creation, validation and restoration.
+Search resume must pass both Search and validation adapter and Assembly sequence
+search checks, including checks against current prepared inputs. A checkpoint
+reference never implies it was consumed: CadReport records consumption separately.
+No second search/state/checkpoint engine is added.
+
+After attempting restoration, the original state/search owner returns a
+CadResumeReceipt with the exact approved CheckpointReference, status consumed or
+not_consumed, reason and execution-report evidence. The surrounding owner result
+binds that receipt to the current call/context. Compatibility approval or a
+successful callback alone does not establish consumption. A missing/negative
+receipt keeps resume_consumed false and blocks dependent stages. An unsolicited,
+substituted, stale-validation or wrong-owner receipt is rejected. A confirmed
+consumption can remain true when subsequent search work is cancelled or bounded.
+
+The implementation revision is now wi-cad-entry-2. Old coordinator reports and
+binding identities must be reprepared, rather than reused under the corrected
+readiness/model/resume behavior. Existing schema-family names remain at version 1;
+the two new records and optional handoff fields are exported explicitly.
+
+Cad stage start/finish/skip/checkpoint events use the parent's existing Run records
+and diagnostic reporting journal. Events retain original bubble owners and parent
+call references. A missing/failed prerequisite blocks its dependents but does not
+erase independent diagnostics. The delegate emits no final run_outcome or artifact
+publication decision; the parent retains those responsibilities.
+
+Current implementation limits and tests
+---------------------------------------
+Diagnostic CAD sequence proposals now supplies bind_cad_proposals for the existing
+diagnostic_proposal stage. See DIAGNOSTIC_CAD_SEQUENCE_PROPOSALS.txt. It retains
+diagnostic scope and does not supply a canonical candidate or validation bundle.
+
+This program implements the coordinator and owner contracts. Planning scene adapter,
+connection/joining/base/prerequisite/action/state/search and other owner algorithms
+still require their own implementations/bindings. Missing owners are explicit
+blockers. The optional CAD kernel is not installed or exercised by these tests.
+
+tests/test_wi_cad_entry.py uses explicit owner contract doubles and real shared
+contracts/settings/reporting. It tests real parent-workflow integration, stage
+scope/order, cache versions/content, geometry handoffs/restoration, context and
+question correlation, requirement phases, interruption, resume and reuse.
+tests/test_wi_cad_entry_regressions.py covers original-owner readiness verdicts,
+controlled model enrichment, incomplete-search state binding and explicit resume
+consumption, including stale/unauthorized handoffs and interruption cases.
+The tests do not establish physical validity of a manufactured assembly.
+Schema/example exports: docs/ASSEMBLY_PLANNING_COORDINATOR_INDEX.json.
+Executed counts: docs/WORK_INSTRUCTION_BUILD_STATUS.json.

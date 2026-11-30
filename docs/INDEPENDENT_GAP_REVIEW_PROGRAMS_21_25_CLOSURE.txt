@@ -1,0 +1,50 @@
+Programs 21-25 closure, 2026-11-28 (America/New_York)
+
+Programs 21-25 checkpoint (2026-11-28, America/New_York)
+Implemented in the requested original folder. Self-gap review and independent
+review completed; six independently reproduced issues/follow-ups fixed, with
+regressions. Separate reviewer completed final source and runtime rechecks with
+no remaining actionable findings in scope.
+Final focused suite: 45 passed in 181.36 seconds.
+Relevant/compatibility run: 113 passed in 208.96 seconds;
+the final metadata hardening was additionally covered by the final focused suite.
+Independent targeted recheck: 15 passed in 157.96 seconds.
+Python -B; pytest -W error; no cache provider. Ten schemas, ten synthetic offline
+request/result examples and five source-hash indexes generated from final sources.
+All ten examples passed a separate cold-process load after explicit source-owner
+reloads, with downstream physics/geometry/joining redispatch prohibited.
+Protected Full_Process_Mindmap.html and run_workflow.py hashes match the prior
+checkpoint. Bounded missing capabilities remain explicit; no production approval.
+Review: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_21_25.txt.
+Closure: docs/INDEPENDENT_GAP_REVIEW_PROGRAMS_21_25_CLOSURE.txt.
+
+
+All six independently reproduced findings and follow-ups are closed. See the
+review record for original reproduction evidence and dedicated regression names.
+Future-prerequisite omission was identified by independent source inspection and
+fixed with positive/unresolved regression coverage; its interrupted pre-fix run
+was not counted as a successful independent reproduction.
+
+Verification runtime:
+C:\Users\himan\.codex\worktrees\a26d\train test 4\.implementation-16-20\venv\Scripts\python.exe
+Tests use offline model settings; no live discovery or factory execution.
+Export/reuse tool: tools/export_validation_programs.py (--cold-check for reuse).
+Saved examples are synthetic fixtures. Explicit upstream owner reload occurs
+before structural reuse; no report authenticity or physical truth is inferred.
+
+Scope limits: qualified continuous box translation only; full tool/adapter
+operating envelopes, general rotations and continuous moving support remain
+explicit unsupported/unresolved capabilities. Support remains conditional on
+supplied qualified geometry/loads. Receipt hashes do not authenticate people or
+factories. Whole-plan complete_draft is not production release.
+
+Installed implementation SHA-256:
+work_instruction/state_attachment_motion.py: 79f7ed8d3c70b537226e6490277876bfa55ee812d7c36b32a630c3784bbc25e6
+work_instruction/state_support_bridge.py: dad894859eb7a0fe84825fd2f0f12c7760bcb7b2d338b9061625fa1f2336226d
+work_instruction/assembly_motion_validator.py: 4b124c99ba86840368a2a4f4644bc875ba0b8ed92da9226168bd3ff30fcaf22a
+work_instruction/native_validation_evidence.py: d5d22c680184650ce0357b70088f664dfb11e1c729e519fe7b530bdc67ed18a2
+work_instruction/assembly_plan_validation.py: a0500421a46b75348fd34c42319f9f73c34a1b0abdd182d953e94bb35ffe4060
+
+Protected baseline SHA-256:
+Full_Process_Mindmap.html: eaf1ba69c4afe0dceba6d9e61ee7cc061d9b180cb3ad34a1cc0af1f5c37fdd9f
+run_workflow.py: 62e6bffd5d2311f90c565ba9e100ebe83b63f87f7130399f4a8d610072e6d3b6

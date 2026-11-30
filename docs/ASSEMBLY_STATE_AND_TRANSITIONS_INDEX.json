@@ -1,0 +1,30 @@
+{
+  "name": "Assembly state and transitions",
+  "mindmap_bubble": "wi_state",
+  "implementation": "work_instruction/assembly_state.py",
+  "implementation_sha256": "c27e93aeb33ebee190829fb345f6f2044b05fb546ae534eaac95d33efa27c7b8",
+  "documentation": "docs/ASSEMBLY_STATE_AND_TRANSITIONS.txt",
+  "schemas": [
+    {
+      "class_name": "TransitionPacket",
+      "path": "schemas/work_instruction/assembly-state-transitions-request.v1.schema.json"
+    },
+    {
+      "class_name": "StateJournal",
+      "path": "schemas/work_instruction/assembly-state-transitions-result.v1.schema.json"
+    }
+  ],
+  "examples": [
+    {
+      "class_name": "TransitionPacket",
+      "path": "examples/work_instruction/assembly-state-transitions-request.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    },
+    {
+      "class_name": "StateJournal",
+      "path": "examples/work_instruction/assembly-state-transitions-result.v1.json",
+      "purpose": "Synthetic contract example; no native physics run or production approval claimed."
+    }
+  ],
+  "saved_result_lifecycle": "Explicit source-owner reload then catalogue-owner reload; downstream consumers never rerun physical owners."
+}

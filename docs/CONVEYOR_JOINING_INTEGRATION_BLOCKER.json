@@ -1,0 +1,49 @@
+{
+  "schema_version": "conveyor-joining-integration-blocker/1",
+  "node_number": 10,
+  "node_id": "joining_spec_input",
+  "status": "interface_implemented_scoped_engineering_evidence_pending",
+  "supplied_input": "All nine materials aluminum 6061, nominal thickness 1/8 inch (3.175 mm); all joining 1/4-inch fillet weld; other best-judgment assumptions remain provisional.",
+  "available_contract": "work_instruction.assembly_joint_rules.JoiningSpecification and ProcedureDeclaration support explicitly scoped welding specifications.",
+  "missing_connection": "Resolved by work_instruction/welding_input_bridge.py and workflow_runtime.py; explicit current joint/query/occurrence selections are required.",
+  "required_handoff": {
+    "producer": "Source-bound joining declarations plus current assembly interfaces and reviewed weld locations",
+    "consumer": "work_instruction.assembly_joint_rules.JoiningSpecification",
+    "binding_fields": [
+      "joint_id",
+      "query_ids",
+      "occurrence_ids",
+      "source_bindings",
+      "evidence",
+      "procedure.applicable_joint_ids"
+    ],
+    "preserve": "Declared/proposed/unresolved statuses and native procedure qualification/applicability checks"
+  },
+  "separate_engineering_gaps": [
+    "Exact weld locations, lengths and joint preparation; qualified procedure thickness coverage",
+    "Procedure applicability and qualification basis",
+    "Operating limits, position, preheat/interpass and inspection criteria",
+    "Applicable plant/jurisdiction and actual workplace controls"
+  ],
+  "completed": [
+    "Typed source-bound ProcedureDeclaration template saved",
+    "Native units-only conversion of 0.25 inch to 6.35 millimeter verified",
+    "Native validator rejection of missing WPS scope, applicability and qualification requirement verified",
+    "Proposed process remains insufficient for a complete native result",
+    "6061 alloy and 1/8-inch nominal member thickness supplied for all nine definitions; member thickness retained separately from unresolved qualified WPS thickness range",
+    "Scoped welding input adapter and UI schema implemented; stale source/query/member/evidence rejection and unresolved qualification verified with native validator."
+  ],
+  "artifacts": [
+    "Conveyor_A_Engineering_Declarations.json",
+    "Conveyor_A_Engineering_Inputs.json",
+    "Conveyor_A_Welding_Proposal.json",
+    "docs/CONVEYOR_DECLARATION_ACCEPTANCE.json"
+  ],
+  "test_evidence": [
+    "tests/test_wi_conveyor_welding_input.py",
+    "tests/test_wi_assembly_joint_rules.py",
+    "tests/test_wi_welding_input_bridge.py"
+  ],
+  "next_action": "Supply reviewed conveyor joint scopes and applicable procedure evidence through the welding input schema. Continue graph audit at node 20; no validated conveyor instruction is claimed.",
+  "instruction_release_authorized": false
+}

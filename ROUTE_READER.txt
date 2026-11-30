@@ -1,0 +1,58 @@
+GIGA FACTORY 6 — STEP 1: ROUTE READER
+
+Program: route_reader.py
+API: normalize_route(document) -> normalized document
+CLI: python route_reader.py INPUT.json --output OUTPUT.json
+Runtime: requirements.txt from Test 5 (including pint and pydantic).
+
+Accepts either existing Stage 2 output with components/reference_candidates/
+capability_candidates, or a domain-independent operations array:
+{
+  "operations": [{
+    "operation_id": "OP-1",
+    "route_id": "route-A",
+    "part_id": "P-1",
+    "part_name": "Example part",
+    "process_name": "thread rolling",
+    "dependencies": [],
+    "intended_transformation": "Form external threads by plastic deformation",
+    "requirements": {
+      "material": "stated material",
+      "material_condition": null,
+      "geometry": null,
+      "dimensions": {"diameter": {"value": 10, "unit": "mm", "quantity_kind": "length"}},
+      "tolerances": null,
+      "quantity": {"value": 100, "unit": "pcs", "quantity_kind": "count"},
+      "production_target": null
+    }
+  }]
+}
+
+Requirements accept arbitrary nested properties. Explicit value/unit observations
+are normalized through backend/app/core/measurements.py. Unknown units, missing
+units and unstructured measurements are preserved and flagged for resolution.
+No implicit unit or quantity defaults. Supply quantity_kind where dimensional
+meaning is known; dimensional equivalence alone cannot establish semantic meaning.
+Source metadata and requirement extensions are retained. Supply range or tolerance
+bounds as separate structured observations; no free-text range guessing occurs.
+
+Null dependencies mean unknown. [] means explicitly no dependencies. IDs resolve
+within route_id, so alternatives are not joined. Missing references and cycles are
+reported. Sequence numbers alone do not imply dependencies. Compound process text
+is retained rather than silently split into fabricated operations.
+
+Source Step 2 operation IDs are preserved. Where none exist, deterministic positional
+IDs are generated and marked generated_source_position (stable for identical input,
+not across source reordering). Source step, source references and complete source
+JSON are retained. Retained mass is not converted into stock mass or piece count.
+Inferred source geometry/stock annotations remain attributed source interpretations.
+
+Process synonyms use conservative exact aliases. Unfamiliar processes are accepted
+with lexically_normalized_unclassified status; no exhaustive scientific vocabulary
+or AI semantic equivalence is claimed. Thread rolling and thread cutting remain
+separate. Nothing selects machines, downloads brochures or calculates energy.
+
+Tests: tests/test_route_reader.py (7 passed).
+Test 2 integration: 323 operation records normalized; 0 dependency issues.
+Missing requirements remain unknown and are counted in summary.unresolved_fields.
+Test 5 source remains untouched.

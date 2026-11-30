@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "instance_count": 9,
+  "import_mode": "existing real import",
+  "checks": [
+    "two tabs",
+    "real STEP import",
+    "source occurrences",
+    "native missing-content rejection",
+    "native draft rendering",
+    "download JSON",
+    "reload persistence",
+    "mobile width",
+    "no runtime errors"
+  ],
+  "test_scope": "Authored test draft only; no physical assembly approval"
+}
