@@ -55,3 +55,98 @@ Additional native CAD tests can be substantially slower. Browser acceptance scri
 No LLM API credential is needed to launch the standalone UI. Optional upstream model features have their own configuration; the included Ollama configuration points to localhost. No model weights, Python environment, credentials, caches or saved production runs are included.
 
 [SOURCE_SNAPSHOT_MANIFEST.json](SOURCE_SNAPSHOT_MANIFEST.json) records the copied source files and hashes. The repository README is added packaging documentation and is outside that source manifest.
+
+
+
+
+
+
+SCope:
+
+Repository: [heman-collab/workinstructions](https://github.com/heman-collab/workinstructions)
+
+**Objective:** Complete the existing native backend pipeline from CAD input to readable, illustrated work instructions. Preserve the existing standalone UI and its API compatibility. Do not build another application or another separate draft generator.
+
+1. **Audit and reproduce the unfinished backend pipeline**
+
+   Read the mindmap, integration instructions, 86-node/537-connection tracker and current acceptance reports. Reproduce the conveyor’s blocked native execution and trace each missing handoff to its producer and consumer.
+
+   **Deliverable:** A gap register containing the responsible modules, missing data, required fixes and tests. Separate integration defects from unavailable engineering facts. Record baseline execution times.
+
+2. **Complete automatic preparation of CAD and BOM inputs**
+
+   Connect geometry, assembly structure, occurrences, units, transformations, features, quantities and BOM associations into the native planning model. Generate internal references, queries, scopes and computational settings automatically.
+
+   When no BOM exists, derive a labelled CAD inventory without inventing material or purchased-part specifications. Remove conveyor-specific assumptions from normal execution.
+
+   **Acceptance:** New supported CAD files reach planning without users supplying internal IDs, frames, JSON structures or backend records.
+
+3. **Connect CAD-derived joining suggestions to native joining modules**
+
+   Feed contact analysis and weld suggestions into native joining specifications, joining rules and the joining handoff. Preserve the exact parts, contact faces and source revision behind each suggestion.
+
+   Accept edits and rejections through backend inputs using the existing editor/API where available. Carry the supplied ¼-inch nominal fillet size without inventing weld length, side, size basis or procedure.
+
+   **Acceptance:** Changing or rejecting a joint changes native joining and downstream planning results. Contact-based suggestions remain proposals until appropriately confirmed.
+
+4. **Finish native action generation**
+
+   Complete `wi_action_plan` and its connections to geometry, joining, subassemblies and base selection. Generate supported operations with explicit parts, dependencies, preconditions, state effects, completion conditions and required checks.
+
+   These are backend-generated records, not questions for the user to answer.
+
+   **Acceptance:** Every relevant part and joint is accounted for. The native precedence and state modules accept the generated catalogue. Unsupported operations produce explicit reasons.
+
+5. **Implement consistent handling of unavailable engineering information**
+
+   Distinguish known, proposed, missing, deferred, conflicting and failed information throughout the backend. Connect calculations, tooling, handling, support, workplace and safety modules to their real inputs.
+
+   Preserve requested blank tooling/support/safety fields in the document, while retaining unresolved status internally. Support review output within the native pipeline without weakening production-validation gates.
+
+   **Acceptance:** Missing engineering facts never become fabricated values or successful checks. Backend errors are not presented as questions asking users to construct internal records.
+
+6. **Complete native sequence planning and feasibility execution**
+
+   Connect precedence, state transitions, starting positions, motion, attachment, support, execution checks, search and coverage validation. Feed `wi_auto` proposals into this process rather than treating a proposal as a validated sequence.
+
+   Use bounded search and report why a sequence is feasible, unresolved or impossible.
+
+   **Acceptance:** Each selected operation has traceable dependencies and actual check results. Impossible cases cannot silently produce apparently validated instructions.
+
+7. **Complete the native instruction-generation chain**
+
+   Finish:
+
+   `wi_output → wi_adapter → wi_illustrations → wi_generate`
+
+   Generate readable part-specific instructions, joint labels, relevant settings and CAD illustrations. Integrate useful functionality from the separate draft generator into this chain, then remove the bypass from normal execution.
+
+   Qwen may improve English wording, but engineering facts must come from native outputs. Provide deterministic wording when the model is unavailable.
+
+   **Acceptance:** The native renderer produces the document, and every step traces to native actions and evidence. Text, illustrations and validation status agree.
+
+8. **Complete backend continuation, editing and recovery**
+
+   Preserve compatibility with the existing standalone API. Submitted answers must be saved and applied to the waiting stage. Joint or input changes must invalidate only affected downstream results.
+
+   Implement reliable checkpoints, stop/pause/resume status, restart recovery and revision history. Preserve the existing local API protections.
+
+   **Acceptance:** Automated API tests demonstrate answer submission, stale-edit rejection, interrupted execution, restart recovery and selective recomputation. **No frontend redesign is required.** Any unavoidable interface change must be documented with request/response examples.
+
+9. **Optimize the connected backend**
+
+   Profile geometry loading, contact analysis, nested report parsing, repeated validation, serialization and sequence search. Implement safe caching, spatial filtering, geometry reuse and bounded parallelism where supported.
+
+   Bind caches to source content, settings and implementation versions so changed inputs cannot reuse stale results.
+
+   **Acceptance:** Provide per-stage timings and memory measurements. Meet the agreed performance target without skipping required checks or counting failed/incomplete outputs as successful runs.
+
+10. **Demonstrate completion and deliver the backend**
+
+    Run the conveyor and previously unseen supported assemblies through the same native pipeline. Include missing-information, invalid-geometry and infeasible-sequence cases.
+
+    Deliver the source commit, setup instructions, test fixtures, reproducible CLI/API commands, generated documents, timing results and an updated tracker. Demonstrate the result through your existing standalone UI as a final compatibility check.
+
+    **Acceptance:** No manual backend patching or separate draft fallback is needed. Every required stage has execution or valid-reuse evidence; inapplicable branches have justified reasons. Generated review documents retain unresolved facts, and production validation remains properly gated.
+
+**Performance requirement:**  Require at least **95% of the CAD to instruction to finish within 3 minute **, measured from available CAD input to generated document, excluding time waiting for user answers. “Any CAD whatsoever” is not a realistic guarantee.
